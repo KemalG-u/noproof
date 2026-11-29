@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noproof"
+version = "0.1.0"
+description = "No proof, no PR: an agent's bug fix must show its test failing before the fix and passing after it."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Kemal (KarincaAI)" }]
+keywords = ["ai-agents", "pull-requests", "testing", "claude-code", "codex", "regression", "ci"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/KemalG-u/noproof"
+
+[project.scripts]
+noproof = "noproof.cli:main"
+
+[tool.setuptools]
+packages = ["noproof", "noproof.runners"]

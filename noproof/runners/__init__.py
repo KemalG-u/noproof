@@ -1,0 +1,211 @@
+"""Test runner adapters.
+
+Each adapter turns "run these tests in this tree" into a ``RunResult`` keyed
+by a stable test id, so the same test can be compared across trees.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+# Failure kinds. REAL kinds count as a genuine red; WEAK kinds mean the test
+# never reached an assertion (it could not import, collect or compile).
+REAL_KINDS = {"assert", "error"}
+WEAK_KINDS = {"import", "collect", "compile"}
+IMPORT_EXC = ("ImportError", "ModuleNotFoundError", "SyntaxError", "NameError", "IndentationError")
+
+
+@dataclass
+class TestResult:
+    status: str  # passed, failed, error, skipped
+    kind: str = ""  # for failed/error: assert, error, import, collect, compile, timeout
+    message: str = ""
+
+
+@dataclass
+class RunResult:
+    command: list[str]
+    cwd: str
+    exit_code: int | None = None
+    duration_s: float = 0.0
+    tests: dict[str, TestResult] = field(default_factory=dict)
+    env_error: str | None = None
+    log_tail: str = ""
+
+    def ids(self, *statuses: str) -> list[str]:
+        return sorted(t for t, r in self.tests.items() if r.status in statuses)
+
+    def counts(self) -> dict[str, int]:
+        c: dict[str, int] = {}
+        for r in self.tests.values():
+            c[r.status] = c.get(r.status, 0) + 1
+        return c
+
+    def summary(self, detail_ids: list[str] | None = None) -> dict:
+        out = {
+            "command": " ".join(self.command),
+            "tree": Path(self.cwd).name,
+            "exit_code": self.exit_code,
+            "duration_s": round(self.duration_s, 2),
+            "counts": self.counts(),
+        }
+        if self.env_error:
+            out["env_error"] = self.env_error
+            out["log_tail"] = self.log_tail[-2000:]
+        if detail_ids is not None:
+            out["tests"] = {
+                t: {k: v for k, v in vars(self.tests[t]).items() if v}
+                for t in detail_ids
+                if t in self.tests
+            }
+        return out
+
+
+def kind_from_message(msg: str, default: str = "assert") -> str:
+    head = (msg or "").strip()
+    for exc in IMPORT_EXC:
+        if head.startswith(exc) or f"\nE   {exc}" in head or f"E   {exc}:" in head[:400]:
+            return "import"
+    return default
+
+
+@dataclass
+class Context:
+    repo: Path
+    python: str | None = None
+    cmd: str | None = None
+    timeout: int = 900
+    scratch: Path | None = None
+    env: dict = field(default_factory=dict)
+
+
+class Runner:
+    name = "base"
+    supports_regression = True
+    # True when a failure kind can be told apart (assertion vs. build error).
+    knows_failure_kind = True
+
+    def available(self, ctx: Context) -> str | None:
+        return None
+
+    def changed_targets(self, tests: list[str], ctx: Context) -> list[str]:
+        raise NotImplementedError
+
+    def scope_targets(self, tests: list[str], sources: list[str], ctx: Context) -> list[str]:
+        raise NotImplementedError
+
+    def run(self, tree: Path, targets: list[str], ctx: Context, label: str) -> RunResult:
+        raise NotImplementedError
+
+    def describe(self, ctx: Context) -> dict:
+        return {"name": self.name}
+
+
+def run_process(cmd: list[str], cwd: Path, ctx: Context, env_extra: dict | None = None, shell: bool = False):
+    env = dict(os.environ)
+    env.update(ctx.env)
+    env.update(env_extra or {})
+    env.setdefault("PYTHONDONTWRITEBYTECODE", "1")
+    env["NOPROOF_RUNNING"] = "1"
+    t0 = time.monotonic()
+    try:
+        proc = subprocess.run(
+            cmd if not shell else cmd[0],
+            cwd=str(cwd),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env=env,
+            timeout=ctx.timeout,
+            shell=shell,
+        )
+        return proc.returncode, proc.stdout + proc.stderr, time.monotonic() - t0, None
+    except subprocess.TimeoutExpired as e:
+        out = (e.stdout or b"")
+        out = out.decode("utf-8", "replace") if isinstance(out, bytes) else out
+        return None, out, time.monotonic() - t0, f"timeout after {ctx.timeout}s"
+    except FileNotFoundError as e:
+        return None, str(e), time.monotonic() - t0, f"cannot start runner: {e}"
+
+
+def which(name: str) -> str | None:
+    return shutil.which(name)
+
+
+def parse_jest_json(path: Path, root: Path) -> dict[str, TestResult]:
+    """Parse the jest-compatible JSON report written by jest and vitest."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    tests: dict[str, TestResult] = {}
+    for f in data.get("testResults", []):
+        name = f.get("name") or f.get("testFilePath") or "?"
+        try:
+            rel = str(Path(name).resolve().relative_to(root.resolve()))
+        except ValueError:
+            rel = name
+        rel = rel.replace(os.sep, "/")
+        assertions = f.get("assertionResults") or f.get("testResults") or []
+        if not assertions and f.get("status") == "failed":
+            tests[f"{rel}::(suite)"] = TestResult("error", "collect", (f.get("message") or "")[:500])
+            continue
+        for a in assertions:
+            title = a.get("fullName") or " ".join([*a.get("ancestorTitles", []), a.get("title", "")]).strip()
+            st = a.get("status")
+            msgs = "\n".join(a.get("failureMessages") or [])
+            if st == "passed":
+                tests[f"{rel}::{title}"] = TestResult("passed")
+            elif st == "failed":
+                tests[f"{rel}::{title}"] = TestResult("failed", kind_from_message(msgs.split("\n")[0]), msgs[:500])
+            else:
+                tests[f"{rel}::{title}"] = TestResult("skipped")
+    return tests
+
+
+def get_runner(name: str):
+    from noproof.runners.python import PytestRunner, UnittestRunner
+    from noproof.runners.go import GoRunner
+    from noproof.runners.cargo import CargoRunner
+    from noproof.runners.js import VitestRunner, JestRunner
+    from noproof.runners.cmd import CmdRunner
+
+    table = {
+        "pytest": PytestRunner,
+        "unittest": UnittestRunner,
+        "go": GoRunner,
+        "cargo": CargoRunner,
+        "vitest": VitestRunner,
+        "jest": JestRunner,
+        "cmd": CmdRunner,
+    }
+    if name not in table:
+        raise KeyError(name)
+    return table[name]()
+
+
+RUNNER_NAMES = ("auto", "pytest", "unittest", "go", "cargo", "vitest", "jest", "cmd")
+
+
+def detect(repo: Path, tests: list[str], ctx: Context) -> str:
+    exts = {Path(t).suffix for t in tests}
+    names = [Path(t).name for t in tests]
+    if ctx.cmd:
+        return "cmd"
+    if any(n.endswith("_test.go") for n in names) or (not tests and (repo / "go.mod").exists()):
+        return "go"
+    if ".rs" in exts or (not tests and (repo / "Cargo.toml").exists()):
+        return "cargo"
+    js = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
+    if exts & js or (not tests and (repo / "package.json").exists()):
+        pkg = repo / "package.json"
+        text = pkg.read_text(encoding="utf-8", errors="replace") if pkg.exists() else ""
+        return "vitest" if "vitest" in text else "jest"
+    from noproof.runners.python import python_has_pytest, resolve_python
+
+    py = resolve_python(repo, ctx.python)
+    return "pytest" if py and python_has_pytest(py) else "unittest"
