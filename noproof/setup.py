@@ -18,7 +18,19 @@ MARK_END = "<!-- noproof:end -->"
 
 
 def base_command() -> str:
-    return "noproof" if shutil.which("noproof") else INSTALL
+    """How a later agent session should call noproof.
+
+    Under `uvx`, `noproof` is on PATH only for this one run (an ephemeral env
+    in uv's cache), so writing plain `noproof` into a hook would make the hook
+    fail later, and a failing hook does not block. Use the uvx form then.
+    """
+    found = shutil.which("noproof")
+    if not found:
+        return INSTALL
+    prefix = str(Path(sys.prefix).resolve()).replace(os.sep, "/")
+    inside = str(Path(found).resolve()).replace(os.sep, "/").startswith(prefix)
+    ephemeral = ("/uv/" in prefix or "archive-v" in prefix) and "/tools/" not in prefix
+    return INSTALL if inside and ephemeral else "noproof"
 
 
 AGENT_RULES = """\
