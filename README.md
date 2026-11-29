@@ -18,20 +18,24 @@ Measured 2026-11-30, noproof 0.1.0, Python 3.12, Linux:
 
 | Repo | Pinned SHA | Cases | PROVEN | WEAK | NO-PROOF | TAMPERED | ENV-ERROR | Median time |
 |---|---|---|---|---|---|---|---|---|
-| [pallets/click](https://github.com/pallets/click) | `08b803cf32ce` | 3 | 3 | 0 | 0 | 0 | 0 | 11 s |
+| [pallets/click](https://github.com/pallets/click) | `08b803cf32ce` | 3 | 3 | 0 | 0 | 0 | 0 | 16 s |
 
 ```bash
 bash bench/run.sh --repo click --limit 3          # reproduces the row above
 bash bench/run.sh --repo click --case c53d3732b98c # one case
 ```
 
-Three cases is a smoke test, not a benchmark. The per-case receipts are in [`bench/receipts/`](bench/receipts/), the raw numbers in [`bench/results.json`](bench/results.json), and the method in [`bench/REPRODUCE.md`](bench/REPRODUCE.md). Cases are picked mechanically (`bench/select.py`), not by hand.
+Three cases is a smoke test, not a benchmark. Times are wall-clock for the three test runs on a shared 20-core Linux VM and move with load (a clean-directory re-run gave the same verdicts at a median of 18 s). The per-case receipts are in [`bench/receipts/`](bench/receipts/), the raw numbers in [`bench/results.json`](bench/results.json), and the method in [`bench/REPRODUCE.md`](bench/REPRODUCE.md). Cases are picked mechanically (`bench/select.py`), not by hand.
 
 ## 30-second start
 
 ```bash
 uvx --from git+https://github.com/KemalG-u/noproof noproof prove
+# or keep it installed (recommended for the agent hooks):
+uv tool install --from git+https://github.com/KemalG-u/noproof noproof
 ```
+
+Python 3.11+, standard library only, no dependencies.
 
 Real output (trimmed) on click commit `c53d3732b98c` ("Fix `show_envvar` output for a sequence or an empty `envvar`"):
 
@@ -106,6 +110,7 @@ run `noproof prove`, and open the PR only if the verdict is PROVEN. Put
 - It does not write tests, judge code with an LLM, sign receipts, run mutation testing, or open PRs.
 - The local gate is a seatbelt for honest-but-hurried agents, not a security boundary. The receipt carries a digest that catches casual edits, but a determined agent could forge one. The CI action is the check a maintainer should trust.
 - The Claude hook only sees `gh pr create` in a Bash call, from the session's working directory. PRs opened through the web UI, the API or other tools are not caught locally.
+- The hook fails open: if `noproof` (or `uvx`) cannot start, Claude Code treats the error as non-blocking. `noproof doctor` shows whether the hook is installed; prefer `uv tool install` over `uvx` for the hook.
 - A red that is only an import or build error counts as `WEAK`. In Go and Rust a new test for a new function usually fails to compile without the fix, so expect more `WEAK` there.
 - Rust unit tests that live inside `src/` (`#[cfg(test)]`) cannot be separated from the fix; only integration tests under `tests/` are proven. Go modules must sit at the repository root.
 - Flaky tests are not re-run; a flaky regression shows up as `NO-PROOF`.
