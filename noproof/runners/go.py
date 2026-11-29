@@ -13,7 +13,7 @@ def _pkg_dirs(paths):
     for p in paths:
         if p.endswith(".go"):
             d = str(PurePosixPath(p).parent)
-            dirs.add("./" if d == "." else f"./{d}")
+            dirs.add("." if d == "." else f"./{d}")
     return sorted(dirs)
 
 

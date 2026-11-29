@@ -1,0 +1,658 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:30:07Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "bb695aaecdef95832d167fc1d508921745aa824e",
+    "commit": "bb695aaecdef95832d167fc1d508921745aa824e"
+  },
+  "head": {
+    "ref": "20330d1e93c186ce9781f680c12fcb22d827f256",
+    "commit": "20330d1e93c186ce9781f680c12fcb22d827f256",
+    "tree": "34ef8a074af65e7f035edb5c5752ffcb9264f31c"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_options.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-k58g8xua/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 1.15,
+      "counts": {
+        "passed": 667,
+        "failed": 9
+      },
+      "tests": {
+        "tests.test_options::test_aliases_for_flags": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_custom_class": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_sharing_param_name_warning": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-42-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-default14-None-Error: Invalid value for '-a': Takes 2 values but 1 was given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1--None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-12-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-7.9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-False-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-True-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-Yo-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default10-ValueError-message10]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default11-ValueError-message11]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default12-ValueError-message12]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default13-None-Error: Invalid value for '-a': 2 values are required, but 0 were given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default15-ValueError-message15]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default7-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default8-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-no-args]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-with-only]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-with-then-without]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-without-only]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-without-then-with]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[both-auto-defaults-negative-first]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[both-auto-defaults-positive-first]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[both-explicit-defaults-last-wins-swapped]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[both-explicit-defaults-last-wins]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[cmdline-beats-explicit-default-symmetric]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[cmdline-beats-explicit-default]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-false-on-negative]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-matches-auto-still-wins]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-none-three-state-with]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-none-three-state-without]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-none-three-state]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-outer-cmdline-overrides]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-outer-no-args]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-true-on-negative]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[three-flags-explicit-first]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[three-flags-explicit-in-middle]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[three-flags-explicit-last]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_default_map[default_map0-args0-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_default_map[default_map1-args1-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_default_map[default_map2-args2-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_default_map[default_map3-args3-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_envvar[0-args1-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_envvar[0-args2-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_envvar[1-args0-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_envvar[1-args3-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_parameter_source[cmdline-wins]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_parameter_source[explicit-default-wins]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_parameter_source[loser-default-map-restores-winner-source]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[None-args0-None]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[None-args1-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[None-args2-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[True-args3-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[True-args4-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[True-args5-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_with_type": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[ 1 2 ]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values['None']": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[0.0]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[00]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[01]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[1.1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[10]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[11]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[9.3]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[A B]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[None]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[a;n]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[fa lse]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[i/o]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[randomstring]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[tr ue]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[x:y]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[    SHOUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[    SHOUT-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[  SHOUT  -False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[  SHOUT  -True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[NOSHOUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[NOSHOUT-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[NO_SHOUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[NO_SHOUT-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[RANDOM-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SH    OUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SH    OUT-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT    -False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT    -True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-       -False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-    true-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-   false-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-  T  -True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-  false -False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-  true  -True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT- -False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT--False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-0-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-1-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-FALSE-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-FaLsE-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-None-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-T-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-TRUE-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-TruE-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-f-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-falsE-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-false   -False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-false-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-n-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-no-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-off-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-on-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-t-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-truE-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-true    -True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-true-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-y-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-yes-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_default_map": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_get_default_override[opt_params0-True-Class1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_get_default_override[opt_params1-True-upper]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_get_default_override[opt_params2-custom-custom]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_get_default_override[opt_params3-Sentinel.UNSET-Sentinel.UNSET]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_not_instantiated[opt_params0-args0-Class1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_not_instantiated[opt_params1-args1-Class1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_not_instantiated[opt_params2-args2-Class1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_not_instantiated[opt_params3-args3-Class1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_not_instantiated[opt_params4-args4-<test_options.Class1 object at 0x[0-9A-Fa-f]+>]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_not_instantiated[opt_params5-args5-<test_options.Class2 object at 0x[0-9A-Fa-f]+>]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_not_instantiated[opt_params6-args6-upper]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_not_instantiated[opt_params7-args7-upper]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callable_flag_value_show_default": {
+          "status": "passed"
+        },
+        "tests.test_options::test_callback_validates_prompt": {
+          "status": "passed"
+        },
+        "tests.test_options::test_case_insensitive_choice": {
+          "status": "passed"
+        },
+        "tests.test_options::test_case_insensitive_choice_returned_exactly": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Color-Color.GREEN-GREEN]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Color-GREEN-GREEN]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[ColorInt-2-GREEN]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[ColorInt-GREEN-GREEN]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[HashType-HashType.SHA1-SHA1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[HashType-HashType.SHA256-SHA256]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[HashType-SHA256-SHA256]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Letter-42_value-NAME_3]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Letter-NAME_1-NAME_1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Letter-NAME_2-NAME_2]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Letter-NAME_3-NAME_3]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Letter-Value-1-NAME_1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Letter-Value_2-NAME_2]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Number-2-TWO]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[Number-TWO-TWO]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices0-bar-bar]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices1-random-random]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices10-foo-foo]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices11-1-1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices2-None-None]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices3-0-0]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices4-0.0-0.0]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices5-2-2]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices6-2-2]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices7-2.0-2.0]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices8-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_default_rendering[choices9-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[Color-[COLOR]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[ColorInt-[COLORINT]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[HashType-[HASHTYPE]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[Letter-[LETTER]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[Number-[NUMBER]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[choices0-[TEXT]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[choices1-[INTEGER]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[choices2-[FLOAT]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[choices3-[BOOLEAN]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_choice_usage_rendering[choices4-[TEXT|INTEGER]]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_count_default_type_help": {
+          "status": "passed"
+        },
+        "tests.test_options::test_counting": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_container_flag_value[dict-flag_value2-default2-{'git': True}-{}]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_container_flag_value[frozenset-flag_value1-default1-frozenset({'git'})-frozenset()]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_container_flag_value[set-flag_value0-default0-{'git'}-set()]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params0-opt2_params0-args0-None]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params1-opt2_params1-args1-EngineType.OSS]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params10-opt2_params10-args10-Class2]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params11-opt2_params11-args11-<test_options.Class1 object at 0x[0-9A-Fa-f]+>]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params12-opt2_params12-args12-<test_options.Class2 object at 0x[0-9A-Fa-f]+>]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params13-opt2_params13-args13-<test_options.Class1 object at 0x[0-9A-Fa-f]+>]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params14-opt2_params14-args14-<test_options.Class2 object at 0x[0-9A-Fa-f]+>]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params15-opt2_params15-args15-1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params16-opt2_params16-args16-1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params2-opt2_params2-args2-EngineType.PRO]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params3-opt2_params3-args3-Class1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params4-opt2_params4-args4-Class1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params5-opt2_params5-args5-Class2]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params6-opt2_params6-args6-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params7-opt2_params7-args7-None]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params8-opt2_params8-args8-Class1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_dual_options[opt1_params9-opt2_params9-args9-Class1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_standalone_option[opt_params0-args0-None]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_standalone_option[opt_params1-args1-None]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_custom_type_flag_value_standalone_option[opt_params10-args10-Error:\\\\ Option\\\\ '\\\\-\\\\-pro'\\\\ requires\\\\ an\\\\ argument\\\\.\\\\\\n]": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_options::test_missing_envvar_sequence[-'--units'], tests.test_options::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar4-'--units']"
+  ],
+  "proving_tests": [],
+  "duration_s": 1.3,
+  "replay": "noproof replay bench/receipts/click/mutants/c53d3732b98c-drop-fix.json",
+  "digest": "sha256:b36080d6e413e9bcb0f0ad4180a788a67054e6f8d6cd3e075aa5573453911a93"
+}

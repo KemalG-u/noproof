@@ -1,0 +1,219 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:30:08Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "bb695aaecdef95832d167fc1d508921745aa824e",
+    "commit": "bb695aaecdef95832d167fc1d508921745aa824e"
+  },
+  "head": {
+    "ref": "a4ee0979cc9790ff4dcfe55dcb3cc2148c7b2fd2",
+    "commit": "a4ee0979cc9790ff4dcfe55dcb3cc2148c7b2fd2",
+    "tree": "bff0b755e1407997dc91ce3aeb21b51e059b1911"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/core.py"
+      ],
+      "test": [
+        "M tests/test_options.py"
+      ],
+      "docs": [
+        "M CHANGES.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pweqx1jm/junit-red.xml -o junit_family=xunit1 tests/test_options.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 0.89,
+      "counts": {
+        "passed": 676
+      },
+      "tests": {
+        "tests.test_options::test_aliases_for_flags": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_custom_class": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_sharing_param_name_warning": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-42-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-default14-None-Error: Invalid value for '-a': Takes 2 values but 1 was given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1--None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-12-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-7.9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-False-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-True-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-Yo-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default10-ValueError-message10]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default11-ValueError-message11]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default12-ValueError-message12]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default13-None-Error: Invalid value for '-a': 2 values are required, but 0 were given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default15-ValueError-message15]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default7-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default8-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-no-args]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pweqx1jm/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.93,
+      "counts": {
+        "passed": 676
+      },
+      "tests": {
+        "tests.test_options::test_aliases_for_flags": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_custom_class": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_sharing_param_name_warning": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-42-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-default14-None-Error: Invalid value for '-a': Takes 2 values but 1 was given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1--None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-12-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-7.9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-False-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-True-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-Yo-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default10-ValueError-message10]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default11-ValueError-message11]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default12-ValueError-message12]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default13-None-Error: Invalid value for '-a': 2 values are required, but 0 were given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default15-ValueError-message15]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default7-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default8-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-no-args]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pweqx1jm/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 4.52,
+        "counts": {
+          "passed": 2099,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pweqx1jm/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 4.54,
+        "counts": {
+          "passed": 2111,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 11.11,
+  "replay": "noproof replay bench/receipts/click/mutants/c53d3732b98c-empty-assert.json",
+  "digest": "sha256:e7977d2d58b90df632b5888993d79cfda737ec63f85623708b9681f9abcf892e"
+}

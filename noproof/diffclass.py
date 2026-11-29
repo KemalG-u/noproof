@@ -44,7 +44,7 @@ SKIP_PATTERNS = [
     re.compile(r"@unittest\.(skip|skipIf|skipUnless|expectedFailure)\b"),
     re.compile(r"\bself\.skipTest\("),
     re.compile(r"\braise\s+unittest\.SkipTest\b"),
-    re.compile(r"\bt\.Skip(Now|f)?\("),
+    re.compile(r"\b\w+\.Skip(Now|f)?\("),
     re.compile(r"#\[ignore\b"),
     re.compile(r"\b(it|test|describe)\.(skip|todo)\("),
     re.compile(r"\bx(it|describe|test)\("),

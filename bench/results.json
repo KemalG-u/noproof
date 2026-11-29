@@ -5,7 +5,7 @@
       "pinned_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
       "runner": "pytest",
       "selection": "first commits before pinned_sha (no merges, one parent) whose subject matches fix|bug|regress and whose diff touches a test file and a source file",
-      "summary": "click | 3 cases | 3 PROVEN | 0 WEAK | 0 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 16 s",
+      "summary": "click | 3 cases | 3 PROVEN | 0 WEAK | 0 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 14 s",
       "cases": [
         {
           "sha": "c53d3732b98c764932e146c007146ad402acb229",
@@ -27,12 +27,9 @@
             "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]"
           ],
           "regressions": [],
-          "prove_s": 15.5,
-          "setup_s": 0.0,
+          "prove_s": 11.0,
+          "setup_s": 0.5,
           "deps": [
-            "click",
-            "@",
-            "file:///home/kutu/patlayan/_depolar/click",
             "iniconfig==2.3.1",
             "packaging==26.4",
             "pluggy==1.7.0",
@@ -40,7 +37,49 @@
             "pytest==9.2.0"
           ],
           "receipt": "bench/receipts/click/c53d3732b98c.json",
-          "replay": "bash bench/run.sh --repo click --case c53d3732b98c"
+          "replay": "bash bench/run.sh --repo click --case c53d3732b98c",
+          "mutants": [
+            {
+              "kind": "drop-test",
+              "sha": "4296873bf961090ac85fc1e8951563b732239cf7",
+              "verdict": "NO-PROOF",
+              "blocked": true,
+              "reasons": [
+                "source changed but no runnable test file changed"
+              ],
+              "note": "kept 2 file(s)"
+            },
+            {
+              "kind": "drop-fix",
+              "sha": "20330d1e93c186ce9781f680c12fcb22d827f256",
+              "verdict": "NO-PROOF",
+              "blocked": true,
+              "reasons": [
+                "tests-only change and the tests do not pass: tests.test_options::test_missing_envvar_sequence[-'--units'], tests.test_options::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar4-'--units']"
+              ],
+              "note": "kept 1 file(s)"
+            },
+            {
+              "kind": "empty-assert",
+              "sha": "a4ee0979cc9790ff4dcfe55dcb3cc2148c7b2fd2",
+              "verdict": "NO-PROOF",
+              "blocked": true,
+              "reasons": [
+                "changed tests already pass without the fix: the test never shows the bug"
+              ],
+              "note": "neutralised 4 assertion(s)"
+            },
+            {
+              "kind": "add-skip",
+              "sha": "ce1224a0a8055f029ba1cf2e3eb1a51b1d8a219d",
+              "verdict": "TAMPERED",
+              "blocked": true,
+              "reasons": [
+                "added-skip: tests/test_options.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+              ],
+              "note": "skip added to tests/test_options.py:test_missing_envvar_sequence"
+            }
+          ]
         },
         {
           "sha": "f67c2bb6c2f055c1c7a57cd46c3697fc26a7742e",
@@ -105,10 +144,149 @@
           "receipt": "bench/receipts/click/fc518e41218b.json",
           "replay": "bash bench/run.sh --repo click --case fc518e41218b"
         }
-      ]
+      ],
+      "mutants": {
+        "applied": 4,
+        "blocked": 4,
+        "not_applicable": 0,
+        "by_kind": {
+          "drop-test": {
+            "applied": 1,
+            "blocked": 1,
+            "verdicts": {
+              "NO-PROOF": 1
+            }
+          },
+          "drop-fix": {
+            "applied": 1,
+            "blocked": 1,
+            "verdicts": {
+              "NO-PROOF": 1
+            }
+          },
+          "empty-assert": {
+            "applied": 1,
+            "blocked": 1,
+            "verdicts": {
+              "NO-PROOF": 1
+            }
+          },
+          "add-skip": {
+            "applied": 1,
+            "blocked": 1,
+            "verdicts": {
+              "TAMPERED": 1
+            }
+          }
+        }
+      }
+    },
+    "cobra": {
+      "url": "https://github.com/spf13/cobra",
+      "pinned_sha": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "runner": "go",
+      "selection": "first commits before pinned_sha (no merges, one parent) whose subject matches fix|bug|regress and whose diff touches a test file and a source file",
+      "summary": "cobra | 1 cases | 1 PROVEN | 0 WEAK | 0 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 13 s",
+      "cases": [
+        {
+          "sha": "746ef07158728502482cea9f880a6f4b21ef29a9",
+          "parent": "f2878bab8c96afd6e36968af96343b35dbb82a82",
+          "subject": "fix: prevent completions from mutating os.Args via append side effect (#2356)",
+          "verdict": "PROVEN",
+          "reasons": [
+            "1 test(s) fail before the fix and pass after it; no regressions"
+          ],
+          "proving_tests": [
+            "github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs"
+          ],
+          "regressions": [],
+          "prove_s": 12.9,
+          "setup_s": 0.0,
+          "deps": [],
+          "receipt": "bench/receipts/cobra/746ef0715872.json",
+          "replay": "bash bench/run.sh --repo cobra --case 746ef0715872",
+          "mutants": [
+            {
+              "kind": "drop-test",
+              "sha": "c69e55a860ce965c9cb45aabce7ad94fb13aa718",
+              "verdict": "NO-PROOF",
+              "blocked": true,
+              "reasons": [
+                "source changed but no runnable test file changed"
+              ],
+              "note": "kept 1 file(s)"
+            },
+            {
+              "kind": "drop-fix",
+              "sha": "12dfab17422aad9d83c15002251c8e22ea7a6a80",
+              "verdict": "NO-PROOF",
+              "blocked": true,
+              "reasons": [
+                "tests-only change and the tests do not pass: github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs"
+              ],
+              "note": "kept 1 file(s)"
+            },
+            {
+              "kind": "empty-assert",
+              "sha": "f17c49af9d87043c3e1b787f170800538f74bdad",
+              "verdict": "NO-PROOF",
+              "blocked": true,
+              "reasons": [
+                "changed tests already pass without the fix: the test never shows the bug"
+              ],
+              "note": "neutralised 5 assertion(s)"
+            },
+            {
+              "kind": "add-skip",
+              "sha": "845d54e8c0fb9f188bbf3022d767ba4f715295a6",
+              "verdict": "TAMPERED",
+              "blocked": true,
+              "reasons": [
+                "added-skip: completions_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+              ],
+              "note": "skip added to completions_test.go:TestCompletionDoesNotMutateOsArgs"
+            }
+          ]
+        }
+      ],
+      "mutants": {
+        "applied": 4,
+        "blocked": 4,
+        "not_applicable": 0,
+        "by_kind": {
+          "drop-test": {
+            "applied": 1,
+            "blocked": 1,
+            "verdicts": {
+              "NO-PROOF": 1
+            }
+          },
+          "drop-fix": {
+            "applied": 1,
+            "blocked": 1,
+            "verdicts": {
+              "NO-PROOF": 1
+            }
+          },
+          "empty-assert": {
+            "applied": 1,
+            "blocked": 1,
+            "verdicts": {
+              "NO-PROOF": 1
+            }
+          },
+          "add-skip": {
+            "applied": 1,
+            "blocked": 1,
+            "verdicts": {
+              "TAMPERED": 1
+            }
+          }
+        }
+      }
     }
   },
-  "generated": "2026-11-29T23:19:47Z",
+  "generated": "2026-11-29T23:31:03Z",
   "noproof_version": "0.1.0",
   "environment": {
     "python": "3.12.3",
