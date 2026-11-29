@@ -29,10 +29,12 @@ class TestTransforms(unittest.TestCase):
         self.assertIn("assert True", out)
         self.assertIn("except BaseException", out)
         self.assertIn("assert 1 == 2", out)  # function without added lines is kept
-        ns: dict = {}
-        exec(compile(out, "m", "exec"), ns)
-        ns["test_a"]()
-        ns["test_b"]()
+        compile(out, "m", "exec")  # still valid Python
+        if importlib.util.find_spec("pytest"):
+            ns: dict = {}
+            exec(compile(out, "m", "exec"), ns)
+            ns["test_a"]()
+            ns["test_b"]()
 
     def test_empty_go(self):
         src = 'func TestX(t *testing.T) {\n\tif got := f(); got != 2 {\n\t\tt.Fatalf("got %d (want 2)",\n\t\t\tgot)\n\t}\n\terr.Error()\n}'
