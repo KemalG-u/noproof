@@ -119,6 +119,7 @@ def run_process(cmd: list[str], cwd: Path, ctx: Context, env_extra: dict | None 
             cmd if not shell else cmd[0],
             cwd=str(cwd),
             capture_output=True,
+            stdin=subprocess.DEVNULL,
             text=True,
             encoding="utf-8",
             errors="replace",

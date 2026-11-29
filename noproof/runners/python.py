@@ -37,7 +37,8 @@ def resolve_python(repo: Path, explicit: str | None) -> str | None:
 
 def python_has_pytest(python: str) -> bool:
     try:
-        return subprocess.run([python, "-c", "import pytest"], capture_output=True, timeout=60).returncode == 0
+        return subprocess.run([python, "-c", "import pytest"], capture_output=True, stdin=subprocess.DEVNULL,
+                              timeout=60).returncode == 0
     except (OSError, subprocess.SubprocessError):
         return False
 

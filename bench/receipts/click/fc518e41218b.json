@@ -1,0 +1,165 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:19:30Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "08a7bc6d2a2af02268b09b3b5fd8079546c81c03",
+    "commit": "08a7bc6d2a2af02268b09b3b5fd8079546c81c03"
+  },
+  "head": {
+    "ref": "fc518e41218b447e875fe27244ae692c269bcb77",
+    "commit": "fc518e41218b447e875fe27244ae692c269bcb77",
+    "tree": "c68088d36470a78b8adb1b659524cbec468191a7"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/core.py"
+      ],
+      "test": [
+        "A tests/test_abort_interrupt.py"
+      ],
+      "docs": [
+        "M CHANGES.md",
+        "M docs/exceptions.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-lg9lxaek/junit-red.xml -o junit_family=xunit1 tests/test_abort_interrupt.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.09,
+      "counts": {
+        "passed": 3,
+        "failed": 5
+      },
+      "tests": {
+        "tests.test_abort_interrupt::test_interrupt_while_exiting_after_success": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\nself = <Command cli>, args = [], prog_name = 'cli', complete_var = None\nstandalone_mode = True, windows_expand_args = True, extra = {}\n\n    def main(\n        self,\n        args: cabc.Sequence[str] | None = None,\n        prog_name: str | None = None,\n        complete_var: str | None = None,\n        standalone_mode: bool = True,\n        windows_expand_args: bool = True,\n        **extra: t.Any,\n    ) -> t.Any:\n        \"\"\"This is the way to invoke a s"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-1]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise KeyboardInterrupt\nE       KeyboardInterrupt\n\ntests/test_abort_interrupt.py:71: KeyboardInterrupt\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x7006c314f170>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7006c314eae0>\n\n    def _exit_code(cli, stderr, monkeypatch):\n        \"\"\"Run *cli* in s"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-2]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise KeyboardInterrupt\nE       KeyboardInterrupt\n\ntests/test_abort_interrupt.py:71: KeyboardInterrupt\n\nThe above exception was the direct cause of the following exception:\n\nself = <Command cli>, args = [], prog_name = 'cli', complete_var = None\nstandalone_mode = True, windows_expand_args = True, extra = {}\n\n    def main(\n        self,\n        args: cabc.Sequence[str] | None = None,\n        prog_name: str | "
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[prompt-1]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\nself = <Command cli>, args = [], prog_name = 'cli', complete_var = None\nstandalone_mode = True, windows_expand_args = True, extra = {}\n\n    def main(\n        self,\n        args: cabc.Sequence[str] | None = None,\n        prog_name: str | None = None,\n        complete_var: str | None = None,\n        standalone_mode: bool = True,\n        windows_expand_args: bool = True,\n        **extra: t.Any,\n    ) -> t.Any:\n        \"\"\"This is the way to invoke a s"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_error": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise InterruptedReport(\"boom\")\nE       test_abort_interrupt.test_interrupt_while_reporting_error.<locals>.InterruptedReport: boom\n\ntests/test_abort_interrupt.py:128: InterruptedReport\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x7006c317bfb0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7006"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-None]": {
+          "status": "passed"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[prompt-None]": {
+          "status": "passed"
+        },
+        "tests.test_abort_interrupt::test_late_interrupt_with_disabled_standalone_mode": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-lg9lxaek/junit-green.xml -o junit_family=xunit1 tests/test_abort_interrupt.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.51,
+      "counts": {
+        "passed": 8
+      },
+      "tests": {
+        "tests.test_abort_interrupt::test_interrupt_while_exiting_after_success": {
+          "status": "passed"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-1]": {
+          "status": "passed"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-2]": {
+          "status": "passed"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[prompt-1]": {
+          "status": "passed"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_error": {
+          "status": "passed"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-None]": {
+          "status": "passed"
+        },
+        "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[prompt-None]": {
+          "status": "passed"
+        },
+        "tests.test_abort_interrupt::test_late_interrupt_with_disabled_standalone_mode": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-lg9lxaek/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 6.67,
+        "counts": {
+          "passed": 2000,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-lg9lxaek/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 7.54,
+        "counts": {
+          "passed": 2008,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "5 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_abort_interrupt::test_interrupt_while_exiting_after_success",
+    "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-1]",
+    "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-2]",
+    "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[prompt-1]",
+    "tests.test_abort_interrupt::test_interrupt_while_reporting_error"
+  ],
+  "duration_s": 16.61,
+  "replay": "noproof replay bench/receipts/click/fc518e41218b.json",
+  "digest": "sha256:ad64434661de037e8f54b667836b3a0bd7139fa6e839f34c15eab1faa0776507"
+}

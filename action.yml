@@ -1,0 +1,48 @@
+name: noproof
+description: "No proof, no PR: the PR's changed tests must fail on the base and pass on the head, with no regressions."
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  base:
+    description: Base commit to prove against (usually github.event.pull_request.base.sha).
+    required: true
+  runner:
+    description: auto, pytest, unittest, go, cargo, vitest, jest or cmd.
+    default: auto
+  python:
+    description: Python interpreter for pytest/unittest (default python3 on PATH).
+    default: ""
+  args:
+    description: Extra arguments for `noproof prove`.
+    default: ""
+outputs:
+  verdict:
+    description: PROVEN, WEAK, NO-PROOF, TAMPERED, ENV-ERROR or EXEMPT.
+    value: ${{ steps.prove.outputs.verdict }}
+runs:
+  using: composite
+  steps:
+    - name: Install noproof
+      shell: bash
+      run: python3 -m pip install --quiet "${{ github.action_path }}"
+    - name: Prove
+      id: prove
+      shell: bash
+      env:
+        NP_BASE: ${{ inputs.base }}
+        NP_RUNNER: ${{ inputs.runner }}
+        NP_PYTHON: ${{ inputs.python }}
+        NP_ARGS: ${{ inputs.args }}
+      run: |
+        set +e
+        extra=()
+        [ -n "$NP_PYTHON" ] && extra+=(--python "$NP_PYTHON")
+        # NP_ARGS is word-split on purpose (flags only).
+        python3 -m noproof prove --base "$NP_BASE" --runner "$NP_RUNNER" "${extra[@]}" $NP_ARGS
+        code=$?
+        if [ -f .noproof/receipt.md ]; then
+          cat .noproof/receipt.md >> "$GITHUB_STEP_SUMMARY"
+          python3 -c 'import json;print("verdict="+json.load(open(".noproof/receipt.json"))["verdict"])' >> "$GITHUB_OUTPUT"
+        fi
+        exit $code

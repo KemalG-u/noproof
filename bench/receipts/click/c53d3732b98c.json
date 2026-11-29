@@ -1,0 +1,302 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:19:01Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "bb695aaecdef95832d167fc1d508921745aa824e",
+    "commit": "bb695aaecdef95832d167fc1d508921745aa824e"
+  },
+  "head": {
+    "ref": "c53d3732b98c764932e146c007146ad402acb229",
+    "commit": "c53d3732b98c764932e146c007146ad402acb229",
+    "tree": "d89fd3f4efe2c6e7dc1d96596067d79bb2f282e5"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/core.py"
+      ],
+      "test": [
+        "M tests/test_options.py"
+      ],
+      "docs": [
+        "M CHANGES.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-7715cfd0/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-cw48idcy/junit-red.xml -o junit_family=xunit1 tests/test_options.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.74,
+      "counts": {
+        "passed": 667,
+        "failed": 9
+      },
+      "tests": {
+        "tests.test_options::test_missing_envvar_sequence[-'--units']": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x7ede49328710>, envvar = ''\nexpected = \"'--units'\"\n\n    @pytest.mark.parametrize(\n        (\"envvar\", \"expected\"),\n        [\n            (\"UNITS\", \"'--units' (env "
+        },
+        "tests.test_options::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert \"Error: Missing option '--units' (env var: 'UNITS').\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['UNITS']').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['UNITS']').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x7ede49321160>, envvar = ['UNITS']\nexpected = \"'--units' (env var: 'UNITS')\"\n\n    @pytest.mark.parametrize(\n        (\"envvar\""
+        },
+        "tests.test_options::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert \"Error: Missing option '--units' (env var: 'WEATHER_UNITS', 'UNITS').\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['WEATHER_UNITS', 'UNITS']').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['WEATHER_UNITS', 'UNITS']').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x7ede49321ca0>\nenvvar = ['WEATHER_UNITS', 'UNITS']\nexpected = \"'--units' ("
+        },
+        "tests.test_options::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert \"Error: Missing option '--units' (env var: 'WEATHER_UNITS', 'UNITS').\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '('WEATHER_UNITS', 'UNITS')').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '('WEATHER_UNITS', 'UNITS')').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x7ede49329e20>\nenvvar = ('WEATHER_UNITS', 'UNITS')\nexpected = \"'--units' ("
+        },
+        "tests.test_options::test_missing_envvar_sequence[envvar4-'--units']": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x7ede4932baa0>, envvar = []\nexpected = \"'--units'\"\n\n    @pytest.mark.parametrize(\n        (\"envvar\", \"expected\"),\n        [\n            (\"UNITS\", \"'--units' ("
+        },
+        "tests.test_options::test_show_envvar_empty[None-  --units TEXT\\n-]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '  --units TEXT\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x7ede49417770>, envvar = ''\nauto_envvar_prefix = None, expected = '  --units TEXT\\n'\n\n    @pytest.mark.parametrize(\"envvar\", [None, [], \"\"])\n    @pytest.ma"
+        },
+        "tests.test_options::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '  --units TEXT\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x7ede49416780>, envvar = []\nauto_envvar_prefix = None, expected = '  --units TEXT\\n'\n\n    @pytest.mark.parametrize(\"envvar\", [None, [], \"\"])\n    @pytest.ma"
+        },
+        "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '  --units TEXT  [env var: WEATHER_UNITS]\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x7ede493209e0>, envvar = ''\nauto_envvar_prefix = 'WEATHER'\nexpected = '  --units TEXT  [env var: WEATHER_UNITS]\\n'\n\n    @pytest.m"
+        },
+        "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '  --units TEXT  [env var: WEATHER_UNITS]\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x7ede49322c60>, envvar = []\nauto_envvar_prefix = 'WEATHER'\nexpected = '  --units TEXT  [env var: WEATHER_UNITS]\\n'\n\n    @pytest.m"
+        },
+        "tests.test_options::test_aliases_for_flags": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_custom_class": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_sharing_param_name_warning": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-42-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-default14-None-Error: Invalid value for '-a': Takes 2 values but 1 was given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1--None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-12-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-7.9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-False-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-True-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-Yo-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default10-ValueError-message10]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default11-ValueError-message11]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default12-ValueError-message12]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default13-None-Error: Invalid value for '-a': 2 values are required, but 0 were given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default15-ValueError-message15]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default7-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default8-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-no-args]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-cw48idcy/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 1.34,
+      "counts": {
+        "passed": 676
+      },
+      "tests": {
+        "tests.test_options::test_missing_envvar_sequence[-'--units']": {
+          "status": "passed"
+        },
+        "tests.test_options::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_missing_envvar_sequence[envvar4-'--units']": {
+          "status": "passed"
+        },
+        "tests.test_options::test_show_envvar_empty[None-  --units TEXT\\n-]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_aliases_for_flags": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_custom_class": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_sharing_param_name_warning": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-42-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-default14-None-Error: Invalid value for '-a': Takes 2 values but 1 was given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1--None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-12-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-7.9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-False-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-True-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-Yo-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default10-ValueError-message10]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default11-ValueError-message11]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default12-ValueError-message12]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default13-None-Error: Invalid value for '-a': 2 values are required, but 0 were given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default15-ValueError-message15]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default7-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default8-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-no-args]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-cw48idcy/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 6.06,
+        "counts": {
+          "passed": 2099,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-cw48idcy/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 5.99,
+        "counts": {
+          "passed": 2111,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "9 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_options::test_missing_envvar_sequence[-'--units']",
+    "tests.test_options::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]",
+    "tests.test_options::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]",
+    "tests.test_options::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]",
+    "tests.test_options::test_missing_envvar_sequence[envvar4-'--units']",
+    "tests.test_options::test_show_envvar_empty[None-  --units TEXT\\n-]",
+    "tests.test_options::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]",
+    "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]",
+    "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]"
+  ],
+  "duration_s": 15.43,
+  "replay": "noproof replay bench/receipts/click/c53d3732b98c.json",
+  "digest": "sha256:110d876d424bc90eca70fee8fca4a56270c553f45f18ba2c94005ef5112b4b92"
+}

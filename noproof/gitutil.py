@@ -24,6 +24,7 @@ def git(args: list[str], cwd: str | Path, check: bool = True, input: str | None 
         errors="replace",
         env=env,
         input=input,
+        stdin=None if input is not None else subprocess.DEVNULL,
     )
     if check and proc.returncode != 0:
         raise GitError(f"git {' '.join(args)} failed ({proc.returncode}): {proc.stderr.strip()}")
@@ -48,6 +49,7 @@ def ref_exists(cwd: str | Path, ref: str) -> bool:
             ["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
             cwd=str(cwd),
             capture_output=True,
+            stdin=subprocess.DEVNULL,
         ).returncode
         == 0
     )
@@ -84,7 +86,8 @@ def remote_url(cwd: str | Path) -> str | None:
 
 
 def show_file(cwd: str | Path, ref: str, path: str) -> bytes | None:
-    proc = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=str(cwd), capture_output=True)
+    proc = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=str(cwd), capture_output=True,
+                          stdin=subprocess.DEVNULL)
     if proc.returncode != 0:
         return None
     return proc.stdout

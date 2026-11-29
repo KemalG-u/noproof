@@ -122,7 +122,10 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
         log(f"green: head {head[:10]}")
         head_tree = wts.add("head", head)
         green = runner.run(head_tree, targets, ctx, "green")
-        changed_ids = sorted(set(red.tests) | set(green.tests))[:200]
+        # Record every test that failed on either side, plus a few that passed.
+        failing = set(red.ids("failed", "error")) | set(green.ids("failed", "error"))
+        others = sorted((set(red.tests) | set(green.tests)) - failing)[:20]
+        changed_ids = sorted(failing)[:300] + others
         steps["red"] = red.summary(changed_ids)
         steps["green"] = green.summary(changed_ids)
 
@@ -142,6 +145,8 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
                 "scope": scope or ["(all)"],
                 "base": reg_base.summary(),
                 "head": reg_head.summary(),
+                "failing_on_base": reg_base.ids("failed", "error")[:50],
+                "failing_on_head": reg_head.ids("failed", "error")[:50],
             }
         decision = decide_runs(red, green, reg_base, reg_head, runner.knows_failure_kind, note)
     return finish(decision, info, steps)

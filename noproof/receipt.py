@@ -42,7 +42,11 @@ def write(repo: Path, receipt: dict, path: Path | None = None) -> Path:
         _exclude(repo)
         receipt["replay"] = "noproof replay .noproof/receipt.json"
     else:
-        receipt["replay"] = f"noproof replay {path}"
+        try:
+            shown = path.resolve().relative_to(Path.cwd().resolve())
+        except ValueError:
+            shown = path
+        receipt["replay"] = f"noproof replay {shown}"
     receipt["digest"] = digest(receipt)
     path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     path.with_suffix(".md").write_text(markdown(receipt), encoding="utf-8")

@@ -1,0 +1,11 @@
+{
+  "click": {
+    "url": "https://github.com/pallets/click",
+    "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "pinned_at": "2026-11-30",
+    "runner": "pytest",
+    "python": "3.12",
+    "deps": ["pytest"],
+    "install_self": true
+  }
+}
