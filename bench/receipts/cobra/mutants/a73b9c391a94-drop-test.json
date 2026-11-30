@@ -1,0 +1,44 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:37:13Z",
+  "repo": {
+    "origin": "https://github.com/spf13/cobra"
+  },
+  "base": {
+    "ref": "df547f5fc6ee86071f73c36c16afd885bb4e3f28",
+    "commit": "df547f5fc6ee86071f73c36c16afd885bb4e3f28"
+  },
+  "head": {
+    "ref": "74d176f858a113a1fa45814bac9144dfd33edd27",
+    "commit": "74d176f858a113a1fa45814bac9144dfd33edd27",
+    "tree": "e144cbbdaca9193b0127aff8bc6d1be4086ddcfd"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M command.go"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.03,
+  "replay": "noproof replay bench/receipts/cobra/mutants/a73b9c391a94-drop-test.json",
+  "digest": "sha256:58862a54d6a9f959764e9ca1e67926235f99b067d97098f9f0f53e396534629c"
+}

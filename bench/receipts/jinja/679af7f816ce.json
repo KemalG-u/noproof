@@ -1,0 +1,215 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:47:25Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "e82013c39970c336ed33906b3c38464f1fadbd30",
+    "commit": "e82013c39970c336ed33906b3c38464f1fadbd30"
+  },
+  "head": {
+    "ref": "679af7f816ced8941ed5cf9b151a0cac543d0336",
+    "commit": "679af7f816ced8941ed5cf9b151a0cac543d0336",
+    "tree": "cd4498a5c3f2de463e63d92b4a2d6e7f5beec366"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/jinja2/loaders.py"
+      ],
+      "test": [
+        "M tests/test_loader.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-679af7f816-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-679af7f816-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wypag7xc/junit-red.xml -o junit_family=xunit1 tests/test_loader.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 1.04,
+      "counts": {
+        "passed": 41
+      },
+      "tests": {
+        "tests.test_loader.TestFileSystemLoader::test_caches_template_based_on_mtime": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_filename_normpath": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_searchpath_as_list_including_pathlib": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_searchpath_as_pathlib": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_searchpath_as_str": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_uses_specified_encoding[iso-8859-1-\\xe6\\x96\\x87\\xe5\\xad\\x97\\xe5\\x8c\\x96\\xe3\\x81\\x91]": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_uses_specified_encoding[utf-8-\\u6587\\u5b57\\u5316\\u3051]": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_cache_loader_change": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_caching": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_choice_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_dict_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_dict_loader_cache_invalidates": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_filesystem_loader_overlapping_names": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_function_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_limited_size_cache": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_no_cache": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_package_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_prefix_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_split_template_path": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestModuleLoader::test_choice_loader": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-679af7f816-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wypag7xc/junit-green.xml -o junit_family=xunit1 tests/test_loader.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.97,
+      "counts": {
+        "passed": 41
+      },
+      "tests": {
+        "tests.test_loader.TestFileSystemLoader::test_caches_template_based_on_mtime": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_filename_normpath": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_searchpath_as_list_including_pathlib": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_searchpath_as_pathlib": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_searchpath_as_str": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_uses_specified_encoding[iso-8859-1-\\xe6\\x96\\x87\\xe5\\xad\\x97\\xe5\\x8c\\x96\\xe3\\x81\\x91]": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestFileSystemLoader::test_uses_specified_encoding[utf-8-\\u6587\\u5b57\\u5316\\u3051]": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_cache_loader_change": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_caching": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_choice_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_dict_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_dict_loader_cache_invalidates": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_filesystem_loader_overlapping_names": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_function_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_limited_size_cache": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_no_cache": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_package_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_prefix_loader": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestLoaders::test_split_template_path": {
+          "status": "passed"
+        },
+        "tests.test_loader.TestModuleLoader::test_choice_loader": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-679af7f816-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wypag7xc/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 6.63,
+        "counts": {
+          "passed": 874
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-679af7f816-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wypag7xc/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 6.09,
+        "counts": {
+          "passed": 874
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 15.86,
+  "replay": "noproof replay bench/receipts/jinja/679af7f816ce.json",
+  "digest": "sha256:f9cea900a84b98932a90df85038e5ce485823b2840cb3d88953891ebb9a13052"
+}

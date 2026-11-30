@@ -1,0 +1,47 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:38:10Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356",
+    "commit": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356"
+  },
+  "head": {
+    "ref": "566fd53fad66baa166e7f2560774fff1fab0eddd",
+    "commit": "566fd53fad66baa166e7f2560774fff1fab0eddd",
+    "tree": "754ef542f8668dd3d67a3bb876561f8427d35250"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/utils.py"
+      ],
+      "test": [],
+      "docs": [
+        "M CHANGES.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.43,
+  "replay": "noproof replay bench/receipts/click/mutants/f67c2bb6c2f0-drop-test.json",
+  "digest": "sha256:ca590e5ef2bfc3d743dc3893e5da7f3685ef7427cfdb1d2b34fe6a0b7e14f2a1"
+}

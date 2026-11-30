@@ -1,0 +1,217 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:51:00Z",
+  "repo": {
+    "origin": "https://github.com/go-chi/chi"
+  },
+  "base": {
+    "ref": "72fbe460b5553948fdeaa9a9787bdb14390f1454",
+    "commit": "72fbe460b5553948fdeaa9a9787bdb14390f1454"
+  },
+  "head": {
+    "ref": "e846b8304c769c4f1a51c9de06bebfaa4576bd88",
+    "commit": "e846b8304c769c4f1a51c9de06bebfaa4576bd88",
+    "tree": "9d117676f0af492889767754a8682b032f9bcf43"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M middleware/throttle.go",
+        "M middleware/wrap_writer.go"
+      ],
+      "test": [
+        "M mux_test.go",
+        "M path_value_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 .",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 6.47,
+      "counts": {
+        "passed": 60
+      },
+      "tests": {
+        "github.com/go-chi/chi/v5::TestCustomHTTPMethod": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestEscapedURLParams": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMethodNotAllowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMethodNotAllowed/Registered_Method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMethodNotAllowed/Unregistered_Method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMiddlewarePanicOnLateUse": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMountingExistingPath": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMountingSimilarPattern": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxBasic": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxBig": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxComplicatedNotFound": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxComplicatedNotFound/post": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxComplicatedNotFound/pre": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxContextIsThreadSafe": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxEmptyParams": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxEmptyRoutes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxFind": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation/Invalid_pattern_with_no_method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation/Invalid_pattern_with_supported_method": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 4.91,
+      "counts": {
+        "passed": 60
+      },
+      "tests": {
+        "github.com/go-chi/chi/v5::TestCustomHTTPMethod": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestEscapedURLParams": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMethodNotAllowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMethodNotAllowed/Registered_Method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMethodNotAllowed/Unregistered_Method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMiddlewarePanicOnLateUse": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMountingExistingPath": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMountingSimilarPattern": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxBasic": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxBig": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxComplicatedNotFound": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxComplicatedNotFound/post": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxComplicatedNotFound/pre": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxContextIsThreadSafe": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxEmptyParams": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxEmptyRoutes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxFind": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation/Invalid_pattern_with_no_method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation/Invalid_pattern_with_supported_method": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        ".",
+        "./middleware"
+      ],
+      "base": {
+        "command": "go test -json -count=1 . ./middleware",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 26.45,
+        "counts": {
+          "passed": 131
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 . ./middleware",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 26.92,
+        "counts": {
+          "passed": 131
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 64.97,
+  "replay": "noproof replay bench/receipts/chi/e846b8304c76.json",
+  "digest": "sha256:ed1236b1e2369d5c6251d77d1d281e4659cef15a8d097b1a2adbfea696b3053f"
+}

@@ -1,0 +1,219 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:53:47Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "d1f60d68ac9788aec05712aca29867abd00d5cc3",
+    "commit": "d1f60d68ac9788aec05712aca29867abd00d5cc3"
+  },
+  "head": {
+    "ref": "3229f68c130127e73b9041447a75d9f45295dc2c",
+    "commit": "3229f68c130127e73b9041447a75d9f45295dc2c",
+    "tree": "056e09b297593f4d5e298c8cfc3465f8327f3317"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/werkzeug/datastructures/headers.py"
+      ],
+      "test": [
+        "M tests/test_datastructures.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-8224a9db/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i8f0psk/junit-red.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 0.73,
+      "counts": {
+        "passed": 120
+      },
+      "tests": {
+        "tests.test_datastructures.TestAccept::test_accept_basic": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_equal_quality": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_keep_order": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard_specificity": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_min_fresh": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_must_understand": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_no_transform": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_repr": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_set_none": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_stale_if_error": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_stale_while_revalidate": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_reads": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_writes": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_length": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_construct": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_properties": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_ior": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i8f0psk/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.7,
+      "counts": {
+        "passed": 120
+      },
+      "tests": {
+        "tests.test_datastructures.TestAccept::test_accept_basic": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_equal_quality": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_keep_order": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard_specificity": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_min_fresh": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_must_understand": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_no_transform": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_repr": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_set_none": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_stale_if_error": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_stale_while_revalidate": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_reads": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_writes": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_length": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_construct": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_properties": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_ior": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i8f0psk/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 14.62,
+        "counts": {
+          "passed": 939,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i8f0psk/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 12.63,
+        "counts": {
+          "passed": 940,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 29.15,
+  "replay": "noproof replay bench/receipts/werkzeug/mutants/afc4ea7b5e96-empty-assert.json",
+  "digest": "sha256:c0cc63984b2a2663d946130a3659825410c74dfc7a5a6d6e39b59bc9f1738006"
+}

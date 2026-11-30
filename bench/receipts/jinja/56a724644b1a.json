@@ -1,0 +1,139 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:46:38Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "48b0687e05a5466a91cd5812d604fa37ad0943b4",
+    "commit": "48b0687e05a5466a91cd5812d604fa37ad0943b4"
+  },
+  "head": {
+    "ref": "56a724644b1ad9cb03745c10cca732715cdc79e9",
+    "commit": "56a724644b1ad9cb03745c10cca732715cdc79e9",
+    "tree": "58ed0e7b37849319722ac83197b3cb6f91e810ab"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/jinja2/compiler.py"
+      ],
+      "test": [
+        "M tests/test_compile.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-56a724644b-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-56a724644b-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-665nhtt7/junit-red.xml -o junit_family=xunit1 tests/test_compile.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.61,
+      "counts": {
+        "passed": 5,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_compile::test_undefined_import_curly_name": {
+          "status": "failed",
+          "kind": "import",
+          "message": "NameError: name 'bad' is not defined\ndef test_undefined_import_curly_name():\n        env = Environment(\n            loader=DictLoader(\n                {\n                    \"{bad}\": \"{% from 'macro' import m %}{{ m() }}\",\n                    \"macro\": \"\",\n                }\n            )\n        )\n    \n        # Must not raise `NameError: 'bad' is not defined`, as that would indicate\n        # that `{bad}` is being interpreted as an f-string. It must be escaped.\n        with pytest.raises(Undefine"
+        },
+        "tests.test_compile::test_block_set_vars_unpacking_deterministic": {
+          "status": "passed"
+        },
+        "tests.test_compile::test_filters_deterministic": {
+          "status": "passed"
+        },
+        "tests.test_compile::test_import_as_with_context_deterministic": {
+          "status": "passed"
+        },
+        "tests.test_compile::test_loop_set_vars_unpacking_deterministic": {
+          "status": "passed"
+        },
+        "tests.test_compile::test_top_level_set_vars_unpacking_deterministic": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-56a724644b-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-665nhtt7/junit-green.xml -o junit_family=xunit1 tests/test_compile.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.64,
+      "counts": {
+        "passed": 6
+      },
+      "tests": {
+        "tests.test_compile::test_undefined_import_curly_name": {
+          "status": "passed"
+        },
+        "tests.test_compile::test_block_set_vars_unpacking_deterministic": {
+          "status": "passed"
+        },
+        "tests.test_compile::test_filters_deterministic": {
+          "status": "passed"
+        },
+        "tests.test_compile::test_import_as_with_context_deterministic": {
+          "status": "passed"
+        },
+        "tests.test_compile::test_loop_set_vars_unpacking_deterministic": {
+          "status": "passed"
+        },
+        "tests.test_compile::test_top_level_set_vars_unpacking_deterministic": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-56a724644b-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-665nhtt7/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 5.84,
+        "counts": {
+          "passed": 900
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-56a724644b-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-665nhtt7/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 5.59,
+        "counts": {
+          "passed": 901
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "WEAK",
+  "reasons": [
+    "red is only a import failure, not a failing assertion"
+  ],
+  "proving_tests": [],
+  "weak_red_tests": [
+    "tests.test_compile::test_undefined_import_curly_name"
+  ],
+  "duration_s": 13.61,
+  "replay": "noproof replay bench/receipts/jinja/56a724644b1a.json",
+  "digest": "sha256:cdb5eb2ab0b2dc24082df8bb06886cd0bcf411667b6964f0f5aaaacf1a56e1f7"
+}

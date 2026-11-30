@@ -1,0 +1,48 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T00:01:17Z",
+  "repo": {
+    "origin": "https://github.com/python-attrs/attrs"
+  },
+  "base": {
+    "ref": "913f8183c7be3882db0826a5b1022423a1f7f23d",
+    "commit": "913f8183c7be3882db0826a5b1022423a1f7f23d"
+  },
+  "head": {
+    "ref": "6a02efdd48cec2f46eed9397fbe3c3c2b0963647",
+    "commit": "6a02efdd48cec2f46eed9397fbe3c3c2b0963647",
+    "tree": "177d023e82103162ad79398cf717f2c13f778b2d"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pyproject.toml",
+        "M uv.lock"
+      ],
+      "test": [
+        "M tests/test_mypy.yml"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-6a02efdd48-3947d608/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.59,
+  "replay": "noproof replay bench/receipts/attrs/6a02efdd48ce.json",
+  "digest": "sha256:6ec4893b406d1dbf4b8f90ea1490ce4b6454daedb1c0b5cb9fdeb831a4a96a80"
+}

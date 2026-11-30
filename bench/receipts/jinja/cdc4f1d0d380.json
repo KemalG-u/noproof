@@ -1,0 +1,225 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:48:39Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "9dcb94fc2d1bd42d18b99d8171b54bcd0299a102",
+    "commit": "9dcb94fc2d1bd42d18b99d8171b54bcd0299a102"
+  },
+  "head": {
+    "ref": "cdc4f1d0d380398c05a2d4d1641689bdae5d5ba5",
+    "commit": "cdc4f1d0d380398c05a2d4d1641689bdae5d5ba5",
+    "tree": "e637171f8b192ee172178c3a4731e77e932490df"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M setup.cfg",
+        "M src/jinja2/compiler.py",
+        "M src/jinja2/debug.py",
+        "M src/jinja2/environment.py",
+        "M src/jinja2/ext.py",
+        "M src/jinja2/idtracking.py",
+        "M src/jinja2/lexer.py",
+        "M src/jinja2/loaders.py",
+        "M src/jinja2/parser.py",
+        "M src/jinja2/sandbox.py",
+        "M src/jinja2/visitor.py"
+      ],
+      "test": [
+        "M tests/test_async.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xejqst8s/junit-red.xml -o junit_family=xunit1 tests/test_async.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 1.02,
+      "counts": {
+        "passed": 56
+      },
+      "tests": {
+        "tests.test_async.TestAsyncForLoop::test_awaitable_property_slicing": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_bare_async": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_call_in_loop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_changed": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[auto_aiter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[iter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[reversed]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_cycling": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_else": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_empty_blocks": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_lookaround": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_errors": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_looploop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_noniter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_nonrecursive_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive_depth": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xejqst8s/junit-green.xml -o junit_family=xunit1 tests/test_async.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 1.19,
+      "counts": {
+        "passed": 56
+      },
+      "tests": {
+        "tests.test_async.TestAsyncForLoop::test_awaitable_property_slicing": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_bare_async": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_call_in_loop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_changed": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[auto_aiter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[iter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[reversed]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_cycling": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_else": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_empty_blocks": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_lookaround": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_errors": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_looploop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_noniter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_nonrecursive_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive_depth": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xejqst8s/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 5.05,
+        "counts": {
+          "passed": 831
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xejqst8s/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 4.57,
+        "counts": {
+          "passed": 831
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 12.72,
+  "replay": "noproof replay bench/receipts/jinja/cdc4f1d0d380.json",
+  "digest": "sha256:d25bcd84cf45e2d33b20023b2acc6b3ff10a294af20c54e3039b395bc02c76b0"
+}

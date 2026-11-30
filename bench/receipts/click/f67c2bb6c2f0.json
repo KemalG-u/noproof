@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:19:16Z",
+  "created": "2026-11-29T23:37:33Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -34,15 +34,15 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-7715cfd0/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-r8gmbpee/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-43mf8pvh/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.39,
+      "duration_s": 0.61,
       "counts": {
         "passed": 30,
         "failed": 6
@@ -66,17 +66,17 @@
         "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside sentence]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs. pears.'\n  \n  - Weigh apples vs. pears.\n  ?                 -------\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears.\\n', max_length = 30\nalter = <function <lambda> at 0x7667bc8e14e0>\nexpect = 'Weigh apples vs. pears.'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal len"
+          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs. pears.'\n  \n  - Weigh apples vs. pears.\n  ?                 -------\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears.\\n', max_length = 30\nalter = <function <lambda> at 0x7d3c88792840>\nexpect = 'Weigh apples vs. pears.'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal len"
         },
         "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside truncated sentence]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs....'\n  \n  - Weigh apples vs....\n  ?                 ---\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears  and  plums.\\n', max_length = 20\nalter = <function <lambda> at 0x7667bc8e14e0>, expect = 'Weigh apples vs....'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length"
+          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs....'\n  \n  - Weigh apples vs....\n  ?                 ---\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears  and  plums.\\n', max_length = 20\nalter = <function <lambda> at 0x7d3c88792840>, expect = 'Weigh apples vs....'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length"
         },
         "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-lowercase after dot]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '123 567 9.' == '123 567...'\n  \n  - 123 567...\n  ?         --\n  + 123 567 9.\n  ?        ++\nvalue = '\\n\\x08\\n123  567  9.  aaaa  bbb\\n', max_length = 10\nalter = <function <lambda> at 0x7667bc8e14e0>, expect = '123 567...'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length, no dot\"),\n            pytest.param(\"123 567 9. "
+          "message": "AssertionError: assert '123 567 9.' == '123 567...'\n  \n  - 123 567...\n  ?         --\n  + 123 567 9.\n  ?        ++\nvalue = '\\n\\x08\\n123  567  9.  aaaa  bbb\\n', max_length = 10\nalter = <function <lambda> at 0x7d3c88792840>, expect = '123 567...'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length, no dot\"),\n            pytest.param(\"123 567 9. "
         },
         "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-digit after dot]": {
           "status": "passed"
@@ -141,10 +141,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-r8gmbpee/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-43mf8pvh/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.32,
+      "duration_s": 0.46,
       "counts": {
         "passed": 36
       },
@@ -234,20 +234,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-r8gmbpee/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-43mf8pvh/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 6.32,
+        "duration_s": 17.38,
         "counts": {
           "passed": 2070,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-r8gmbpee/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-43mf8pvh/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 6.18,
+        "duration_s": 17.09,
         "counts": {
           "passed": 2092,
           "skipped": 25
@@ -269,7 +269,7 @@
     "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside truncated sentence]",
     "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-lowercase after dot]"
   ],
-  "duration_s": 13.54,
+  "duration_s": 36.55,
   "replay": "noproof replay bench/receipts/click/f67c2bb6c2f0.json",
-  "digest": "sha256:6dda438806e5c1a446b094c93fa0caf31354bb185c69b61c4ad16e015bb1efd1"
+  "digest": "sha256:5ac1eeb43d169139580eb0c2515d69aa2bd7b23a5e9f3c4ddc4ba9a90061d3ce"
 }

@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:38:33Z",
+  "repo": {
+    "origin": "https://github.com/spf13/cobra"
+  },
+  "base": {
+    "ref": "4590150168e93f4b017c6e33469e26590ba839df",
+    "commit": "4590150168e93f4b017c6e33469e26590ba839df"
+  },
+  "head": {
+    "ref": "9a432671fd847f0faa5a5e4d9f9350ae289db2ac",
+    "commit": "9a432671fd847f0faa5a5e4d9f9350ae289db2ac",
+    "tree": "f4b106287fdace8d434a43175438779b89a0dc25"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M cobra/cmd/root.go",
+        "M cobra/tpl/main.go"
+      ],
+      "test": [
+        "M cobra/cmd/testdata/root.go.golden"
+      ],
+      "docs": [
+        "M README.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.02,
+  "replay": "noproof replay bench/receipts/cobra/9a432671fd84.json",
+  "digest": "sha256:7701f59f500ff56210e1abb14a93d3cedce10ffc16eaed2ff1359c107dc6b377"
+}

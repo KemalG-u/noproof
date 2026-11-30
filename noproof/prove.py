@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from noproof import diffclass, gitutil
+from noproof import changedtests, diffclass, gitutil
 from noproof.config import Config
 from noproof.runners import Context, RUNNER_NAMES, detect, get_runner
 from noproof.verdict import Decision, decide_runs
@@ -66,6 +66,8 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
             receipt["regressions"] = decision.regressions
         if decision.disappeared:
             receipt["disappeared_tests"] = decision.disappeared
+        if decision.preexisting:
+            receipt["preexisting_failures"] = decision.preexisting[:100]
         receipt["duration_s"] = round(time.monotonic() - t0, 2)
         replay = ["noproof", "replay", ".noproof/receipt.json"]
         receipt["replay"] = " ".join(replay)
@@ -148,5 +150,8 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
                 "failing_on_base": reg_base.ids("failed", "error")[:50],
                 "failing_on_head": reg_head.ids("failed", "error")[:50],
             }
-        decision = decide_runs(red, green, reg_base, reg_head, runner.knows_failure_kind, note)
+        cmap = changedtests.changed_map(repo, base, head, diff.tests)
+        receipt["changed_tests"] = {k: sorted(v) for k, v in cmap.items()} if cmap is not None else None
+        decision = decide_runs(red, green, reg_base, reg_head, runner.knows_failure_kind, note,
+                               changedtests.make_predicate(cmap, runner.name))
     return finish(decision, info, steps)

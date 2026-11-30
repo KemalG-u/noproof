@@ -1,0 +1,45 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T00:00:09Z",
+  "repo": {
+    "origin": "https://github.com/urfave/cli"
+  },
+  "base": {
+    "ref": "21cdbfd4a43caeca4ceab1b16b0e3e1a43dc47fc",
+    "commit": "21cdbfd4a43caeca4ceab1b16b0e3e1a43dc47fc"
+  },
+  "head": {
+    "ref": "b53ec88ce2e107ab217162214a827edaabc5600d",
+    "commit": "b53ec88ce2e107ab217162214a827edaabc5600d",
+    "tree": "c7df815fb508bdec0af86a016a8937b7f3cdb713"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M command.go",
+        "M command_setup.go"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.02,
+  "replay": "noproof replay bench/receipts/cli/mutants/adb11e5fb018-drop-test.json",
+  "digest": "sha256:9667061287968fa04f70b040c16f32bc435a862b58c374b27fdb5ee88e2681d8"
+}

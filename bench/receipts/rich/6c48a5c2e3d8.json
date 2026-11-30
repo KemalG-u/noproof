@@ -1,0 +1,240 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T01:20:13Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "65bb66dfdcdb898330d6e0d19729e63adbc5b0da",
+    "commit": "65bb66dfdcdb898330d6e0d19729e63adbc5b0da"
+  },
+  "head": {
+    "ref": "6c48a5c2e3d8daa58d566d14ced2f775f76102a7",
+    "commit": "6c48a5c2e3d8daa58d566d14ced2f775f76102a7",
+    "tree": "ceaa903197027d65ac1588c7cf993f119685aad7"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M rich/_inspect.py"
+      ],
+      "test": [
+        "M tests/test_console.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_console.py": [
+      "test_tty_compatible"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-f8154690/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-slpavpcl/junit-red.xml -o junit_family=xunit1 tests/test_console.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 8.49,
+      "counts": {
+        "passed": 98
+      },
+      "tests": {
+        "test_console::test_16color_terminal": {
+          "status": "passed"
+        },
+        "test_console::test_bell": {
+          "status": "passed"
+        },
+        "test_console::test_brokenpipeerror": {
+          "status": "passed"
+        },
+        "test_console::test_capture": {
+          "status": "passed"
+        },
+        "test_console::test_capture_and_record": {
+          "status": "passed"
+        },
+        "test_console::test_capturing_no_stdout_and_no_stderr_files": {
+          "status": "passed"
+        },
+        "test_console::test_clear": {
+          "status": "passed"
+        },
+        "test_console::test_clear_no_terminal": {
+          "status": "passed"
+        },
+        "test_console::test_columns_env": {
+          "status": "passed"
+        },
+        "test_console::test_console_null_file": {
+          "status": "passed"
+        },
+        "test_console::test_console_options_update": {
+          "status": "passed"
+        },
+        "test_console::test_console_options_update_height": {
+          "status": "passed"
+        },
+        "test_console::test_console_style": {
+          "status": "passed"
+        },
+        "test_console::test_control": {
+          "status": "passed"
+        },
+        "test_console::test_detect_color_system": {
+          "status": "passed"
+        },
+        "test_console::test_dumb_terminal": {
+          "status": "passed"
+        },
+        "test_console::test_export_html": {
+          "status": "passed"
+        },
+        "test_console::test_export_html_inline": {
+          "status": "passed"
+        },
+        "test_console::test_export_svg": {
+          "status": "passed"
+        },
+        "test_console::test_export_svg_specified_unique_id": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-slpavpcl/junit-green.xml -o junit_family=xunit1 tests/test_console.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 7.49,
+      "counts": {
+        "passed": 98
+      },
+      "tests": {
+        "test_console::test_16color_terminal": {
+          "status": "passed"
+        },
+        "test_console::test_bell": {
+          "status": "passed"
+        },
+        "test_console::test_brokenpipeerror": {
+          "status": "passed"
+        },
+        "test_console::test_capture": {
+          "status": "passed"
+        },
+        "test_console::test_capture_and_record": {
+          "status": "passed"
+        },
+        "test_console::test_capturing_no_stdout_and_no_stderr_files": {
+          "status": "passed"
+        },
+        "test_console::test_clear": {
+          "status": "passed"
+        },
+        "test_console::test_clear_no_terminal": {
+          "status": "passed"
+        },
+        "test_console::test_columns_env": {
+          "status": "passed"
+        },
+        "test_console::test_console_null_file": {
+          "status": "passed"
+        },
+        "test_console::test_console_options_update": {
+          "status": "passed"
+        },
+        "test_console::test_console_options_update_height": {
+          "status": "passed"
+        },
+        "test_console::test_console_style": {
+          "status": "passed"
+        },
+        "test_console::test_control": {
+          "status": "passed"
+        },
+        "test_console::test_detect_color_system": {
+          "status": "passed"
+        },
+        "test_console::test_dumb_terminal": {
+          "status": "passed"
+        },
+        "test_console::test_export_html": {
+          "status": "passed"
+        },
+        "test_console::test_export_html_inline": {
+          "status": "passed"
+        },
+        "test_console::test_export_svg": {
+          "status": "passed"
+        },
+        "test_console::test_export_svg_specified_unique_id": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-slpavpcl/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 67.05,
+        "counts": {
+          "passed": 844,
+          "failed": 7,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-slpavpcl/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 49.82,
+        "counts": {
+          "passed": 844,
+          "failed": 7,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [
+        "test_card::test_card_render",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges"
+      ],
+      "failing_on_head": [
+        "test_card::test_card_render",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges"
+      ]
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 145.57,
+  "replay": "noproof replay bench/receipts/rich/6c48a5c2e3d8.json",
+  "digest": "sha256:91edb4ae15f4074bf29ef14b6b334dc888ddcbadb92a39f2cd4e9dd0d5d3c424"
+}

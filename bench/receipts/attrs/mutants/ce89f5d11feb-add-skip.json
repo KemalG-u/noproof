@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:57:02Z",
+  "repo": {
+    "origin": "https://github.com/python-attrs/attrs"
+  },
+  "base": {
+    "ref": "eccd966d80aff5196efc959316961cfa780439f9",
+    "commit": "eccd966d80aff5196efc959316961cfa780439f9"
+  },
+  "head": {
+    "ref": "61f9694d89a7fb6dbe7299d680a633bc04f66c60",
+    "commit": "61f9694d89a7fb6dbe7299d680a633bc04f66c60",
+    "tree": "7aba58a0590f6ee25ca9a144e99cc96edcb7d2d2"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/attr/exceptions.py"
+      ],
+      "test": [
+        "M tests/test_functional.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tests/test_functional.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tests/test_functional.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.01,
+  "replay": "noproof replay bench/receipts/attrs/mutants/ce89f5d11feb-add-skip.json",
+  "digest": "sha256:cf95ee124befa56857907b9a0a46815251a3a9a9c9f936dcb5d7fe42c352565b"
+}

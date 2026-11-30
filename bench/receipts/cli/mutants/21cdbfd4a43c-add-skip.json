@@ -1,0 +1,51 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T00:01:58Z",
+  "repo": {
+    "origin": "https://github.com/urfave/cli"
+  },
+  "base": {
+    "ref": "adf2bb21e56b70b5c4043484eb095bc0ae99f77a",
+    "commit": "adf2bb21e56b70b5c4043484eb095bc0ae99f77a"
+  },
+  "head": {
+    "ref": "80087676e431be9499d0c7386fb8a20dcde56096",
+    "commit": "80087676e431be9499d0c7386fb8a20dcde56096",
+    "tree": "0a1ec51ae23b9d4be03730ea35e9dc68fd90ee46"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M flag_ext.go"
+      ],
+      "test": [
+        "M flag_ext_test.go",
+        "M flag_int_test.go",
+        "M flag_uint_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "flag_ext_test.go",
+        "detail": "1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: flag_ext_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.02,
+  "replay": "noproof replay bench/receipts/cli/mutants/21cdbfd4a43c-add-skip.json",
+  "digest": "sha256:f86cab8815d7ebad6af2a7743df8d527d81721e45ad494cbff40a663a224f756"
+}

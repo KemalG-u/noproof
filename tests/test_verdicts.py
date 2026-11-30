@@ -87,6 +87,36 @@ class TestVerdicts(RepoCase):
         self.assertEqual(r["verdict"], "NO-PROOF")
         self.assertIn("fail on head", r["reasons"][0])
 
+    def test_untouched_failure_in_changed_file_is_preexisting(self):
+        broken = '''
+            import unittest
+            from calc import mul
+
+
+            class TestMul(unittest.TestCase):
+                def test_mul(self):
+                    self.assertEqual(mul(2, 3), 6)
+
+                def test_needs_network(self):
+                    self.fail("environment limit")
+            '''
+        commit(self.repo, {"tests/test_mul.py": broken}, "add a test that cannot pass here")
+        fixed = dedent(broken) + (
+            "\n    def test_add(self):\n"
+            "        from calc import add\n"
+            "        self.assertEqual(add(2, 3), 5)\n"
+        )
+        commit(self.repo, {**self.FIX, "tests/test_mul.py": fixed}, "fix add")
+        _, r = self.prove("--base", "HEAD~1")
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+        self.assertEqual(r["preexisting_failures"], ["test_mul.TestMul.test_needs_network"])
+        self.assertEqual(r["changed_tests"], {"tests/test_mul.py": ["test_add"]})
+
+    def test_changed_test_failing_on_both_sides_is_still_no_proof(self):
+        commit(self.repo, {**self.ADD_TEST, "calc.py": dedent(self.BASE["calc.py"]) + "\n# touched\n"}, "fake fix")
+        _, r = self.prove()
+        self.assertEqual(r["verdict"], "NO-PROOF")
+
     def test_no_proof_when_head_cannot_import(self):
         commit(self.repo, {**self.ADD_TEST, "calc.py": "def add(a, b):\n    return a +\n"}, "broken fix")
         _, r = self.prove()

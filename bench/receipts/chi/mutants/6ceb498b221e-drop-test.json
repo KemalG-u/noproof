@@ -1,0 +1,44 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:52:20Z",
+  "repo": {
+    "origin": "https://github.com/go-chi/chi"
+  },
+  "base": {
+    "ref": "882c15e6462ce0630529d04c330e84942ebd059d",
+    "commit": "882c15e6462ce0630529d04c330e84942ebd059d"
+  },
+  "head": {
+    "ref": "2f0611556520b829afb0b9ac24a6071a0406d68b",
+    "commit": "2f0611556520b829afb0b9ac24a6071a0406d68b",
+    "tree": "24cd3af00b73e82b81c3cf7294f8b22969471cb7"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M mux.go"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.03,
+  "replay": "noproof replay bench/receipts/chi/mutants/6ceb498b221e-drop-test.json",
+  "digest": "sha256:81fc9c7e35ad92be4596d23ec9a02ad4846efd22cf0bbe331bd5b1c1de0fe00a"
+}

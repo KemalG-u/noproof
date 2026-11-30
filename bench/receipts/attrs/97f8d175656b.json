@@ -1,0 +1,51 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:54:28Z",
+  "repo": {
+    "origin": "https://github.com/python-attrs/attrs"
+  },
+  "base": {
+    "ref": "6851ab593cd25f3c14393e9355d57d22bec2a074",
+    "commit": "6851ab593cd25f3c14393e9355d57d22bec2a074"
+  },
+  "head": {
+    "ref": "97f8d175656bc03c373a1c9038048a4d312c307c",
+    "commit": "97f8d175656bc03c373a1c9038048a4d312c307c",
+    "tree": "41a9fbec24967c1fffde9fa31f717c78524ac320"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/attr/_make.py"
+      ],
+      "test": [
+        "M tests/test_annotations.py"
+      ],
+      "docs": [
+        "A changelog.d/1593.change.md"
+      ],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tests/test_annotations.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skipif('"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tests/test_annotations.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skipif('"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.02,
+  "replay": "noproof replay bench/receipts/attrs/97f8d175656b.json",
+  "digest": "sha256:b1fafd1f000b69ca558f57ebb898b4eb26b809363b9e55e1f3f130cff940b867"
+}

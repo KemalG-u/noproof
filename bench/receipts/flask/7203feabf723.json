@@ -1,0 +1,226 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:43:32Z",
+  "repo": {
+    "origin": "https://github.com/pallets/flask"
+  },
+  "base": {
+    "ref": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+    "commit": "de8429ffda8cfb54db175529e2bae72a24e1fa7e"
+  },
+  "head": {
+    "ref": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+    "commit": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+    "tree": "4eb11319bd4fe0d074eb1444513ff262a0679cac"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/flask/app.py"
+      ],
+      "test": [
+        "M tests/test_basic.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-737d203c/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ln_9kfku/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.45,
+      "counts": {
+        "passed": 132,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ValueError: invalid literal for int() with base 10: ':1]:8080'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b74c2428830>\nhost = None, port = None, server_name = '[::1]:8080', expect_host = '::1'\nexpect_port = 8080, app = <Flask 'flask_test'>\n\n    @pytest.mark.parametrize(\n        \"host,port,server_name,expect_host,expect_port\",\n        (\n            (None, None, \"pocoo.org:8080\", \"pocoo.org\", 8080),\n            (\"localhost\", None, \"pocoo.org:8080\", \"localhost\", 8080),\n            "
+        },
+        "tests.test_basic::test_after_request_processing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_app_freed_on_zero_refcount": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_baseexception_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_before_after_request_order": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_before_request_and_routing_errors": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_build_error_handler": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_build_error_handler_reraise": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_disallow_string_for_allowed_methods": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_enctype_debug_helper": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_endpoint_decorator": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handler_after_processor_error": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handling_processing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_errorhandler_precedence": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[DEBUG]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[None]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[PROPAGATE_EXCEPTIONS]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[TESTING]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_extended_flashing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flashes": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ln_9kfku/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 1.66,
+      "counts": {
+        "passed": 133
+      },
+      "tests": {
+        "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_after_request_processing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_app_freed_on_zero_refcount": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_baseexception_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_before_after_request_order": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_before_request_and_routing_errors": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_build_error_handler": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_build_error_handler_reraise": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_disallow_string_for_allowed_methods": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_enctype_debug_helper": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_endpoint_decorator": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handler_after_processor_error": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handling_processing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_errorhandler_precedence": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[DEBUG]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[None]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[PROPAGATE_EXCEPTIONS]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[TESTING]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_extended_flashing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flashes": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ln_9kfku/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 4.35,
+        "counts": {
+          "passed": 492
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ln_9kfku/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 3.92,
+        "counts": {
+          "passed": 493
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "1 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]"
+  ],
+  "duration_s": 12.36,
+  "replay": "noproof replay bench/receipts/flask/7203feabf723.json",
+  "digest": "sha256:8478afdb04f8fedc57cfd8dd8b7231e0486785ca75494dc5a86fb496e0b16f9a"
+}

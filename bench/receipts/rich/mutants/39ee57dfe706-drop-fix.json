@@ -1,0 +1,399 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T01:10:19Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "05ff970926cbd0b5d0acb6fc18cdbd1fc971e582",
+    "commit": "05ff970926cbd0b5d0acb6fc18cdbd1fc971e582"
+  },
+  "head": {
+    "ref": "309bada38234e3bd48745605922d649ffad6695f",
+    "commit": "309bada38234e3bd48745605922d649ffad6695f",
+    "tree": "3aa08c14441511c0a56299452869344c8130e993"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_text.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-so3wofin/junit-green.xml -o junit_family=xunit1 tests/test_text.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 4.38,
+      "counts": {
+        "passed": 112,
+        "failed": 1
+      },
+      "tests": {
+        "test_text::test_add": {
+          "status": "passed"
+        },
+        "test_text::test_align_center": {
+          "status": "passed"
+        },
+        "test_text::test_align_left": {
+          "status": "passed"
+        },
+        "test_text::test_align_right": {
+          "status": "passed"
+        },
+        "test_text::test_append": {
+          "status": "passed"
+        },
+        "test_text::test_append_loop_regression": {
+          "status": "passed"
+        },
+        "test_text::test_append_text": {
+          "status": "passed"
+        },
+        "test_text::test_append_tokens": {
+          "status": "passed"
+        },
+        "test_text::test_apply_meta": {
+          "status": "passed"
+        },
+        "test_text::test_assemble": {
+          "status": "passed"
+        },
+        "test_text::test_assemble_meta": {
+          "status": "passed"
+        },
+        "test_text::test_bool": {
+          "status": "passed"
+        },
+        "test_text::test_cell_len": {
+          "status": "passed"
+        },
+        "test_text::test_console_width": {
+          "status": "passed"
+        },
+        "test_text::test_contain": {
+          "status": "passed"
+        },
+        "test_text::test_copy": {
+          "status": "passed"
+        },
+        "test_text::test_detect_indentation": {
+          "status": "passed"
+        },
+        "test_text::test_divide": {
+          "status": "passed"
+        },
+        "test_text::test_emoji": {
+          "status": "passed"
+        },
+        "test_text::test_emoji_switch": {
+          "status": "passed"
+        },
+        "test_text::test_end": {
+          "status": "passed"
+        },
+        "test_text::test_eq": {
+          "status": "passed"
+        },
+        "test_text::test_extend_style": {
+          "status": "passed"
+        },
+        "test_text::test_fit": {
+          "status": "passed"
+        },
+        "test_text::test_from_ansi": {
+          "status": "passed"
+        },
+        "test_text::test_from_markup": {
+          "status": "passed"
+        },
+        "test_text::test_get_style_at_offset": {
+          "status": "passed"
+        },
+        "test_text::test_highlight_regex": {
+          "status": "passed"
+        },
+        "test_text::test_highlight_regex_callable": {
+          "status": "passed"
+        },
+        "test_text::test_highlight_words": {
+          "status": "passed"
+        },
+        "test_text::test_indentation_guides": {
+          "status": "passed"
+        },
+        "test_text::test_join": {
+          "status": "passed"
+        },
+        "test_text::test_len": {
+          "status": "passed"
+        },
+        "test_text::test_markup_property": {
+          "status": "passed"
+        },
+        "test_text::test_markup_switch": {
+          "status": "passed"
+        },
+        "test_text::test_no_wrap_no_crop": {
+          "status": "passed"
+        },
+        "test_text::test_on": {
+          "status": "passed"
+        },
+        "test_text::test_pad": {
+          "status": "passed"
+        },
+        "test_text::test_pad_left": {
+          "status": "passed"
+        },
+        "test_text::test_pad_right": {
+          "status": "passed"
+        },
+        "test_text::test_plain_property": {
+          "status": "passed"
+        },
+        "test_text::test_plain_property_setter": {
+          "status": "passed"
+        },
+        "test_text::test_print[.-.\\n]": {
+          "status": "passed"
+        },
+        "test_text::test_print[print_text1-. .\\n]": {
+          "status": "passed"
+        },
+        "test_text::test_print[print_text2-Hello World !\\n]": {
+          "status": "passed"
+        },
+        "test_text::test_print_sep_end[.-.X]": {
+          "status": "passed"
+        },
+        "test_text::test_print_sep_end[print_text1-..X]": {
+          "status": "passed"
+        },
+        "test_text::test_print_sep_end[print_text2-HelloWorld!X]": {
+          "status": "passed"
+        },
+        "test_text::test_render": {
+          "status": "passed"
+        },
+        "test_text::test_render_simple": {
+          "status": "passed"
+        },
+        "test_text::test_repr": {
+          "status": "passed"
+        },
+        "test_text::test_right_crop": {
+          "status": "passed"
+        },
+        "test_text::test_rstrip": {
+          "status": "passed"
+        },
+        "test_text::test_rstrip_end": {
+          "status": "passed"
+        },
+        "test_text::test_set_length": {
+          "status": "passed"
+        },
+        "test_text::test_slice": {
+          "status": "passed"
+        },
+        "test_text::test_soft_wrap": {
+          "status": "passed"
+        },
+        "test_text::test_soft_wrap_styled": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\x1b[34;47ms...0mNext line\\n' == '\\x1b[34;47ms...\\nNext line\\n'\n  \n  - #x1B[34;47msoft wrap is on#x1B[0m\n  + #x1B[34;47msoft wrap is on#x1B[0m#x1B[34;47m\n  ?                            ++++++++\n  - Next line\n  + #x1B[0mNext line\n  ? ++++\ndef test_soft_wrap_styled() -> None:\n        \"\"\"Regression test for https://github.com/Textualize/rich/issues/3838\n    \n        If soft_wrap is True and a style is set, we don't want to style the new lines.\n        \"\"\"\n        console = C"
+        },
+        "test_text::test_span": {
+          "status": "passed"
+        },
+        "test_text::test_span_move": {
+          "status": "passed"
+        },
+        "test_text::test_span_right_crop": {
+          "status": "passed"
+        },
+        "test_text::test_span_split": {
+          "status": "passed"
+        },
+        "test_text::test_split": {
+          "status": "passed"
+        },
+        "test_text::test_split_spans": {
+          "status": "passed"
+        },
+        "test_text::test_str": {
+          "status": "passed"
+        },
+        "test_text::test_strip_control_codes": {
+          "status": "passed"
+        },
+        "test_text::test_styled": {
+          "status": "passed"
+        },
+        "test_text::test_stylize": {
+          "status": "passed"
+        },
+        "test_text::test_stylize_before": {
+          "status": "passed"
+        },
+        "test_text::test_stylize_negative_index": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[-4--expected_spans0]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[[bold]X\\tY-8-X       Y-expected_spans9]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[[bold]\\U0001f4a9\\U0001f4a9\\U0001f4a9\\U0001f4a9\\t\\U0001f4a9-8-\\U0001f4a9\\U0001f4a9\\U0001f4a9\\U0001f4a9        \\U0001f4a9-expected_spans11]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[[bold]\\U0001f4a9\\t\\U0001f4a9-8-\\U0001f4a9      \\U0001f4a9-expected_spans10]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[[bold]\\tbar-4-    bar-expected_spans6]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[[bold]foo\\tbar-4-foo bar-expected_spans5]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[[red]foo\\tbar\\n[green]egg\\tbaz-8-foo     bar\\negg     baz-expected_spans8]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[\\t-4-    -expected_spans1]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[\\t[bold]bar-4-    bar-expected_spans7]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[\\tbar-4-    bar-expected_spans2]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[foo\\nbar\\nbaz-4-foo\\nbar\\nbaz-expected_spans4]": {
+          "status": "passed"
+        },
+        "test_text::test_tabs_to_spaces_spans[foo\\tbar-4-foo bar-expected_spans3]": {
+          "status": "passed"
+        },
+        "test_text::test_trim_spans": {
+          "status": "passed"
+        },
+        "test_text::test_truncate_ellipsis[Hello-1-\\u2026]": {
+          "status": "passed"
+        },
+        "test_text::test_truncate_ellipsis[Hello-10-Hello]": {
+          "status": "passed"
+        },
+        "test_text::test_truncate_ellipsis[Hello-2-H\\u2026]": {
+          "status": "passed"
+        },
+        "test_text::test_truncate_ellipsis[Hello-3-He\\u2026]": {
+          "status": "passed"
+        },
+        "test_text::test_truncate_ellipsis[Hello-4-Hel\\u2026]": {
+          "status": "passed"
+        },
+        "test_text::test_truncate_ellipsis[Hello-5-Hello]": {
+          "status": "passed"
+        },
+        "test_text::test_truncate_ellipsis_pad[Hello-10-Hello     ]": {
+          "status": "passed"
+        },
+        "test_text::test_truncate_ellipsis_pad[Hello-3-He\\u2026]": {
+          "status": "passed"
+        },
+        "test_text::test_truncate_ellipsis_pad[Hello-5-Hello]": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_3": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_4": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_cjk": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_cjk_mixed": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_cjk_width_mid_character": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_invalid_style": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_leading_and_trailing_whitespace": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_long": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_long_multi_codepoint": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_long_word_preceeded_by_word_of_full_line_length": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_long_words": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_long_words_2": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_long_words_followed_by_other_words": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_long_words_justify_left": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_multi_codepoint": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_multiple_consecutive_spaces": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_overflow": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_overflow_long": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_tabs": {
+          "status": "passed"
+        },
+        "test_text::test_wrap_wrapped_word_length_greater_than_available_width": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: test_text::test_soft_wrap_styled"
+  ],
+  "proving_tests": [],
+  "duration_s": 6.31,
+  "replay": "noproof replay bench/receipts/rich/mutants/39ee57dfe706-drop-fix.json",
+  "digest": "sha256:13a4b2fda24f208d2cf1dcfc856c4887f3f9c21a57a207454ff36e865cff136c"
+}

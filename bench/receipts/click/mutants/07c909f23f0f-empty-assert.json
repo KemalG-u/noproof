@@ -1,0 +1,276 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:41:34Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "7925a3410d7098c28cfca3b2baa6c852666bbd14",
+    "commit": "7925a3410d7098c28cfca3b2baa6c852666bbd14"
+  },
+  "head": {
+    "ref": "aedf836c124de83e24e78c3a530d38b9163013c2",
+    "commit": "aedf836c124de83e24e78c3a530d38b9163013c2",
+    "tree": "4cd298f8c1dd96a49cf7d0210fee789d37868d94"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/termui.py"
+      ],
+      "test": [
+        "M tests/test_utils/test_style.py"
+      ],
+      "docs": [
+        "M CHANGES.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dzkz33nt/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_style.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.33,
+      "counts": {
+        "passed": 98,
+        "failed": 2
+      },
+      "tests": {
+        "tests.test_utils.test_style::test_styling[styles44-\\x1b[38;5;0mx y\\x1b[0m]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'x y\\x1b[0m' == '\\x1b[38;5;0mx y\\x1b[0m'\n  \n  - #x1B[38;5;0mx y#x1B[0m\n  + x y#x1B[0m\nstyles = {'fg': 0}, ref = '\\x1b[38;5;0mx y\\x1b[0m'\n\n    @pytest.mark.parametrize(('styles', 'ref'), [({}, 'x y\\x1b[0m'), ({'fg': 'black'}, '\\x1b[30mx y\\x1b[0m'), ({'fg': 'red'}, '\\x1b[31mx y\\x1b[0m'), ({'fg': 'green'}, '\\x1b[32mx y\\x1b[0m'), ({'fg': 'yellow'}, '\\x1b[33mx y\\x1b[0m'), ({'fg': 'blue'}, '\\x1b[34mx y\\x1b[0m'), ({'fg': 'magenta'}, '\\x1b[35mx y\\x1b[0m'), ({'fg': 'cyan'}, '\\x1b[3"
+        },
+        "tests.test_utils.test_style::test_styling[styles45-\\x1b[48;5;0mx y\\x1b[0m]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'x y\\x1b[0m' == '\\x1b[48;5;0mx y\\x1b[0m'\n  \n  - #x1B[48;5;0mx y#x1B[0m\n  + x y#x1B[0m\nstyles = {'bg': 0}, ref = '\\x1b[48;5;0mx y\\x1b[0m'\n\n    @pytest.mark.parametrize(('styles', 'ref'), [({}, 'x y\\x1b[0m'), ({'fg': 'black'}, '\\x1b[30mx y\\x1b[0m'), ({'fg': 'red'}, '\\x1b[31mx y\\x1b[0m'), ({'fg': 'green'}, '\\x1b[32mx y\\x1b[0m'), ({'fg': 'yellow'}, '\\x1b[33mx y\\x1b[0m'), ({'fg': 'blue'}, '\\x1b[34mx y\\x1b[0m'), ({'fg': 'magenta'}, '\\x1b[35mx y\\x1b[0m'), ({'fg': 'cyan'}, '\\x1b[3"
+        },
+        "tests.test_utils.test_style::test_styling[styles0-x y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles1-\\x1b[30mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles10-\\x1b[91mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles11-\\x1b[92mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles12-\\x1b[93mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles13-\\x1b[94mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles14-\\x1b[95mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles15-\\x1b[96mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles16-\\x1b[97mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles17-\\x1b[39mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles18-\\x1b[40mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles19-\\x1b[41mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles2-\\x1b[31mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles20-\\x1b[42mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles21-\\x1b[43mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles22-\\x1b[44mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles23-\\x1b[45mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles24-\\x1b[46mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles25-\\x1b[47mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles26-\\x1b[100mx y\\x1b[0m]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dzkz33nt/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_style.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.54,
+      "counts": {
+        "passed": 100
+      },
+      "tests": {
+        "tests.test_utils.test_style::test_styling[styles44-\\x1b[38;5;0mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles45-\\x1b[48;5;0mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles0-x y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles1-\\x1b[30mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles10-\\x1b[91mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles11-\\x1b[92mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles12-\\x1b[93mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles13-\\x1b[94mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles14-\\x1b[95mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles15-\\x1b[96mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles16-\\x1b[97mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles17-\\x1b[39mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles18-\\x1b[40mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles19-\\x1b[41mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles2-\\x1b[31mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles20-\\x1b[42mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles21-\\x1b[43mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles22-\\x1b[44mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles23-\\x1b[45mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles24-\\x1b[46mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles25-\\x1b[47mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles26-\\x1b[100mx y\\x1b[0m]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dzkz33nt/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 11.0,
+        "counts": {
+          "passed": 1685,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dzkz33nt/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 11.84,
+        "counts": {
+          "passed": 1749,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "2 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_utils.test_style::test_styling[styles44-\\x1b[38;5;0mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles45-\\x1b[48;5;0mx y\\x1b[0m]"
+  ],
+  "disappeared_tests": [
+    "tests.test_utils.test_style::test_styling[styles0-\\x1b[30mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles1-\\x1b[31mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles10-\\x1b[42mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles11-\\x1b[43mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles12-\\x1b[44mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles13-\\x1b[45mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles14-\\x1b[46mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles15-\\x1b[47mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles16-\\x1b[48;5;91mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles17-\\x1b[48;2;135;0;175mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles18-\\x1b[1mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles19-\\x1b[2mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles2-\\x1b[32mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles20-\\x1b[4mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles21-\\x1b[53mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles22-\\x1b[3mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles23-\\x1b[5mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles24-\\x1b[7mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles25-\\x1b[9mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles26-\\x1b[22mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles27-\\x1b[22mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles28-\\x1b[24mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles29-\\x1b[55mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles3-\\x1b[33mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles30-\\x1b[23mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles31-\\x1b[25mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles32-\\x1b[27mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles33-\\x1b[29mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles34-\\x1b[30mx y]",
+    "tests.test_utils.test_style::test_styling[styles4-\\x1b[34mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles5-\\x1b[35mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles6-\\x1b[36mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles7-\\x1b[37mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles8-\\x1b[40mx y\\x1b[0m]",
+    "tests.test_utils.test_style::test_styling[styles9-\\x1b[41mx y\\x1b[0m]"
+  ],
+  "duration_s": 24.0,
+  "replay": "noproof replay bench/receipts/click/mutants/07c909f23f0f-empty-assert.json",
+  "digest": "sha256:13bb12aa83ab9d6def3392f418675b97a14c64f27573b1c69288410e77310a57"
+}

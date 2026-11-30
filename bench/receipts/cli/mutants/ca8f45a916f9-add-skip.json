@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:55:06Z",
+  "repo": {
+    "origin": "https://github.com/urfave/cli"
+  },
+  "base": {
+    "ref": "d854bb40d9441bd4bfba5eee6e33034d9e4f47e4",
+    "commit": "d854bb40d9441bd4bfba5eee6e33034d9e4f47e4"
+  },
+  "head": {
+    "ref": "ba1275d34654e0ea5f43283381a566447180ff3d",
+    "commit": "ba1275d34654e0ea5f43283381a566447180ff3d",
+    "tree": "cf8f30cc471f449fc111df80fc047df4ba5708b2"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M help.go"
+      ],
+      "test": [
+        "M help_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "help_test.go",
+        "detail": "1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: help_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.01,
+  "replay": "noproof replay bench/receipts/cli/mutants/ca8f45a916f9-add-skip.json",
+  "digest": "sha256:f521a9c157080ad048ae6ef599e3c08b8e81657ddef9cf2eb75265a041018e3f"
+}

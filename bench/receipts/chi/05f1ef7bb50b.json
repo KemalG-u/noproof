@@ -1,0 +1,232 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:46:50Z",
+  "repo": {
+    "origin": "https://github.com/go-chi/chi"
+  },
+  "base": {
+    "ref": "6eb35881c0e438ffb663ddbad3a61babaa5e5d8a",
+    "commit": "6eb35881c0e438ffb663ddbad3a61babaa5e5d8a"
+  },
+  "head": {
+    "ref": "05f1ef7bb50b8a8cb33a9dd3ba1c5b94bff0f723",
+    "commit": "05f1ef7bb50b8a8cb33a9dd3ba1c5b94bff0f723",
+    "tree": "9df3591af334c1f971c86a3c48bd69af6062b4a6"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M middleware/route_headers.go"
+      ],
+      "test": [
+        "A middleware/route_headers_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 ./middleware",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 27.56,
+      "counts": {
+        "passed": 90,
+        "failed": 2
+      },
+      "tests": {
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/empty_router_should_call_next_handler_exactly_once": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter/With_Tee": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter/Without_Tee": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWritesTeesWritesWithoutDiscard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/deflate_is_used": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_only_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_preferred_over_deflate": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_content_type": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_no_accepted_encodings": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/nop_is_preferred": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/defaults": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/mixed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/no_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/valid_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 ./middleware",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 28.04,
+      "counts": {
+        "passed": 92
+      },
+      "tests": {
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/empty_router_should_call_next_handler_exactly_once": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter/With_Tee": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter/Without_Tee": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWritesTeesWritesWithoutDiscard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/deflate_is_used": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_only_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_preferred_over_deflate": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_content_type": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_no_accepted_encodings": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/nop_is_preferred": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/defaults": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/mixed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/no_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/valid_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "./middleware"
+      ],
+      "base": {
+        "command": "go test -json -count=1 ./middleware",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 27.46,
+        "counts": {
+          "passed": 75
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 ./middleware",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 26.9,
+        "counts": {
+          "passed": 92
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "2 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "github.com/go-chi/chi/v5/middleware::TestRouteHeaders",
+    "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/empty_router_should_call_next_handler_exactly_once"
+  ],
+  "duration_s": 110.11,
+  "replay": "noproof replay bench/receipts/chi/05f1ef7bb50b.json",
+  "digest": "sha256:b660593574d0930bae519cd310d3d86a4664b3622cced975c225dcac1ea1f436"
+}

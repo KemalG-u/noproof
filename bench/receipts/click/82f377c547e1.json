@@ -1,0 +1,282 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:42:34Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "648d7c403829013ade629d63ddbfe808f6b2b770",
+    "commit": "648d7c403829013ade629d63ddbfe808f6b2b770"
+  },
+  "head": {
+    "ref": "82f377c547e1867d073f02bb8f476214d07e245b",
+    "commit": "82f377c547e1867d073f02bb8f476214d07e245b",
+    "tree": "65d5967a2651e5213dc8634c5b86e98d92d03603"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/core.py"
+      ],
+      "test": [
+        "M tests/test_commands.py",
+        "M tests/test_options.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cb68piv2/junit-red.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.62,
+      "counts": {
+        "passed": 724,
+        "failed": 6
+      },
+      "tests": {
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[-True]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x718ca9aa98b0>, doc = ''\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render t"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x718ca9ab9d30>, doc = ''\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A com"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-True]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x718ca9aaa870>, doc = None\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x718ca9aab530>, doc = None\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A c"
+        },
+        "tests.test_options::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert ' (DEPRECATED)' == '(DEPRECATED)'\n  \n  - (DEPRECATED)\n  +  (DEPRECATED)\n  ? +\nhelp_text = '', deprecated = True, expected = '(DEPRECATED)'\n\n    @pytest.mark.parametrize(\n        (\"deprecated\", \"expected\"),\n        [(True, \"(DEPRECATED)\"), (\"USE B INSTEAD\", \"(DEPRECATED: USE B INSTEAD)\")],\n    )\n    @pytest.mark.parametrize(\"help_text\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(help_text, deprecated, expected):\n        \"\"\"An option with empty or missin"
+        },
+        "tests.test_options::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert ' (DEPRECATED: USE B INSTEAD)' == '(DEPRECATED: USE B INSTEAD)'\n  \n  - (DEPRECATED: USE B INSTEAD)\n  +  (DEPRECATED: USE B INSTEAD)\n  ? +\nhelp_text = '', deprecated = 'USE B INSTEAD'\nexpected = '(DEPRECATED: USE B INSTEAD)'\n\n    @pytest.mark.parametrize(\n        (\"deprecated\", \"expected\"),\n        [(True, \"(DEPRECATED)\"), (\"USE B INSTEAD\", \"(DEPRECATED: USE B INSTEAD)\")],\n    )\n    @pytest.mark.parametrize(\"help_text\", [\"\", None])\n    def test_deprecated_empty_help_no_lead"
+        },
+        "tests.test_commands::test_abort_exceptions_with_disabled_standalone_mode[EOFError]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_abort_exceptions_with_disabled_standalone_mode[KeyboardInterrupt]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_aliased_command_canonical_name": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_auto_shorthelp": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_command_no_args_is_help": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_command_parse_args_collects_option_prefixes": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_custom_parser": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_default_maps": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[True-CLI HELP]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[True-None]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_invocation[True]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_invocation[USE OTHER COMMAND INSTEAD]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_forwarded_params_consistency": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_add_command_name": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_invoke_collects_used_option_prefixes": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_parse_args_collects_base_option_prefixes": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_with_args[args0-2-Error: Missing command.]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_with_args[args1-0-Show this message and exit.]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cb68piv2/junit-green.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 1.21,
+      "counts": {
+        "passed": 730
+      },
+      "tests": {
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[-True]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-True]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_abort_exceptions_with_disabled_standalone_mode[EOFError]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_abort_exceptions_with_disabled_standalone_mode[KeyboardInterrupt]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_aliased_command_canonical_name": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_auto_shorthelp": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_command_no_args_is_help": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_command_parse_args_collects_option_prefixes": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_custom_parser": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_default_maps": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[True-CLI HELP]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[True-None]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_invocation[True]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_invocation[USE OTHER COMMAND INSTEAD]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_forwarded_params_consistency": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_add_command_name": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_invoke_collects_used_option_prefixes": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_parse_args_collects_base_option_prefixes": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_with_args[args0-2-Error: Missing command.]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_with_args[args1-0-Show this message and exit.]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cb68piv2/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 4.4,
+        "counts": {
+          "error": 1,
+          "passed": 1544,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cb68piv2/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 4.73,
+        "counts": {
+          "error": 1,
+          "passed": 1552,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [
+        "tests.test_basic::(collect)"
+      ],
+      "failing_on_head": [
+        "tests.test_basic::(collect)"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "6 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_commands::test_deprecated_empty_help_no_leading_space[-True]",
+    "tests.test_commands::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]",
+    "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-True]",
+    "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]",
+    "tests.test_options::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]",
+    "tests.test_options::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]"
+  ],
+  "duration_s": 12.56,
+  "replay": "noproof replay bench/receipts/click/82f377c547e1.json",
+  "digest": "sha256:8e452fcb0afebb4663cf82a62b4d674f8195a1749379a2e044a2345469ed83d5"
+}

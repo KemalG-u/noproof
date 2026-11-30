@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:42:21Z",
+  "repo": {
+    "origin": "https://github.com/go-chi/chi"
+  },
+  "base": {
+    "ref": "bc02284e9db220c644912320fe1db6bc9b4a087c",
+    "commit": "bc02284e9db220c644912320fe1db6bc9b4a087c"
+  },
+  "head": {
+    "ref": "d6bb54048771576fcd21584e63f9c1d4858263a7",
+    "commit": "d6bb54048771576fcd21584e63f9c1d4858263a7",
+    "tree": "1c9c8fd978e8630ea72c6ca241bef7c97cc70eac"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M tree.go"
+      ],
+      "test": [
+        "M tree_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tree_test.go",
+        "detail": "1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tree_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.01,
+  "replay": "noproof replay bench/receipts/chi/mutants/29164f023bf9-add-skip.json",
+  "digest": "sha256:5f9ace08ec6c1a8d43416659e6fc12bdfbd8a7c1627a88f8e553be1946d18954"
+}

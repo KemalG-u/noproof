@@ -1,0 +1,221 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:38:30Z",
+  "repo": {
+    "origin": "https://github.com/spf13/cobra"
+  },
+  "base": {
+    "ref": "07861c800d0779867f821501b892e635660847d2",
+    "commit": "07861c800d0779867f821501b892e635660847d2"
+  },
+  "head": {
+    "ref": "53716a39068e6d12d4ee1dd72d776fe9ced90d95",
+    "commit": "53716a39068e6d12d4ee1dd72d776fe9ced90d95",
+    "tree": "d84ae883910cc7f0e0ce234b8b9de2de71a9eca8"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M bash_completions.go",
+        "M command.go",
+        "M completions.go",
+        "M fish_completions.go"
+      ],
+      "test": [
+        "M completions_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 .",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 0.81,
+      "counts": {
+        "passed": 164,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/spf13/cobra::TestAddTemplateFunctions": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestAliasPrefixMatching": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArbitraryArgs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgAliasesCompletionInGo": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionDeprecatedFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionHiddenFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionTraverseChildren": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletions": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCallCommandWithoutSubcommands": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/conflict": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/full-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/no-args": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/part-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/part-no-prefix": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/real-name": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/traverse/conflict": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/traverse/full-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/traverse/no-args": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/traverse/part-alias": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.76,
+      "counts": {
+        "passed": 164,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/spf13/cobra::TestAddTemplateFunctions": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestAliasPrefixMatching": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArbitraryArgs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgAliasesCompletionInGo": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionDeprecatedFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionHiddenFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionTraverseChildren": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletions": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCallCommandWithoutSubcommands": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/conflict": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/full-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/no-args": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/part-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/part-no-prefix": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/real-name": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/traverse/conflict": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/traverse/full-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/traverse/no-args": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/traverse/part-alias": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "."
+      ],
+      "base": {
+        "command": "go test -json -count=1 .",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 0.78,
+        "counts": {
+          "passed": 163,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 .",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 0.37,
+        "counts": {
+          "passed": 164,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.82,
+  "replay": "noproof replay bench/receipts/cobra/mutants/de187e874d1c-empty-assert.json",
+  "digest": "sha256:e2b038d7195b6bff060dabb3fb6039c29a8f006d76debffba6fa04583c1ce2b7"
+}

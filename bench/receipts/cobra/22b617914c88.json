@@ -1,0 +1,233 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:37:55Z",
+  "repo": {
+    "origin": "https://github.com/spf13/cobra"
+  },
+  "base": {
+    "ref": "dbf85f6104904d539cabceebec234e817fa0df0c",
+    "commit": "dbf85f6104904d539cabceebec234e817fa0df0c"
+  },
+  "head": {
+    "ref": "22b617914c8890ba20db7ceafcdc2ef4ca4817d3",
+    "commit": "22b617914c8890ba20db7ceafcdc2ef4ca4817d3",
+    "tree": "bc772ddd8d1fd38e031ad49e4223d581e94afb55"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M command.go"
+      ],
+      "test": [
+        "M command_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.82,
+      "counts": {
+        "passed": 218,
+        "failed": 2
+      },
+      "tests": {
+        "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/spf13/cobra::TestActiveHelpAlone": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestActiveHelpForFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestActiveHelpWithComps": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestAddTemplateFunctions": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestAliasPrefixMatching": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArbitraryArgs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgAliasesCompletionInGo": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionDeprecatedFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionHiddenFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionNoActiveHelp": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionTraverseChildren": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionV2WithActiveHelp": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletions": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCallCommandWithoutSubcommands": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/conflict": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/full-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/no-args": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/part-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/part-no-prefix": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 1.68,
+      "counts": {
+        "passed": 220
+      },
+      "tests": {
+        "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestActiveHelpAlone": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestActiveHelpForFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestActiveHelpWithComps": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestAddTemplateFunctions": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestAliasPrefixMatching": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArbitraryArgs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgAliasesCompletionInGo": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionDeprecatedFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionHiddenFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionNoActiveHelp": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionTraverseChildren": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionV2WithActiveHelp": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletions": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCallCommandWithoutSubcommands": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/conflict": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/full-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/no-args": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/part-alias": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestCalledAs/find/part-no-prefix": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "."
+      ],
+      "base": {
+        "command": "go test -json -count=1 .",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 1.67,
+        "counts": {
+          "passed": 218,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 .",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 0.72,
+        "counts": {
+          "passed": 220
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "2 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag",
+    "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
+  ],
+  "duration_s": 6.14,
+  "replay": "noproof replay bench/receipts/cobra/22b617914c88.json",
+  "digest": "sha256:b17a43bbba93f594ecffeb39eeca9cee7580f7b4df3524d26a67b034692292cb"
+}

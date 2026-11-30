@@ -1,0 +1,153 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:47:07Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "ba8847a466d0f3ad622502f86e819737a4b9fdc7",
+    "commit": "ba8847a466d0f3ad622502f86e819737a4b9fdc7"
+  },
+  "head": {
+    "ref": "dfa75603a69a02c9835b979517640ddf65f735af",
+    "commit": "dfa75603a69a02c9835b979517640ddf65f735af",
+    "tree": "a29c49c49a088d9639e4f47c12e5dddab2c0d56d"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_utils.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-7232b82462-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-7232b82462-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b05qajx_/junit-green.xml -o junit_family=xunit1 tests/test_utils.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 1.21,
+      "counts": {
+        "passed": 20,
+        "failed": 7
+      },
+      "tests": {
+        "tests.test_utils.TestEscapeUrlizeTarget::test_escape_urlize_target": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestHelpers::test_autoescape_select": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestHelpers::test_object_type_repr": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_clear": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_copy[copy0]": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_copy[copy1]": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_items": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_pickleable": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_repr": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_setdefault": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_simple": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_values": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLRUCache::test_values_empty": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLoremIpsum::test_lorem_ipsum_html": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLoremIpsum::test_lorem_ipsum_markup": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLoremIpsum::test_lorem_ipsum_max": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLoremIpsum::test_lorem_ipsum_min": {
+          "status": "passed"
+        },
+        "tests.test_utils.TestLoremIpsum::test_lorem_ipsum_n": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_consume": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_copy_missing": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert missing is missing\n +  where missing = <function copy at 0x70bbea073c40>(missing)\n +    where <function copy at 0x70bbea073c40> = copy.copy\ndef test_copy_missing() -> None:\n        \"\"\"Test that missing can be copied while remaining a singleton.\"\"\"\n>       assert copy.copy(missing) is missing\nE       assert missing is missing\nE        +  where missing = <function copy at 0x70bbea073c40>(missing)\nE        +    where <function copy at 0x70bbea073c40> = copy.copy\n\ntests/test_utils.py:197: Ass"
+        },
+        "tests.test_utils::test_missing": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_pickle_missing[0]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "_pickle.PicklingError: Can't pickle <class 'jinja2.utils.MissingType'>: attribute lookup MissingType on jinja2.utils failed\nprotocol = 0\n\n    @pytest.mark.parametrize(\"protocol\", range(pickle.HIGHEST_PROTOCOL + 1))\n    def test_pickle_missing(protocol: int) -> None:\n        \"\"\"Test that missing can be pickled while remaining a singleton.\"\"\"\n>       assert pickle.loads(pickle.dumps(missing, protocol)) is missing\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       _pickle.PicklingE"
+        },
+        "tests.test_utils::test_pickle_missing[1]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "_pickle.PicklingError: Can't pickle <class 'jinja2.utils.MissingType'>: attribute lookup MissingType on jinja2.utils failed\nprotocol = 1\n\n    @pytest.mark.parametrize(\"protocol\", range(pickle.HIGHEST_PROTOCOL + 1))\n    def test_pickle_missing(protocol: int) -> None:\n        \"\"\"Test that missing can be pickled while remaining a singleton.\"\"\"\n>       assert pickle.loads(pickle.dumps(missing, protocol)) is missing\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       _pickle.PicklingE"
+        },
+        "tests.test_utils::test_pickle_missing[2]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "_pickle.PicklingError: Can't pickle <class 'jinja2.utils.MissingType'>: attribute lookup MissingType on jinja2.utils failed\nprotocol = 2\n\n    @pytest.mark.parametrize(\"protocol\", range(pickle.HIGHEST_PROTOCOL + 1))\n    def test_pickle_missing(protocol: int) -> None:\n        \"\"\"Test that missing can be pickled while remaining a singleton.\"\"\"\n>       assert pickle.loads(pickle.dumps(missing, protocol)) is missing\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       _pickle.PicklingE"
+        },
+        "tests.test_utils::test_pickle_missing[3]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "_pickle.PicklingError: Can't pickle <class 'jinja2.utils.MissingType'>: attribute lookup MissingType on jinja2.utils failed\nprotocol = 3\n\n    @pytest.mark.parametrize(\"protocol\", range(pickle.HIGHEST_PROTOCOL + 1))\n    def test_pickle_missing(protocol: int) -> None:\n        \"\"\"Test that missing can be pickled while remaining a singleton.\"\"\"\n>       assert pickle.loads(pickle.dumps(missing, protocol)) is missing\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       _pickle.PicklingE"
+        },
+        "tests.test_utils::test_pickle_missing[4]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "_pickle.PicklingError: Can't pickle <class 'jinja2.utils.MissingType'>: attribute lookup MissingType on jinja2.utils failed\nprotocol = 4\n\n    @pytest.mark.parametrize(\"protocol\", range(pickle.HIGHEST_PROTOCOL + 1))\n    def test_pickle_missing(protocol: int) -> None:\n        \"\"\"Test that missing can be pickled while remaining a singleton.\"\"\"\n>       assert pickle.loads(pickle.dumps(missing, protocol)) is missing\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       _pickle.PicklingE"
+        },
+        "tests.test_utils::test_pickle_missing[5]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "_pickle.PicklingError: Can't pickle <class 'jinja2.utils.MissingType'>: attribute lookup MissingType on jinja2.utils failed\nprotocol = 5\n\n    @pytest.mark.parametrize(\"protocol\", range(pickle.HIGHEST_PROTOCOL + 1))\n    def test_pickle_missing(protocol: int) -> None:\n        \"\"\"Test that missing can be pickled while remaining a singleton.\"\"\"\n>       assert pickle.loads(pickle.dumps(missing, protocol)) is missing\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       _pickle.PicklingE"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_utils::test_copy_missing, tests.test_utils::test_pickle_missing[0], tests.test_utils::test_pickle_missing[1], tests.test_utils::test_pickle_missing[2], tests.test_utils::test_pickle_missing[3]"
+  ],
+  "proving_tests": [],
+  "duration_s": 1.51,
+  "replay": "noproof replay bench/receipts/jinja/mutants/7232b8246200-drop-fix.json",
+  "digest": "sha256:06dc7df016c11e3d476342256fe43df6260a4016117cd33b60c1b3626a9641b2"
+}

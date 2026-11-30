@@ -1,0 +1,434 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:41:33Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "7925a3410d7098c28cfca3b2baa6c852666bbd14",
+    "commit": "7925a3410d7098c28cfca3b2baa6c852666bbd14"
+  },
+  "head": {
+    "ref": "ffa7809919ff1b7e217904f4f928371cbb53015e",
+    "commit": "ffa7809919ff1b7e217904f4f928371cbb53015e",
+    "tree": "4efc045124714e5a88704e46b816f0246aa47683"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_utils/test_style.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3e6bbgw9/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_style.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 0.55,
+      "counts": {
+        "passed": 62,
+        "failed": 38
+      },
+      "tests": {
+        "tests.test_utils.test_style::test_styling[styles0-x y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles1-\\x1b[30mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles10-\\x1b[91mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles11-\\x1b[92mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles12-\\x1b[93mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles13-\\x1b[94mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles14-\\x1b[95mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles15-\\x1b[96mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles16-\\x1b[97mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles17-\\x1b[39mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles18-\\x1b[40mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles19-\\x1b[41mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles2-\\x1b[31mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles20-\\x1b[42mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles21-\\x1b[43mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles22-\\x1b[44mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles23-\\x1b[45mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles24-\\x1b[46mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles25-\\x1b[47mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles26-\\x1b[100mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles27-\\x1b[101mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles28-\\x1b[102mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles29-\\x1b[103mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles3-\\x1b[32mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles30-\\x1b[104mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles31-\\x1b[105mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles32-\\x1b[106mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles33-\\x1b[107mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles34-\\x1b[49mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles35-\\x1b[38;5;91mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles36-\\x1b[48;5;91mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles37-\\x1b[38;5;255mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles38-\\x1b[48;5;255mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles39-\\x1b[38;2;135;0;175mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles4-\\x1b[33mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles40-\\x1b[48;2;135;0;175mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles41-\\x1b[48;2;135;0;175mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles42-\\x1b[38;2;0;0;0mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles43-\\x1b[38;2;255;255;255mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles44-\\x1b[38;5;0mx y\\x1b[0m]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'x y\\x1b[0m' == '\\x1b[38;5;0mx y\\x1b[0m'\n  \n  - #x1B[38;5;0mx y#x1B[0m\n  + x y#x1B[0m\nstyles = {'fg': 0}, ref = '\\x1b[38;5;0mx y\\x1b[0m'\n\n    @pytest.mark.parametrize(\n        (\"styles\", \"ref\"),\n        [\n            ({}, \"x y\\x1b[0m\"),\n            ({\"fg\": \"black\"}, \"\\x1b[30mx y\\x1b[0m\"),\n            ({\"fg\": \"red\"}, \"\\x1b[31mx y\\x1b[0m\"),\n            ({\"fg\": \"green\"}, \"\\x1b[32mx y\\x1b[0m\"),\n            ({\"fg\": \"yellow\"}, \"\\x1b[33mx y\\x1b[0m\"),\n            ({\"fg\": \"blue\"}, "
+        },
+        "tests.test_utils.test_style::test_styling[styles45-\\x1b[48;5;0mx y\\x1b[0m]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'x y\\x1b[0m' == '\\x1b[48;5;0mx y\\x1b[0m'\n  \n  - #x1B[48;5;0mx y#x1B[0m\n  + x y#x1B[0m\nstyles = {'bg': 0}, ref = '\\x1b[48;5;0mx y\\x1b[0m'\n\n    @pytest.mark.parametrize(\n        (\"styles\", \"ref\"),\n        [\n            ({}, \"x y\\x1b[0m\"),\n            ({\"fg\": \"black\"}, \"\\x1b[30mx y\\x1b[0m\"),\n            ({\"fg\": \"red\"}, \"\\x1b[31mx y\\x1b[0m\"),\n            ({\"fg\": \"green\"}, \"\\x1b[32mx y\\x1b[0m\"),\n            ({\"fg\": \"yellow\"}, \"\\x1b[33mx y\\x1b[0m\"),\n            ({\"fg\": \"blue\"}, "
+        },
+        "tests.test_utils.test_style::test_styling[styles46-\\x1b[1mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles47-\\x1b[2mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles48-\\x1b[4mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles49-\\x1b[53mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles5-\\x1b[34mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles50-\\x1b[3mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles51-\\x1b[5mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles52-\\x1b[7mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles53-\\x1b[9mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles54-\\x1b[22mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles55-\\x1b[22mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles56-\\x1b[24mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles57-\\x1b[55mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles58-\\x1b[23mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles59-\\x1b[25mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles6-\\x1b[35mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles60-\\x1b[27mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles61-\\x1b[29mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles62-\\x1b[30mx y]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles7-\\x1b[36mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles8-\\x1b[37mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling[styles9-\\x1b[90mx y\\x1b[0m]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[-1-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = -1\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n  "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[-1-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = -1\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n  "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = ''\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n  "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = ''\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n  "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[0.0-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = 0.0\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[0.0-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = 0.0\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[256-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = 256\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[256-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = 256\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[BLACK-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "TypeError: Unknown color 'BLACK'\nparam = 'bg', value = 'BLACK'\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[BLACK-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "TypeError: Unknown color 'BLACK'\nparam = 'fg', value = 'BLACK'\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[False-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = False\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[False-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = False\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[True-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = True\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[True-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = True\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[banana-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "TypeError: Unknown color 'banana'\nparam = 'bg', value = 'banana'\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0,"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[banana-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "TypeError: Unknown color 'banana'\nparam = 'fg', value = 'banana'\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0,"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[red-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "TypeError: Unknown color b'red'\nparam = 'bg', value = b'red'\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[red-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "TypeError: Unknown color b'red'\nparam = 'fg', value = b'red'\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value10-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = []\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n  "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value10-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = []\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n  "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value11-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'Unknown color'\n  Actual message: 'not enough values to unpack (expected 3, got 2)'\nparam = 'bg', value = (0, 0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value11-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'Unknown color'\n  Actual message: 'not enough values to unpack (expected 3, got 2)'\nparam = 'fg', value = (0, 0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value12-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'Unknown color'\n  Actual message: 'too many values to unpack (expected 3)'\nparam = 'bg', value = (0, 0, 0, 0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value12-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'Unknown color'\n  Actual message: 'too many values to unpack (expected 3)'\nparam = 'fg', value = (0, 0, 0, 0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value13-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'Unknown color'\n  Actual message: \"Unknown format code 'd' for object of type 'str'\"\nparam = 'bg', value = ('0', '0', '0')\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n      "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value13-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'Unknown color'\n  Actual message: \"Unknown format code 'd' for object of type 'str'\"\nparam = 'fg', value = ('0', '0', '0')\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n      "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value14-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = (True, False, True)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n         "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value14-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = (True, False, True)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n         "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value15-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = (-1, 0, 0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value15-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = (-1, 0, 0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0"
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value16-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = (0, 256, 0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value16-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = (0, 256, 0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value17-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'Unknown color'\n  Actual message: \"Unknown format code 'd' for object of type 'float'\"\nparam = 'bg', value = (0.0, 0.0, 0.0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n    "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value17-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'Unknown color'\n  Actual message: \"Unknown format code 'd' for object of type 'float'\"\nparam = 'fg', value = (0.0, 0.0, 0.0)\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n    "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value9-bg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'bg', value = ()\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n  "
+        },
+        "tests.test_utils.test_style::test_styling_invalid_color[value9-fg]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE ValueError\nparam = 'fg', value = ()\n\n    @pytest.mark.parametrize(\"param\", [\"fg\", \"bg\"])\n    @pytest.mark.parametrize(\n        \"value\",\n        [\n            \"\",\n            \"banana\",\n            \"BLACK\",\n            b\"red\",\n            True,\n            False,\n            -1,\n            256,\n            0.0,\n            (),\n            [],\n            (0, 0),\n            (0, 0, 0, 0),\n            (\"0\", \"0\", \"0\"),\n            (True, False, True),\n            (-1, 0, 0),\n  "
+        },
+        "tests.test_utils.test_style::test_unstyle_other_ansi[\\x1b[?25lx y\\x1b[?25h-x y]": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_utils.test_style::test_styling[styles44-\\x1b[38;5;0mx y\\x1b[0m], tests.test_utils.test_style::test_styling[styles45-\\x1b[48;5;0mx y\\x1b[0m], tests.test_utils.test_style::test_styling_invalid_color[-1-bg], tests.test_utils.test_style::test_styling_invalid_color[-1-fg], tests.test_utils.test_style::test_styling_invalid_color[-bg]"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.75,
+  "replay": "noproof replay bench/receipts/click/mutants/07c909f23f0f-drop-fix.json",
+  "digest": "sha256:58831466fffaac5184da5524111ec5b6987652c92bd566f27feec77d5904a1d6"
+}

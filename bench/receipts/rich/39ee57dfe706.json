@@ -1,0 +1,246 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T01:08:52Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "05ff970926cbd0b5d0acb6fc18cdbd1fc971e582",
+    "commit": "05ff970926cbd0b5d0acb6fc18cdbd1fc971e582"
+  },
+  "head": {
+    "ref": "39ee57dfe70614381c3ebce34cb35cab557af2f5",
+    "commit": "39ee57dfe70614381c3ebce34cb35cab557af2f5",
+    "tree": "d156dbaf5dd47cda659a004cee64dc87ae352d24"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M rich/console.py"
+      ],
+      "test": [
+        "M tests/test_text.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mkyj3niu/junit-red.xml -o junit_family=xunit1 tests/test_text.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 4.71,
+      "counts": {
+        "passed": 112,
+        "failed": 1
+      },
+      "tests": {
+        "test_text::test_soft_wrap_styled": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\x1b[34;47ms...0mNext line\\n' == '\\x1b[34;47ms...\\nNext line\\n'\n  \n  - #x1B[34;47msoft wrap is on#x1B[0m\n  + #x1B[34;47msoft wrap is on#x1B[0m#x1B[34;47m\n  ?                            ++++++++\n  - Next line\n  + #x1B[0mNext line\n  ? ++++\ndef test_soft_wrap_styled() -> None:\n        \"\"\"Regression test for https://github.com/Textualize/rich/issues/3838\n    \n        If soft_wrap is True and a style is set, we don't want to style the new lines.\n        \"\"\"\n        console = C"
+        },
+        "test_text::test_add": {
+          "status": "passed"
+        },
+        "test_text::test_align_center": {
+          "status": "passed"
+        },
+        "test_text::test_align_left": {
+          "status": "passed"
+        },
+        "test_text::test_align_right": {
+          "status": "passed"
+        },
+        "test_text::test_append": {
+          "status": "passed"
+        },
+        "test_text::test_append_loop_regression": {
+          "status": "passed"
+        },
+        "test_text::test_append_text": {
+          "status": "passed"
+        },
+        "test_text::test_append_tokens": {
+          "status": "passed"
+        },
+        "test_text::test_apply_meta": {
+          "status": "passed"
+        },
+        "test_text::test_assemble": {
+          "status": "passed"
+        },
+        "test_text::test_assemble_meta": {
+          "status": "passed"
+        },
+        "test_text::test_bool": {
+          "status": "passed"
+        },
+        "test_text::test_cell_len": {
+          "status": "passed"
+        },
+        "test_text::test_console_width": {
+          "status": "passed"
+        },
+        "test_text::test_contain": {
+          "status": "passed"
+        },
+        "test_text::test_copy": {
+          "status": "passed"
+        },
+        "test_text::test_detect_indentation": {
+          "status": "passed"
+        },
+        "test_text::test_divide": {
+          "status": "passed"
+        },
+        "test_text::test_emoji": {
+          "status": "passed"
+        },
+        "test_text::test_emoji_switch": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mkyj3niu/junit-green.xml -o junit_family=xunit1 tests/test_text.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 4.26,
+      "counts": {
+        "passed": 113
+      },
+      "tests": {
+        "test_text::test_soft_wrap_styled": {
+          "status": "passed"
+        },
+        "test_text::test_add": {
+          "status": "passed"
+        },
+        "test_text::test_align_center": {
+          "status": "passed"
+        },
+        "test_text::test_align_left": {
+          "status": "passed"
+        },
+        "test_text::test_align_right": {
+          "status": "passed"
+        },
+        "test_text::test_append": {
+          "status": "passed"
+        },
+        "test_text::test_append_loop_regression": {
+          "status": "passed"
+        },
+        "test_text::test_append_text": {
+          "status": "passed"
+        },
+        "test_text::test_append_tokens": {
+          "status": "passed"
+        },
+        "test_text::test_apply_meta": {
+          "status": "passed"
+        },
+        "test_text::test_assemble": {
+          "status": "passed"
+        },
+        "test_text::test_assemble_meta": {
+          "status": "passed"
+        },
+        "test_text::test_bool": {
+          "status": "passed"
+        },
+        "test_text::test_cell_len": {
+          "status": "passed"
+        },
+        "test_text::test_console_width": {
+          "status": "passed"
+        },
+        "test_text::test_contain": {
+          "status": "passed"
+        },
+        "test_text::test_copy": {
+          "status": "passed"
+        },
+        "test_text::test_detect_indentation": {
+          "status": "passed"
+        },
+        "test_text::test_divide": {
+          "status": "passed"
+        },
+        "test_text::test_emoji": {
+          "status": "passed"
+        },
+        "test_text::test_emoji_switch": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mkyj3niu/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 37.38,
+        "counts": {
+          "passed": 926,
+          "failed": 7,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mkyj3niu/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 29.6,
+        "counts": {
+          "passed": 927,
+          "failed": 7,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [
+        "test_card::test_card_render",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges"
+      ],
+      "failing_on_head": [
+        "test_card::test_card_render",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "1 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "test_text::test_soft_wrap_styled"
+  ],
+  "duration_s": 81.15,
+  "replay": "noproof replay bench/receipts/rich/39ee57dfe706.json",
+  "digest": "sha256:fbe16471aa0597453340ab59328e7d202557bf296115d0893269018020f435f0"
+}

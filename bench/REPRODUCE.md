@@ -1,43 +1,59 @@
-# Reproducing the evidence table
+# Reproducing the evidence tables
 
-Requirements: Linux or macOS, git, Python 3.11+, network access for the
-clone and test dependencies. [uv](https://docs.astral.sh/uv/) is used when
-present, otherwise `python -m venv` + pip.
+Requirements: Linux or macOS, git, Python 3.11+, Go 1.24+ for the Go rows,
+network access for clones and test dependencies.
+[uv](https://docs.astral.sh/uv/) is used when present, otherwise
+`python -m venv` + pip.
 
-These commands run other people's test suites. Use a container, VM or
-other sandbox you are comfortable running untrusted code in.
+These commands run other people's test suites. Use a container, VM or other
+sandbox you are comfortable running untrusted code in.
 
 ```bash
 git clone https://github.com/KemalG-u/noproof && cd noproof
-bash bench/run.sh --repo click --limit 3
+for r in click flask jinja werkzeug attrs httpx rich cobra chi cli gin; do
+  bash bench/run.sh --repo "$r" --limit 10 --mutants
+done
+python3 bench/report.py      # prints the README tables from bench/results.json
 ```
 
-What happens:
+One repo: `bash bench/run.sh --repo click --limit 10 --mutants`.
+One case: `bash bench/run.sh --repo click --case <sha-prefix> --mutants`.
+Re-check a receipt: `python3 -m noproof replay bench/receipts/click/<sha>.json -C bench/work/click`.
 
-1. `bench/repos.json` names the upstream repo, the pinned SHA, the runner and
-   the test dependencies. The repo is cloned into `bench/work/<repo>` (override
+## What happens
+
+1. `bench/repos.json` names each upstream repo, the pinned SHA (the default
+   branch head on 2026-11-30), the runner and, for Python, the test
+   dependencies taken from the repo's own `tests` dependency group or
+   requirements file. The repo is cloned into `bench/work/<repo>` (override
    with `NOPROOF_BENCH_DIR`) and checked out at the pinned SHA.
-2. `bench/select.py` walks back from the pinned SHA (`git log --no-merges`),
-   keeping commits with exactly one parent whose subject matches
-   `fix|bug|regress` and whose diff touches at least one test file and one
-   source file. The first matches go to `bench/cases.jsonl`. No case is
-   picked or dropped by hand.
-3. Each case gets its own virtualenv with only the listed test dependencies
-   (plus, for `install_self`, the pinned package installed without
-   dependencies so its metadata exists). The code under test always comes
-   from the worktree: noproof puts `<worktree>/src` first on `PYTHONPATH`.
-   The red step failing at all is itself evidence of that, since the pinned
-   checkout already contains every fix.
+2. `bench/select.py` walks back from the pinned SHA (`git log --no-merges`)
+   and keeps the first 10 commits with exactly one parent whose subject
+   matches `fix|bug|regress` (word match, any case) and whose diff touches at
+   least one test file and one source file. They go to `bench/cases.jsonl`.
+   **No case is dropped after selection**: typo fixes, reverts and test-only
+   tweaks stay in the table with whatever verdict they get.
+3. Python cases get their own virtualenv with the listed test dependencies.
+   `install_self` installs the pinned package (`nodeps`: only for its
+   metadata; `deps`: with its runtime dependencies). The code under test
+   always comes from the worktree, because noproof puts `<worktree>/src` and
+   `<worktree>` first on `PYTHONPATH`; a red step that fails at all is
+   evidence of that, since the pinned checkout already contains every fix.
+   Go cases use the `go` toolchain on PATH and the module proxy.
 4. `noproof prove --base <parent> --head <fix>` runs red, green and
    regression and writes `bench/receipts/<repo>/<sha>.json` and `.md`.
-5. `bench/results.json` gets one entry per repo: the summary line, and per
-   case the verdict, reasons, proving tests, timings and installed packages.
+5. With `--mutants`, each PROVEN case is turned into four synthetic bad PRs
+   by `bench/mutants.py` (drop-test, drop-fix, empty-assert, add-skip; see
+   the docstring there for exactly what each one changes). Each is proven
+   against the same parent; receipts go to `bench/receipts/<repo>/mutants/`.
+   A mutant that cannot be built (no assertion found in the added test code,
+   proving test function not found) is counted as not applicable, never as
+   blocked. Mutant commits are unreferenced objects in the local clone.
+6. `bench/results.json` gets one entry per repo: summary line, mutant totals,
+   and per case the verdict, reasons, proving tests, timings and the
+   installed packages (`deps`).
 
-Re-run a single case: `bash bench/run.sh --repo click --case <sha-prefix>`.
-Re-check a receipt against the clone:
-`python3 -m noproof replay bench/receipts/click/<sha>.json -C bench/work/click`.
-
-Timings (`prove_s`) cover the three test runs including worktree setup, not
-virtualenv creation (`setup_s`). Results can drift if upstream test
-dependencies release breaking versions; `deps` in `results.json` records the
-exact versions used.
+Timings (`prove_s`) are wall-clock for the test runs including worktree
+setup, not virtualenv creation (`setup_s`), measured on a shared 20-core
+Linux VM; they move with load. Verdicts can drift if upstream dependencies
+release breaking versions; `deps` records what was used.

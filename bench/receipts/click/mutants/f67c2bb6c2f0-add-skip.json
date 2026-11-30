@@ -1,0 +1,51 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:38:38Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356",
+    "commit": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356"
+  },
+  "head": {
+    "ref": "219b7fb3812fefcf7ac3187c0c590b3c72702892",
+    "commit": "219b7fb3812fefcf7ac3187c0c590b3c72702892",
+    "tree": "a791fd766728845c9dc9955e5f141be53c73f9e3"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/utils.py"
+      ],
+      "test": [
+        "M tests/test_utils/test_make_default_short_help.py"
+      ],
+      "docs": [
+        "M CHANGES.md"
+      ],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tests/test_utils/test_make_default_short_help.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tests/test_utils/test_make_default_short_help.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.02,
+  "replay": "noproof replay bench/receipts/click/mutants/f67c2bb6c2f0-add-skip.json",
+  "digest": "sha256:d599bd7475c5e085c4d06b6fab3bb5f6d0c35a0ea8e877a4ba36b86bb52969a3"
+}

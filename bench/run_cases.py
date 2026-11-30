@@ -69,33 +69,85 @@ def ensure_clone(spec, work: Path, name: str) -> Path:
     return clone
 
 
-def make_venv(path: Path, spec, clone: Path) -> tuple[str, list[str]]:
-    """Create the case's virtualenv once; return (python, pip freeze)."""
+def commit_date(clone: Path, sha: str) -> str:
+    return sh(["git", "log", "-1", "--format=%cs", sha], cwd=clone).stdout.strip()
+
+
+def _export(clone: Path, sha: str) -> Path:
+    """The case's head commit as a plain directory (for installing it)."""
+    import tarfile
+    import tempfile
+
+    dest = Path(tempfile.mkdtemp(prefix="noproof-export-"))
+    data = subprocess.run(["git", "archive", "--format=tar", sha], cwd=clone, capture_output=True,
+                          stdin=subprocess.DEVNULL, check=True).stdout
+    import io
+
+    with tarfile.open(fileobj=io.BytesIO(data)) as tf:
+        tf.extractall(dest, filter="data")
+    return dest
+
+
+def _build_venv(path: Path, spec, clone: Path, sha: str, python: str, exclude_newer: str | None):
     py = path / "bin" / "python"
-    # install_self: "nodeps" installs the pinned checkout without dependencies, only so
-    # package metadata exists; "deps" also pulls its runtime dependencies. Either way the
-    # code under test comes from each worktree, which noproof puts first on PYTHONPATH.
-    mode = spec.get("install_self")
-    self_spec = str(clone) + (f"[{spec['self_extras']}]" if spec.get("self_extras") else "")
     uv = shutil.which("uv")
-    if not py.exists():
-        if uv:
-            sh([uv, "venv", "-q", "-p", spec.get("python", "3.12"), str(path)])
-            pip = [uv, "pip", "install", "-q", "-p", str(py)]
-        else:
-            sh([sys.executable, "-m", "venv", str(path)])
-            pip = [str(py), "-m", "pip", "install", "-q"]
+    if uv:
+        sh([uv, "venv", "-q", "-p", python, str(path)])
+        pip = [uv, "pip", "install", "-q", "-p", str(py)] + (["--exclude-newer", exclude_newer] if exclude_newer else [])
+    else:
+        sh([sys.executable, "-m", "venv", str(path)])
+        pip = [str(py), "-m", "pip", "install", "-q"]
+    sh([*pip, *spec["deps"]])
+    mode = spec.get("install_self")
+    if mode:
+        # install_self: the case's own head commit, so its metadata and (for "deps") its
+        # runtime dependencies of that time exist. The code under test still comes from
+        # each worktree, which noproof puts first on PYTHONPATH.
+        src = _export(clone, sha)
         try:
-            sh([*pip, *spec["deps"]])
-            if mode == "deps":
-                sh([*pip, self_spec])
-            elif mode:
-                sh([*pip, "--no-deps", self_spec])
-        except SetupError:
-            shutil.rmtree(path, ignore_errors=True)  # our own half-built venv
-            raise
+            tag = sh(["git", "describe", "--tags", "--abbrev=0", sha], cwd=clone, check=False).stdout.strip()
+            version = tag.lstrip("v") if tag and tag.lstrip("v")[:1].isdigit() else "0.0.0"
+            env = dict(os.environ, SETUPTOOLS_SCM_PRETEND_VERSION=version)
+            target = str(src) + (f"[{spec['self_extras']}]" if spec.get("self_extras") else "")
+            sh([*pip, *([] if mode == "deps" else ["--no-deps"]), target], env=env)
+        finally:
+            shutil.rmtree(src, ignore_errors=True)  # our own export
+
+
+def make_venv(path: Path, spec, clone: Path, sha: str) -> tuple[str, list[str], dict]:
+    """Create the case's virtualenv once; return (python, pip freeze, how it was built).
+
+    First try the dependencies as they were on the commit date (uv --exclude-newer,
+    Python 3.11 for commits before 2024); if that cannot be resolved or built,
+    fall back to today's versions on the repo's Python. The choice is recorded.
+    """
+    marker = path / "noproof-env.json"
+    if not marker.exists():
+        date = commit_date(clone, sha)
+        nxt = time.strftime("%Y-%m-%d", time.gmtime(time.mktime(time.strptime(date, "%Y-%m-%d")) + 2 * 86400))
+        old_py = "3.11" if date < "2024-01-01" else spec.get("python", "3.12")
+        attempts = []
+        if shutil.which("uv"):
+            attempts.append({"deps_as_of": nxt, "python": old_py})
+        attempts.append({"deps_as_of": "latest", "python": spec.get("python", "3.12")})
+        errors = []
+        for how in attempts:
+            try:
+                _build_venv(path, spec, clone, sha, how["python"],
+                            None if how["deps_as_of"] == "latest" else how["deps_as_of"])
+                how["fallback_reason"] = errors[-1][:300] if errors else None
+                marker.write_text(json.dumps(how))
+                break
+            except SetupError as e:
+                errors.append(str(e))
+                shutil.rmtree(path, ignore_errors=True)  # our own half-built venv
+        else:
+            raise SetupError(" | ".join(errors))
+    how = json.loads(marker.read_text())
+    py = path / "bin" / "python"
+    uv = shutil.which("uv")
     freeze = sh([uv, "pip", "freeze", "-p", str(py)] if uv else [str(py), "-m", "pip", "freeze"]).stdout.splitlines()
-    return str(py), [f for f in freeze if "file://" not in f]  # drop the local package itself
+    return str(py), [f for f in freeze if "file://" not in f], how
 
 
 def load_cases(repo: str, clone: Path, limit: int, only: str | None):
@@ -135,14 +187,14 @@ def prove(clone: Path, base: str, head: str, spec, python: str | None, receipt: 
 
 def run_case(case, clone: Path, spec, work: Path, with_mutants: bool) -> dict:
     out = {"sha": case["sha"], "parent": case["parent"], "subject": case["subject"]}
-    python, freeze, setup_s = None, [], 0.0
+    python, freeze, setup_s, env_how = None, [], 0.0, None
     if spec["runner"] in ("pytest", "unittest"):
-        recipe = json.dumps([spec.get("python"), spec["deps"], spec.get("install_self"), spec.get("self_extras")],
-                            sort_keys=True)
+        recipe = json.dumps(["v2-as-of", spec.get("python"), spec["deps"], spec.get("install_self"),
+                             spec.get("self_extras")], sort_keys=True)
         venv = work / "venvs" / f"{case['repo']}-{case['sha'][:10]}-{hashlib.sha256(recipe.encode()).hexdigest()[:8]}"
         t0 = time.monotonic()
         try:
-            python, freeze = make_venv(venv, spec, clone)
+            python, freeze, env_how = make_venv(venv, spec, clone, case["sha"])
         except SetupError as e:
             return {**out, "verdict": "ENV-ERROR", "reasons": [f"bench could not build the test environment: {e}"[:600]],
                     "proving_tests": [], "prove_s": 0.0, "setup_s": round(time.monotonic() - t0, 1)}
@@ -156,6 +208,7 @@ def run_case(case, clone: Path, spec, work: Path, with_mutants: bool) -> dict:
         "regressions": r.get("regressions", [])[:20],
         "prove_s": round(prove_s, 1),
         "setup_s": round(setup_s, 1),
+        "env": env_how,
         "deps": freeze,
         "receipt": str(receipt.relative_to(ROOT)),
         "replay": f"bash bench/run.sh --repo {case['repo']} --case {case['sha'][:12]}",

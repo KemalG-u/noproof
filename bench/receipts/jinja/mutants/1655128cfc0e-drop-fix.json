@@ -1,0 +1,449 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:47:57Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "079e8312c3ceee54066d2dc887da83867f2db68a",
+    "commit": "079e8312c3ceee54066d2dc887da83867f2db68a"
+  },
+  "head": {
+    "ref": "62684a660920e592dbc4727efcb482a98df3badd",
+    "commit": "62684a660920e592dbc4727efcb482a98df3badd",
+    "tree": "47e20eea56ae8e5396e4cdebceb5d67e86d16202"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_async.py",
+        "M tests/test_async_filters.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-thd95yc7/junit-green.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.26,
+      "counts": {
+        "passed": 115,
+        "failed": 9
+      },
+      "tests": {
+        "tests.test_async.TestAsyncForLoop::test_awaitable_property_slicing": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_bare_async": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_call_in_loop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_changed": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[auto_aiter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[iter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[reversed]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_cycling": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_else": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_empty_blocks": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_lookaround": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_errors[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_errors[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x74321097f850>\nEnable tracemalloc to get traceback where the object was allocated.\nSee https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\nagen = <async_generator object auto_aiter at 0x74321097f850>\n\n    @_core.enable_ki_protection\n    def finalizer(agen: AsyncGeneratorType[object, NoReturn]) -> None:\n        try:\n            self.foreign.remove(id(ag"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_looploop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_noniter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_nonrecursive_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive_depth": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive_depth0": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive_empty_loop_iter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive_lookaround": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_reversed_bug": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_scope": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_scoped_loop_var": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_scoped_special_var": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_scoping_bug": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_simple": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_unpacking": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_varlen": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncImports::test_context_imports": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncImports::test_exports[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncImports::test_exports[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncImports::test_from_import_with_globals": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncImports::test_import_with_globals": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncImports::test_import_with_globals_override": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncImports::test_trailing_comma": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncIncludes::test_choice_includes": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncIncludes::test_context_include": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncIncludes::test_context_include_with_overrides": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncIncludes::test_include_ignoring_missing": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncIncludes::test_unoptimized_scopes": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncIncludes::test_unoptimized_scopes_autoescape": {
+          "status": "passed"
+        },
+        "tests.test_async::test_async_blocks[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_async_blocks[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_async_extend[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_async_extend[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async::test_async_generate": {
+          "status": "passed"
+        },
+        "tests.test_async::test_async_iteration_in_templates": {
+          "status": "passed"
+        },
+        "tests.test_async::test_async_iteration_in_templates_extended": {
+          "status": "passed"
+        },
+        "tests.test_async::test_await_and_macros[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_await_and_macros[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_await_on_calls[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_await_on_calls[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_await_on_calls_normal_render": {
+          "status": "passed"
+        },
+        "tests.test_async::test_basic_async[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_basic_async[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_basic_generate_async[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_basic_generate_async[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async::test_blocks_generate_async[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_blocks_generate_async[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async::test_chainable_undefined_aiter[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_chainable_undefined_aiter[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_getitem_after_call": {
+          "status": "passed"
+        },
+        "tests.test_async::test_getitem_after_filter": {
+          "status": "passed"
+        },
+        "tests.test_async::test_include_generate_async[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_include_generate_async[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object root at 0x74321098b640>\nEnable tracemalloc to get traceback where the object was allocated.\nSee https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\nagen = <async_generator object root at 0x74321098b640>\n\n    @_core.enable_ki_protection\n    def finalizer(agen: AsyncGeneratorType[object, NoReturn]) -> None:\n        try:\n            self.foreign.remove(id(agen))\n       "
+        },
+        "tests.test_async::test_namespace_awaitable[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_namespace_awaitable[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_native_async[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_native_async[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_native_list_async[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_native_list_async[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_attribute_map[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_attribute_map[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_bool_reject[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_bool_reject[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_bool_select[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_bool_select[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_custom_async_filter[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_custom_async_filter[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_custom_async_iteratable_filter[asyncio-<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_custom_async_iteratable_filter[asyncio-<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>0]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>1]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async_filters::test_empty_map": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_first[asyncio-<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_first[asyncio-<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_first[trio-<lambda>0]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7432105ba740>\nEnable tracemalloc to get traceback where the object was allocated.\nSee https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\nagen = <async_generator object auto_aiter at 0x7432105ba740>\n\n    @_core.enable_ki_protection\n    def finalizer(agen: AsyncGeneratorType[object, NoReturn]) -> None:\n        try:\n            self.foreign.remove(id(ag"
+        },
+        "tests.test_async_filters::test_first[trio-<lambda>1]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7432104a1b10>\nEnable tracemalloc to get traceback where the object was allocated.\nSee https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\nagen = <async_generator object auto_aiter at 0x7432104a1b10>\n\n    @_core.enable_ki_protection\n    def finalizer(agen: AsyncGeneratorType[object, NoReturn]) -> None:\n        try:\n            self.foreign.remove(id(ag"
+        },
+        "tests.test_async_filters::test_groupby[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_groupby[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_groupby_case[False-a: 1, 3\\nb: 2\\n]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_groupby_case[True-A: 3\\na: 1\\nb: 2\\n]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_groupby_multidot[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_groupby_multidot[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_groupby_tuple_index[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_groupby_tuple_index[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_join_attribute[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_join_attribute[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_join_env_int[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_join_env_int[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_join_string_list[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_join_string_list[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_map_sum": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_simple_map[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_simple_map[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_simple_reject[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_simple_reject[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_simple_select[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_simple_select[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_simple_select_attr[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_simple_select_attr[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_slice[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_slice[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_sum[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_sum[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_sum_attributes[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_sum_attributes[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_sum_attributes_nested": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_sum_attributes_tuple": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_async.TestAsyncForLoop::test_loop_errors[trio], tests.test_async::test_async_extend[trio], tests.test_async::test_basic_generate_async[trio], tests.test_async::test_blocks_generate_async[trio], tests.test_async::test_include_generate_async[trio]"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.62,
+  "replay": "noproof replay bench/receipts/jinja/mutants/1655128cfc0e-drop-fix.json",
+  "digest": "sha256:8dc6b873e26c9af0fc1a04afbded5edf0653e498e51b2e11e63525961a319d9c"
+}

@@ -1,0 +1,228 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:48:27Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "37f5b058ee4aaa01994ae4d378fc015bde484933",
+    "commit": "37f5b058ee4aaa01994ae4d378fc015bde484933"
+  },
+  "head": {
+    "ref": "c4ff32e36fe508d485b5a1babf7971e89f161d53",
+    "commit": "c4ff32e36fe508d485b5a1babf7971e89f161d53",
+    "tree": "a9c4e23f11a4c054387271ded5090478f622f660"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/jinja2/parser.py"
+      ],
+      "test": [
+        "M tests/test_inheritance.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rf4a7tkz/junit-red.xml -o junit_family=xunit1 tests/test_inheritance.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.7,
+      "counts": {
+        "passed": 21,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_inheritance.TestInheritance::test_invalid_required": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Block' object has no attribute 'nodes'\nself = <test_inheritance.TestInheritance object at 0x76c92a9b8590>\nenv = <jinja2.environment.Environment object at 0x76c92a808350>\n\n    def test_invalid_required(self, env):\n        env = Environment(loader=DictLoader({'empty': '{% block x required %}{% endblock %}', 'blank': '{% block x required %} {# c #}{% endblock %}', 'text': '{% block x required %}data {# c #}{% endblock %}', 'block': '{% block x required %}{% block y %}{% endblock %}"
+        },
+        "tests.test_inheritance.TestBugFix::test_double_extends": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestBugFix::test_fixed_macro_scoping_bug": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_duplicate_required_or_scoped": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_dynamic_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_layout": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level1": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level1_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level2": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level2_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level3": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level3_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level4": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_multi_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_preserve_blocks": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_required_with_scope": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_reuse_blocks": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_scoped_block": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_scoped_block_after_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_super": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_super_in_scoped_block": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rf4a7tkz/junit-green.xml -o junit_family=xunit1 tests/test_inheritance.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.72,
+      "counts": {
+        "passed": 22
+      },
+      "tests": {
+        "tests.test_inheritance.TestInheritance::test_invalid_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestBugFix::test_double_extends": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestBugFix::test_fixed_macro_scoping_bug": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_duplicate_required_or_scoped": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_dynamic_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_layout": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level1": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level1_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level2": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level2_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level3": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level3_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level4": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_multi_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_preserve_blocks": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_required_with_scope": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_reuse_blocks": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_scoped_block": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_scoped_block_after_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_super": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_super_in_scoped_block": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rf4a7tkz/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 4.17,
+        "counts": {
+          "passed": 842
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rf4a7tkz/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 4.82,
+        "counts": {
+          "passed": 842
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "1 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_inheritance.TestInheritance::test_invalid_required"
+  ],
+  "duration_s": 10.77,
+  "replay": "noproof replay bench/receipts/jinja/mutants/051df10c7b95-empty-assert.json",
+  "digest": "sha256:edf1aa3de1346ab81404d3e776220d5acf700fc47b4fc8f8f0b2055ce0fcb42e"
+}

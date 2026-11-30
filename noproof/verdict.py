@@ -31,11 +31,30 @@ class Decision:
     weak_red_tests: list[str] = field(default_factory=list)
     regressions: list[str] = field(default_factory=list)
     disappeared: list[str] = field(default_factory=list)
+    preexisting: list[str] = field(default_factory=list)
 
 
-def analyze_red_green(red: RunResult, green: RunResult, knows_kind: bool = True):
-    """Return (real, weak, green_failures) test id lists."""
-    green_fail = green.ids(*FAILING)
+def split_green_failures(red: RunResult, green: RunResult, is_changed=lambda t: True):
+    """(failures that count, pre-existing failures).
+
+    A failure on head is pre-existing when the diff did not edit that test and
+    it already failed on the base tree with the head's tests. Everything else
+    counts, including untouched tests that passed on base+tests (that is a
+    regression inside the changed file).
+    """
+    counted, pre = [], []
+    for t in green.ids(*FAILING):
+        r = red.tests.get(t)
+        if not is_changed(t) and r is not None and r.status in FAILING:
+            pre.append(t)
+        else:
+            counted.append(t)
+    return counted, pre
+
+
+def analyze_red_green(red: RunResult, green: RunResult, knows_kind: bool = True, is_changed=lambda t: True):
+    """Return (real, weak, green_failures, preexisting) test id lists."""
+    green_fail, pre = split_green_failures(red, green, is_changed)
     real, weak = [], []
     for tid, r in red.tests.items():
         if r.status not in FAILING:
@@ -49,7 +68,7 @@ def analyze_red_green(red: RunResult, green: RunResult, knows_kind: bool = True)
             real.append(tid)
         else:
             weak.append(tid)
-    return sorted(real), sorted(weak), green_fail
+    return sorted(real), sorted(weak), green_fail, pre
 
 
 def compare_regression(base: RunResult, head: RunResult):
@@ -66,6 +85,7 @@ def decide_runs(
     reg_head: RunResult | None,
     knows_kind: bool,
     regression_note: str | None,
+    is_changed=lambda t: True,
 ) -> Decision:
     for label, run in (("red", red), ("green", green)):
         if run.env_error:
@@ -75,7 +95,7 @@ def decide_runs(
     if not red.tests:
         return Decision("ENV-ERROR", ["no tests were collected on the base tree for the changed test files"])
 
-    real, weak, green_fail = analyze_red_green(red, green, knows_kind)
+    real, weak, green_fail, pre = analyze_red_green(red, green, knows_kind, is_changed)
     if green_fail:
         kinds = {green.tests[t].kind for t in green_fail}
         red_could_not_load = any(r.kind in WEAK_KINDS for r in red.tests.values() if r.status in FAILING)
@@ -90,7 +110,7 @@ def decide_runs(
     if not real and not weak:
         return Decision("NO-PROOF", ["changed tests already pass without the fix: the test never shows the bug"])
 
-    d = Decision("PROVEN", proving_tests=real, weak_red_tests=weak)
+    d = Decision("PROVEN", proving_tests=real, weak_red_tests=weak, preexisting=pre)
     if reg_base is not None and reg_head is not None:
         if reg_base.env_error or reg_head.env_error:
             regression_note = f"regression run could not execute: {reg_base.env_error or reg_head.env_error}"
@@ -112,4 +132,7 @@ def decide_runs(
         d.reasons.append(regression_note)
     if d.verdict == "PROVEN":
         d.reasons.append(f"{len(real)} test(s) fail before the fix and pass after it; no regressions")
+    if pre:
+        d.reasons.append(f"{len(pre)} untouched test(s) in the changed files fail on base and head alike "
+                         "(pre-existing, ignored): " + ", ".join(pre[:3]))
     return d

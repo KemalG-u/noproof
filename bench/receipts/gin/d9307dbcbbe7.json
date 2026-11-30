@@ -1,0 +1,241 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T00:02:55Z",
+  "repo": {
+    "origin": "https://github.com/gin-gonic/gin"
+  },
+  "base": {
+    "ref": "da1e108614ecbbadfa5736b1b297b16121d23b9b",
+    "commit": "da1e108614ecbbadfa5736b1b297b16121d23b9b"
+  },
+  "head": {
+    "ref": "d9307dbcbbe796a64d9e0ef23452da888dd7f904",
+    "commit": "d9307dbcbbe796a64d9e0ef23452da888dd7f904",
+    "tree": "164fff679aed958135db256ba914a4245ecb2b4d"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M context.go"
+      ],
+      "test": [
+        "M context_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 4.83,
+      "counts": {
+        "passed": 467,
+        "failed": 2,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin::TestSaveUploadedFileToExistingDir": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin::TestUnixSocket": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin::TestAddRoute": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestAddRouteFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadFileDescriptor": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadListener": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadTrustedCIDRs": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadUnixSocket": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401WithCustomRealm": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthAuthorizationHeader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxy407": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxySucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSearchCredential": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindMiddleware": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUri": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUriError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindWith": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestCatchAllAfterSlash": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.19,
+      "counts": {
+        "passed": 468,
+        "failed": 1,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin::TestSaveUploadedFileToExistingDir": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestUnixSocket": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin::TestAddRoute": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestAddRouteFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadFileDescriptor": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadListener": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadTrustedCIDRs": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadUnixSocket": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401WithCustomRealm": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthAuthorizationHeader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxy407": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxySucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSearchCredential": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindMiddleware": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUri": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUriError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindWith": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestCatchAllAfterSlash": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "."
+      ],
+      "base": {
+        "command": "go test -json -count=1 .",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 3.12,
+        "counts": {
+          "passed": 467,
+          "failed": 1,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 .",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 1.77,
+        "counts": {
+          "passed": 468,
+          "failed": 1,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [
+        "github.com/gin-gonic/gin::TestUnixSocket"
+      ],
+      "failing_on_head": [
+        "github.com/gin-gonic/gin::TestUnixSocket"
+      ]
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests fail on head (the fix does not make them pass): github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "proving_tests": [],
+  "duration_s": 12.02,
+  "replay": "noproof replay bench/receipts/gin/d9307dbcbbe7.json",
+  "digest": "sha256:270392c1f1f07cf4462882e6396deb325b77bc39a360beb55265a714c987c5af"
+}

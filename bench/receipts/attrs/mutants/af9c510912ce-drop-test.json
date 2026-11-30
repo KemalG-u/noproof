@@ -1,0 +1,47 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:54:56Z",
+  "repo": {
+    "origin": "https://github.com/python-attrs/attrs"
+  },
+  "base": {
+    "ref": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e",
+    "commit": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e"
+  },
+  "head": {
+    "ref": "96a99bdc5d3e222137092028095c4a65ae3b9fff",
+    "commit": "96a99bdc5d3e222137092028095c4a65ae3b9fff",
+    "tree": "05ceacff275e8560bc1310b1a9937fd22fc7cce0"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/attr/validators.py"
+      ],
+      "test": [],
+      "docs": [
+        "A changelog.d/1513.change.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.23,
+  "replay": "noproof replay bench/receipts/attrs/mutants/af9c510912ce-drop-test.json",
+  "digest": "sha256:41975e8ce573f96c0a5d1ce50b8f86e440b603a9e51cbb15ae50aee4b0157cdd"
+}

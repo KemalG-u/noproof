@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:19:30Z",
+  "created": "2026-11-29T23:38:38Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -35,15 +35,15 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-76142ebc/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-lg9lxaek/junit-red.xml -o junit_family=xunit1 tests/test_abort_interrupt.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uqckgsmi/junit-red.xml -o junit_family=xunit1 tests/test_abort_interrupt.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 1.09,
+      "duration_s": 1.25,
       "counts": {
         "passed": 3,
         "failed": 5
@@ -57,7 +57,7 @@
         "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-1]": {
           "status": "failed",
           "kind": "assert",
-          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise KeyboardInterrupt\nE       KeyboardInterrupt\n\ntests/test_abort_interrupt.py:71: KeyboardInterrupt\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x7006c314f170>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7006c314eae0>\n\n    def _exit_code(cli, stderr, monkeypatch):\n        \"\"\"Run *cli* in s"
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise KeyboardInterrupt\nE       KeyboardInterrupt\n\ntests/test_abort_interrupt.py:71: KeyboardInterrupt\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x78de89745790>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78de898fdd90>\n\n    def _exit_code(cli, stderr, monkeypatch):\n        \"\"\"Run *cli* in s"
         },
         "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-2]": {
           "status": "failed",
@@ -72,7 +72,7 @@
         "tests.test_abort_interrupt::test_interrupt_while_reporting_error": {
           "status": "failed",
           "kind": "assert",
-          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise InterruptedReport(\"boom\")\nE       test_abort_interrupt.test_interrupt_while_reporting_error.<locals>.InterruptedReport: boom\n\ntests/test_abort_interrupt.py:128: InterruptedReport\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x7006c317bfb0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7006"
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise InterruptedReport(\"boom\")\nE       test_abort_interrupt.test_interrupt_while_reporting_error.<locals>.InterruptedReport: boom\n\ntests/test_abort_interrupt.py:128: InterruptedReport\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x78de8977ff80>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78de"
         },
         "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-None]": {
           "status": "passed"
@@ -86,10 +86,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-lg9lxaek/junit-green.xml -o junit_family=xunit1 tests/test_abort_interrupt.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uqckgsmi/junit-green.xml -o junit_family=xunit1 tests/test_abort_interrupt.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.51,
+      "duration_s": 0.54,
       "counts": {
         "passed": 8
       },
@@ -125,20 +125,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-lg9lxaek/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uqckgsmi/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 6.67,
+        "duration_s": 13.05,
         "counts": {
           "passed": 2000,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-7715cfd0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/tmp/noproof-lg9lxaek/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uqckgsmi/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 7.54,
+        "duration_s": 12.11,
         "counts": {
           "passed": 2008,
           "skipped": 25
@@ -159,7 +159,7 @@
     "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[prompt-1]",
     "tests.test_abort_interrupt::test_interrupt_while_reporting_error"
   ],
-  "duration_s": 16.61,
+  "duration_s": 28.12,
   "replay": "noproof replay bench/receipts/click/fc518e41218b.json",
-  "digest": "sha256:ad64434661de037e8f54b667836b3a0bd7139fa6e839f34c15eab1faa0776507"
+  "digest": "sha256:ffea2bed5fe95c32d56af2ab48cfb3ec85ed5b1f5caa003ccc52d46d6277c0b6"
 }

@@ -1,0 +1,164 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:40:41Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "420c8fb44eeadb537cae69d2fee3796e808558dd",
+    "commit": "420c8fb44eeadb537cae69d2fee3796e808558dd"
+  },
+  "head": {
+    "ref": "b4bfb6ac1f9edd4d359ac2f3f337c9e507d347d8",
+    "commit": "b4bfb6ac1f9edd4d359ac2f3f337c9e507d347d8",
+    "tree": "ac6fa3a970a9d07d30c1dd8ea89b5729b861804c"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/_utils.py"
+      ],
+      "test": [
+        "M tests/test_utils/test_sentinel.py"
+      ],
+      "docs": [
+        "M CHANGES.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qg824jwj/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 2.59,
+      "counts": {
+        "passed": 9,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_utils.test_sentinel::test_parameter_duplication[pickle]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ValueError: <object object at 0x7c615f379840> is not a valid Sentinel\nduplicate = <function <lambda> at 0x7c615df9e020>\n\n    @pytest.mark.parametrize('duplicate', (copy.copy, copy.deepcopy, lambda value: pickle.loads(pickle.dumps(value))), ids=('copy', 'deepcopy', 'pickle'))\n    def test_parameter_duplication(duplicate):\n        \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n        option = click.Option(['--name'])\n        assert True\n>       duplicated = duplicat"
+        },
+        "tests.test_utils.test_sentinel::test_parameter_duplication[copy]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_parameter_duplication[deepcopy]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[copy-Sentinel.FLAG_NEEDS_VALUE]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[copy-Sentinel.UNSET]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[deepcopy-Sentinel.FLAG_NEEDS_VALUE]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[deepcopy-Sentinel.UNSET]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.FLAG_NEEDS_VALUE]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.UNSET]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_unset_sentinel": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qg824jwj/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 2.34,
+      "counts": {
+        "passed": 10
+      },
+      "tests": {
+        "tests.test_utils.test_sentinel::test_parameter_duplication[pickle]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_parameter_duplication[copy]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_parameter_duplication[deepcopy]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[copy-Sentinel.FLAG_NEEDS_VALUE]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[copy-Sentinel.UNSET]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[deepcopy-Sentinel.FLAG_NEEDS_VALUE]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[deepcopy-Sentinel.UNSET]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.FLAG_NEEDS_VALUE]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.UNSET]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_sentinel::test_unset_sentinel": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qg824jwj/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 21.12,
+        "counts": {
+          "passed": 1991,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qg824jwj/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 8.7,
+        "counts": {
+          "passed": 2000,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "1 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_utils.test_sentinel::test_parameter_duplication[pickle]"
+  ],
+  "duration_s": 36.81,
+  "replay": "noproof replay bench/receipts/click/mutants/f58ca3e81424-empty-assert.json",
+  "digest": "sha256:ecc1b29a4ef01bd7e362e11385f7fb89bb7b8366f626b53db4a14043e050f03f"
+}

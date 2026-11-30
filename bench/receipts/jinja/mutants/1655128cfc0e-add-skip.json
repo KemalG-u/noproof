@@ -1,0 +1,57 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:48:15Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "079e8312c3ceee54066d2dc887da83867f2db68a",
+    "commit": "079e8312c3ceee54066d2dc887da83867f2db68a"
+  },
+  "head": {
+    "ref": "33c2130438b6b3ea274a12a31196c4fb4a50a8b1",
+    "commit": "33c2130438b6b3ea274a12a31196c4fb4a50a8b1",
+    "tree": "4711b0d1ce72591ad38fe5ae0ed873a791a49204"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M requirements/tests.in",
+        "M src/jinja2/async_utils.py",
+        "M src/jinja2/compiler.py",
+        "M src/jinja2/environment.py"
+      ],
+      "test": [
+        "M tests/test_async.py",
+        "M tests/test_async_filters.py"
+      ],
+      "docs": [
+        "M CHANGES.rst",
+        "M requirements/docs.txt",
+        "M requirements/tests.txt"
+      ],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tests/test_async.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tests/test_async.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.03,
+  "replay": "noproof replay bench/receipts/jinja/mutants/1655128cfc0e-add-skip.json",
+  "digest": "sha256:3a9fe2fa7b07b81133ac3c7c21a630ead74c56191a03bc49f5ad0eee5dfe1f8c"
+}

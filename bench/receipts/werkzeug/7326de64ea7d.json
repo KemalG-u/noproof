@@ -1,0 +1,71 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:54:17Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "bcc9302b6199c087defa35e5fd0d98fb8e7690d8",
+    "commit": "bcc9302b6199c087defa35e5fd0d98fb8e7690d8"
+  },
+  "head": {
+    "ref": "7326de64ea7d1ba783bb372144d59e7433113b68",
+    "commit": "7326de64ea7d1ba783bb372144d59e7433113b68",
+    "tree": "8b6e44abb0fa315e0750bb4c6aea048b6fc9238d"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/werkzeug/serving.py"
+      ],
+      "test": [
+        "M tests/live_apps/run.py",
+        "M tests/test_serving.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-8224a9db/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-un4sftkd/junit-red.xml -o junit_family=xunit1 tests/test_serving.py",
+      "tree": "base+tests",
+      "exit_code": 4,
+      "duration_s": 0.18,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-un4sftkd/base+tests/tests/conftest.py'.\ntests/conftest.py:11: in <module>\n    from xprocess import ProcessStarter\nE   ModuleNotFoundError: No module named 'xprocess'\n",
+      "tests": {}
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-un4sftkd/junit-green.xml -o junit_family=xunit1 tests/test_serving.py",
+      "tree": "head",
+      "exit_code": 4,
+      "duration_s": 0.17,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-un4sftkd/head/tests/conftest.py'.\ntests/conftest.py:11: in <module>\n    from xprocess import ProcessStarter\nE   ModuleNotFoundError: No module named 'xprocess'\n",
+      "tests": {}
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "red run could not execute: pytest exited 4 (internal or usage error)"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.81,
+  "replay": "noproof replay bench/receipts/werkzeug/7326de64ea7d.json",
+  "digest": "sha256:4240ebaaa3420aeab4eafa43025bf85066a840d681edc5cb16f5452d404f241b"
+}

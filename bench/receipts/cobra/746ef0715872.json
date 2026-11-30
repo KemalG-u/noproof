@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:30:39Z",
+  "created": "2026-11-29T23:36:04Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -39,7 +39,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 4.74,
+      "duration_s": 3.16,
       "counts": {
         "passed": 405,
         "failed": 1
@@ -115,7 +115,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 3.8,
+      "duration_s": 3.69,
       "counts": {
         "passed": 406
       },
@@ -193,7 +193,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 3.09,
+        "duration_s": 3.39,
         "counts": {
           "passed": 405
         }
@@ -202,7 +202,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.87,
+        "duration_s": 1.02,
         "counts": {
           "passed": 406
         }
@@ -218,7 +218,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs"
   ],
-  "duration_s": 12.7,
+  "duration_s": 11.52,
   "replay": "noproof replay bench/receipts/cobra/746ef0715872.json",
-  "digest": "sha256:2f84cb2e42f4d5b2245b714000d3f8070ee6d8eb23c086b73fae4152d76ecf26"
+  "digest": "sha256:3930282961c6b3a042bcb0a4d9969149e63138e30a79785a3d7dd0d0805c8d8e"
 }

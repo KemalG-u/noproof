@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:37:54Z",
+  "repo": {
+    "origin": "https://github.com/spf13/cobra"
+  },
+  "base": {
+    "ref": "cc7e235fc26cfd0b5ae36c960f399eea4badaa3e",
+    "commit": "cc7e235fc26cfd0b5ae36c960f399eea4badaa3e"
+  },
+  "head": {
+    "ref": "1ab7ae3a6e7e774a1ab7b6c801809e7a45381a5a",
+    "commit": "1ab7ae3a6e7e774a1ab7b6c801809e7a45381a5a",
+    "tree": "8720dba2c3d04a79c7e2f59eabe4f55a252fe3b1"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M command.go"
+      ],
+      "test": [
+        "M command_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "command_test.go",
+        "detail": "1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: command_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.03,
+  "replay": "noproof replay bench/receipts/cobra/mutants/6b0bd3076cfa-add-skip.json",
+  "digest": "sha256:dc28b997bf3d6acfea58501c0858b36b897424293a3296ad9c8e0e4ba1a2556f"
+}

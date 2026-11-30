@@ -51,6 +51,7 @@ def parse_go_json(out: str) -> dict[str, TestResult]:
     pkg_status: dict[str, str] = {}
     pkg_output: dict[str, list[str]] = {}
     build_failed: set[str] = set()
+    test_output: dict[str, list[str]] = {}
     for line in out.splitlines():
         line = line.strip()
         if not line.startswith("{"):
@@ -67,11 +68,14 @@ def parse_go_json(out: str) -> dict[str, TestResult]:
             continue
         if action == "output" and not test:
             pkg_output.setdefault(pkg, []).append(ev.get("Output", ""))
+        elif action == "output":
+            test_output.setdefault(f"{pkg}::{test}", []).append(ev.get("Output", ""))
         if action in ("pass", "fail", "skip"):
             if test:
                 tid = f"{pkg}::{test}"
                 st = {"pass": "passed", "fail": "failed", "skip": "skipped"}[action]
-                tests[tid] = TestResult(st, "assert" if st == "failed" else "")
+                msg = "".join(test_output.get(tid, []))[-500:].strip() if st == "failed" else ""
+                tests[tid] = TestResult(st, "assert" if st == "failed" else "", msg)
             else:
                 pkg_status[pkg] = action
     for pkg, st in pkg_status.items():

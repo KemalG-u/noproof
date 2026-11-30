@@ -1,0 +1,45 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:43:44Z",
+  "repo": {
+    "origin": "https://github.com/pallets/flask"
+  },
+  "base": {
+    "ref": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+    "commit": "de8429ffda8cfb54db175529e2bae72a24e1fa7e"
+  },
+  "head": {
+    "ref": "61dcbfe7bf436dcdbe7b370d88f0bb9e0e6fc0a7",
+    "commit": "61dcbfe7bf436dcdbe7b370d88f0bb9e0e6fc0a7",
+    "tree": "b2c5e2b815ddebfebb60017224917677b7e76ed9"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/flask/app.py"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-737d203c/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.29,
+  "replay": "noproof replay bench/receipts/flask/mutants/7203feabf723-drop-test.json",
+  "digest": "sha256:1e08e21bd3c07f60e7dc57b1398a824308ef3fb52b2f6004f17f5232b1a17a61"
+}

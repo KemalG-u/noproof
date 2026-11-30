@@ -1,0 +1,138 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:43:58Z",
+  "repo": {
+    "origin": "https://github.com/pallets/flask"
+  },
+  "base": {
+    "ref": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+    "commit": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b"
+  },
+  "head": {
+    "ref": "32c54a3a697774dee8bbda55445ed9253727959c",
+    "commit": "32c54a3a697774dee8bbda55445ed9253727959c",
+    "tree": "b88ffeff5f06c4213422e8b4fb87fb39d8bd60ea"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_testing.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-de8429ffda-737d203c/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-de8429ffda-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q3t9qu_3/junit-green.xml -o junit_family=xunit1 tests/test_testing.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 1.67,
+      "counts": {
+        "passed": 25,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_testing::test_blueprint_with_subdomain": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_cli_custom_obj": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_cli_invoke": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_cli_runner_class": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_client_json_no_app_context": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_client_open_environ": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_client_pop_all_preserved": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_base_default": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_base_modified": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_defaults": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_defaults_from_config": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environbuilder_json_dumps": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_full_url_request": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_json_request_and_response": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_nosubdomain": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_path_is_url": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_redirect_session": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_reuse_client": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_session_transaction_ipv6": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'None' == '42'\n  \n  - 42\n  + None\napp = <Flask 'flask_test'>\n\n    def test_session_transaction_ipv6(app):\n        base_url = \"http://[::1]:8000/\"\n        client = app.test_client()\n    \n        @app.get(\"/\")\n        def index():\n            return str(flask.session.get(\"value\"))\n    \n        with client.session_transaction(base_url=base_url) as sess:\n            sess[\"value\"] = 42\n    \n>       assert client.get(\"/\", base_url=base_url).text == \"42\"\nE       AssertionError: a"
+        },
+        "tests.test_testing::test_session_transaction_needs_cookies": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_session_transactions": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_session_transactions_keep_context": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_session_transactions_no_null_sessions": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_specify_url_scheme": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_subdomain": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_test_client_context_binding": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_testing::test_session_transaction_ipv6"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.02,
+  "replay": "noproof replay bench/receipts/flask/mutants/de8429ffda8c-drop-fix.json",
+  "digest": "sha256:84b018e0edaafddc805422e7793a63eb501617bc4e22df4947928b4f83588123"
+}

@@ -1,0 +1,214 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:52:45Z",
+  "repo": {
+    "origin": "https://github.com/go-chi/chi"
+  },
+  "base": {
+    "ref": "f728a1c1976959d4a313da09bac44e88ec111917",
+    "commit": "f728a1c1976959d4a313da09bac44e88ec111917"
+  },
+  "head": {
+    "ref": "7957c0d4ddaee560a01110145dbf2809ffdb6663",
+    "commit": "7957c0d4ddaee560a01110145dbf2809ffdb6663",
+    "tree": "789979d3c04279a82655b61c91b11bdf27fd1750"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M middleware/compress.go"
+      ],
+      "test": [
+        "M middleware/compress_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 ./middleware",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 26.07,
+      "counts": {
+        "passed": 65
+      },
+      "tests": {
+        "github.com/go-chi/chi/v5/middleware::TestCompressor": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/deflate_is_used": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_only_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_preferred_over_deflate": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_content_type": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_no_accepted_encodings": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/nop_is_preferred": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/defaults": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/mixed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/no_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/valid_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset_when_multiple_charsets_are_supported": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset_with_extra_values": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_no_charset_if_empty_charset_headers_are_allowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_be_case-insensitive": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 ./middleware",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 26.5,
+      "counts": {
+        "passed": 65
+      },
+      "tests": {
+        "github.com/go-chi/chi/v5/middleware::TestCompressor": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/deflate_is_used": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_only_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_preferred_over_deflate": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_content_type": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_no_accepted_encodings": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/nop_is_preferred": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/defaults": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/mixed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/no_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/valid_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset_when_multiple_charsets_are_supported": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset_with_extra_values": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_no_charset_if_empty_charset_headers_are_allowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_be_case-insensitive": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "./middleware"
+      ],
+      "base": {
+        "command": "go test -json -count=1 ./middleware",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 26.02,
+        "counts": {
+          "passed": 66
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 ./middleware",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 25.77,
+        "counts": {
+          "passed": 65
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 104.51,
+  "replay": "noproof replay bench/receipts/chi/7957c0d4ddae.json",
+  "digest": "sha256:5725b853229a2f8346b26a30dbdb70044233baa9363856e561d535d7a76c32a3"
+}

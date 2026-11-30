@@ -1,0 +1,47 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T00:14:52Z",
+  "repo": {
+    "origin": "https://github.com/encode/httpx"
+  },
+  "base": {
+    "ref": "2318fd822cdb16435ccb5cabcba16c0b7969c1e4",
+    "commit": "2318fd822cdb16435ccb5cabcba16c0b7969c1e4"
+  },
+  "head": {
+    "ref": "48fca4eb70c49cd47cfbb3998600c3dbf8eacf5c",
+    "commit": "48fca4eb70c49cd47cfbb3998600c3dbf8eacf5c",
+    "tree": "d8f49e7e2b53c6bd2f24bf37db662b028a7f6a9c"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M httpx/_utils.py"
+      ],
+      "test": [],
+      "docs": [
+        "M CHANGELOG.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-3b9060ee11-8fba2303/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 5.13,
+  "replay": "noproof replay bench/receipts/httpx/mutants/3b9060ee1121-drop-test.json",
+  "digest": "sha256:9da9146bbaa098c7783083ffdb24132ee3e356b9753724f8df7a5133e00e37b6"
+}

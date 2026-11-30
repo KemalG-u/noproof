@@ -1,0 +1,162 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:36:32Z",
+  "repo": {
+    "origin": "https://github.com/spf13/cobra"
+  },
+  "base": {
+    "ref": "5f9c40898e795a9fb0fd5ca83b6e05c3720523d1",
+    "commit": "5f9c40898e795a9fb0fd5ca83b6e05c3720523d1"
+  },
+  "head": {
+    "ref": "a97f9fd47b290016526c8af2dac0531fea5cd773",
+    "commit": "a97f9fd47b290016526c8af2dac0531fea5cd773",
+    "tree": "a06c7cfe1648fde41f42e1c08b84959c04501a45"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M completions.go"
+      ],
+      "test": [
+        "M completions_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 2.41,
+      "counts": {
+        "error": 1
+      },
+      "tests": {
+        "github.com/spf13/cobra::(build)": {
+          "status": "error",
+          "kind": "compile",
+          "message": "FAIL\tgithub.com/spf13/cobra [build failed]"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 3.99,
+      "counts": {
+        "passed": 401
+      },
+      "tests": {
+        "github.com/spf13/cobra::TestActiveHelpAlone": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestActiveHelpForFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestActiveHelpWithComps": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestAddGroup": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestAddTemplateFunctions": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestAliasPrefixMatching": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArbitraryArgs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArbitraryArgs_WithValid": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArbitraryArgs_WithValidOnly_WithInvalidArgs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArbitraryArgs_WithValid_WithInvalidArgs": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgAliasesCompletionInGo": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgsNotDetectedAsFlagsCompletionInGo": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgsNotDetectedAsFlagsCompletionInGo/empty": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgsNotDetectedAsFlagsCompletionInGo/one_digit_prefixed_dash_last": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgsNotDetectedAsFlagsCompletionInGo/service_last": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgsNotDetectedAsFlagsCompletionInGo/service_only": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestArgsNotDetectedAsFlagsCompletionInGo/two_digit_prefixed_dash_last": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionDeprecatedFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionHiddenFlag": {
+          "status": "passed"
+        },
+        "github.com/spf13/cobra::TestBashCompletionNoActiveHelp": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "."
+      ],
+      "base": {
+        "command": "go test -json -count=1 .",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 3.5,
+        "counts": {
+          "passed": 393
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 .",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 1.85,
+        "counts": {
+          "passed": 401
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "WEAK",
+  "reasons": [
+    "red is only a compile failure, not a failing assertion"
+  ],
+  "proving_tests": [],
+  "weak_red_tests": [
+    "github.com/spf13/cobra::(build)"
+  ],
+  "duration_s": 12.04,
+  "replay": "noproof replay bench/receipts/cobra/a97f9fd47b29.json",
+  "digest": "sha256:b0572ade38266720cf456a897e2e359b31b4f6e2f4fa1e5d87d04f0d67bc5735"
+}

@@ -1,0 +1,219 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:38:12Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356",
+    "commit": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356"
+  },
+  "head": {
+    "ref": "923af511d596a44de0cff4bcd36bbaddbd35dd81",
+    "commit": "923af511d596a44de0cff4bcd36bbaddbd35dd81",
+    "tree": "b12c8d273d5ef6a30d94e9aee3ebef75f43f3bac"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/utils.py"
+      ],
+      "test": [
+        "M tests/test_utils/test_make_default_short_help.py"
+      ],
+      "docs": [
+        "M CHANGES.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bq34z7a_/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 0.72,
+      "counts": {
+        "passed": 36
+      },
+      "tests": {
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-abbreviation inside sentence]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-abbreviation inside truncated sentence]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-digit after dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-dot ends text]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-empty]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-equal length, no dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-ignore dot in word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-length includes suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-lowercase after dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-negative width]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-never split a hyphenated word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-never split a long word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-paragraph < max]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-sentence < max]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-text shorter than the suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-truncate]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-width below the suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-width fits the suffix only]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside sentence]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside truncated sentence]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bq34z7a_/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.73,
+      "counts": {
+        "passed": 36
+      },
+      "tests": {
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-abbreviation inside sentence]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-abbreviation inside truncated sentence]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-digit after dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-dot ends text]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-empty]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-equal length, no dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-ignore dot in word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-length includes suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-lowercase after dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-negative width]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-never split a hyphenated word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-never split a long word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-paragraph < max]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-sentence < max]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-text shorter than the suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-truncate]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-width below the suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-width fits the suffix only]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside sentence]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside truncated sentence]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bq34z7a_/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 14.11,
+        "counts": {
+          "passed": 2070,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bq34z7a_/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 8.81,
+        "counts": {
+          "passed": 2092,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 25.0,
+  "replay": "noproof replay bench/receipts/click/mutants/f67c2bb6c2f0-empty-assert.json",
+  "digest": "sha256:00847989fc1004a4036ae3da53b509de540f2c6ba927ad2d1c98a7e8e9d3fd59"
+}

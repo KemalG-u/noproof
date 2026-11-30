@@ -1,0 +1,239 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:55:27Z",
+  "repo": {
+    "origin": "https://github.com/python-attrs/attrs"
+  },
+  "base": {
+    "ref": "eccd966d80aff5196efc959316961cfa780439f9",
+    "commit": "eccd966d80aff5196efc959316961cfa780439f9"
+  },
+  "head": {
+    "ref": "ce89f5d11feb0805da9ed10bb165238cc959f1bb",
+    "commit": "ce89f5d11feb0805da9ed10bb165238cc959f1bb",
+    "tree": "7fda7cabe8e5f7d36b7715a16013f9f2a2b16301"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/attr/exceptions.py"
+      ],
+      "test": [
+        "M tests/test_functional.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-osktf9m7/junit-red.xml -o junit_family=xunit1 tests/test_functional.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 2.18,
+      "counts": {
+        "passed": 405,
+        "failed": 2,
+        "skipped": 3
+      },
+      "tests": {
+        "tests.test_functional.TestFunctional::test_frozen_instance[FrozenToo]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x745cd78a8620>\nfrozen_class = <class 'tests.test_functional.FrozenToo'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        F"
+        },
+        "tests.test_functional.TestFunctional::test_frozen_instance[Frozen]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x745cd7893f20>\nfrozen_class = <class 'tests.test_functional.Frozen'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        Froz"
+        },
+        "tests.test_functional.TestFunctional::test_asdict[C1Slots]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_asdict[C1]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_cmp_shortcut[False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_cmp_shortcut[False-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_cmp_shortcut[True-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_cmp_shortcut[True-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[False-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[False-False-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[False-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[False-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[True-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[True-False-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[True-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[True-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc[False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc[False-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc[True-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc[True-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc_one_attrib[False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc_one_attrib[False-True]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-osktf9m7/junit-green.xml -o junit_family=xunit1 tests/test_functional.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 2.05,
+      "counts": {
+        "passed": 407,
+        "skipped": 3
+      },
+      "tests": {
+        "tests.test_functional.TestFunctional::test_frozen_instance[FrozenToo]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_frozen_instance[Frozen]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_asdict[C1Slots]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_asdict[C1]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_cmp_shortcut[False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_cmp_shortcut[False-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_cmp_shortcut[True-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_cmp_shortcut[True-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[False-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[False-False-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[False-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[False-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[True-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[True-False-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[True-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_attrib_overwrite[True-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc[False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc[False-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc[True-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc[True-True]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc_one_attrib[False-False]": {
+          "status": "passed"
+        },
+        "tests.test_functional.TestFunctional::test_auto_exc_one_attrib[False-True]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-osktf9m7/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 16.72,
+        "counts": {
+          "passed": 1373,
+          "skipped": 9
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-osktf9m7/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 18.97,
+        "counts": {
+          "passed": 1373,
+          "skipped": 9
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "2 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_functional.TestFunctional::test_frozen_instance[FrozenToo]",
+    "tests.test_functional.TestFunctional::test_frozen_instance[Frozen]"
+  ],
+  "duration_s": 40.43,
+  "replay": "noproof replay bench/receipts/attrs/ce89f5d11feb.json",
+  "digest": "sha256:3a50d9ca9d9a1090d07e090d00d34c415d48792f890918660a3ca395d2c80d70"
+}

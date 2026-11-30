@@ -1,0 +1,51 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:46:23Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "fbc3a696c729d177340cc089531de7e2e5b6f065",
+    "commit": "fbc3a696c729d177340cc089531de7e2e5b6f065"
+  },
+  "head": {
+    "ref": "f0d6bdc21cbc08802fd65f0c3ad3a635eebf7220",
+    "commit": "f0d6bdc21cbc08802fd65f0c3ad3a635eebf7220",
+    "tree": "0fdecd40c529337472b5ed01811df95e4bd79fca"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/jinja2/idtracking.py"
+      ],
+      "test": [
+        "M tests/test_regression.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tests/test_regression.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tests/test_regression.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.03,
+  "replay": "noproof replay bench/receipts/jinja/mutants/66587ce989e5-add-skip.json",
+  "digest": "sha256:abbdf7e0aa8ecdee6cbe158fa8ac20a5e85270410c4fbdb342c1104f5faba597"
+}

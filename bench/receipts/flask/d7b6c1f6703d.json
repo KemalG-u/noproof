@@ -1,0 +1,68 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:45:33Z",
+  "repo": {
+    "origin": "https://github.com/pallets/flask"
+  },
+  "base": {
+    "ref": "fa1ee7066807c21256e90089731c548b313394d2",
+    "commit": "fa1ee7066807c21256e90089731c548b313394d2"
+  },
+  "head": {
+    "ref": "d7b6c1f6703df405c69da45e7e0ba3d1aed512ce",
+    "commit": "d7b6c1f6703df405c69da45e7e0ba3d1aed512ce",
+    "tree": "14c206ee1eee297d4ef3f676d1472148b6ef773d"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/flask/blueprints.py"
+      ],
+      "test": [
+        "M tests/test_blueprints.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fp9j_j0m/junit-red.xml -o junit_family=xunit1 tests/test_blueprints.py",
+      "tree": "base+tests",
+      "exit_code": 4,
+      "duration_s": 0.63,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fp9j_j0m/base+tests/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .app import Flask as Flask\nsrc/flask/app.py:30: in <module>\n    from werkzeug.urls import url_quote\nE   ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/lib/python3.12/site-packages/werkzeug/urls.py)\n",
+      "tests": {}
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fp9j_j0m/junit-green.xml -o junit_family=xunit1 tests/test_blueprints.py",
+      "tree": "head",
+      "exit_code": 4,
+      "duration_s": 0.96,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fp9j_j0m/head/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .app import Flask as Flask\nsrc/flask/app.py:30: in <module>\n    from werkzeug.urls import url_quote\nE   ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/lib/python3.12/site-packages/werkzeug/urls.py)\n",
+      "tests": {}
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "red run could not execute: pytest exited 4 (internal or usage error)"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.18,
+  "replay": "noproof replay bench/receipts/flask/d7b6c1f6703d.json",
+  "digest": "sha256:615d14a3530b7103e573d480be251f05a6bd8cf1c002a4c2a3f0d37b0c987319"
+}

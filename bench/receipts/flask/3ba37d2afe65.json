@@ -1,0 +1,191 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T01:19:19Z",
+  "repo": {
+    "origin": "https://github.com/pallets/flask"
+  },
+  "base": {
+    "ref": "88bcf78439b66b5fcba9f4d3a1c56307f98dbf1d",
+    "commit": "88bcf78439b66b5fcba9f4d3a1c56307f98dbf1d"
+  },
+  "head": {
+    "ref": "3ba37d2afe6511c3f3153248f7342174bea5b131",
+    "commit": "3ba37d2afe6511c3f3153248f7342174bea5b131",
+    "tree": "f71b48d96b92479ad51f5d692643398b80e647fd"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/flask/scaffold.py"
+      ],
+      "test": [
+        "M tests/test_instance_config.py"
+      ],
+      "docs": [],
+      "ci": [
+        "M tox.ini"
+      ]
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_instance_config.py": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-ee6018b0/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-ee6018b0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-29339043/junit-red.xml -o junit_family=xunit1 tests/test_instance_config.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 6.05,
+      "counts": {
+        "passed": 10,
+        "failed": 2
+      },
+      "tests": {
+        "tests.test_instance_config::test_egg_installed_paths": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "subprocess.CalledProcessError: Command '['/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-ee6018b0/bin/python', 'setup.py', 'bdist_egg']' returned non-zero exit status 1.\ninstall_egg = <function install_egg.<locals>.inner at 0x736db6bde700>\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-123/test_egg_installed_paths0/modules_tmpdir')\nmodules_tmpdir_prefix = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-123/test_egg_installed_paths0"
+        },
+        "tests.test_instance_config::test_main_module_paths": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '/home/kutu/p...in__-instance' == '/home/kutu/p...ests/instance'\n  - /home/kutu/patlayan/_gecici/noproof/tmp/noproof-29339043/base+tests/instance\n  + /home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-ee6018b0/var/__main__-instance\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-123/test_main_module_paths0/modules_tmpdir')\npurge_module = <function purge_module.<locals>.inner at 0x736db6c284a0>\n\n    def test_main_module_paths(modules_t"
+        },
+        "tests.test_instance_config::test_explicit_instance_paths": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_installed_module_paths[False]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_installed_module_paths[True]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_installed_package_paths[False]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_installed_package_paths[True]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_prefix_package_paths[False]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_prefix_package_paths[True]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_uninstalled_module_paths": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_uninstalled_namespace_paths": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_uninstalled_package_paths": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-ee6018b0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-29339043/junit-green.xml -o junit_family=xunit1 tests/test_instance_config.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 5.26,
+      "counts": {
+        "passed": 10,
+        "failed": 2
+      },
+      "tests": {
+        "tests.test_instance_config::test_egg_installed_paths": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "subprocess.CalledProcessError: Command '['/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-ee6018b0/bin/python', 'setup.py', 'bdist_egg']' returned non-zero exit status 1.\ninstall_egg = <function install_egg.<locals>.inner at 0x77235f5ceca0>\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-124/test_egg_installed_paths0/modules_tmpdir')\nmodules_tmpdir_prefix = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-124/test_egg_installed_paths0"
+        },
+        "tests.test_instance_config::test_main_module_paths": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '/home/kutu/p...in__-instance' == '/home/kutu/p...head/instance'\n  - /home/kutu/patlayan/_gecici/noproof/tmp/noproof-29339043/head/instance\n  + /home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-ee6018b0/var/__main__-instance\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-124/test_main_module_paths0/modules_tmpdir')\npurge_module = <function purge_module.<locals>.inner at 0x77235f59cae0>\n\n    def test_main_module_paths(modules_tmpdir,"
+        },
+        "tests.test_instance_config::test_explicit_instance_paths": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_installed_module_paths[False]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_installed_module_paths[True]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_installed_package_paths[False]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_installed_package_paths[True]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_prefix_package_paths[False]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_prefix_package_paths[True]": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_uninstalled_module_paths": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_uninstalled_namespace_paths": {
+          "status": "passed"
+        },
+        "tests.test_instance_config::test_uninstalled_package_paths": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-ee6018b0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-29339043/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 22.2,
+        "counts": {
+          "passed": 469,
+          "skipped": 11,
+          "failed": 1
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-ee6018b0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-29339043/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 33.56,
+        "counts": {
+          "passed": 469,
+          "failed": 2,
+          "skipped": 10
+        }
+      },
+      "failing_on_base": [
+        "tests.test_instance_config::test_egg_installed_paths"
+      ],
+      "failing_on_head": [
+        "tests.test_instance_config::test_egg_installed_paths",
+        "tests.test_instance_config::test_main_module_paths"
+      ]
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 71.89,
+  "replay": "noproof replay bench/receipts/flask/3ba37d2afe65.json",
+  "digest": "sha256:79b9a5e0ec854b25cef9979c672adfd4c9d15b44eb592d2873cea070d881ec14"
+}

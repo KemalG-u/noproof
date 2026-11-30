@@ -1,0 +1,13 @@
+### noproof: NO-PROOF
+
+Base `882c15e646` -> head `3fe22839b1` | runner `go` | 5.84 s
+
+| Step | Tree | Result |
+|---|---|---|
+| Green | head | 59 passing, 1 failing |
+
+> tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestMuxFind
+
+Replay: `noproof replay bench/receipts/chi/mutants/6ceb498b221e-drop-fix.json`
+
+<sub>noproof 0.1.0 | tree `ed9195aedc32` | sha256:446f7ad64eda</sub>

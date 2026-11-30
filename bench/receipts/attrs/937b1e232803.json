@@ -1,0 +1,241 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:58:44Z",
+  "repo": {
+    "origin": "https://github.com/python-attrs/attrs"
+  },
+  "base": {
+    "ref": "94caa57142c057ce52504cdf239ae0ed3168f9b5",
+    "commit": "94caa57142c057ce52504cdf239ae0ed3168f9b5"
+  },
+  "head": {
+    "ref": "937b1e232803cc4ec9b9375ef525fc57c24ec498",
+    "commit": "937b1e232803cc4ec9b9375ef525fc57c24ec498",
+    "tree": "42460a9d80c4bef88992d270b1bc995ec77f0978"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/attr/_make.py"
+      ],
+      "test": [
+        "M tests/test_make.py"
+      ],
+      "docs": [
+        "A changelog.d/1427.change.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-937b1e2328-3947d608/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-937b1e2328-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-volw64ol/junit-red.xml -o junit_family=xunit1 tests/test_make.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 13.13,
+      "counts": {
+        "passed": 262,
+        "failed": 2,
+        "skipped": 1
+      },
+      "tests": {
+        "tests.test_make.TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only[False]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert 200 == 100\nself = <tests.test_make.TestAttributes object at 0x78f12344a750>\n\n    @pytest.mark.usefixtures(\"with_and_without_validation\")\n    def test_pre_init_with_mixture_of_defaults_and_kw_only(self):\n        \"\"\"\n        Attrs should properly handle a mixture of positional, positional with\n        default, keyword-only, and keyword-only with default attributes when\n        passing values to __attrs_pre_init__.\n        \"\"\"\n        g_val1 = None\n        g_val2 = None\n        g_val3 = None"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only[True]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert 200 == 100\nself = <tests.test_make.TestAttributes object at 0x78f1234497f0>\n\n    @pytest.mark.usefixtures(\"with_and_without_validation\")\n    def test_pre_init_with_mixture_of_defaults_and_kw_only(self):\n        \"\"\"\n        Attrs should properly handle a mixture of positional, positional with\n        default, keyword-only, and keyword-only with default attributes when\n        passing values to __attrs_pre_init__.\n        \"\"\"\n        g_val1 = None\n        g_val2 = None\n        g_val3 = None"
+        },
+        "tests.test_make.TestAttributes::test_adds_all_by_default[__eq__]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_adds_all_by_default[__hash__]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_adds_all_by_default[__init__]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_adds_all_by_default[__repr__]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_clean_class[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_clean_class[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_empty": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_factory_sugar": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_immutable": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_inherited_does_not_affect_hashing_and_equality": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_name_not_overridden": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_post_init[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_post_init[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_args[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_args[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_kw_only_work_with_defaults[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_kw_only_work_with_defaults[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_kwargs[False]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-937b1e2328-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-volw64ol/junit-green.xml -o junit_family=xunit1 tests/test_make.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 12.34,
+      "counts": {
+        "passed": 264,
+        "skipped": 1
+      },
+      "tests": {
+        "tests.test_make.TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_adds_all_by_default[__eq__]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_adds_all_by_default[__hash__]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_adds_all_by_default[__init__]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_adds_all_by_default[__repr__]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_clean_class[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_clean_class[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_empty": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_factory_sugar": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_immutable": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_inherited_does_not_affect_hashing_and_equality": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_name_not_overridden": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_post_init[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_post_init[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_args[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_args[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_kw_only_work_with_defaults[False]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_kw_only_work_with_defaults[True]": {
+          "status": "passed"
+        },
+        "tests.test_make.TestAttributes::test_pre_init_kwargs[False]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-937b1e2328-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-volw64ol/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 23.72,
+        "counts": {
+          "passed": 1340,
+          "skipped": 8
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-937b1e2328-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-volw64ol/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 20.82,
+        "counts": {
+          "passed": 1342,
+          "skipped": 8
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "2 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_make.TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only[False]",
+    "tests.test_make.TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only[True]"
+  ],
+  "duration_s": 70.96,
+  "replay": "noproof replay bench/receipts/attrs/937b1e232803.json",
+  "digest": "sha256:25eff70a93a2d9e41b9699ac7fcd8c74a6eff6ff9f6624870777ec6c45a8699a"
+}

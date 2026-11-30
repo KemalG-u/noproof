@@ -1,0 +1,238 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:52:20Z",
+  "repo": {
+    "origin": "https://github.com/go-chi/chi"
+  },
+  "base": {
+    "ref": "882c15e6462ce0630529d04c330e84942ebd059d",
+    "commit": "882c15e6462ce0630529d04c330e84942ebd059d"
+  },
+  "head": {
+    "ref": "3fe22839b1c64b19ec8d9e527808f93a9008f3b1",
+    "commit": "3fe22839b1c64b19ec8d9e527808f93a9008f3b1",
+    "tree": "ed9195aedc32a0857a1bfae8f6bc5852e19a5431"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M mux_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 5.75,
+      "counts": {
+        "passed": 59,
+        "failed": 1
+      },
+      "tests": {
+        "github.com/go-chi/chi/v5::TestCustomHTTPMethod": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestEscapedURLParams": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMethodNotAllowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMethodNotAllowed/Registered_Method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMethodNotAllowed/Unregistered_Method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMiddlewarePanicOnLateUse": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMountingExistingPath": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMountingSimilarPattern": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxBasic": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxBig": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxComplicatedNotFound": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxComplicatedNotFound/post": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxComplicatedNotFound/pre": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxContextIsThreadSafe": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxEmptyParams": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxEmptyRoutes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxFind": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation/Invalid_pattern_with_no_method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation/Invalid_pattern_with_supported_method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation/Invalid_pattern_with_unsupported_method": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation/Valid_pattern_with_HTTP_POST": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation/Valid_pattern_without_HTTP_GET": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxMatch": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxMatch_DoesNotHaveBasePath": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxMatch_HasBasePath": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxMiddlewareStack": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxMissingParams": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxMounts": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxNestedMethodNotAllowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxNestedNotFound": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxPlain": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxRegexp": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxRegexp2": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxRegexp3": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxRouteGroups": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxSubrouterWildcardParam": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxSubroutes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxSubroutesBasic": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxTrailingSlash": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxWildcardRoute": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxWildcardRouteCheckTwo": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestMuxWith": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestNestedGroups": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestPathValue": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestPathValue/Basic_path_value": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestPathValue/Two_path_values": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestPathValue/Wildcard_path": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestRoutePattern": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestRouterFromMuxWith": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestServeHTTPExistingContext": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestServerBaseContext": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestSingleHandler": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestTree": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestTreeFindPattern": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestTreeMoar": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestTreeRegexMatchWholeParam": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestTreeRegexp": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestTreeRegexpRecursive": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5::TestWalker": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestMuxFind"
+  ],
+  "proving_tests": [],
+  "duration_s": 5.84,
+  "replay": "noproof replay bench/receipts/chi/mutants/6ceb498b221e-drop-fix.json",
+  "digest": "sha256:446f7ad64eda09119a704c851d80e1d0d97c2056d4237f99c84f69441e86c6e2"
+}

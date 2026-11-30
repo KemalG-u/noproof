@@ -1,0 +1,323 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:48:00Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "079e8312c3ceee54066d2dc887da83867f2db68a",
+    "commit": "079e8312c3ceee54066d2dc887da83867f2db68a"
+  },
+  "head": {
+    "ref": "93ed1b1476cf3d6288efcf29b6447f746298f204",
+    "commit": "93ed1b1476cf3d6288efcf29b6447f746298f204",
+    "tree": "3ee2befbd117018981119002625817ef2bd7e008"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M requirements/tests.in",
+        "M src/jinja2/async_utils.py",
+        "M src/jinja2/compiler.py",
+        "M src/jinja2/environment.py"
+      ],
+      "test": [
+        "M tests/test_async.py",
+        "M tests/test_async_filters.py"
+      ],
+      "docs": [
+        "M CHANGES.rst",
+        "M requirements/docs.txt",
+        "M requirements/tests.txt"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zotcofyf/junit-red.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 2.43,
+      "counts": {
+        "passed": 115,
+        "failed": 9
+      },
+      "tests": {
+        "tests.test_async.TestAsyncForLoop::test_loop_errors[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7c31578b32a0>\nEnable tracemalloc to get traceback where the object was allocated.\nSee https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\nagen = <async_generator object auto_aiter at 0x7c31578b32a0>\n\n    @_core.enable_ki_protection\n    def finalizer(agen: AsyncGeneratorType[object, NoReturn]) -> None:\n        try:\n            self.foreign.remove(id(ag"
+        },
+        "tests.test_async::test_async_extend[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async::test_basic_generate_async[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async::test_blocks_generate_async[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async::test_include_generate_async[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object root at 0x7c31572cb520>\nEnable tracemalloc to get traceback where the object was allocated.\nSee https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\nagen = <async_generator object root at 0x7c31572cb520>\n\n    @_core.enable_ki_protection\n    def finalizer(agen: AsyncGeneratorType[object, NoReturn]) -> None:\n        try:\n            self.foreign.remove(id(agen))\n       "
+        },
+        "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>0]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>1]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)\n+ Exception Group Traceback (most recent call last):\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 361, in from_call\n  |     result: TResult | None = func()\n  |                              ^^^^^^\n  |   File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/lib/python3.12/site-packages/_pytest/runner.py\", line 250, in <lambda>\n  | "
+        },
+        "tests.test_async_filters::test_first[trio-<lambda>0]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7c3156dd28e0>\nEnable tracemalloc to get traceback where the object was allocated.\nSee https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\nagen = <async_generator object auto_aiter at 0x7c3156dd28e0>\n\n    @_core.enable_ki_protection\n    def finalizer(agen: AsyncGeneratorType[object, NoReturn]) -> None:\n        try:\n            self.foreign.remove(id(ag"
+        },
+        "tests.test_async_filters::test_first[trio-<lambda>1]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7c3156f61a40>\nEnable tracemalloc to get traceback where the object was allocated.\nSee https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\nagen = <async_generator object auto_aiter at 0x7c3156f61a40>\n\n    @_core.enable_ki_protection\n    def finalizer(agen: AsyncGeneratorType[object, NoReturn]) -> None:\n        try:\n            self.foreign.remove(id(ag"
+        },
+        "tests.test_async.TestAsyncForLoop::test_awaitable_property_slicing": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_bare_async": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_call_in_loop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_changed": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[auto_aiter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[iter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[reversed]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_cycling": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_else": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_empty_blocks": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_lookaround": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_errors[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_looploop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_noniter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_nonrecursive_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive_depth": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zotcofyf/junit-green.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 1.71,
+      "counts": {
+        "passed": 124
+      },
+      "tests": {
+        "tests.test_async.TestAsyncForLoop::test_loop_errors[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_async_extend[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_basic_generate_async[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_blocks_generate_async[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async::test_include_generate_async[trio]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_first[trio-<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async_filters::test_first[trio-<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_awaitable_property_slicing": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_bare_async": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_call_in_loop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_changed": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>0]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[<lambda>1]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[auto_aiter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[iter]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_context_vars[reversed]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_cycling": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_else": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_empty_blocks": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_lookaround": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_errors[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_looploop": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_noniter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_nonrecursive_loop_filter": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive": {
+          "status": "passed"
+        },
+        "tests.test_async.TestAsyncForLoop::test_recursive_depth": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zotcofyf/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 4.94,
+        "counts": {
+          "passed": 851
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zotcofyf/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 5.68,
+        "counts": {
+          "passed": 874
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "9 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_async.TestAsyncForLoop::test_loop_errors[trio]",
+    "tests.test_async::test_async_extend[trio]",
+    "tests.test_async::test_basic_generate_async[trio]",
+    "tests.test_async::test_blocks_generate_async[trio]",
+    "tests.test_async::test_include_generate_async[trio]",
+    "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>0]",
+    "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>1]",
+    "tests.test_async_filters::test_first[trio-<lambda>0]",
+    "tests.test_async_filters::test_first[trio-<lambda>1]"
+  ],
+  "disappeared_tests": [
+    "tests.test_async.TestAsyncForLoop::test_loop_errors",
+    "tests.test_async.TestAsyncImports::test_exports",
+    "tests.test_async::test_async_blocks",
+    "tests.test_async::test_await_and_macros",
+    "tests.test_async::test_await_on_calls",
+    "tests.test_async::test_basic_async",
+    "tests.test_async::test_chainable_undefined_aiter",
+    "tests.test_async::test_namespace_awaitable",
+    "tests.test_async::test_native_async",
+    "tests.test_async::test_native_list_async",
+    "tests.test_async_filters::test_custom_async_filter",
+    "tests.test_async_filters::test_custom_async_iteratable_filter[<lambda>0]",
+    "tests.test_async_filters::test_custom_async_iteratable_filter[<lambda>1]",
+    "tests.test_async_filters::test_first[<lambda>0]",
+    "tests.test_async_filters::test_first[<lambda>1]"
+  ],
+  "duration_s": 15.31,
+  "replay": "noproof replay bench/receipts/jinja/mutants/1655128cfc0e-empty-assert.json",
+  "digest": "sha256:70fb677d5f2e1b44763ffb9eaf6bab259b0ca090f46d4b8a69653d1ec9e69382"
+}

@@ -1,0 +1,215 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:44:01Z",
+  "repo": {
+    "origin": "https://github.com/pallets/flask"
+  },
+  "base": {
+    "ref": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+    "commit": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b"
+  },
+  "head": {
+    "ref": "276e5eeaee20a107c115ff67c4fcdcb2eb1e986c",
+    "commit": "276e5eeaee20a107c115ff67c4fcdcb2eb1e986c",
+    "tree": "05cca40c006656c32ea6f3d41a7e1f700d4878f7"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/flask/testing.py"
+      ],
+      "test": [
+        "M tests/test_testing.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-de8429ffda-737d203c/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-de8429ffda-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ettnsitn/junit-red.xml -o junit_family=xunit1 tests/test_testing.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 1.4,
+      "counts": {
+        "passed": 26
+      },
+      "tests": {
+        "tests.test_testing::test_blueprint_with_subdomain": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_cli_custom_obj": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_cli_invoke": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_cli_runner_class": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_client_json_no_app_context": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_client_open_environ": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_client_pop_all_preserved": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_base_default": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_base_modified": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_defaults": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_defaults_from_config": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environbuilder_json_dumps": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_full_url_request": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_json_request_and_response": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_nosubdomain": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_path_is_url": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_redirect_session": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_reuse_client": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_session_transaction_ipv6": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_session_transaction_needs_cookies": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-de8429ffda-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ettnsitn/junit-green.xml -o junit_family=xunit1 tests/test_testing.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 1.35,
+      "counts": {
+        "passed": 26
+      },
+      "tests": {
+        "tests.test_testing::test_blueprint_with_subdomain": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_cli_custom_obj": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_cli_invoke": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_cli_runner_class": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_client_json_no_app_context": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_client_open_environ": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_client_pop_all_preserved": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_base_default": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_base_modified": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_defaults": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environ_defaults_from_config": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_environbuilder_json_dumps": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_full_url_request": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_json_request_and_response": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_nosubdomain": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_path_is_url": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_redirect_session": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_reuse_client": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_session_transaction_ipv6": {
+          "status": "passed"
+        },
+        "tests.test_testing::test_session_transaction_needs_cookies": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-de8429ffda-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ettnsitn/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 5.26,
+        "counts": {
+          "passed": 491
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-de8429ffda-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ettnsitn/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 5.42,
+        "counts": {
+          "passed": 492
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 14.01,
+  "replay": "noproof replay bench/receipts/flask/mutants/de8429ffda8c-empty-assert.json",
+  "digest": "sha256:cb114a2e7a47fb7d3b04fa9d29ef8113c115c1e6b266bd6e28b78ac1582530f7"
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:41:59Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "916883afad450c0c9bbc4212817900949131adbd",
+    "commit": "916883afad450c0c9bbc4212817900949131adbd"
+  },
+  "head": {
+    "ref": "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+    "commit": "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+    "tree": "491b164a19a8e0671a8a4efba76ca367514c6786"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/click/decorators.py"
+      ],
+      "test": [
+        "M tests/test_basic.py"
+      ],
+      "docs": [
+        "M CHANGES.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-98wj4kxc/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.88,
+      "counts": {
+        "error": 1
+      },
+      "tests": {
+        "tests.test_basic::(collect)": {
+          "status": "error",
+          "kind": "collect",
+          "message": "collection failure\n../../../../../_depolar/venvs/click-bec59289d8-76142ebc/lib/python3.12/site-packages/pluggy/_caller.py:197: in __call__\n    return self._hookexec(\n../../../../../_depolar/venvs/click-bec59289d8-76142ebc/lib/python3.12/site-packages/pluggy/_manager.py:183: in _hookexec\n    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../../_depolar/venvs/click-bec59289d8-76142ebc/lib/python"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-98wj4kxc/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 0.48,
+      "counts": {
+        "error": 1
+      },
+      "tests": {
+        "tests.test_basic::(collect)": {
+          "status": "error",
+          "kind": "collect",
+          "message": "collection failure\n../../../../../_depolar/venvs/click-bec59289d8-76142ebc/lib/python3.12/site-packages/pluggy/_caller.py:197: in __call__\n    return self._hookexec(\n../../../../../_depolar/venvs/click-bec59289d8-76142ebc/lib/python3.12/site-packages/pluggy/_manager.py:183: in _hookexec\n    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../../_depolar/venvs/click-bec59289d8-76142ebc/lib/python"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-98wj4kxc/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 8.14,
+        "counts": {
+          "error": 1,
+          "passed": 1568,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-98wj4kxc/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 8.26,
+        "counts": {
+          "error": 1,
+          "passed": 1568,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [
+        "tests.test_basic::(collect)"
+      ],
+      "failing_on_head": [
+        "tests.test_basic::(collect)"
+      ]
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "changed tests cannot load on base or head (collect); missing dependency? tests.test_basic::(collect)"
+  ],
+  "proving_tests": [],
+  "duration_s": 18.73,
+  "replay": "noproof replay bench/receipts/click/bec59289d8cf.json",
+  "digest": "sha256:bab091e859665318e113f0a7a0edef79662e58a85f4cd001ac269b37648e9919"
+}

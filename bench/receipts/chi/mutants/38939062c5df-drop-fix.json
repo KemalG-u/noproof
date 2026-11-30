@@ -1,0 +1,644 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:41:14Z",
+  "repo": {
+    "origin": "https://github.com/go-chi/chi"
+  },
+  "base": {
+    "ref": "9b6ddcddb96aa14648702e7eaabef38e14e65157",
+    "commit": "9b6ddcddb96aa14648702e7eaabef38e14e65157"
+  },
+  "head": {
+    "ref": "09508043210cbf276b78a04da6a4fe0e7ddb4ad0",
+    "commit": "09508043210cbf276b78a04da6a4fe0e7ddb4ad0",
+    "tree": "f48089cca518a98846ee1952a3b474e7a114eea0"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M middleware/compress_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "green": {
+      "command": "go test -json -count=1 ./middleware",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 27.7,
+      "counts": {
+        "passed": 189,
+        "failed": 5
+      },
+      "tests": {
+        "github.com/go-chi/chi/v5/middleware::Example_clientIP": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::Example_clientIPFromXFFTrustedProxies": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestAdvisory_GHSA_3fxj_6jh8_hvhx": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestAdvisory_GHSA_3fxj_6jh8_hvhx/behind_proxy_uses_xff": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestAdvisory_GHSA_3fxj_6jh8_hvhx/direct_internet_uses_remoteaddr": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestAdvisory_GHSA_9g5q_2w5x_hmxf": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestAdvisory_GHSA_rjr7_jggh_pgcp": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestAdvisory_GHSA_rjr7_jggh_pgcp/only_opted_in_header_is_read": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestAdvisory_GHSA_rjr7_jggh_pgcp/xff_loopback_spoof_rejected": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter/With_Tee": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter/Without_Tee": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestBasicWritesTeesWritesWithoutDiscard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/empty": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/invalid": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/ipv4": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/ipv4_with_port": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/ipv6_canonical": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/ipv6_uncompressed_normalized": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/ipv6_zone_stripped": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/loopback_accepted": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/multiple_ips": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/private_v4_accepted": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/private_v6_accepted": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/unspecified_accepted": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader/v4_mapped_ipv6_folded_to_v4": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader_MultiValueLastWins": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader_MultiValueLastWins/attacker_then_proxy": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader_MultiValueLastWins/last_empty_no_fallback": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader_MultiValueLastWins/last_unparseable_no_fallback": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader_MultiValueLastWins/single_value_unchanged": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromHeader_MultiValueLastWins/three_values_last_wins": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromRemoteAddr": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromRemoteAddr/bare_ipv4": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromRemoteAddr/empty": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromRemoteAddr/garbage": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromRemoteAddr/ipv4_with_port": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromRemoteAddr/ipv6_with_port": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromRemoteAddr_V4MappedIsUnmapped": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromRemoteAddr_V4MappedIsUnmapped/v4_mapped_bare": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromRemoteAddr_V4MappedIsUnmapped/v4_mapped_with_port": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/bad_parse_at_position": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/empties_dont_shift_position": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/missing_header": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/multi_header": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/n1_rightmost": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/n2_exactly_matches_len": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/n2_second_from_right": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/n3_third_from_right": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/shorter_than_n": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/single_entry_n_two": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/spoof_prepend_ignored": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/v4_mapped_at_position_folded": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies/zone_stripped_at_position": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFFTrustedProxies_PanicsOnZero": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/comma_no_space": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/comma_space": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/empty": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/ipv6": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/missing": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/mixed_v4_v6_rightmost_wins": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/multi_header_merged": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/multi_header_with_commas": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/single": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/v4_mapped_rightmost_folded": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/weird_with_empties_then_valid_rightmost": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_NoTrustedPrefixes/zone_stripped_rightmost": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_PanicsOnBadPrefix": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes/all_trusted_returns_empty": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes/boundary_first_addr_in_prefix": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes/boundary_last_addr_in_prefix": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes/ip_just_outside_prefix_is_client": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes/ipv6_trusted_range": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes/mixed_v4_v6_trust_list": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes/multiple_trusted_proxies_skipped": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes/private_between_trusted_is_client": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPFromXFF_TrustedPrefixes/single_trusted_proxy_skipped": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPLastWriteWins": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPLastWriteWins/earlier_persists_when_later_finds_nothing": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPLastWriteWins/earlier_persists_when_later_xff_all_trusted": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestClientIPLastWriteWins/later_overrides_earlier": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/deflate_is_used": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_only_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/gzip_is_preferred_over_deflate": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_content_type": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/no_expected_encodings_due_to_no_accepted_encodings": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressor/nop_is_preferred": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorDefaultTextTypes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorDefaultTextTypes/text/csv": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorDefaultTextTypes/text/markdown": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorDefaultTextTypes/text/vtt": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#1": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#2": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/defaults": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/mixed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/no_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/valid_wildcard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset_when_multiple_charsets_are_supported": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_a_matching_charset_with_extra_values": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_accept_requests_with_no_charset_if_empty_charset_headers_are_allowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_be_case-insensitive": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_not_accept_requests_with_a_mismatching_charset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_not_accept_requests_with_a_mismatching_charset_even_if_empty_charsets_are_allowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentCharset/should_not_accept_requests_with_no_charset_if_empty_charset_headers_are_not_allowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentEncoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentEncodingMiddleware": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentEncodingMiddleware/No_support_for_br_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentEncodingMiddleware/No_support_for_deflate_and_br_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentEncodingMiddleware/Support_for_deflate_and_gzip_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentEncodingMiddleware/Support_for_gzip_and_deflate_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentEncodingMiddleware/Support_gzip_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentEncodingMiddleware/Support_no_encoding": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentType": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentType/should_accept_requests_with_a_matching_content-type_with_extra_values": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentType/should_accept_requests_with_a_matching_content_type": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentType/should_accept_requests_with_a_matching_content_type_no_charset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentType/should_accept_requests_with_a_matching_content_type_when_multiple_content_types_are_supported": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentType/should_not_accept_requests_with_a_mismatching_content_type": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestContentType/should_not_accept_requests_with_a_mismatching_content_type_even_if_multiple_content_types_are_allowed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestGetClientIPAddr_RoundTrip": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestGetClientIPAddr_Unset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestGetHead": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestHttp2FancyWriterRemembersWroteHeaderWhenFlushed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromHonorsDiscard": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterRemembersWroteHeaderWhenFlushed": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestInvalidIP": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern/*.example.com_api.example.com": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern/*.example.com_example.com": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern/*_anything": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern/api.*_api.example.com": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern/example.com_example.com": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern/example.com_other.com": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern/prefix*suffix_prefixmiddlesuffix": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern/prefix*suffix_prefixsuffix": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestPattern/prefix*suffix_wrongmiddlesuffix": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRecoverer": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRecovererAbortHandler": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRecovererNoColor": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRedirectSlashes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRedirectSlashes_PreventBackslashRelativeOpenRedirect": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRedirectSlashes_PreventBackslashRelativeOpenRedirect/encoded_backslash:_/%5Cevil.com/": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRedirectSlashes_PreventBackslashRelativeOpenRedirect/raw_backslash:_/\\evil.com/": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRequestID": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRequestLogger": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRequestLoggerReadFrom": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/RouteAny_should_match_any_of_the_provided_patterns": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/default_route_should_be_used_when_no_match": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/empty_router_should_call_next_handler_exactly_once": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/matching_header_should_route_to_correct_middleware": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/no_match_and_no_default_should_call_next_handler": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/wildcard_pattern_should_match": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestSplit": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestStripPrefix": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestStripSlashes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestStripSlashesInRoute": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestStripSlashesWithNilContext": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestSunset": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestSunset/Sunset_with_link": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestSunset/Sunset_without_link": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestThrottleBacklog": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestThrottleClientTimeout": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestThrottleCustomStatusCode": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestThrottleMaximum": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestThrottleRetryAfter": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestThrottleTriggerGatewayTimeout": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestURLFormat": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestURLFormatInSubRouter": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestWrapWriterHTTP2": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_FailClosedOnUnparseable": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_FailClosedOnUnparseable/garbage_between_client_and_trusted_proxy": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_FailClosedOnUnparseable/garbage_in_unreachable_left_header": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_FailClosedOnUnparseable/garbage_past_trusted_chain": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_FailClosedOnUnparseable/garbage_rightmost_no_prefixes": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_IPv6ZoneIDBypassesTrustedV6Prefix": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_MultipleHeadersMerged": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_V4MappedIPv6BypassesTrustedV4Prefix": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_V4MappedIPv6BypassesTrustedV4Prefix/internal_address_via_v4_mapped": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXFF_V4MappedIPv6BypassesTrustedV4Prefix/loopback_via_v4_mapped": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXForwardForIP": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXForwardForXRealIPPrecedence": {
+          "status": "passed"
+        },
+        "github.com/go-chi/chi/v5/middleware::TestXRealIP": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: github.com/go-chi/chi/v5/middleware::TestCompressorWildcards, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#1, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#2, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2"
+  ],
+  "proving_tests": [],
+  "duration_s": 27.76,
+  "replay": "noproof replay bench/receipts/chi/mutants/38939062c5df-drop-fix.json",
+  "digest": "sha256:a93f63b11b874810f20ef085299e86ac0004b479ffe5fe6782909afe49e2c59f"
+}

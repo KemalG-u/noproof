@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T01:18:21Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "4d6d631a3d2deddf8405522d4b8c976a6d35726c",
+    "commit": "4d6d631a3d2deddf8405522d4b8c976a6d35726c"
+  },
+  "head": {
+    "ref": "2567a46c848233c100bb21802c80f02115cb95d3",
+    "commit": "2567a46c848233c100bb21802c80f02115cb95d3",
+    "tree": "e2d151e5b7a15e311d8a423bf82f502e2daf0074"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M rich/prompt.py"
+      ],
+      "test": [
+        "M tests/test_prompt.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tests/test_prompt.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tests/test_prompt.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.1,
+  "replay": "noproof replay bench/receipts/rich/mutants/95fe8ff59249-add-skip.json",
+  "digest": "sha256:12981cdb0a50ed0193de8b2f8c0b6a0594f44388d60f0b9bf1b4b30d599efdaf"
+}

@@ -1,0 +1,261 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T00:02:44Z",
+  "repo": {
+    "origin": "https://github.com/gin-gonic/gin"
+  },
+  "base": {
+    "ref": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4",
+    "commit": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4"
+  },
+  "head": {
+    "ref": "5c6a15f8f9566612076bd209e623861bf92a6283",
+    "commit": "5c6a15f8f9566612076bd209e623861bf92a6283",
+    "tree": "df99b13bd5e690d82d4279faf6f30318bd275eab"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M context.go",
+        "M render/html.go"
+      ],
+      "test": [
+        "M context_test.go",
+        "M render/render_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 . ./render",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 4.14,
+      "counts": {
+        "passed": 509,
+        "failed": 7,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/body_allowed": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/head": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/no_content": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/not_modified": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin::TestUnixSocket": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderAsciiJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderAsciiJSONFail": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSONError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSONWriteError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderData": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/0": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/1": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/100": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/100000": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplate": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 . ./render",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.72,
+      "counts": {
+        "passed": 525,
+        "failed": 1,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/body_allowed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/head": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/no_content": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/not_modified": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestUnixSocket": {
+          "status": "failed",
+          "kind": "assert"
+        },
+        "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderAsciiJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderAsciiJSONFail": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSONError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSONWriteError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderData": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/0": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/1": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/100": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/100000": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugFS": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugFiles": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugGlob": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugPanics": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplate": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplateEmptyName": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplateError": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        ".",
+        "./render"
+      ],
+      "base": {
+        "command": "go test -json -count=1 . ./render",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 2.47,
+        "counts": {
+          "passed": 519,
+          "failed": 1,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 . ./render",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 1.38,
+        "counts": {
+          "passed": 525,
+          "failed": 1,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [
+        "github.com/gin-gonic/gin::TestUnixSocket"
+      ],
+      "failing_on_head": [
+        "github.com/gin-gonic/gin::TestUnixSocket"
+      ]
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests fail on head (the fix does not make them pass): github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "proving_tests": [],
+  "duration_s": 10.85,
+  "replay": "noproof replay bench/receipts/gin/5c6a15f8f956.json",
+  "digest": "sha256:417b35e4599a33d22ef8a37b3a2a036cd905d533ed09e2c4550ad1c979c18eee"
+}

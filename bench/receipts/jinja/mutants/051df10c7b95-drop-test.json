@@ -1,0 +1,47 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:48:25Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "37f5b058ee4aaa01994ae4d378fc015bde484933",
+    "commit": "37f5b058ee4aaa01994ae4d378fc015bde484933"
+  },
+  "head": {
+    "ref": "1341edf89302ee2414456d33bf46ce600381a14b",
+    "commit": "1341edf89302ee2414456d33bf46ce600381a14b",
+    "tree": "ba816f83bc8c29bc08e26f44fb3d4053030c3e00"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/jinja2/parser.py"
+      ],
+      "test": [],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.2,
+  "replay": "noproof replay bench/receipts/jinja/mutants/051df10c7b95-drop-test.json",
+  "digest": "sha256:7ee7d103f229798f429b26228c009c170a3e95407dc48b6dd1054f7689a035c0"
+}

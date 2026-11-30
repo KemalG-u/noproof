@@ -1,0 +1,45 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:49:45Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "1b00618e787f40dfb21eba29caf8f8be7c8e1d93",
+    "commit": "1b00618e787f40dfb21eba29caf8f8be7c8e1d93"
+  },
+  "head": {
+    "ref": "f0882c211de503cbd4062ea899291014c039c335",
+    "commit": "f0882c211de503cbd4062ea899291014c039c335",
+    "tree": "6d829cda161e2169f269a299280643c7060de830"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/werkzeug/routing/map.py"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-8224a9db/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.2,
+  "replay": "noproof replay bench/receipts/werkzeug/mutants/884437aef93e-drop-test.json",
+  "digest": "sha256:02753b38ffdb6500bf7ce8c6023224a73331241901b1e345d73666546bface22"
+}

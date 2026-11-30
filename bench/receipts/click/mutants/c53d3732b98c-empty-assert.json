@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:30:08Z",
+  "created": "2026-11-29T23:36:54Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "bb695aaecdef95832d167fc1d508921745aa824e"
   },
   "head": {
-    "ref": "a4ee0979cc9790ff4dcfe55dcb3cc2148c7b2fd2",
-    "commit": "a4ee0979cc9790ff4dcfe55dcb3cc2148c7b2fd2",
+    "ref": "0cd94fe9144118ba9c718180396e6fa0d0bb7325",
+    "commit": "0cd94fe9144118ba9c718180396e6fa0d0bb7325",
     "tree": "bff0b755e1407997dc91ce3aeb21b51e059b1911"
   },
   "diff": {
@@ -39,10 +39,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pweqx1jm/junit-red.xml -o junit_family=xunit1 tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-d3d0cmsl/junit-red.xml -o junit_family=xunit1 tests/test_options.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 0.89,
+      "duration_s": 3.9,
       "counts": {
         "passed": 676
       },
@@ -110,10 +110,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pweqx1jm/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-d3d0cmsl/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.93,
+      "duration_s": 4.06,
       "counts": {
         "passed": 676
       },
@@ -185,20 +185,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pweqx1jm/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-d3d0cmsl/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 4.52,
+        "duration_s": 16.03,
         "counts": {
           "passed": 2099,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pweqx1jm/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-d3d0cmsl/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 4.54,
+        "duration_s": 11.98,
         "counts": {
           "passed": 2111,
           "skipped": 25
@@ -213,7 +213,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 11.11,
+  "duration_s": 36.83,
   "replay": "noproof replay bench/receipts/click/mutants/c53d3732b98c-empty-assert.json",
-  "digest": "sha256:e7977d2d58b90df632b5888993d79cfda737ec63f85623708b9681f9abcf892e"
+  "digest": "sha256:bdecfc3f1296052dc38fa25a6269f2e2ae8c7dde3a66b36f5810dd41114df8b4"
 }

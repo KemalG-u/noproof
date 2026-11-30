@@ -1,0 +1,285 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T01:05:48Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "1d402e0c59f8765e420a5a4440eb2fca7465d1ae",
+    "commit": "1d402e0c59f8765e420a5a4440eb2fca7465d1ae"
+  },
+  "head": {
+    "ref": "13f87a4007f629c00b491286034751d53ae9d63c",
+    "commit": "13f87a4007f629c00b491286034751d53ae9d63c",
+    "tree": "30f4d7c9d8c23a5d290aa685e48cdfe0d5ddd140"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pyproject.toml",
+        "M rich/cells.py"
+      ],
+      "test": [
+        "M tests/test_cells.py"
+      ],
+      "docs": [
+        "M CHANGELOG.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-f8154690/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q7re3ibs/junit-red.xml -o junit_family=xunit1 tests/test_cells.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.82,
+      "counts": {
+        "passed": 54,
+        "failed": 2
+      },
+      "tests": {
+        "test_cells::test_non_printable": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 1 == 0\n +  where 1 = cell_len('\\x01')\ndef test_non_printable():\n        \"\"\"Non printable characters should report a width of 0.\"\"\"\n        for ordinal in range(31):\n            character = chr(ordinal)\n>           assert cell_len(character) == 0\nE           AssertionError: assert 1 == 0\nE            +  where 1 = cell_len('\\x01')\n\ntests/test_cells.py:204: AssertionError"
+        },
+        "test_cells::test_split_graphemes[\\U0001f469\\u200d\\U0001f527-expected_spans5-2]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527-expected_spans6-3]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527b-expected_spans7-4]": {
+          "status": "passed"
+        },
+        "test_cells::test_zwj": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "StopIteration\ndef test_zwj():\n        \"\"\"Test special case of zero width joiners\"\"\"\n        assert cell_len(\"\") == 0\n>       assert cell_len(\"\\u200d\") == 0\n               ^^^^^^^^^^^^^^^^^^\n\ntests/test_cells.py:195: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nrich/cells.py:106: in cell_len\n    return cached_cell_len(text, unicode_version)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nrich/cells.py:92: in cached_cell_len\n    return _cell_len(text, unicode"
+        },
+        "test_cells::test_cell_len_long_string": {
+          "status": "passed"
+        },
+        "test_cells::test_cell_len_short_string": {
+          "status": "passed"
+        },
+        "test_cells::test_chop_cells": {
+          "status": "passed"
+        },
+        "test_cells::test_chop_cells_double_width_boundary": {
+          "status": "passed"
+        },
+        "test_cells::test_chop_cells_mixed_width": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[\\U0001f4a9-2]": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[\\U000e01f0-0]": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[\\u200d-0]": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[\\x00-0]": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[a-1]": {
+          "status": "passed"
+        },
+        "test_cells::test_is_single_cell_widths": {
+          "status": "passed"
+        },
+        "test_cells::test_nerd_font": {
+          "status": "passed"
+        },
+        "test_cells::test_set_cell_size": {
+          "status": "passed"
+        },
+        "test_cells::test_set_cell_size_infinite": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[-expected_spans0-0]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\U0001f4a9-expected_spans3-2]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\u267b-expected_spans10-1]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\u267b\\u267b\\ufe0f-expected_spans12-3]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\u267b\\ufe0f-expected_spans11-2]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\u2b07-expected_spans8-1]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q7re3ibs/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.33,
+      "counts": {
+        "passed": 53,
+        "failed": 3
+      },
+      "tests": {
+        "test_cells::test_non_printable": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\U0001f469\\u200d\\U0001f527-expected_spans5-2]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 4 == 2\n +  where 4 = cell_len('👩\\u200d🔧')\ntext = '👩\\u200d🔧', expected_spans = [(0, 3, 2)], expected_cell_length = 2\n\n    @pytest.mark.parametrize(\n        \"text,expected_spans,expected_cell_length\",\n        [\n            (\"\", [], 0),\n            (\"a\", [(0, 1, 1)], 1),\n            (\"ab\", [(0, 1, 1), (1, 2, 1)], 2),\n            (\"💩\", [(0, 1, 2)], 2),\n            (\"わさび\", [(0, 1, 2), (1, 2, 2), (2, 3, 2)], 6),\n            (\n                \"👩\\u200d🔧\",\n                [(0, 3, 2"
+        },
+        "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527-expected_spans6-3]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 5 == 3\n +  where 5 = cell_len('a👩\\u200d🔧')\ntext = 'a👩\\u200d🔧', expected_spans = [(0, 1, 1), (1, 4, 2)]\nexpected_cell_length = 3\n\n    @pytest.mark.parametrize(\n        \"text,expected_spans,expected_cell_length\",\n        [\n            (\"\", [], 0),\n            (\"a\", [(0, 1, 1)], 1),\n            (\"ab\", [(0, 1, 1), (1, 2, 1)], 2),\n            (\"💩\", [(0, 1, 2)], 2),\n            (\"わさび\", [(0, 1, 2), (1, 2, 2), (2, 3, 2)], 6),\n            (\n                \"👩\\u200d🔧\",\n             "
+        },
+        "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527b-expected_spans7-4]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 6 == 4\n +  where 6 = cell_len('a👩\\u200d🔧b')\ntext = 'a👩\\u200d🔧b', expected_spans = [(0, 1, 1), (1, 4, 2), (4, 5, 1)]\nexpected_cell_length = 4\n\n    @pytest.mark.parametrize(\n        \"text,expected_spans,expected_cell_length\",\n        [\n            (\"\", [], 0),\n            (\"a\", [(0, 1, 1)], 1),\n            (\"ab\", [(0, 1, 1), (1, 2, 1)], 2),\n            (\"💩\", [(0, 1, 2)], 2),\n            (\"わさび\", [(0, 1, 2), (1, 2, 2), (2, 3, 2)], 6),\n            (\n                \"👩\\u200d🔧\",\n"
+        },
+        "test_cells::test_zwj": {
+          "status": "passed"
+        },
+        "test_cells::test_cell_len_long_string": {
+          "status": "passed"
+        },
+        "test_cells::test_cell_len_short_string": {
+          "status": "passed"
+        },
+        "test_cells::test_chop_cells": {
+          "status": "passed"
+        },
+        "test_cells::test_chop_cells_double_width_boundary": {
+          "status": "passed"
+        },
+        "test_cells::test_chop_cells_mixed_width": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[\\U0001f4a9-2]": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[\\U000e01f0-0]": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[\\u200d-0]": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[\\x00-0]": {
+          "status": "passed"
+        },
+        "test_cells::test_get_character_cell_size[a-1]": {
+          "status": "passed"
+        },
+        "test_cells::test_is_single_cell_widths": {
+          "status": "passed"
+        },
+        "test_cells::test_nerd_font": {
+          "status": "passed"
+        },
+        "test_cells::test_set_cell_size": {
+          "status": "passed"
+        },
+        "test_cells::test_set_cell_size_infinite": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[-expected_spans0-0]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\U0001f4a9-expected_spans3-2]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\u267b-expected_spans10-1]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\u267b\\u267b\\ufe0f-expected_spans12-3]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\u267b\\ufe0f-expected_spans11-2]": {
+          "status": "passed"
+        },
+        "test_cells::test_split_graphemes[\\u2b07-expected_spans8-1]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q7re3ibs/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 23.71,
+        "counts": {
+          "passed": 930,
+          "failed": 7,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q7re3ibs/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 20.14,
+        "counts": {
+          "passed": 927,
+          "failed": 12,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [
+        "test_card::test_card_render",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges"
+      ],
+      "failing_on_head": [
+        "test_card::test_card_render",
+        "test_cells::test_split_graphemes[\\U0001f469\\u200d\\U0001f527-expected_spans5-2]",
+        "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527-expected_spans6-3]",
+        "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527b-expected_spans7-4]",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges",
+        "test_text::test_wrap_long_multi_codepoint",
+        "test_text::test_wrap_multi_codepoint"
+      ]
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests fail on head (the fix does not make them pass): test_cells::test_split_graphemes[\\U0001f469\\u200d\\U0001f527-expected_spans5-2], test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527-expected_spans6-3], test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527b-expected_spans7-4]"
+  ],
+  "proving_tests": [],
+  "duration_s": 52.16,
+  "replay": "noproof replay bench/receipts/rich/13f87a4007f6.json",
+  "digest": "sha256:63e0733efdf22da15dfeab2101eb7776e5c37c546075cfd62b3edd08dfc8aa47"
+}

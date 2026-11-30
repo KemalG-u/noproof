@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T00:44:53Z",
+  "repo": {
+    "origin": "https://github.com/encode/httpx"
+  },
+  "base": {
+    "ref": "7d7c4f15b8784e4a550d974139acfa64193b32c2",
+    "commit": "7d7c4f15b8784e4a550d974139acfa64193b32c2"
+  },
+  "head": {
+    "ref": "4645e534ddcb7afbbd599a3866e6c3fbaabbccde",
+    "commit": "4645e534ddcb7afbbd599a3866e6c3fbaabbccde",
+    "tree": "0f5f9875ae0b3c7a22f941bdbb0d9375853cb3f0"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M httpx/_utils.py"
+      ],
+      "test": [
+        "M tests/test_utils.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tests/test_utils.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tests/test_utils.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.12,
+  "replay": "noproof replay bench/receipts/httpx/mutants/15d09a3bbc20-add-skip.json",
+  "digest": "sha256:9d1578ba66cd69dd60d49904a34997c6730edee4c5dabfe24420e7913ef1caae"
+}

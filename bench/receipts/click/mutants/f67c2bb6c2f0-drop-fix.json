@@ -1,0 +1,178 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:38:10Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356",
+    "commit": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356"
+  },
+  "head": {
+    "ref": "360043d70e855c9f665bdb031a7ef9c940bfe9e6",
+    "commit": "360043d70e855c9f665bdb031a7ef9c940bfe9e6",
+    "tree": "12c1a944abdff33b73261b6f28633352f329c003"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_utils/test_make_default_short_help.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-tzossy48/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 1.08,
+      "counts": {
+        "passed": 30,
+        "failed": 6
+      },
+      "tests": {
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-abbreviation inside sentence]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs. pears.'\n  \n  - Weigh apples vs. pears.\n  ?                 -------\n  + Weigh apples vs.\nvalue = 'Weigh apples vs. pears.', max_length = 30, alter = None\nexpect = 'Weigh apples vs. pears.'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length, no dot\"),\n            pytest.param(\"123 "
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-abbreviation inside truncated sentence]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs....'\n  \n  - Weigh apples vs....\n  ?                 ---\n  + Weigh apples vs.\nvalue = 'Weigh apples vs. pears and plums.', max_length = 20, alter = None\nexpect = 'Weigh apples vs....'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length, no dot\"),\n            pytest.param(\"123 567 9."
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-digit after dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-dot ends text]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-empty]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-equal length, no dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-ignore dot in word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-length includes suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-lowercase after dot]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '123 567 9.' == '123 567...'\n  \n  - 123 567...\n  ?         --\n  + 123 567 9.\n  ?        ++\nvalue = '123 567 9. aaaa bbb', max_length = 10, alter = None\nexpect = '123 567...'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length, no dot\"),\n            pytest.param(\"123 567 9. Aaaa bbb\", 10, \"123 567 9.\", id=\"sentence < max"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-negative width]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-never split a hyphenated word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-never split a long word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-paragraph < max]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-sentence < max]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-text shorter than the suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-truncate]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-width below the suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-width fits the suffix only]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside sentence]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs. pears.'\n  \n  - Weigh apples vs. pears.\n  ?                 -------\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears.\\n', max_length = 30\nalter = <function <lambda> at 0x7a5949ac63e0>\nexpect = 'Weigh apples vs. pears.'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal len"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside truncated sentence]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs....'\n  \n  - Weigh apples vs....\n  ?                 ---\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears  and  plums.\\n', max_length = 20\nalter = <function <lambda> at 0x7a5949ac63e0>, expect = 'Weigh apples vs....'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-digit after dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-dot ends text]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-empty]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-equal length, no dot]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-ignore dot in word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-length includes suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-lowercase after dot]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '123 567 9.' == '123 567...'\n  \n  - 123 567...\n  ?         --\n  + 123 567 9.\n  ?        ++\nvalue = '\\n\\x08\\n123  567  9.  aaaa  bbb\\n', max_length = 10\nalter = <function <lambda> at 0x7a5949ac63e0>, expect = '123 567...'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length, no dot\"),\n            pytest.param(\"123 567 9. "
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-negative width]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-never split a hyphenated word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-never split a long word]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-paragraph < max]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-sentence < max]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-text shorter than the suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-truncate]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-width below the suffix]": {
+          "status": "passed"
+        },
+        "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-width fits the suffix only]": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_utils.test_make_default_short_help::test_make_default_short_help[-abbreviation inside sentence], tests.test_utils.test_make_default_short_help::test_make_default_short_help[-abbreviation inside truncated sentence], tests.test_utils.test_make_default_short_help::test_make_default_short_help[-lowercase after dot], tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside sentence], tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside truncated sentence]"
+  ],
+  "proving_tests": [],
+  "duration_s": 1.55,
+  "replay": "noproof replay bench/receipts/click/mutants/f67c2bb6c2f0-drop-fix.json",
+  "digest": "sha256:7b96dccee1fba223c8251e808f649a60ca4198d8efd618e34b62fdf1989034ec"
+}

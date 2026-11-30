@@ -1,0 +1,667 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:42:47Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "648d7c403829013ade629d63ddbfe808f6b2b770",
+    "commit": "648d7c403829013ade629d63ddbfe808f6b2b770"
+  },
+  "head": {
+    "ref": "85771744fbac03d39290b40ec3946ec4abed6e46",
+    "commit": "85771744fbac03d39290b40ec3946ec4abed6e46",
+    "tree": "19eda18e4e8b90de3044cf30af43b0d0608f930c"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_commands.py",
+        "M tests/test_options.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-76142ebc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fgqvurhs/junit-green.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.11,
+      "counts": {
+        "passed": 724,
+        "failed": 6
+      },
+      "tests": {
+        "tests.test_commands::test_abort_exceptions_with_disabled_standalone_mode[EOFError]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_abort_exceptions_with_disabled_standalone_mode[KeyboardInterrupt]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_aliased_command_canonical_name": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_auto_shorthelp": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_command_no_args_is_help": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_command_parse_args_collects_option_prefixes": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_custom_parser": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_default_maps": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[-True]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7b7c2d790bf0>, doc = ''\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render t"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7b7c2d79fe60>, doc = ''\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A com"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-True]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7b7c2d792450>, doc = None\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render"
+        },
+        "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7b7c2d792ff0>, doc = None\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A c"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[True-CLI HELP]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[True-None]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_invocation[True]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_deprecated_in_invocation[USE OTHER COMMAND INSTEAD]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_forwarded_params_consistency": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_add_command_name": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_invoke_collects_used_option_prefixes": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_parse_args_collects_base_option_prefixes": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_with_args[args0-2-Error: Missing command.]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_with_args[args1-0-Show this message and exit.]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_with_args[args2-0-obj=obj1\\nmove\\n]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_group_with_args[args3-2-Show this message and exit.]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_help_param_priority": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_invoked_subcommand": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order0-declaration_order0-expected_order0]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order1-declaration_order1-expected_order1]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order10-declaration_order10-expected_order10]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order11-declaration_order11-expected_order11]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order12-declaration_order12-expected_order12]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order13-declaration_order13-expected_order13]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order14-declaration_order14-expected_order14]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order15-declaration_order15-expected_order15]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order16-declaration_order16-expected_order16]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order17-declaration_order17-expected_order17]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order18-declaration_order18-expected_order18]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order19-declaration_order19-expected_order19]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order2-declaration_order2-expected_order2]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order20-declaration_order20-expected_order20]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order21-declaration_order21-expected_order21]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order22-declaration_order22-expected_order22]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order23-declaration_order23-expected_order23]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order24-declaration_order24-expected_order24]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order25-declaration_order25-expected_order25]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order26-declaration_order26-expected_order26]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order27-declaration_order27-expected_order27]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order28-declaration_order28-expected_order28]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order29-declaration_order29-expected_order29]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order3-declaration_order3-expected_order3]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order30-declaration_order30-expected_order30]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order31-declaration_order31-expected_order31]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order32-declaration_order32-expected_order32]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order33-declaration_order33-expected_order33]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order4-declaration_order4-expected_order4]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order5-declaration_order5-expected_order5]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order6-declaration_order6-expected_order6]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order7-declaration_order7-expected_order7]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order8-declaration_order8-expected_order8]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_iter_params_for_processing[invocation_order9-declaration_order9-expected_order9]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_object_propagation": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_forward": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params0-42]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params1-15]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params10-None]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params11-b]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params12-/tmp]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params13-False]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params14-True]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params15-0]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params16-secret]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params2-expected2]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params3-None]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params4-None]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params5-False]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params6-True]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params7-3.14]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params8-expected8]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_other_command_invoke_with_defaults[opt_params9-expected9]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_suggest_possible_commands[pause-Did you mean 'push'?]": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_unknown_command": {
+          "status": "passed"
+        },
+        "tests.test_commands::test_unprocessed_options": {
+          "status": "passed"
+        },
+        "tests.test_options::test_aliases_for_flags": {
+          "status": "passed"
+        },
+        "tests.test_options::test_argument_custom_class": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-42-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[False-2-default14-None-Error: Invalid value for '-a': Takes 2 values but 1 was given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1--None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-12-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-7.9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-False-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-True-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-1-Yo-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default10-ValueError-message10]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default11-ValueError-message11]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default12-ValueError-message12]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default13-None-Error: Invalid value for '-a': 2 values are required, but 0 were given.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default15-ValueError-message15]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default7-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default8-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bad_defaults_for_multiple[True-2-default9-None-Error: Invalid value for '-a': Value must be an iterable.]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-no-args]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-with-only]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-with-then-without]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-without-only]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[3403-reproducer-without-then-with]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[both-auto-defaults-negative-first]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[both-auto-defaults-positive-first]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[both-explicit-defaults-last-wins-swapped]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[both-explicit-defaults-last-wins]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[cmdline-beats-explicit-default-symmetric]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[cmdline-beats-explicit-default]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-false-on-negative]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-matches-auto-still-wins]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-none-three-state-with]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-none-three-state-without]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-none-three-state]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-outer-cmdline-overrides]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-outer-no-args]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[explicit-default-true-on-negative]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[three-flags-explicit-first]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[three-flags-explicit-in-middle]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition[three-flags-explicit-last]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_default_map[default_map0-args0-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_default_map[default_map1-args1-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_default_map[default_map2-args2-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_default_map[default_map3-args3-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_envvar[0-args1-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_envvar[0-args2-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_envvar[1-args0-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_competition_with_envvar[1-args3-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_parameter_source[cmdline-wins]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_parameter_source[explicit-default-wins]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_group_parameter_source[loser-default-map-restores-winner-source]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[None-args0-None]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[None-args1-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[None-args2-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[True-args3-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[True-args4-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_pair_default[True-args5-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_bool_flag_with_type": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[ 1 2 ]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values['None']": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[0.0]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[00]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[01]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[1.1]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[10]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[11]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[9.3]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[A B]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[None]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[a;n]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[fa lse]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[i/o]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[randomstring]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[tr ue]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_envvar_bad_values[x:y]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[    SHOUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[    SHOUT-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[  SHOUT  -False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[  SHOUT  -True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[NOSHOUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[NOSHOUT-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[NO_SHOUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[NO_SHOUT-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[RANDOM-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SH    OUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SH    OUT-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT    -False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT    -True-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-       -False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-    true-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-   false-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-  T  -True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-  false -False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-  true  -True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT- -False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT--False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-0-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-1-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-FALSE-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-FaLsE-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-None-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-T-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-TRUE-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-TruE-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-f-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-falsE-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-false   -False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-false-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-n-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-no-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-off-False]": {
+          "status": "passed"
+        },
+        "tests.test_options::test_boolean_flag_envvar[SHOUT-on-True]": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_commands::test_deprecated_empty_help_no_leading_space[-True], tests.test_commands::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD], tests.test_commands::test_deprecated_empty_help_no_leading_space[None-True], tests.test_commands::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD], tests.test_options::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.27,
+  "replay": "noproof replay bench/receipts/click/mutants/82f377c547e1-drop-fix.json",
+  "digest": "sha256:faa2da7a432516fd6c97d46344b4311f8e14a61a339e3ca713d5b0b495cf745b"
+}

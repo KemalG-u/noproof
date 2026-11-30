@@ -1,0 +1,217 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:46:09Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "fbc3a696c729d177340cc089531de7e2e5b6f065",
+    "commit": "fbc3a696c729d177340cc089531de7e2e5b6f065"
+  },
+  "head": {
+    "ref": "2e3fa934d1499a79a2020a4b0b2bc4bc58cd6e72",
+    "commit": "2e3fa934d1499a79a2020a4b0b2bc4bc58cd6e72",
+    "tree": "29dea18b6df3b69e2f0291adc0027be0d19a7e99"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/jinja2/idtracking.py"
+      ],
+      "test": [
+        "M tests/test_regression.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qj69cpek/junit-red.xml -o junit_family=xunit1 tests/test_regression.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 0.86,
+      "counts": {
+        "passed": 54
+      },
+      "tests": {
+        "tests.test_regression.TestBug::test_block_set_with_extends": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_cached_extends[extends]": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_cached_extends[include]": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_call_with_args": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_callable_defaults": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_caller_scoping": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_correct_prefix_loader_name": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_custom_context": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_double_caller": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_double_caller_no_default": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_else_loop_bug": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_empty_if": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_empty_if_condition_fails": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_extends_output_bugs": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_grouper_repr": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_keyword_folding": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_loop_call_loop": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_loop_include": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_macro_blocks": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_macro_escaping": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qj69cpek/junit-green.xml -o junit_family=xunit1 tests/test_regression.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.78,
+      "counts": {
+        "passed": 54
+      },
+      "tests": {
+        "tests.test_regression.TestBug::test_block_set_with_extends": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_cached_extends[extends]": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_cached_extends[include]": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_call_with_args": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_callable_defaults": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_caller_scoping": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_correct_prefix_loader_name": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_custom_context": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_double_caller": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_double_caller_no_default": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_else_loop_bug": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_empty_if": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_empty_if_condition_fails": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_extends_output_bugs": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_grouper_repr": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_keyword_folding": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_loop_call_loop": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_loop_include": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_macro_blocks": {
+          "status": "passed"
+        },
+        "tests.test_regression.TestBug::test_macro_escaping": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qj69cpek/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 5.1,
+        "counts": {
+          "passed": 907
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qj69cpek/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 6.22,
+        "counts": {
+          "passed": 908
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 13.44,
+  "replay": "noproof replay bench/receipts/jinja/mutants/66587ce989e5-empty-assert.json",
+  "digest": "sha256:0aa2f315cd69721e5d2dce38a36c1f1d016447b805e41d55fd08662b0f565048"
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T01:13:44Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "fe55a131c2780fa856464ad04d7d6dc8a1079b72",
+    "commit": "fe55a131c2780fa856464ad04d7d6dc8a1079b72"
+  },
+  "head": {
+    "ref": "8ee71f166d59b7b89d5e848b453957e8bb3af357",
+    "commit": "8ee71f166d59b7b89d5e848b453957e8bb3af357",
+    "tree": "7e2961ff28ba092af7e84a7dd84fb779d4195d68"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M rich/table.py"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-f8154690/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.0,
+  "replay": "noproof replay bench/receipts/rich/mutants/1c5e03eb3202-drop-test.json",
+  "digest": "sha256:f4640a3a0472e2a80a6c0b15caade4185205869fa0632b44ef6e9c6e7aa9a026"
+}

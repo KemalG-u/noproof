@@ -1,0 +1,278 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T00:02:14Z",
+  "repo": {
+    "origin": "https://github.com/python-attrs/attrs"
+  },
+  "base": {
+    "ref": "53e632c5218b729da6ac37a35b4b68379dc18999",
+    "commit": "53e632c5218b729da6ac37a35b4b68379dc18999"
+  },
+  "head": {
+    "ref": "5d93352edd5938075350ce80318990078adc9320",
+    "commit": "5d93352edd5938075350ce80318990078adc9320",
+    "tree": "5781e6d5eaa50eebe1e867ddc0eb14aafc85d0f6"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_converters.py",
+        "M tests/test_setattr.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-3947d608/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ek_iznbs/junit-green.xml -o junit_family=xunit1 tests/test_converters.py tests/test_setattr.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 1.65,
+      "counts": {
+        "failed": 7,
+        "passed": 60,
+        "skipped": 1
+      },
+      "tests": {
+        "tests.test_converters.TestConverter::test_fmt_converter_call[scenario0]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestConverter::test_fmt_converter_call[scenario1]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestConverter::test_fmt_converter_call[scenario2]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestConverter::test_fmt_converter_call[scenario3]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestConverter::test_pickle[False-False]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7dc634d53aa0>\ntakes_self = False, takes_field = False\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field="
+        },
+        "tests.test_converters.TestConverter::test_pickle[False-True]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7dc634d53f20>\ntakes_self = True, takes_field = False\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field=t"
+        },
+        "tests.test_converters.TestConverter::test_pickle[True-False]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7dc634d53e90>\ntakes_self = False, takes_field = True\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field=t"
+        },
+        "tests.test_converters.TestConverter::test_pickle[True-True]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7dc634d53c80>\ntakes_self = True, takes_field = True\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field=ta"
+        },
+        "tests.test_converters.TestConverter::test_works_as_adapter": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_converters.TestConverter object at 0x7dc634d90590>\n\n    def test_works_as_adapter(self):\n        \"\"\"\n        Converter instances work as adapters and pass the correct arguments to\n        the wrapped converter callable.\n        \"\"\"\n        taken = None\n        instance = object()\n        field = object()\n    \n        def save_args(*args):\n            nonlocal taken\n            taken = args\n            return args[0"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_factory_takes_self": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_missing_default": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_none_factory": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_none_value": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_not_none[0]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_not_none[1]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_not_none[False]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_not_none[True]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_not_none[]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_not_none[foo]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_not_none[val6]": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestDefaultIfNone::test_too_many_defaults": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestOptional::test_fail": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestOptional::test_success_with_none": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestOptional::test_success_with_type": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestPipe::test_empty": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestPipe::test_fail": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestPipe::test_success": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestPipe::test_sugar": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestToBool::test_falsy": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestToBool::test_truthy": {
+          "status": "passed"
+        },
+        "tests.test_converters.TestToBool::test_unhashable": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_change": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_docstring": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_frozen_attribute": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_frozen_on_setattr_attribute_is_caught": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_frozen_on_setattr_class_is_caught": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_make_class": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_no_validator_no_converter": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_pickling_retains_attrs_own[False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_pickling_retains_attrs_own[True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_pipe": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x7dc634d913d0>\n\n    def test_pipe(self):\n        \"\"\"\n        Multiple hooks are possible, in that case the last return value is\n        used. They can be supplied using the pipe functions or by passing a\n        list to on_setattr.\n        \"\"\"\n        taken = None\n    \n        def takes_all(val, instance, attrib):\n            nonlocal taken\n            taken = val, instance, attrib\n  "
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_auto_detect_frozen[False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_auto_detect_frozen[True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_auto_detect_if_no_custom_setattr[False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_auto_detect_if_no_custom_setattr[True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_auto_detect_on_setattr[False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_auto_detect_on_setattr[True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_converter_piped": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x7dc634d28890>\n\n    def test_setattr_converter_piped(self):\n        \"\"\"\n        If a converter is used, it is piped through the on_setattr hooks.\n    \n        Regression test for https://github.com/python-attrs/attrs/issues/1327\n        \"\"\"\n    \n        @attr.define  # converter on setattr is implied in NG\n        class C:\n            x = attr.field(converter=[int])\n    \n        c = C"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset[False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset[True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset_intermediate[False-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset_intermediate[False-False-True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset_intermediate[False-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset_intermediate[False-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset_intermediate[True-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset_intermediate[True-False-True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset_intermediate[True-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset_intermediate[True-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_reset_if_no_custom_setattr[False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_reset_if_no_custom_setattr[True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_restore_respects_auto_detect[False]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_setattr_restore_respects_auto_detect[True]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_slotted_class_can_have_custom_setattr": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_slotted_confused": {
+          "status": "skipped"
+        },
+        "tests.test_setattr.TestSetAttr::test_validate_respects_run_validators_config": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_validator[on_setattr1]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_validator[validate]": {
+          "status": "passed"
+        },
+        "tests.test_setattr.TestSetAttr::test_validator[wrapped_pipe]": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_converters.TestConverter::test_pickle[False-False], tests.test_converters.TestConverter::test_pickle[False-True], tests.test_converters.TestConverter::test_pickle[True-False], tests.test_converters.TestConverter::test_pickle[True-True], tests.test_converters.TestConverter::test_works_as_adapter"
+  ],
+  "proving_tests": [],
+  "duration_s": 1.96,
+  "replay": "noproof replay bench/receipts/attrs/mutants/6fda0a4e086b-drop-fix.json",
+  "digest": "sha256:18c3e80f68f4fbdbcb5f8b0eee697c9ea20d1f95fd8dac3e2a03d42d385ae3ec"
+}

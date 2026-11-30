@@ -1,0 +1,173 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T01:15:41Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "4d6d631a3d2deddf8405522d4b8c976a6d35726c",
+    "commit": "4d6d631a3d2deddf8405522d4b8c976a6d35726c"
+  },
+  "head": {
+    "ref": "95fe8ff59249d9ac0534a82af7c746826a5999f4",
+    "commit": "95fe8ff59249d9ac0534a82af7c746826a5999f4",
+    "tree": "fc688141360d16baa18788feda47a9c9951a9525"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M rich/prompt.py"
+      ],
+      "test": [
+        "M tests/test_prompt.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_prompt.py": [
+      "test_prompt_confirm_markup"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-f8154690/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b0jntfgo/junit-red.xml -o junit_family=xunit1 tests/test_prompt.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 2.47,
+      "counts": {
+        "passed": 7,
+        "failed": 1
+      },
+      "tests": {
+        "test_prompt::test_prompt_confirm_markup": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'continue [y/...e [y/n] (y): ' == 'continue [y/...e [y/n] (y): '\n  \n  - continue [y/n] (y): Please enter Y or N\n  + continue [y/n] (y): [prompt.invalid]Please enter Y or N\n  ?                     ++++++++++++++++\n  - continue [y/n] (y): Please enter Y or N\n  + continue [y/n] (y): [prompt.invalid]Please enter Y or N\n  ?                     ++++++++++++++++\n    continue [y/n] (y):\ndef test_prompt_confirm_markup():\n        INPUT = \"foo\\nNO\\ny\"\n        console = Console(file=i"
+        },
+        "test_prompt::test_prompt_confirm_default": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_confirm_no": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_confirm_yes": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_int": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_str": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_str_case_insensitive": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_str_default": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b0jntfgo/junit-green.xml -o junit_family=xunit1 tests/test_prompt.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 3.13,
+      "counts": {
+        "passed": 8
+      },
+      "tests": {
+        "test_prompt::test_prompt_confirm_markup": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_confirm_default": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_confirm_no": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_confirm_yes": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_int": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_str": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_str_case_insensitive": {
+          "status": "passed"
+        },
+        "test_prompt::test_prompt_str_default": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b0jntfgo/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 23.63,
+        "counts": {
+          "passed": 848,
+          "failed": 7,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b0jntfgo/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 31.01,
+        "counts": {
+          "passed": 849,
+          "failed": 7,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [
+        "test_card::test_card_render",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges"
+      ],
+      "failing_on_head": [
+        "test_card::test_card_render",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "1 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "test_prompt::test_prompt_confirm_markup"
+  ],
+  "duration_s": 65.82,
+  "replay": "noproof replay bench/receipts/rich/95fe8ff59249.json",
+  "digest": "sha256:f22cae09028a81c3f6e7bb2db8c45be815286f7c0c27eb813e1dbb58d921f0ef"
+}

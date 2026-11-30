@@ -1,0 +1,219 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:54:58Z",
+  "repo": {
+    "origin": "https://github.com/python-attrs/attrs"
+  },
+  "base": {
+    "ref": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e",
+    "commit": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e"
+  },
+  "head": {
+    "ref": "c922b78c93733a7091289526c6715b0dd807f3ae",
+    "commit": "c922b78c93733a7091289526c6715b0dd807f3ae",
+    "tree": "5297a0f12885f18572f6e9d19c03ea323066b505"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/attr/validators.py"
+      ],
+      "test": [
+        "M tests/test_validators.py"
+      ],
+      "docs": [
+        "A changelog.d/1513.change.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cgkz9szy/junit-red.xml -o junit_family=xunit1 tests/test_validators.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 1.26,
+      "counts": {
+        "passed": 163
+      },
+      "tests": {
+        "tests.test_validators.TestAnd::test_fail": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestAnd::test_in_all": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestAnd::test_success": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestAnd::test_sugar": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_iterable[member_validator0]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_iterable[member_validator1]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_iterable[member_validator2]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member[member_validator0]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member[member_validator1]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member[member_validator2]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member_and_iterable[member_validator0]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member_and_iterable[member_validator1]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member_and_iterable[member_validator2]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_in_all": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[42-42]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[42-None]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[42-iterable_validator1]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[member_validator0-42]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[member_validator4-42]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[member_validator5-42]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cgkz9szy/junit-green.xml -o junit_family=xunit1 tests/test_validators.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 1.23,
+      "counts": {
+        "passed": 163
+      },
+      "tests": {
+        "tests.test_validators.TestAnd::test_fail": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestAnd::test_in_all": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestAnd::test_success": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestAnd::test_sugar": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_iterable[member_validator0]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_iterable[member_validator1]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_iterable[member_validator2]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member[member_validator0]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member[member_validator1]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member[member_validator2]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member_and_iterable[member_validator0]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member_and_iterable[member_validator1]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_fail_invalid_member_and_iterable[member_validator2]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_in_all": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[42-42]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[42-None]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[42-iterable_validator1]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[member_validator0-42]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[member_validator4-42]": {
+          "status": "passed"
+        },
+        "tests.test_validators.TestDeepIterable::test_noncallable_validators[member_validator5-42]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cgkz9szy/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 12.35,
+        "counts": {
+          "passed": 1373,
+          "skipped": 9
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cgkz9szy/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 12.81,
+        "counts": {
+          "passed": 1374,
+          "skipped": 9
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 27.98,
+  "replay": "noproof replay bench/receipts/attrs/mutants/af9c510912ce-empty-assert.json",
+  "digest": "sha256:d9af35b43b87805a5630f2c6d2e884cf7c44020f6177c68d37898152e76f0ea5"
+}

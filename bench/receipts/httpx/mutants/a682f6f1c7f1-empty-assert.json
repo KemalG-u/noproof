@@ -1,0 +1,246 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T00:30:52Z",
+  "repo": {
+    "origin": "https://github.com/encode/httpx"
+  },
+  "base": {
+    "ref": "f9abbbbb4898cac96420e5c5b9d34036a94d46bf",
+    "commit": "f9abbbbb4898cac96420e5c5b9d34036a94d46bf"
+  },
+  "head": {
+    "ref": "8f20b49518cd6863d5200756cceb0c80454e071b",
+    "commit": "8f20b49518cd6863d5200756cceb0c80454e071b",
+    "tree": "73d8591814295a7a0245a47be78192d6df33ef35"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M httpx/_transports/asgi.py"
+      ],
+      "test": [
+        "M tests/test_asgi.py"
+      ],
+      "docs": [
+        "M CHANGELOG.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fca2g835/junit-red.xml -o junit_family=xunit1 tests/test_asgi.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 4.73,
+      "counts": {
+        "passed": 20,
+        "failed": 2
+      },
+      "tests": {
+        "tests.test_asgi::test_asgi_exc_no_raise[asyncio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get('http://www.example.org/')\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_asgi.py:148: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return "
+        },
+        "tests.test_asgi::test_asgi_exc_no_raise[trio]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get('http://www.example.org/')\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_asgi.py:148: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return "
+        },
+        "tests.test_asgi::test_asgi[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_disconnect_after_response_complete[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_disconnect_after_response_complete[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_exc[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_exc[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_exc_after_response[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_exc_after_response[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_headers[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_headers[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_raw_path[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_raw_path[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_transport[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_transport[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_transport_no_body[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_transport_no_body[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_upload[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_upload[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_urlencoded_path[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_urlencoded_path[trio]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fca2g835/junit-green.xml -o junit_family=xunit1 tests/test_asgi.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 2.93,
+      "counts": {
+        "passed": 22
+      },
+      "tests": {
+        "tests.test_asgi::test_asgi_exc_no_raise[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_exc_no_raise[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_disconnect_after_response_complete[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_disconnect_after_response_complete[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_exc[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_exc[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_exc_after_response[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_exc_after_response[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_headers[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_headers[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_raw_path[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_raw_path[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_transport[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_transport[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_transport_no_body[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_transport_no_body[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_upload[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_upload[trio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_urlencoded_path[asyncio]": {
+          "status": "passed"
+        },
+        "tests.test_asgi::test_asgi_urlencoded_path[trio]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fca2g835/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 36.94,
+        "counts": {
+          "passed": 825,
+          "skipped": 1,
+          "failed": 2
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fca2g835/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 60.26,
+        "counts": {
+          "passed": 828,
+          "skipped": 1,
+          "failed": 1
+        }
+      },
+      "failing_on_base": [
+        "tests.test_main::test_download",
+        "tests.test_timeouts::test_write_timeout[trio]"
+      ],
+      "failing_on_head": [
+        "tests.test_main::test_download"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "2 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_asgi::test_asgi_exc_no_raise[asyncio]",
+    "tests.test_asgi::test_asgi_exc_no_raise[trio]"
+  ],
+  "duration_s": 105.93,
+  "replay": "noproof replay bench/receipts/httpx/mutants/a682f6f1c7f1-empty-assert.json",
+  "digest": "sha256:c883b46a096c86959e35ff693a86bd533a79733be0026ec6ffe173c5f0631dd1"
+}

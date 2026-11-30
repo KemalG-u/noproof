@@ -1,0 +1,166 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:56:22Z",
+  "repo": {
+    "origin": "https://github.com/urfave/cli"
+  },
+  "base": {
+    "ref": "6898360ab3624054a58cd2cc2e90d1724f8eed1e",
+    "commit": "6898360ab3624054a58cd2cc2e90d1724f8eed1e"
+  },
+  "head": {
+    "ref": "c212c5ca4b62a9330a3b83bea35c233e7d2d4d57",
+    "commit": "c212c5ca4b62a9330a3b83bea35c233e7d2d4d57",
+    "tree": "b10ad01b3bb8a54723ee0d339ddd1417cd3635cd"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M command_setup.go",
+        "M completion.go"
+      ],
+      "test": [
+        "M completion_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.37,
+      "counts": {
+        "error": 1
+      },
+      "tests": {
+        "github.com/urfave/cli/v3::(build)": {
+          "status": "error",
+          "kind": "compile",
+          "message": "FAIL\tgithub.com/urfave/cli/v3 [build failed]"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 10.58,
+      "counts": {
+        "passed": 1619,
+        "skipped": 5
+      },
+      "tests": {
+        "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_appHelp": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_commandHelp": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_mapValues": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_noAction": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_bash": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_bash_withLongFlag": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_bash_withMultipleLongFlag": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_bash_withShortFlag": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_fish": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_zsh": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_sliceValues": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_subcommand": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_subcommandNoAction": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Suggest": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Suggest_command": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Walk_visibleTree": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestArgNotSet": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestArgUsage": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "."
+      ],
+      "base": {
+        "command": "go test -json -count=1 .",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 8.88,
+        "counts": {
+          "passed": 1619,
+          "skipped": 5
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 .",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 1.75,
+        "counts": {
+          "passed": 1619,
+          "skipped": 5
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "WEAK",
+  "reasons": [
+    "red is only a compile failure, not a failing assertion"
+  ],
+  "proving_tests": [],
+  "weak_red_tests": [
+    "github.com/urfave/cli/v3::(build)"
+  ],
+  "duration_s": 22.19,
+  "replay": "noproof replay bench/receipts/cli/c212c5ca4b62.json",
+  "digest": "sha256:e9187e04c1598ba814e979eaf239d4d116eab89661a568c43f1d95e379dc204a"
+}

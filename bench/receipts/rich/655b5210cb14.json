@@ -1,0 +1,337 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T01:18:24Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "27c2d2df7523315de4b81577d414db8c1c7312f9",
+    "commit": "27c2d2df7523315de4b81577d414db8c1c7312f9"
+  },
+  "head": {
+    "ref": "655b5210cb1403100a646d167cf027eec760dd9f",
+    "commit": "655b5210cb1403100a646d167cf027eec760dd9f",
+    "tree": "6dc6fb94e371ba4b8dcda1b6dce132b93bf247c4"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M rich/style.py"
+      ],
+      "test": [
+        "M tests/test_inspect.py",
+        "M tests/test_pretty.py",
+        "M tests/test_text.py"
+      ],
+      "docs": [
+        "M CHANGELOG.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_inspect.py": [
+      "__class__",
+      "__dir__",
+      "__init__",
+      "__repr__",
+      "__str__",
+      "broken",
+      "coroutine",
+      "function",
+      "method",
+      "render",
+      "test_broken_call_attr",
+      "test_can_handle_special_characters_in_docstrings",
+      "test_inspect_builtin_function_except_python311",
+      "test_inspect_builtin_function_only_python311",
+      "test_inspect_coroutine",
+      "test_inspect_empty_dict",
+      "test_inspect_integer",
+      "test_inspect_integer_with_methods_python310only",
+      "test_inspect_integer_with_methods_python311",
+      "test_inspect_integer_with_methods_python38_and_python39",
+      "test_inspect_integer_with_value",
+      "test_inspect_module_with_class",
+      "test_inspect_swig_edge_case",
+      "test_inspect_text",
+      "test_object_is_one_of_types",
+      "test_object_types_mro",
+      "test_object_types_mro_as_strings",
+      "test_render"
+    ],
+    "tests/test_pretty.py": [
+      "__getattr__",
+      "__init__",
+      "__repr__",
+      "__rich_repr__",
+      "_repr_html_",
+      "_repr_latex_",
+      "_repr_markdown_",
+      "test_ansi_in_pretty_repr",
+      "test_array",
+      "test_attrs",
+      "test_attrs_broken",
+      "test_attrs_broken_310",
+      "test_attrs_empty",
+      "test_broken_getattr",
+      "test_broken_repr",
+      "test_dataclass_no_attribute",
+      "test_defaultdict",
+      "test_deque",
+      "test_empty_dataclass",
+      "test_empty_repr",
+      "test_indent_lines",
+      "test_install",
+      "test_install_max_depth",
+      "test_ipy_display_hook__console_renderables_on_newline",
+      "test_ipy_display_hook__multiple_special_reprs",
+      "test_ipy_display_hook__no_special_repr_methods",
+      "test_ipy_display_hook__repr_html",
+      "test_ipy_display_hook__special_repr_raises_exception",
+      "test_lying_attribute",
+      "test_max_depth",
+      "test_max_depth_attrs",
+      "test_max_depth_dataclass",
+      "test_max_depth_rich_repr",
+      "test_measure_pretty",
+      "test_newline",
+      "test_node",
+      "test_pprint",
+      "test_pprint_max_items",
+      "test_pprint_max_string",
+      "test_pprint_max_values",
+      "test_pretty",
+      "test_pretty_dataclass",
+      "test_pretty_namedtuple",
+      "test_pretty_namedtuple_custom_repr",
+      "test_pretty_namedtuple_empty",
+      "test_pretty_namedtuple_fields_invalid_type",
+      "test_pretty_namedtuple_length_one_no_trailing_comma",
+      "test_pretty_namedtuple_max_depth",
+      "test_reference_cycle_attrs",
+      "test_reference_cycle_container",
+      "test_reference_cycle_custom_repr",
+      "test_reference_cycle_dataclass",
+      "test_reference_cycle_namedtuple",
+      "test_small_width",
+      "test_tuple_of_one",
+      "test_tuple_rich_repr",
+      "test_tuple_rich_repr_default",
+      "test_tuples",
+      "test_user_dict"
+    ],
+    "tests/test_text.py": [
+      "test_assemble_meta"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-f8154690/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3ti5qu71/junit-red.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 7.91,
+      "counts": {
+        "passed": 201,
+        "skipped": 5
+      },
+      "tests": {
+        "test_inspect::test_broken_call_attr": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\r-\\\\r]": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\x07-\\\\a]": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\x08-\\\\b]": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\x0b-\\\\v]": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\x0c-\\\\f]": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_builtin_function_except_python311": {
+          "status": "skipped"
+        },
+        "test_inspect::test_inspect_builtin_function_only_python311": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_coroutine": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_empty_dict": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_integer": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_integer_with_methods_python310only": {
+          "status": "skipped"
+        },
+        "test_inspect::test_inspect_integer_with_methods_python311": {
+          "status": "skipped"
+        },
+        "test_inspect::test_inspect_integer_with_methods_python38_and_python39": {
+          "status": "skipped"
+        },
+        "test_inspect::test_inspect_integer_with_value": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_module_with_class": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_swig_edge_case": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_text": {
+          "status": "passed"
+        },
+        "test_inspect::test_object_is_one_of_types[Foo-types11-True]": {
+          "status": "passed"
+        },
+        "test_inspect::test_object_is_one_of_types[Foo-types5-True]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3ti5qu71/junit-green.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 10.91,
+      "counts": {
+        "passed": 201,
+        "skipped": 5
+      },
+      "tests": {
+        "test_inspect::test_broken_call_attr": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\r-\\\\r]": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\x07-\\\\a]": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\x08-\\\\b]": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\x0b-\\\\v]": {
+          "status": "passed"
+        },
+        "test_inspect::test_can_handle_special_characters_in_docstrings[\\x0c-\\\\f]": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_builtin_function_except_python311": {
+          "status": "skipped"
+        },
+        "test_inspect::test_inspect_builtin_function_only_python311": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_coroutine": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_empty_dict": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_integer": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_integer_with_methods_python310only": {
+          "status": "skipped"
+        },
+        "test_inspect::test_inspect_integer_with_methods_python311": {
+          "status": "skipped"
+        },
+        "test_inspect::test_inspect_integer_with_methods_python38_and_python39": {
+          "status": "skipped"
+        },
+        "test_inspect::test_inspect_integer_with_value": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_module_with_class": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_swig_edge_case": {
+          "status": "passed"
+        },
+        "test_inspect::test_inspect_text": {
+          "status": "passed"
+        },
+        "test_inspect::test_object_is_one_of_types[Foo-types11-True]": {
+          "status": "passed"
+        },
+        "test_inspect::test_object_is_one_of_types[Foo-types5-True]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3ti5qu71/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 43.19,
+        "counts": {
+          "passed": 848,
+          "failed": 7,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3ti5qu71/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 33.55,
+        "counts": {
+          "passed": 848,
+          "failed": 7,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [
+        "test_card::test_card_render",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges"
+      ],
+      "failing_on_head": [
+        "test_card::test_card_render",
+        "test_syntax::test_option_no_wrap",
+        "test_syntax::test_python_render",
+        "test_syntax::test_python_render_indent_guides",
+        "test_syntax::test_python_render_simple",
+        "test_syntax::test_python_render_simple_passing_lexer_instance",
+        "test_syntax::test_syntax_highlight_ranges"
+      ]
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 104.46,
+  "replay": "noproof replay bench/receipts/rich/655b5210cb14.json",
+  "digest": "sha256:c19086b5c16164c4161653d5ad68cb7fada720097ecc730fa8efa5c706e1aec7"
+}

@@ -1,0 +1,219 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:51:46Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "795f4eaf6ef1fdc2fd1d7114c61ad384ede4322c",
+    "commit": "795f4eaf6ef1fdc2fd1d7114c61ad384ede4322c"
+  },
+  "head": {
+    "ref": "063203d2d0582b4a9d2c1a6c7ea98c2b461595b9",
+    "commit": "063203d2d0582b4a9d2c1a6c7ea98c2b461595b9",
+    "tree": "fe389a04c5c5c84217f7e6b4a9aaf98e55725333"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/werkzeug/datastructures/auth.py"
+      ],
+      "test": [
+        "M tests/test_http.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-8224a9db/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gjl3l26z/junit-red.xml -o junit_family=xunit1 tests/test_http.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "counts": {
+        "passed": 124
+      },
+      "tests": {
+        "tests.test_http.TestHTTPUtility::test_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_matches": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_mime_specificity": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_parameter_with_space": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_basic_incorrect_padding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_eq": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_ignore_invalid_parameters": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_token_padding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_authorization_header_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_cookies": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cache_control_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_charset_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_resolving": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_maxsize": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_partitioned": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_partitioned_sets_secure": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_quoting": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[None-foo=bar]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gjl3l26z/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.42,
+      "counts": {
+        "passed": 124
+      },
+      "tests": {
+        "tests.test_http.TestHTTPUtility::test_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_matches": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_mime_specificity": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_parameter_with_space": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_basic_incorrect_padding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_eq": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_ignore_invalid_parameters": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_token_padding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_authorization_header_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_cookies": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cache_control_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_charset_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_resolving": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_maxsize": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_partitioned": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_partitioned_sets_secure": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_quoting": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[None-foo=bar]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gjl3l26z/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 21.23,
+        "counts": {
+          "passed": 962,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gjl3l26z/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 23.78,
+        "counts": {
+          "passed": 962,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 46.16,
+  "replay": "noproof replay bench/receipts/werkzeug/mutants/051fd66352cf-empty-assert.json",
+  "digest": "sha256:f24455432cb5b69e2390249641724c5ee1da94bc101b0e9be90a1ceb2d813897"
+}

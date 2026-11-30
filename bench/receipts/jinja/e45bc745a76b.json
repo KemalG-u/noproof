@@ -1,0 +1,217 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:46:24Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "48b0687e05a5466a91cd5812d604fa37ad0943b4",
+    "commit": "48b0687e05a5466a91cd5812d604fa37ad0943b4"
+  },
+  "head": {
+    "ref": "e45bc745a76b7aa573e68888bf49ecef70001815",
+    "commit": "e45bc745a76b7aa573e68888bf49ecef70001815",
+    "tree": "fa06c79de73f5cd5c580397da06e17258139b55f"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/jinja2/environment.py"
+      ],
+      "test": [
+        "M tests/test_api.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dluskgr9/junit-red.xml -o junit_family=xunit1 tests/test_api.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 0.7,
+      "counts": {
+        "passed": 34
+      },
+      "tests": {
+        "tests.test_api.TestExtendedAPI::test_autoescape_autoselect": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_context_finalize": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_cycler": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_env_autoescape": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_eval_finalize": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_expressions": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_finalize": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_finalize_constant_expression": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_get_template_undefined": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_item_and_attribute": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_no_finalize_template_data": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_sandbox_max_range": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_template_passthrough": {
+          "status": "passed"
+        },
+        "tests.test_api.TestLowLevel::test_custom_code_generator": {
+          "status": "passed"
+        },
+        "tests.test_api.TestLowLevel::test_custom_context": {
+          "status": "passed"
+        },
+        "tests.test_api.TestMeta::test_find_included_templates": {
+          "status": "passed"
+        },
+        "tests.test_api.TestMeta::test_find_refererenced_templates": {
+          "status": "passed"
+        },
+        "tests.test_api.TestMeta::test_find_undeclared_variables": {
+          "status": "passed"
+        },
+        "tests.test_api.TestStreaming::test_basic_streaming": {
+          "status": "passed"
+        },
+        "tests.test_api.TestStreaming::test_buffered_streaming": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dluskgr9/junit-green.xml -o junit_family=xunit1 tests/test_api.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.79,
+      "counts": {
+        "passed": 34
+      },
+      "tests": {
+        "tests.test_api.TestExtendedAPI::test_autoescape_autoselect": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_context_finalize": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_cycler": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_env_autoescape": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_eval_finalize": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_expressions": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_finalize": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_finalize_constant_expression": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_get_template_undefined": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_item_and_attribute": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_no_finalize_template_data": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_sandbox_max_range": {
+          "status": "passed"
+        },
+        "tests.test_api.TestExtendedAPI::test_template_passthrough": {
+          "status": "passed"
+        },
+        "tests.test_api.TestLowLevel::test_custom_code_generator": {
+          "status": "passed"
+        },
+        "tests.test_api.TestLowLevel::test_custom_context": {
+          "status": "passed"
+        },
+        "tests.test_api.TestMeta::test_find_included_templates": {
+          "status": "passed"
+        },
+        "tests.test_api.TestMeta::test_find_refererenced_templates": {
+          "status": "passed"
+        },
+        "tests.test_api.TestMeta::test_find_undeclared_variables": {
+          "status": "passed"
+        },
+        "tests.test_api.TestStreaming::test_basic_streaming": {
+          "status": "passed"
+        },
+        "tests.test_api.TestStreaming::test_buffered_streaming": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dluskgr9/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 5.7,
+        "counts": {
+          "passed": 900
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dluskgr9/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 5.87,
+        "counts": {
+          "passed": 901
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 13.89,
+  "replay": "noproof replay bench/receipts/jinja/e45bc745a76b.json",
+  "digest": "sha256:f60fe70c25b5a9abbb2fea5bd0af743c8dfc231f7c7ecbcfd17d159c45d27b94"
+}

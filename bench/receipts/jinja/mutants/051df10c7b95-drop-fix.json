@@ -1,0 +1,126 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:48:26Z",
+  "repo": {
+    "origin": "https://github.com/pallets/jinja"
+  },
+  "base": {
+    "ref": "37f5b058ee4aaa01994ae4d378fc015bde484933",
+    "commit": "37f5b058ee4aaa01994ae4d378fc015bde484933"
+  },
+  "head": {
+    "ref": "9f9d506ebcd1c525a7646cde83208aa0d359fcc9",
+    "commit": "9f9d506ebcd1c525a7646cde83208aa0d359fcc9",
+    "tree": "202c3d0a8d28c492dfcb9ea145a2a12daf3af970"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_inheritance.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-6935f8cc/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6v4xbxwp/junit-green.xml -o junit_family=xunit1 tests/test_inheritance.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 0.58,
+      "counts": {
+        "passed": 21,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_inheritance.TestBugFix::test_double_extends": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestBugFix::test_fixed_macro_scoping_bug": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_duplicate_required_or_scoped": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_dynamic_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_invalid_required": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Block' object has no attribute 'nodes'\nself = <test_inheritance.TestInheritance object at 0x72f0c27a61b0>\nenv = <jinja2.environment.Environment object at 0x72f0c27f6d80>\n\n    def test_invalid_required(self, env):\n        env = Environment(\n            loader=DictLoader(\n                {\n                    \"empty\": \"{% block x required %}{% endblock %}\",\n                    \"blank\": \"{% block x required %} {# c #}{% endblock %}\",\n                    \"text\": \"{% block x required"
+        },
+        "tests.test_inheritance.TestInheritance::test_layout": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level1": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level1_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level2": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level2_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level3": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level3_required": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_level4": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_multi_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_preserve_blocks": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_required_with_scope": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_reuse_blocks": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_scoped_block": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_scoped_block_after_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_super": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_super_in_scoped_block": {
+          "status": "passed"
+        },
+        "tests.test_inheritance.TestInheritance::test_working": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_inheritance.TestInheritance::test_invalid_required"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.84,
+  "replay": "noproof replay bench/receipts/jinja/mutants/051df10c7b95-drop-fix.json",
+  "digest": "sha256:799672ce1914c98f038d53697320ca86f29154bddc2363a18a9e7018808449b4"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-29T23:53:45Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "d1f60d68ac9788aec05712aca29867abd00d5cc3",
+    "commit": "d1f60d68ac9788aec05712aca29867abd00d5cc3"
+  },
+  "head": {
+    "ref": "b09e8eea9fd7fb5f3eb3699d48966e8e14b7fa34",
+    "commit": "b09e8eea9fd7fb5f3eb3699d48966e8e14b7fa34",
+    "tree": "b476dfd50b1634a53f13ec588193941dff3167c1"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/werkzeug/datastructures/headers.py"
+      ],
+      "test": [],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-8224a9db/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.17,
+  "replay": "noproof replay bench/receipts/werkzeug/mutants/afc4ea7b5e96-drop-test.json",
+  "digest": "sha256:a88d89e6593fbb651eceb4e4398f4697f7678514d7b9593276023e3e2a2af744"
+}
