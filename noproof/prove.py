@@ -40,6 +40,8 @@ def _normalize(run: RunResult, tree: Path, venv: str | None = None, moved: set[s
     - the worktree path becomes ``<tree>`` in ids and messages, also when
       pytest cut it short (every tree is ``<root>/t<n>/<repo>``, so the cut
       form still starts with ``<root>/t<n>``);
+    - each run's own temp dir (``<root>/x...``, see run_process) becomes
+      ``<tmp>``;
     - the interpreter's environment root becomes ``<venv>``;
     - line numbers become ``?`` only in files the diff changed (``moved``),
       where the same failure moves to another line; in every other file a
@@ -47,6 +49,7 @@ def _normalize(run: RunResult, tree: Path, venv: str | None = None, moved: set[s
     """
     reps = []
     for t in {str(tree), os.path.realpath(tree)}:
+        reps.append((re.compile(re.escape(str(Path(t).parent.parent)) + r"/x[a-z0-9_]{8}(?![\w-])"), "<tmp>"))
         reps.append((re.compile(re.escape(t) + r"(?![\w-])"), "<tree>"))
         reps.append((re.compile(re.escape(str(Path(t).parent.parent)) + r"/t\d+(?:/[\w.-]*)?"), "<tree>"))
     if venv:

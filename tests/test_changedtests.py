@@ -177,5 +177,34 @@ class TestArgnames(unittest.TestCase):
         self.assertEqual(_argnames_of(dec), {"a", "b"})
 
 
+class TestRound4(unittest.TestCase):
+    def test_example_output_block_is_code(self):
+        from noproof.changedtests import go_tokens
+        a = "func ExampleF() {\n\tfmt.Println(1)\n\t// Output:\n\t// 1\n\t// 2\n}\n"
+        self.assertNotEqual(go_tokens(a), go_tokens(a.replace("// 2", "// 3")))
+        self.assertEqual(go_tokens(a), go_tokens(a.replace("fmt.Println(1)", "// say it\n\tfmt.Println(1)")))
+
+    def test_path_in_a_comment_is_not_a_reference(self):
+        from noproof.changedtests import _names_path
+        self.assertFalse(_names_path("# see data.txt\nX = 1\n", "tests/test_a.py", "tests/data.txt"))
+        self.assertTrue(_names_path("X = 'data.txt'\n", "tests/test_a.py", "tests/data.txt"))
+        self.assertFalse(_names_path('package p\n// data.txt\nvar x = 1\n', "p/a_test.go", "p/data.txt"))
+        self.assertTrue(_names_path('package p\nvar x = "data.txt"\n', "p/a_test.go", "p/data.txt"))
+
+    def test_auto_id_names(self):
+        import ast
+        from noproof.changedtests import _argnames_of
+
+        def names(src):
+            return _argnames_of(ast.parse(src + "\ndef f(): pass").body[0].decorator_list[0])
+        self.assertEqual(names('@pytest.mark.parametrize(("styles", "ref"), [({"a": 1}, "x"), ({}, "y")])'),
+                         {"styles"})
+        self.assertEqual(names('@pytest.mark.parametrize("x", ["x1", "x2"])'), set())
+        self.assertEqual(names('@pytest.mark.parametrize("x", [(1,), (2,)], ids=["a", "b"])'), set())
+        self.assertEqual(names('@pytest.mark.parametrize("x", [pytest.param((1,), id="c1")])'), set())
+        self.assertEqual(names('@pytest.mark.parametrize("x", CASES)'), set())
+        self.assertEqual(names('@pytest.mark.parametrize("x", [(1,), [2]])'), {"x"})
+
+
 if __name__ == "__main__":
     unittest.main()

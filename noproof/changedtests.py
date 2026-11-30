@@ -139,15 +139,30 @@ _GO_FUNC = re.compile(r"^func\s+(?:\([^)]*\)\s*)?(\w+)\s*[\[(]")
 _GO_DIRECTIVE = re.compile(r"^//(?:go:|line |export |extern |\s*\+build)")
 
 
+_GO_OUTPUT = re.compile(r"^//\s*(?:Unordered output|Output):", re.I)
+
+
 def go_tokens(text: str) -> list[str]:
     """Go tokens without comments. Comments that are code stay: compiler
-    directives (``//go:build``, ``//go:embed``, ``// +build``, ``//export``)
-    and, in a cgo file (``import "C"``), every comment, since the C preamble
-    is a comment."""
+    directives (``//go:build``, ``//go:embed``, ``// +build``, ``//export``),
+    an Example's ``// Output:`` / ``// Unordered output:`` block (every line
+    comment from that line to the next code token: go test compares it), and,
+    in a cgo file (``import "C"``), every comment, since the C preamble is a
+    comment."""
     toks = _GO_TOKEN.findall(text)
     if 'import "C"' in text:
         return toks
-    return [t for t in toks if not t.startswith(("//", "/*")) or _GO_DIRECTIVE.match(t)]
+    out, in_output = [], False
+    for t in toks:
+        if not t.startswith(("//", "/*")):
+            in_output = False
+            out.append(t)
+        elif _GO_OUTPUT.match(t):
+            in_output = True
+            out.append(t)
+        elif (in_output and t.startswith("//")) or _GO_DIRECTIVE.match(t):
+            out.append(t)
+    return out
 
 
 def _go_units(text: str) -> tuple[dict[str, str], str]:
@@ -215,26 +230,27 @@ def _text(repo, commit: str, path: str) -> str | None:
     return None if raw is None else raw.decode("utf-8", "replace")
 
 
-_WS_STRICT = (".yml", ".yaml", ".mk", ".mak", ".pyx", ".pxd", ".pyi")
+_WS_SYNTAX = (".yml", ".yaml", ".mk", ".mak")
 
 
 def semantically_equal(repo, base: str, head: str, path: str) -> bool:
     """True when a file does the same on base and head.
 
     Python: same AST (docstrings included, comments and layout aside). Go: same
-    tokens with comments dropped (directives kept). Any other file: ``git diff``
-    shows nothing once blank lines and whitespace are ignored (for files where
-    indentation is syntax, such as YAML and Makefiles, only blank lines and
-    trailing spaces are ignored)."""
+    tokens with comments dropped (directives and Example output kept). Any
+    other file: ``git diff`` shows nothing once blank lines and trailing spaces
+    are ignored (spaces inside a line count: ``"ab"`` -> ``"a b"`` is a
+    change). YAML and Makefiles are never equal here: their whitespace can be
+    syntax."""
     old = _old_path(repo, base, head, path)
     if not path.endswith((".py", ".go")):
         if old != path:
             return False
         name = PurePosixPath(path).name
-        ws = ["--ignore-blank-lines", "--ignore-space-at-eol"]
-        if not (name.endswith(_WS_STRICT) or name in ("Makefile", "GNUmakefile")):
-            ws.append("-w")
-        out = git(["diff", "--no-color", "--no-ext-diff", *ws, base, head, "--", path], repo, check=False)
+        if name.endswith(_WS_SYNTAX) or name in ("Makefile", "GNUmakefile", "makefile"):
+            return False
+        out = git(["diff", "--no-color", "--no-ext-diff", "--ignore-blank-lines", "--ignore-space-at-eol",
+                   base, head, "--", path], repo, check=False)
         exists = show_file(repo, base, path) is not None and show_file(repo, head, path) is not None
         return exists and not (out or "").strip()
     a, b = _text(repo, base, old), _text(repo, head, path)
@@ -302,19 +318,44 @@ def _referencing(repo, head: str, needle: str) -> list[str]:
     return [ln.split(":", 1)[1] for ln in out.splitlines() if ":" in ln]
 
 
+def _string_literals(text: str, path: str) -> list[str] | None:
+    """The string literals of a Python or Go file (comments excluded); None for
+    other files, whose whole text is searched."""
+    if path.endswith(".py"):
+        try:
+            return [n.value for n in ast.walk(ast.parse(text))
+                    if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+        except (SyntaxError, ValueError, RecursionError):
+            import io
+            import tokenize
+            try:
+                return [ast.literal_eval(t.string) for t in tokenize.generate_tokens(io.StringIO(text).readline)
+                        if t.type == tokenize.STRING and not t.string[:1].lower() == "f"]
+            except (tokenize.TokenError, SyntaxError, ValueError, IndentationError):
+                return [text]
+    if path.endswith(".go"):
+        return [t[1:-1] for t in _GO_TOKEN.findall(text) if t[:1] in ('"', "`")]
+    return None
+
+
 def _names_path(text: str, referrer: str, target: str) -> bool:
-    """Does ``referrer`` point at ``target``? Its text must hold the target's
-    path relative to the referrer's directory or to the repository root
-    (``data/x.json``), or every part of that relative path as a string literal
-    (``os.path.join(HERE, "data", "x.json")``). A bare file name is enough
-    only for a file in the referrer's own directory."""
+    """Does ``referrer`` point at ``target``? A string literal in it (not a
+    comment) must hold the target's path relative to the referrer's directory
+    or to the repository root (``data/x.json``), or every part of that relative
+    path must be a string literal (``os.path.join(HERE, "data", "x.json")``).
+    A bare file name is enough only for a file in the referrer's own
+    directory. Non-code referrers are searched as plain text."""
     rel = posixpath.relpath(target, posixpath.dirname(referrer) or ".")
-    if rel in text or target in text:
+    lits = _string_literals(text, referrer)
+    if lits is None:
+        return rel in text or target in text
+    if any(rel in s or target in s for s in lits):
         return True
     parts = [p for p in rel.split("/") if p not in (".", "")]
     if ".." in parts:
         return False
-    return all(f'"{p}"' in text or f"'{p}'" in text for p in parts)
+    found = set(lits)
+    return all(p in found for p in parts)
 
 
 def fixture_effects(repo, base: str, head: str, test_files: list[str], is_test_path) -> FixtureEffect:
@@ -486,19 +527,70 @@ def assertion_totals(repo, base: str, head: str, test_files: list[str]) -> tuple
 
 # ---------------------------------------------------------------- parametrize
 
+def _call_name(node) -> str:
+    f = node.func if isinstance(node, ast.Call) else None
+    return f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
+
+
+def _container(v) -> bool:
+    """A value pytest certainly ids as ``<argname><index>``: a dict, list,
+    tuple or set written out in the source. A str, number, bool or None gets
+    its own value as id, a name or call could be either, so they do not count."""
+    return isinstance(v, (ast.Dict, ast.List, ast.Tuple, ast.Set, ast.ListComp, ast.DictComp, ast.SetComp))
+
+
+def _auto_id_names(names: list[str], rows) -> set[str]:
+    """Of ``names``, those whose ids pytest builds as ``<name><index>`` for
+    every row: no row sets ``id=``, the rows are written out in the source,
+    and every value of the name is a container literal (see _container)."""
+    if not isinstance(rows, (ast.List, ast.Tuple)):
+        return set()  # values computed elsewhere: their ids are unknown
+    ok = set(names)
+    for row in rows.elts:
+        if _call_name(row) == "param":
+            if any(k.arg == "id" for k in row.keywords):
+                return set()
+            vals = list(row.args)
+        elif len(names) == 1:
+            vals = [row]
+        elif isinstance(row, (ast.List, ast.Tuple)):
+            vals = list(row.elts)
+        else:
+            return set()
+        if len(names) == 1 and len(vals) != 1:
+            return set()
+        for n, v in zip(names, vals):
+            if not _container(v):
+                ok.discard(n)
+    return ok
+
+
 def _argnames_of(dec) -> set[str]:
-    """Names a ``parametrize`` decorator or a ``fixture(params=...)`` defines."""
-    if not isinstance(dec, ast.Call):
+    """The argument names of a ``parametrize`` decorator whose ids pytest
+    generates as ``<name><index>`` (see _auto_id_names); none with ``ids=``."""
+    if not isinstance(dec, ast.Call) or _call_name(dec) != "parametrize":
         return set()
-    f = dec.func
-    attr = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
-    if attr == "parametrize":
-        arg = dec.args[0] if dec.args else next((k.value for k in dec.keywords if k.arg == "argnames"), None)
-        if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
-            return {n.strip() for n in arg.value.split(",") if n.strip()}
-        if isinstance(arg, (ast.List, ast.Tuple)):
-            return {e.value for e in arg.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)}
-    return set()
+    if any(k.arg == "ids" for k in dec.keywords):
+        return set()
+    arg = dec.args[0] if dec.args else next((k.value for k in dec.keywords if k.arg == "argnames"), None)
+    if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+        names = [n.strip() for n in arg.value.split(",") if n.strip()]
+    elif isinstance(arg, (ast.List, ast.Tuple)):
+        names = [e.value for e in arg.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+    else:
+        return set()
+    rows = dec.args[1] if len(dec.args) > 1 else next((k.value for k in dec.keywords if k.arg == "argvalues"), None)
+    return _auto_id_names(names, rows)
+
+
+def _fixture_auto_id(node) -> bool:
+    """A ``@pytest.fixture(params=[...])`` whose ids are ``<name><index>``."""
+    for d in node.decorator_list:
+        if isinstance(d, ast.Call) and _call_name(d) == "fixture":
+            kw = {k.arg: k.value for k in d.keywords}
+            if "params" in kw and "ids" not in kw:
+                return bool(_auto_id_names([node.name], kw["params"]))
+    return False
 
 
 def argnames_lookup(repo, head: str):
@@ -526,13 +618,16 @@ def argnames_lookup(repo, head: str):
             if tree is None:
                 continue
             names: set[str] = set()
+            fixtures: set[str] = set()
+            requested: set[str] = set()
             for node in ast.walk(tree):
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    for d in node.decorator_list:
-                        if node.name == name:
+                    if _fixture_auto_id(node):
+                        fixtures.add(node.name)
+                    if node.name == name:
+                        requested |= {a.arg for a in node.args.args + node.args.kwonlyargs}
+                        for d in node.decorator_list:
                             names |= _argnames_of(d)
-                        if isinstance(d, ast.Call) and any(k.arg == "params" for k in d.keywords):
-                            names.add(node.name)  # a parametrized fixture
                 elif isinstance(node, ast.ClassDef):
                     if any(isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and m.name == name
                            for m in node.body):
@@ -542,6 +637,7 @@ def argnames_lookup(repo, head: str):
                                                           for t in node.targets):
                     for v in (node.value.elts if isinstance(node.value, (ast.List, ast.Tuple)) else [node.value]):
                         names |= _argnames_of(v)
-            return names
+            # a parametrized fixture only when this test asks for it by name
+            return names | (fixtures & requested)
         return set()
     return lookup

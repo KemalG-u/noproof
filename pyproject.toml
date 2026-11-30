@@ -27,3 +27,6 @@ noproof = "noproof.cli:main"
 
 [tool.setuptools]
 packages = ["noproof", "noproof.runners"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

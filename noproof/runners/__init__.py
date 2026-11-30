@@ -109,14 +109,74 @@ class Runner:
         return {"name": self.name}
 
 
-def _reap(marker: str, pgid: int | None) -> None:
-    """Kill what a test run left behind.
+_SUBREAPER: bool | None = None
 
-    The run's process group is killed first. Servers that a test suite starts
-    in a session of their own (pytest-xprocess, a daemonizing helper) leave that
-    group, so on Linux every process that still carries this run's marker in its
-    environment is killed too. Nothing outside this run carries the marker.
-    """
+
+def _become_subreaper() -> bool:
+    """On Linux, adopt orphaned descendants (PR_SET_CHILD_SUBREAPER), so a
+    process that a test detaches with setsid/double fork stays our descendant
+    and can be found by parent id."""
+    global _SUBREAPER
+    if _SUBREAPER is None:
+        _SUBREAPER = False
+        if os.uname().sysname == "Linux" if hasattr(os, "uname") else False:
+            try:
+                import ctypes
+                libc = ctypes.CDLL(None, use_errno=True)
+                _SUBREAPER = libc.prctl(36, 1, 0, 0, 0) == 0  # PR_SET_CHILD_SUBREAPER
+            except (OSError, AttributeError):
+                _SUBREAPER = False
+    return _SUBREAPER
+
+
+def _children() -> dict[int, list[int]]:
+    kids: dict[int, list[int]] = {}
+    for d in Path("/proc").iterdir():
+        if not d.name.isdigit():
+            continue
+        try:
+            stat = (d / "stat").read_text()
+        except OSError:
+            continue
+        ppid = int(stat.rsplit(")", 1)[1].split()[1])
+        kids.setdefault(ppid, []).append(int(d.name))
+    return kids
+
+
+def _descendants(root: int) -> list[int]:
+    kids, out, todo = _children(), [], [root]
+    while todo:
+        for c in kids.get(todo.pop(), []):
+            out.append(c)
+            todo.append(c)
+    return out
+
+
+def _kill_new_descendants(before: set[int]) -> None:
+    """Kill every descendant of this process that did not exist before the run
+    (repeat: a dying process can still fork), then collect the zombies."""
+    me = os.getpid()
+    for _ in range(5):
+        new = [p for p in _descendants(me) if p not in before]
+        if not new:
+            return
+        for p in new:
+            try:
+                os.kill(p, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError, OSError):
+                pass
+        for p in new:
+            try:
+                os.waitpid(p, os.WNOHANG)
+            except (ChildProcessError, OSError):
+                pass
+        time.sleep(0.05)
+
+
+def _reap(marker: str, pgid: int | None) -> None:
+    """Kill what a test run left behind: its process group, then (Linux) every
+    process that still carries this run's marker in its environment. The
+    descendant walk in run_process is the main net; this is the second one."""
     if pgid is not None and hasattr(os, "killpg"):
         try:
             os.killpg(pgid, signal.SIGKILL)
@@ -145,9 +205,13 @@ def run_process(cmd: list[str], cwd: Path, ctx: Context, env_extra: dict | None 
     """Run one test command and clean up after it.
 
     The command gets a temp dir of its own (TMPDIR/TEMP/TMP) under the
-    worktree root, so one run cannot see files an earlier run left in a shared
-    temp dir, and it runs in a new session whose processes are all killed when
-    it ends or times out, so no test server outlives the run.
+    worktree root, so one run cannot see files an earlier run left in a temp
+    dir found through TMPDIR (a hard-coded ``/tmp`` path is not isolated). It
+    runs in a new session. When it ends or times out, its process group is
+    killed and, on Linux, where noproof is a child subreaper, every process
+    that descends from noproof and did not exist before the run, also one that
+    called setsid or cleared its environment; processes carrying the run's
+    NOPROOF_RUN marker are killed as a second net.
     """
     env = dict(os.environ)
     env.update(ctx.env)
@@ -160,6 +224,8 @@ def run_process(cmd: list[str], cwd: Path, ctx: Context, env_extra: dict | None 
     marker = f"{os.getpid()}-{time.monotonic_ns()}"
     env["NOPROOF_RUN"] = marker
     posix = os.name == "posix"
+    linux = Path("/proc/self/stat").exists() and _become_subreaper()
+    before = set(_descendants(os.getpid())) if linux else set()
     t0 = time.monotonic()
     # Output goes to files, not pipes: a server the tests leave running would
     # hold a pipe open and make the read wait for the whole timeout.
@@ -192,6 +258,8 @@ def run_process(cmd: list[str], cwd: Path, ctx: Context, env_extra: dict | None 
             _reap(marker, proc.pid if posix else None)
             if proc.poll() is None:
                 proc.kill()
+            if linux:
+                _kill_new_descendants(before | {proc.pid})
             try:
                 proc.wait(timeout=10)
             except subprocess.TimeoutExpired:

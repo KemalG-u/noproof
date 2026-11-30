@@ -519,6 +519,95 @@ class TestProbes3(ProbeCase):
         self.assertIn("already pass", r["reasons"][0])
 
 
+# Fourth audit (probe6.py, probe7.py): per-run temp dirs in ids and messages,
+# detached processes, spoofed auto-ids, Go Example output, JSON whitespace.
+Q_HEAD = {"pkg/mod.py": "def ident(x):\n    return \"bad\" if x == \"x2\" else x\ndef g():\n    return 5\n",
+          "tests/test_new.py": P_HEAD["tests/test_new.py"]}
+
+
+def _alive(needle: bytes) -> list[str]:
+    out = []
+    for p in Path("/proc").iterdir():
+        if not p.name.isdigit():
+            continue
+        try:
+            if needle in (p / "cmdline").read_bytes() and (p / "stat").read_text().split()[2] != "Z":
+                out.append(p.name)
+        except OSError:
+            continue
+    return out
+
+
+class TestProbes4(ProbeCase):
+    @unittest.skipUnless(HAS_PYTEST, "pytest not importable")
+    def test_p8d_string_values_shaped_like_auto_ids(self):
+        tp = ("import pytest\nfrom pkg import mod\n@pytest.mark.parametrize(\"x\", {vals})\n"
+              "def test_id(x):\n    assert mod.ident(x) == x\n")
+        r = self.prove(self.make({**P_BASE, "tests/test_p.py": tp.format(vals='["x1", "x2"]')},
+                                 {**Q_HEAD, "tests/test_p.py": tp.format(vals='["x1", "x3", "x4"]')}), "pytest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertEqual(r["disappeared_tests"], ["tests.test_p::test_id[x2]"])
+
+    @unittest.skipUnless(HAS_PYTEST, "pytest not importable")
+    def test_p8e_unused_fixture_does_not_make_ids_auto(self):
+        tp = ("import pytest\nfrom pkg import mod\n@pytest.fixture(params=[0])\ndef case(request):\n"
+              "    return request.param\n@pytest.mark.parametrize(\"x\", {vals})\ndef test_id(x):\n"
+              "    assert mod.ident(x) == x\n")
+        b = '[pytest.param("x1", id="case1"), pytest.param("x2", id="case2")]'
+        h = '[pytest.param("x1", id="case1"), pytest.param("x3", id="case3"), pytest.param("x4", id="case4")]'
+        r = self.prove(self.make({**P_BASE, "tests/test_p.py": tp.format(vals=b)},
+                                 {**Q_HEAD, "tests/test_p.py": tp.format(vals=h)}), "pytest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertEqual(r["disappeared_tests"], ["tests.test_p::test_id[case2]"])
+
+    @unittest.skipUnless(shutil.which("go"), "go toolchain not installed")
+    def test_p15_go_example_output_is_code(self):
+        base = {"go.mod": "module ex\n\ngo 1.21\n", "m.go": "package ex\n\nfunc F() int { return 1 }\n",
+                "ex_test.go": "package ex\n\nimport \"fmt\"\n\nfunc ExampleF() {\n\tfmt.Println(F())\n\t// Output: 1\n}\n"}
+        head = {"m.go": "package ex\n\nfunc F() int { return 2 }\n",
+                "ex_test.go": "package ex\n\nimport \"fmt\"\n\nfunc ExampleF() {\n\tfmt.Println(F())\n\t// Output: 2\n}\n"}
+        r = self.prove(self.make(base, head), "go")
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+        self.assertEqual(r["proving_tests"], ["ex::ExampleF"])
+
+    @unittest.skipUnless(Path("/proc").is_dir() and shutil.which("setsid"), "needs Linux and setsid")
+    def test_p16_detached_processes_do_not_outlive_the_run(self):
+        t = ("import os, subprocess, unittest\nfrom pkg import mod\nclass T(unittest.TestCase):\n    def test_g(self):\n"
+             "        subprocess.Popen([\"setsid\", \"env\", \"-i\", \"sleep\", \"3117\"], start_new_session=True)\n"
+             "        subprocess.Popen([\"setsid\", \"sleep\", \"3118\"], start_new_session=True)\n"
+             "        self.assertEqual(mod.g(), 5)\n")
+        r = self.prove(self.make({**INIT, "pkg/mod.py": "def g():\n    return 0\n", "tests/test_m.py": "import unittest\n"},
+                                 {"pkg/mod.py": "def g():\n    return 5\n", "tests/test_m.py": t}), "unittest")
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+        self.assertEqual(_alive(b"3117") + _alive(b"3118"), [])
+
+    def test_p17_preexisting_failure_with_temp_dir_in_message(self):
+        t0 = ("import tempfile, unittest\nfrom pkg import mod\nclass T(unittest.TestCase):\n    def test_tmp(self):\n"
+              "        self.assertEqual(tempfile.gettempdir(), \"/nowhere\")\n")
+        t1 = t0 + "    def test_f(self):\n        self.assertEqual(mod.f(), 2)\n"
+        r = self.prove(self.make({**INIT, "pkg/mod.py": "def f():\n    return 1\n", "tests/test_m.py": t0},
+                                 {"pkg/mod.py": "def f():\n    return 2\n", "tests/test_m.py": t1}), "unittest")
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+        self.assertEqual(r["preexisting_failures"], ["tests.test_m.T.test_tmp"])
+
+    @unittest.skipUnless(HAS_PYTEST, "pytest not importable")
+    def test_p17b_temp_dir_in_parametrize_id(self):
+        tp = ("import tempfile, pytest\n@pytest.mark.parametrize(\"d\", [tempfile.gettempdir()])\n"
+              "def test_tmpid(d):\n    assert d\n")
+        r = self.prove(self.make({**P_BASE, "tests/test_t.py": tp}, {**P_HEAD}), "pytest")
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+        self.assertNotIn("disappeared_tests", r)
+
+    def test_p18_whitespace_inside_a_json_string_is_a_change(self):
+        t0 = ("import json, os, unittest\nimport pkg\nclass T(unittest.TestCase):\n    def test_sep(self):\n"
+              "        d = json.load(open(os.path.join(os.path.dirname(pkg.__file__), \"cfg.json\")))\n"
+              "        self.assertEqual(d[\"sep\"], \"a b\")\n")
+        t1 = t0.replace("self.assertEqual(d[\"sep\"], \"a b\")", "self.assertEqual(d[\"sep\"], \"a b\", \"space kept\")")
+        r = self.prove(self.make({**INIT, "pkg/cfg.json": "{\"sep\": \"ab\"}\n", "tests/test_m.py": t0},
+                                 {"pkg/cfg.json": "{\"sep\": \"a b\"}\n", "tests/test_m.py": t1}), "unittest")
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+
+
 class TestTestsOnly(ProbeCase):
     BASE = {**INIT, "pkg/mod.py": MOD0, "tests/test_m.py": """\
     import unittest
