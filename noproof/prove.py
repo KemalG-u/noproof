@@ -195,6 +195,7 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
         receipt["ignored_fixtures"] = effect.ignored[:50]
     is_changed = changedtests.make_predicate(cmap, runner.name, effect, _go_module(repo, head), repo, head)
     deleted_ok = _deleted_ok(diff, cfg.tamper_allow)
+    argnames = changedtests.argnames_lookup(repo, head)
     with Worktrees(repo, keep=opts.keep) as wts:
         ctx.scratch = wts.root
 
@@ -225,7 +226,7 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
                 base_run = run(base_tree, on_base, "base")
                 steps["base"] = base_run.summary(sorted(base_run.tests)[:200])
                 if not base_run.env_error:
-                    cmp = compare_regression(base_run, green, deleted_ok)
+                    cmp = compare_regression(base_run, green, deleted_ok, argnames)
                     gone, skipped, allowed = cmp.disappeared, cmp.skipped, cmp.allowed + cmp.replaced
                     if skipped or gone:
                         d = Decision("TAMPERED", disappeared=gone, newly_skipped=skipped)
@@ -301,5 +302,5 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
                 "failing_on_head": reg_head.ids("failed", "error")[:50],
             }
         decision = decide_runs(red, green, reg_base, reg_head, runner.knows_failure_kind, note,
-                               is_changed, red_again=red_again, deleted_ok=deleted_ok)
+                               is_changed, red_again=red_again, deleted_ok=deleted_ok, argnames=argnames)
     return finish(decision, info, steps)

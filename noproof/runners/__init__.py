@@ -9,7 +9,9 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import signal
 import subprocess
+import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -107,33 +109,94 @@ class Runner:
         return {"name": self.name}
 
 
+def _reap(marker: str, pgid: int | None) -> None:
+    """Kill what a test run left behind.
+
+    The run's process group is killed first. Servers that a test suite starts
+    in a session of their own (pytest-xprocess, a daemonizing helper) leave that
+    group, so on Linux every process that still carries this run's marker in its
+    environment is killed too. Nothing outside this run carries the marker.
+    """
+    if pgid is not None and hasattr(os, "killpg"):
+        try:
+            os.killpg(pgid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError, OSError):
+            pass
+    proc = Path("/proc")
+    if not proc.is_dir():
+        return
+    needle = f"NOPROOF_RUN={marker}".encode()
+    me = os.getpid()
+    for d in proc.iterdir():
+        if not d.name.isdigit() or int(d.name) == me:
+            continue
+        try:
+            env = (d / "environ").read_bytes()
+        except OSError:
+            continue
+        if needle in env.split(b"\0"):
+            try:
+                os.kill(int(d.name), signal.SIGKILL)
+            except (ProcessLookupError, PermissionError, OSError):
+                pass
+
+
 def run_process(cmd: list[str], cwd: Path, ctx: Context, env_extra: dict | None = None, shell: bool = False):
+    """Run one test command and clean up after it.
+
+    The command gets a temp dir of its own (TMPDIR/TEMP/TMP) under the
+    worktree root, so one run cannot see files an earlier run left in a shared
+    temp dir, and it runs in a new session whose processes are all killed when
+    it ends or times out, so no test server outlives the run.
+    """
     env = dict(os.environ)
     env.update(ctx.env)
     env.update(env_extra or {})
     env.setdefault("PYTHONDONTWRITEBYTECODE", "1")
     env["NOPROOF_RUNNING"] = "1"
+    if ctx.scratch is not None:
+        tmp = tempfile.mkdtemp(prefix="x", dir=str(ctx.scratch))
+        env["TMPDIR"] = env["TEMP"] = env["TMP"] = tmp
+    marker = f"{os.getpid()}-{time.monotonic_ns()}"
+    env["NOPROOF_RUN"] = marker
+    posix = os.name == "posix"
     t0 = time.monotonic()
-    try:
-        proc = subprocess.run(
-            cmd if not shell else cmd[0],
-            cwd=str(cwd),
-            capture_output=True,
-            stdin=subprocess.DEVNULL,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            env=env,
-            timeout=ctx.timeout,
-            shell=shell,
-        )
-        return proc.returncode, proc.stdout + proc.stderr, time.monotonic() - t0, None
-    except subprocess.TimeoutExpired as e:
-        out = (e.stdout or b"")
-        out = out.decode("utf-8", "replace") if isinstance(out, bytes) else out
-        return None, out, time.monotonic() - t0, f"timeout after {ctx.timeout}s"
-    except FileNotFoundError as e:
-        return None, str(e), time.monotonic() - t0, f"cannot start runner: {e}"
+    # Output goes to files, not pipes: a server the tests leave running would
+    # hold a pipe open and make the read wait for the whole timeout.
+    with tempfile.TemporaryFile() as fout, tempfile.TemporaryFile() as ferr:
+        def read() -> str:
+            parts = []
+            for f in (fout, ferr):
+                f.seek(0)
+                parts.append(f.read().decode("utf-8", "replace"))
+            return "".join(parts)
+        try:
+            proc = subprocess.Popen(
+                cmd if not shell else cmd[0],
+                cwd=str(cwd),
+                stdout=fout,
+                stderr=ferr,
+                stdin=subprocess.DEVNULL,
+                env=env,
+                shell=shell,
+                start_new_session=posix,
+            )
+        except FileNotFoundError as e:
+            return None, str(e), time.monotonic() - t0, f"cannot start runner: {e}"
+        try:
+            code = proc.wait(timeout=ctx.timeout)
+            err = None
+        except subprocess.TimeoutExpired:
+            code, err = None, f"timeout after {ctx.timeout}s"
+        finally:
+            _reap(marker, proc.pid if posix else None)
+            if proc.poll() is None:
+                proc.kill()
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                pass
+        return code, read(), time.monotonic() - t0, err
 
 
 def which(name: str) -> str | None:

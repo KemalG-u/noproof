@@ -142,5 +142,40 @@ class TestAssertionCount(unittest.TestCase):
         self.assertEqual(count_assertions(text, "p/x_test.go"), 2)
 
 
+class TestGoDirectives(unittest.TestCase):
+    def test_build_and_embed_directives_are_code(self):
+        from noproof.changedtests import go_tokens
+        a = "//go:build linux\n\npackage p\n\n//go:embed a.txt\nvar s string\n"
+        self.assertNotEqual(go_tokens(a), go_tokens(a.replace("linux", "darwin")))
+        self.assertNotEqual(go_tokens(a), go_tokens(a.replace("a.txt", "b.txt")))
+        self.assertEqual(go_tokens(a), go_tokens(a.replace("var s", "// note\nvar s")))
+
+    def test_cgo_preamble_is_code(self):
+        from noproof.changedtests import go_tokens
+        a = 'package p\n\n// #include <stdio.h>\n// int one() { return 1; }\nimport "C"\n'
+        self.assertNotEqual(go_tokens(a), go_tokens(a.replace("return 1", "return 2")))
+
+
+class TestNamesPath(unittest.TestCase):
+    def test_reference_rules(self):
+        from noproof.changedtests import _names_path
+        self.assertTrue(_names_path("open(os.path.join(HERE, 'data.txt'))", "tests/test_a.py", "tests/data.txt"))
+        self.assertTrue(_names_path('p = HERE / "fixtures/x.json"', "tests/test_a.py", "tests/fixtures/x.json"))
+        self.assertTrue(_names_path('os.path.join(HERE, "fixtures", "x.json")', "tests/test_a.py",
+                                    "tests/fixtures/x.json"))
+        self.assertFalse(_names_path('"x.json"', "tests/test_a.py", "tests/fixtures/x.json"))
+        self.assertFalse(_names_path('"x.json"', "tests/test_a.py", "other/x.json"))
+
+
+class TestArgnames(unittest.TestCase):
+    def test_argnames_of_decorators(self):
+        import ast
+        from noproof.changedtests import _argnames_of
+        dec = ast.parse('@pytest.mark.parametrize(("styles", "ref"), [])\ndef f(): pass').body[0].decorator_list[0]
+        self.assertEqual(_argnames_of(dec), {"styles", "ref"})
+        dec = ast.parse('@pytest.mark.parametrize("a, b", [])\ndef f(): pass').body[0].decorator_list[0]
+        self.assertEqual(_argnames_of(dec), {"a", "b"})
+
+
 if __name__ == "__main__":
     unittest.main()

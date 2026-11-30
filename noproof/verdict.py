@@ -160,28 +160,33 @@ class Comparison:
     allowed: list[str] = field(default_factory=list)
 
 
-_AUTO_ID = re.compile(r"^([A-Za-z_][A-Za-z_]*?)\d+$")
-
-
-def _norm_id(tid: str) -> str:
-    """A test id with pytest's positional auto-ids (``x0``, ``args12``) and Go's
-    duplicate-name suffixes (``#01``) blanked: these numbers shift when a case
-    is inserted before them, without the case itself changing."""
-    if "[" in tid and tid.endswith("]"):
+def _norm_id(tid: str, names: set[str]) -> str:
+    """A test id with pytest's positional auto-ids blanked (``x0`` -> ``x#``,
+    only where ``x`` is a parametrize argument or parametrized fixture of that
+    test, the form pytest generates) and Go's duplicate-name suffixes
+    (``#01`` -> ``#``)."""
+    if names and "[" in tid and tid.endswith("]"):
         head, _, params = tid[:-1].partition("[")
-        tid = head + "[" + "-".join(_AUTO_ID.sub(r"\1#", p) for p in params.split("-")) + "]"
+        out = []
+        for piece in params.split("-"):
+            m = re.fullmatch(r"([A-Za-z_]\w*?)(\d+)", piece)
+            out.append(m.group(1) + "#" if m and m.group(1) in names else piece)
+        tid = head + "[" + "-".join(out) + "]"
     return re.sub(r"#\d+(?=/|$)", "#", tid)
 
 
-def compare_regression(base: RunResult, head: RunResult, deleted_ok=lambda t: False) -> Comparison:
+def compare_regression(base: RunResult, head: RunResult, deleted_ok=lambda t: False,
+                       argnames=lambda func_key: set()) -> Comparison:
     """Compare the base and head runs of the same test scope.
 
     - regressions: passed on base and fail on head, or failed on base and fail
       differently on head;
     - skipped: passed on base and are skipped on head;
     - a test that passed on base and is missing on head is
-      - reparametrized when a new passing id on head is the same id once
-        positional auto-ids are blanked (``f[x0]`` -> ``f[x1]``), or when the
+      - reparametrized when the function gained cases on head (an insertion)
+        and a new passing id is the same id once pytest's positional auto-ids
+        are blanked (``f[x0]`` -> ``f[x1]`` where ``x`` is a parametrize
+        argument of ``f``; Go ``a#01`` -> ``a#02``), or when the
         same case now runs with one more parameter and every instance passes
         (``f`` -> ``f[asyncio]``, ``f[trio]``; ``f[a]`` -> ``f[asyncio-a]``);
       - replaced when new test ids appeared in the same function, file, class
@@ -198,10 +203,24 @@ def compare_regression(base: RunResult, head: RunResult, deleted_ok=lambda t: Fa
     new_ids = [t for t in head.tests if t not in base.tests and not any(m in t for m in LOAD_FAILURE)]
     new_func_keys = {_func_key(t) for t in new_ids}
     new_groups = {_group_key(k) for k in new_func_keys if k not in base_funcs}
+    counts_b: dict[str, int] = {}
+    counts_h: dict[str, int] = {}
+    for t in base.tests:
+        counts_b[_func_key(t)] = counts_b.get(_func_key(t), 0) + 1
+    for t in head.tests:
+        counts_h[_func_key(t)] = counts_h.get(_func_key(t), 0) + 1
+    names_of: dict[str, set[str]] = {}
+
+    def norm(t: str) -> str:
+        k = _func_key(t)
+        if k not in names_of:
+            names_of[k] = set(argnames(k) or ())
+        return _norm_id(t, names_of[k])
+
     spare: dict[str, int] = {}
     for t in new_ids:
-        if head.tests[t].status == "passed":
-            spare[_norm_id(t)] = spare.get(_norm_id(t), 0) + 1
+        if head.tests[t].status == "passed" and counts_h.get(_func_key(t), 0) > counts_b.get(_func_key(t), 0):
+            spare[norm(t)] = spare.get(norm(t), 0) + 1
     for t in sorted(base.tests):
         b, h = base.tests[t], head.tests.get(t)
         if b.status == "passed":
@@ -210,8 +229,8 @@ def compare_regression(base: RunResult, head: RunResult, deleted_ok=lambda t: Fa
                     c.allowed.append(t)
                 elif _group_key(t) in skipped_groups:
                     c.skipped.append(t)
-                elif spare.get(_norm_id(t), 0) > 0:
-                    spare[_norm_id(t)] -= 1
+                elif norm(t) != t and spare.get(norm(t), 0) > 0:
+                    spare[norm(t)] -= 1
                     c.reparametrized.append(t)
                 elif _gained_params(t, head, base):
                     c.reparametrized.append(t)
@@ -262,6 +281,7 @@ def decide_runs(
     is_changed=lambda t: True,
     red_again: RunResult | None = None,
     deleted_ok=lambda t: False,
+    argnames=lambda func_key: set(),
 ) -> Decision:
     if red.env_error and red.env_error.startswith("timeout") and not green.env_error and green.tests:
         # The base tree hung while head finished: evidence of the bug (often an
@@ -288,7 +308,7 @@ def decide_runs(
         if reg_base.env_error or reg_head.env_error:
             regression_note = f"regression run could not execute: {reg_base.env_error or reg_head.env_error}"
         else:
-            cmp = compare_regression(reg_base, reg_head, deleted_ok)
+            cmp = compare_regression(reg_base, reg_head, deleted_ok, argnames)
     regressions, disappeared, skipped = cmp.regressions, cmp.disappeared, cmp.skipped
     replaced, allowed = cmp.replaced, cmp.allowed
     if (skipped or disappeared) and not _load_failures(reg_head):
@@ -369,8 +389,9 @@ def decide_runs(
                          + ", ".join(untouched[:3]))
     if cmp.reparametrized:
         d.reparametrized = cmp.reparametrized
-        d.reasons.append(f"{len(cmp.reparametrized)} test id(s) from base run under a new id on head (a shifted "
-                         "auto-numbered parameter id, or a test that gained parameters that all pass): "
+        d.reasons.append(f"{len(cmp.reparametrized)} test id(s) from base run under a new id on head (cases were inserted "
+                         "and pytest's positional auto-id shifted, or the test gained a parameter whose cases all "
+                         "pass): "
                          + ", ".join(cmp.reparametrized[:3]))
     if flaky:
         d.reasons.append(f"{len(flaky)} red failure(s) did not repeat on a second RED run (flaky, ignored): "

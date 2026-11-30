@@ -41,9 +41,13 @@ class Worktrees:
         return path
 
     def overlay(self, tree: Path, commit: str, paths: list[str]) -> None:
-        """Copy ``paths`` as they are in ``commit`` into ``tree``."""
+        """Copy ``paths`` as they are in ``commit`` into ``tree`` and commit them
+        there, so the RED tree is a clean checkout like the others: a test that
+        looks at ``git status`` sees the same thing on RED and GREEN."""
         if paths:
             git(["checkout", commit, "--", *paths], tree)
+        git(["-c", "user.name=noproof", "-c", "user.email=noproof@localhost", "-c", "commit.gpgsign=false",
+             "commit", "-q", "--no-verify", "--allow-empty", "-m", "noproof: head's tests on base"], tree)
 
     def _link_shared(self, path: Path) -> None:
         # Dependency folders are not tracked by git; reuse the main checkout's.

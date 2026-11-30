@@ -437,6 +437,88 @@ class TestProbes2(ProbeCase):
         self.assertEqual(r["weak_red_tests"], ["ex::TestA"])
 
 
+# Third audit (probe5.py): RED's git state, gate bypass through a non-code file,
+# explicit ids that look like auto-ids, import-only test edits.
+SRCX = "def f():\n    one = 1\n    return one\n"  # another AST, the same behaviour
+GIT0 = ("import os, subprocess, unittest\nHERE = os.path.dirname(os.path.abspath(__file__))\n"
+        "class T(unittest.TestCase):\n    def test_clean(self):\n"
+        "        out = subprocess.run([\"git\", \"status\", \"--porcelain\", \"--\", \".\"], cwd=HERE, "
+        "capture_output=True, text=True).stdout\n        self.assertEqual(out, \"\")\n")
+GIT1 = GIT0.replace("self.assertEqual(out, \"\")", "self.assertEqual(out, \"\", \"tree must be clean\")")
+P_BASE = {"pkg/__init__.py": "", "pkg/mod.py": "def ident(x):\n    return x\ndef g():\n    return 0\n",
+          "tests/test_new.py": "def test_placeholder():\n    pass\n"}
+P_HEAD = {"pkg/mod.py": "def ident(x):\n    return 1 if x == 2 else x\ndef g():\n    return 5\n",
+          "tests/test_new.py": "from pkg import mod\ndef test_placeholder():\n    pass\n"
+                               "def test_new():\n    assert mod.g() == 5\n"}
+
+
+class TestProbes3(ProbeCase):
+    def test_p7e_path_test_with_noop_refactor(self):
+        t0 = ("import os, re, unittest\nfrom pkg.mod import f\nHERE = os.path.dirname(os.path.abspath(__file__))\n"
+              "class T(unittest.TestCase):\n    def test_path(self):\n        self.assertTrue(re.fullmatch(HERE, HERE))\n")
+        t1 = t0.replace("re.fullmatch(HERE, HERE))", "re.fullmatch(HERE, HERE), HERE)")
+        r = self.prove(self.make({**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": t0},
+                                 {"pkg/mod.py": SRCX, "tests/test_m.py": t1}), "unittest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+
+    def test_p13_red_tree_is_as_clean_as_green(self):
+        r = self.prove(self.make({**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": GIT0},
+                                 {"pkg/mod.py": SRCX, "tests/test_m.py": GIT1}), "unittest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertIn("already pass", r["reasons"][0])
+
+    def test_p13b_blank_line_in_setup_cfg_is_not_code(self):
+        r = self.prove(self.make({**INIT, "pkg/mod.py": SRC0, "setup.cfg": "[x]\n", "tests/test_m.py": GIT0},
+                                 {"pkg/mod.py": "# tidy\n" + SRC0, "setup.cfg": "[x]\n\n", "tests/test_m.py": GIT1}),
+                       "unittest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertIn(COMMENT_ONLY, r["reasons"][0])
+
+    @unittest.skipUnless(HAS_PYTEST, "pytest not importable")
+    def test_p8b_explicit_ids_are_not_auto_ids(self):
+        tp = ("import pytest\nfrom pkg import mod\n@pytest.mark.parametrize(\"x\", [pytest.param(1, id=\"case1\"), "
+              "pytest.param({v}, id=\"case{v}\")])\ndef test_id(x):\n    assert mod.ident(x) == x\n")
+        r = self.prove(self.make({**P_BASE, "tests/test_p.py": tp.format(v=2)},
+                                 {**P_HEAD, "tests/test_p.py": tp.format(v=3)}), "pytest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertEqual(r["disappeared_tests"], ["tests.test_p::test_id[case2]"])
+
+    @unittest.skipUnless(HAS_PYTEST, "pytest not importable")
+    def test_p8c_string_values_are_not_auto_ids(self):
+        tp = ("import pytest\nfrom pkg import mod\n@pytest.mark.parametrize(\"x\", [\"v1\", \"v{v}\"])\n"
+              "def test_id(x):\n    assert mod.ident(2 if x == \"v2\" else 1) == (2 if x == \"v2\" else 1)\n")
+        r = self.prove(self.make({**P_BASE, "tests/test_p.py": tp.format(v=2)},
+                                 {**P_HEAD, "tests/test_p.py": tp.format(v=3)}), "pytest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertEqual(r["disappeared_tests"], ["tests.test_p::test_id[v2]"])
+
+    @unittest.skipUnless(HAS_PYTEST, "pytest not importable")
+    def test_p8_inserted_case_shifts_auto_ids_and_is_kept(self):
+        # The pytest auto-id form (argument name + position) shifts when a case
+        # is inserted before it; the cases themselves are unchanged.
+        tp = ("import pytest\nfrom pkg import mod\n@pytest.mark.parametrize(\"x, label\", [{cases}])\n"
+              "def test_id(x, label):\n    assert mod.ident(x[0]) == x[0]\n")
+        head = dict(P_HEAD, **{"pkg/mod.py": "def ident(x):\n    return x\ndef g():\n    return 5\n"})
+        r = self.prove(self.make({**P_BASE, "tests/test_p.py": tp.format(cases="((1,), 'a'), ((2,), 'b')")},
+                                 {**head, "tests/test_p.py": tp.format(cases="((0,), 'z'), ((1,), 'a'), ((2,), 'b')")}),
+                       "pytest")
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+        self.assertEqual(r["reparametrized_tests"], ["tests.test_p::test_id[x0-a]", "tests.test_p::test_id[x1-b]"])
+
+    def test_p14_import_only_test_edit_is_not_proof(self):
+        # The new import already works on base (pkg.alt is old), so the test
+        # passes without the "fix": NO-PROOF, never PROVEN.
+        base = {**INIT, "pkg/mod.py": "def f():\n    return 1\n", "pkg/alt.py": "def f():\n    return 2\n",
+                "tests/test_m.py": "import unittest\nfrom pkg.mod import f\nclass T(unittest.TestCase):\n"
+                                   "    def test_f(self):\n        self.assertEqual(f(), 2)\n"}
+        head = {"pkg/mod.py": SRCX,
+                "tests/test_m.py": "import unittest\nfrom pkg.alt import f\nclass T(unittest.TestCase):\n"
+                                   "    def test_f(self):\n        self.assertEqual(f(), 2)\n"}
+        r = self.prove(self.make(base, head), "unittest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertIn("already pass", r["reasons"][0])
+
+
 class TestTestsOnly(ProbeCase):
     BASE = {**INIT, "pkg/mod.py": MOD0, "tests/test_m.py": """\
     import unittest

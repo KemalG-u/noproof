@@ -31,6 +31,7 @@ A comment- or whitespace-only edit to a fixture changes nothing either.
 from __future__ import annotations
 
 import ast
+import posixpath
 import re
 from dataclasses import dataclass, field
 from pathlib import PurePosixPath
@@ -135,8 +136,18 @@ _GO_TOKEN = re.compile(r"`[^`]*`|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|//[^
 _GO_FUNC = re.compile(r"^func\s+(?:\([^)]*\)\s*)?(\w+)\s*[\[(]")
 
 
+_GO_DIRECTIVE = re.compile(r"^//(?:go:|line |export |extern |\s*\+build)")
+
+
 def go_tokens(text: str) -> list[str]:
-    return [t for t in _GO_TOKEN.findall(text) if not t.startswith(("//", "/*"))]
+    """Go tokens without comments. Comments that are code stay: compiler
+    directives (``//go:build``, ``//go:embed``, ``// +build``, ``//export``)
+    and, in a cgo file (``import "C"``), every comment, since the C preamble
+    is a comment."""
+    toks = _GO_TOKEN.findall(text)
+    if 'import "C"' in text:
+        return toks
+    return [t for t in toks if not t.startswith(("//", "/*")) or _GO_DIRECTIVE.match(t)]
 
 
 def _go_units(text: str) -> tuple[dict[str, str], str]:
@@ -204,12 +215,29 @@ def _text(repo, commit: str, path: str) -> str | None:
     return None if raw is None else raw.decode("utf-8", "replace")
 
 
+_WS_STRICT = (".yml", ".yaml", ".mk", ".mak", ".pyx", ".pxd", ".pyi")
+
+
 def semantically_equal(repo, base: str, head: str, path: str) -> bool:
-    """True when a Python or Go file has the same code on base and head
-    (comments and whitespace aside). Other files: False."""
+    """True when a file does the same on base and head.
+
+    Python: same AST (docstrings included, comments and layout aside). Go: same
+    tokens with comments dropped (directives kept). Any other file: ``git diff``
+    shows nothing once blank lines and whitespace are ignored (for files where
+    indentation is syntax, such as YAML and Makefiles, only blank lines and
+    trailing spaces are ignored)."""
+    old = _old_path(repo, base, head, path)
     if not path.endswith((".py", ".go")):
-        return False
-    a, b = _text(repo, base, _old_path(repo, base, head, path)), _text(repo, head, path)
+        if old != path:
+            return False
+        name = PurePosixPath(path).name
+        ws = ["--ignore-blank-lines", "--ignore-space-at-eol"]
+        if not (name.endswith(_WS_STRICT) or name in ("Makefile", "GNUmakefile")):
+            ws.append("-w")
+        out = git(["diff", "--no-color", "--no-ext-diff", *ws, base, head, "--", path], repo, check=False)
+        exists = show_file(repo, base, path) is not None and show_file(repo, head, path) is not None
+        return exists and not (out or "").strip()
+    a, b = _text(repo, base, old), _text(repo, head, path)
     if a is None or b is None:
         return False
     try:
@@ -274,6 +302,21 @@ def _referencing(repo, head: str, needle: str) -> list[str]:
     return [ln.split(":", 1)[1] for ln in out.splitlines() if ":" in ln]
 
 
+def _names_path(text: str, referrer: str, target: str) -> bool:
+    """Does ``referrer`` point at ``target``? Its text must hold the target's
+    path relative to the referrer's directory or to the repository root
+    (``data/x.json``), or every part of that relative path as a string literal
+    (``os.path.join(HERE, "data", "x.json")``). A bare file name is enough
+    only for a file in the referrer's own directory."""
+    rel = posixpath.relpath(target, posixpath.dirname(referrer) or ".")
+    if rel in text or target in text:
+        return True
+    parts = [p for p in rel.split("/") if p not in (".", "")]
+    if ".." in parts:
+        return False
+    return all(f'"{p}"' in text or f"'{p}'" in text for p in parts)
+
+
 def fixture_effects(repo, base: str, head: str, test_files: list[str], is_test_path) -> FixtureEffect:
     eff = FixtureEffect()
     for f in fixture_files(test_files):
@@ -293,7 +336,8 @@ def fixture_effects(repo, base: str, head: str, test_files: list[str], is_test_p
             eff.effective.append(f"{f} (in testdata)")
             continue
         name = PurePosixPath(f).name
-        refs = [r for r in _referencing(repo, head, name) if r != f and is_test_path(r)]
+        refs = [r for r in _referencing(repo, head, name)
+                if r != f and is_test_path(r) and _names_path(_text(repo, head, r) or "", r, f)]
         if not refs:
             eff.ignored.append(f"{f} (no test file names it)")
             continue
@@ -438,3 +482,66 @@ def assertion_totals(repo, base: str, head: str, test_files: list[str]) -> tuple
             else:
                 h += n
     return b, h
+
+
+# ---------------------------------------------------------------- parametrize
+
+def _argnames_of(dec) -> set[str]:
+    """Names a ``parametrize`` decorator or a ``fixture(params=...)`` defines."""
+    if not isinstance(dec, ast.Call):
+        return set()
+    f = dec.func
+    attr = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
+    if attr == "parametrize":
+        arg = dec.args[0] if dec.args else next((k.value for k in dec.keywords if k.arg == "argnames"), None)
+        if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+            return {n.strip() for n in arg.value.split(",") if n.strip()}
+        if isinstance(arg, (ast.List, ast.Tuple)):
+            return {e.value for e in arg.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)}
+    return set()
+
+
+def argnames_lookup(repo, head: str):
+    """Return argnames(func_key) -> the parametrize argument names (and names
+    of parametrized fixtures in the same file) of a pytest test function,
+    read from its file at ``head``. Empty when unknown."""
+    cache: dict[str, ast.Module | None] = {}
+
+    def module(path: str):
+        if path not in cache:
+            text = _text(repo, head, path)
+            try:
+                cache[path] = ast.parse(text) if text is not None else None
+            except (SyntaxError, ValueError, RecursionError):
+                cache[path] = None
+        return cache[path]
+
+    def lookup(func_key: str) -> set[str]:
+        if "::" not in func_key:
+            return set()
+        prefix, name = func_key.rsplit("::", 1)
+        parts = prefix.split(".")
+        for i in range(len(parts), 0, -1):
+            tree = module("/".join(parts[:i]) + ".py")
+            if tree is None:
+                continue
+            names: set[str] = set()
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    for d in node.decorator_list:
+                        if node.name == name:
+                            names |= _argnames_of(d)
+                        if isinstance(d, ast.Call) and any(k.arg == "params" for k in d.keywords):
+                            names.add(node.name)  # a parametrized fixture
+                elif isinstance(node, ast.ClassDef):
+                    if any(isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and m.name == name
+                           for m in node.body):
+                        for d in node.decorator_list:
+                            names |= _argnames_of(d)
+                elif isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "pytestmark"
+                                                          for t in node.targets):
+                    for v in (node.value.elts if isinstance(node.value, (ast.List, ast.Tuple)) else [node.value]):
+                        names |= _argnames_of(v)
+            return names
+        return set()
+    return lookup
