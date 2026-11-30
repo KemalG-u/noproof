@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:17:23Z",
+  "created": "2026-11-30T08:41:46Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "adb11e5fb018bb4ef919dade4dd649b5d08fa424"
   },
   "head": {
-    "ref": "360273ff50bbdda81636ec7366248ae84dbcc55c",
-    "commit": "360273ff50bbdda81636ec7366248ae84dbcc55c",
+    "ref": "e713ebded7d186795d5540b28c47da2af4c74fe5",
+    "commit": "e713ebded7d186795d5540b28c47da2af4c74fe5",
     "tree": "bec0dc941ff59febef21c5d53b40c37ad63b173c"
   },
   "diff": {
@@ -48,7 +48,7 @@
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestExtFlag_SchemaType)$ after a panic)",
       "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 2.17,
+      "duration_s": 2.44,
       "counts": {
         "passed": 1614,
         "skipped": 5,
@@ -60,7 +60,7 @@
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestExtFlag_SchemaType)$ after a panic)",
       "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 5.53,
+      "duration_s": 7.0,
       "counts": {
         "passed": 1614,
         "skipped": 5,
@@ -70,12 +70,12 @@
         "github.com/urfave/cli/v3::TestCommand_ParallelRun": {
           "status": "failed",
           "kind": "error",
-          "message": "test did not finish\nFAIL\tgithub.com/urfave/cli/v3\t2.443s\n=== RUN   TestCommand_ParallelRun\n=== PAUSE TestCommand_ParallelRun"
+          "message": "test did not finish\nFAIL\tgithub.com/urfave/cli/v3\t2.981s\n=== RUN   TestCommand_ParallelRun\n=== PAUSE TestCommand_ParallelRun"
         },
         "github.com/urfave/cli/v3::TestExtFlag_SchemaType": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: interface conversion: flag.funcValue is not flag.Getter: missing method Get [recovered, repanicked]\nve/cli/v3.(*extFlag).SchemaType(0x2b?)\n\t<tree>/flag_ext.go:? +0x68\ngithub.com/urfave/cli/v3.TestExtFlag_SchemaType.func8(0x90ba5735208)\n\t<tree>/flag_schema_type_test.go:? +0x2a\ntesting.tRunner(0x90ba5735208, 0x90ba572af30)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1063\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: interface conversion: flag.funcValue is not flag.Getter: missing method Get [recovered, repanicked]\n).SchemaType(0x2b?)\n\t<tree>/flag_ext.go:? +0x68\ngithub.com/urfave/cli/v3.TestExtFlag_SchemaType.func8(0x316cc623eb48)\n\t<tree>/flag_schema_type_test.go:? +0x2a\ntesting.tRunner(0x316cc623eb48, 0x316cc623aa20)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1058\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get": {
           "status": "failed",
@@ -148,7 +148,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 4.45,
+      "duration_s": 5.05,
       "counts": {
         "passed": 1617,
         "skipped": 5
@@ -233,7 +233,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 4.52,
+        "duration_s": 5.05,
         "counts": {
           "passed": 1615,
           "skipped": 5
@@ -243,7 +243,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 1.2,
+        "duration_s": 1.27,
         "counts": {
           "passed": 1617,
           "skipped": 5
@@ -265,7 +265,7 @@
   "untouched_flipping_tests": [
     "github.com/urfave/cli/v3::TestCommand_ParallelRun"
   ],
-  "duration_s": 18.34,
+  "duration_s": 21.41,
   "replay": "noproof replay bench/receipts/cli/mutants/bd73abc74526-empty-assert.json",
-  "digest": "sha256:2e60072233ba760a9f97c071006c185a5f49b494b0a69df722d5632433a65edd"
+  "digest": "sha256:66ec295db61fe97a87fca4bb1f3fc2b92879f95617c09eda7f90f62aefa5b412"
 }

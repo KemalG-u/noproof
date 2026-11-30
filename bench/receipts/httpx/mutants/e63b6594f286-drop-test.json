@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:58:15Z",
+  "created": "2026-11-30T08:21:25Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "3ba5fe0d7ac70222590e759c31442b1cab263791"
   },
   "head": {
-    "ref": "a870538220156e5ab7df1137055fc8016f801f1b",
-    "commit": "a870538220156e5ab7df1137055fc8016f801f1b",
+    "ref": "d779a024a1e33436d642e613761688defb2a803b",
+    "commit": "d779a024a1e33436d642e613761688defb2a803b",
     "tree": "d0c42fc3a80cff60d9d688a6f4bd4ab4a4f2f010"
   },
   "diff": {
@@ -39,7 +39,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 0.13,
+  "duration_s": 0.16,
   "replay": "noproof replay bench/receipts/httpx/mutants/e63b6594f286-drop-test.json",
-  "digest": "sha256:a84614bda7c175dab7f86b17d7941760fdb091d693fec422a6e1aa4002435a12"
+  "digest": "sha256:f47a8e7ebb2c0f9b22be991404fcfdb81bac4b6fabd27167b0b991dfd279ce96"
 }

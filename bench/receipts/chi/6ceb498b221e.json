@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:14:58Z",
+  "created": "2026-11-30T08:38:15Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -44,7 +44,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 2.9,
+      "duration_s": 2.88,
       "counts": {
         "passed": 59,
         "failed": 1
@@ -55,7 +55,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 2.48,
+      "duration_s": 3.35,
       "counts": {
         "passed": 59,
         "failed": 1
@@ -132,7 +132,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 3.14,
+      "duration_s": 3.89,
       "counts": {
         "passed": 60
       },
@@ -210,7 +210,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 3.56,
+        "duration_s": 3.49,
         "counts": {
           "passed": 60
         }
@@ -219,7 +219,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 2.79,
+        "duration_s": 3.39,
         "counts": {
           "passed": 60
         }
@@ -235,7 +235,7 @@
   "proving_tests": [
     "github.com/go-chi/chi/v5::TestMuxFind"
   ],
-  "duration_s": 14.96,
+  "duration_s": 17.13,
   "replay": "noproof replay bench/receipts/chi/6ceb498b221e.json",
-  "digest": "sha256:cb7bf451c6d0bf3a9c0a711abee711a20e91eda2a30ee87c00ed092fd6014ac4"
+  "digest": "sha256:5e9bd36fd6bfb6b9520c28962551dcf39d862cc851f805dc0f3737c08c918a2f"
 }

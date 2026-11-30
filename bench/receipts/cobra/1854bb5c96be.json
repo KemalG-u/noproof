@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:14:07Z",
+  "created": "2026-11-30T08:37:12Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -42,7 +42,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 0,
-      "duration_s": 0.63,
+      "duration_s": 0.62,
       "counts": {
         "passed": 169,
         "skipped": 1
@@ -114,7 +114,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 0.5,
+      "duration_s": 0.62,
       "counts": {
         "passed": 169,
         "skipped": 1
@@ -190,7 +190,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 0.44,
+        "duration_s": 0.57,
         "counts": {
           "passed": 169,
           "skipped": 1
@@ -200,7 +200,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.21,
+        "duration_s": 0.32,
         "counts": {
           "passed": 169,
           "skipped": 1
@@ -215,7 +215,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 1.9,
+  "duration_s": 2.24,
   "replay": "noproof replay bench/receipts/cobra/1854bb5c96be.json",
-  "digest": "sha256:b49b79c0707a18bf9c9c8d08ff0141d4886bd47801d9bf1299babd42d8e6b2d4"
+  "digest": "sha256:c4576fbb9033eaf995a6799fec39550ca336e99ab94cded52689d5400157d2d5"
 }

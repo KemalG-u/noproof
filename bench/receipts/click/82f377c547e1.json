@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:48:07Z",
+  "created": "2026-11-30T08:11:29Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -48,10 +48,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/junit-red-again.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-red-again.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 1.14,
+      "duration_s": 1.17,
       "counts": {
         "passed": 724,
         "failed": 6
@@ -59,10 +59,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/junit-red.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-red.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 1.12,
+      "duration_s": 1.47,
       "counts": {
         "passed": 724,
         "failed": 6
@@ -71,22 +71,22 @@
         "tests.test_commands::test_deprecated_empty_help_no_leading_space[-True]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7c84a1d2fec0>, doc = ''\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render t"
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x74516385e870>, doc = ''\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render t"
         },
         "tests.test_commands::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7c84a1d2cda0>, doc = ''\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A com"
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x74516385d7f0>, doc = ''\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A com"
         },
         "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-True]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7c84a1d2b800>, doc = None\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render"
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x74516383f260>, doc = None\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render"
         },
         "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7c84a1d2a360>, doc = None\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A c"
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x74516383cd70>, doc = None\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A c"
         },
         "tests.test_options::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]": {
           "status": "failed",
@@ -161,10 +161,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/junit-green.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-green.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
       "tree": "t2/click",
       "exit_code": 0,
-      "duration_s": 1.04,
+      "duration_s": 1.27,
       "counts": {
         "passed": 730
       },
@@ -254,20 +254,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/click",
         "exit_code": 0,
-        "duration_s": 4.07,
+        "duration_s": 4.34,
         "counts": {
           "passed": 1632,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yqscff8g/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/click",
         "exit_code": 0,
-        "duration_s": 3.96,
+        "duration_s": 4.23,
         "counts": {
           "passed": 1640,
           "skipped": 25
@@ -289,7 +289,7 @@
     "tests.test_options::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]",
     "tests.test_options::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]"
   ],
-  "duration_s": 11.73,
+  "duration_s": 13.0,
   "replay": "noproof replay bench/receipts/click/82f377c547e1.json",
-  "digest": "sha256:dc95e7eab48504ff792f9c943445051567ad1b85ebd0e5fa7bd70c2d81a2c80b"
+  "digest": "sha256:468f4f3a9562e310da076ef3210b6f1e8d574bfba66eb8389d55574139d8217c"
 }

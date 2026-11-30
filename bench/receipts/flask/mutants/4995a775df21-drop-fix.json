@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:46:35Z",
+  "created": "2026-11-30T08:09:48Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -13,8 +13,8 @@
     "commit": "07c7d5730a2685ef2281cc635e289685e5c3d478"
   },
   "head": {
-    "ref": "493b25dd7b0e36c53d53cc1b5143379064675030",
-    "commit": "493b25dd7b0e36c53d53cc1b5143379064675030",
+    "ref": "0ccdfb4d165a2b777bb1409b7bcb173db39c2586",
+    "commit": "0ccdfb4d165a2b777bb1409b7bcb173db39c2586",
     "tree": "54665b7070a8f2bf02dffb6cd1881e8b26379e92"
   },
   "diff": {
@@ -45,10 +45,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-4995a775df-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ncuvs9zh/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ncuvs9zh/junit-green.xml -o junit_family=xunit1 tests/test_basic.py tests/test_blueprints.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-4995a775df-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-1ig5ds1w/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-1ig5ds1w/junit-green.xml -o junit_family=xunit1 tests/test_basic.py tests/test_blueprints.py",
       "tree": "t1/flask",
       "exit_code": 1,
-      "duration_s": 0.98,
+      "duration_s": 1.12,
       "counts": {
         "passed": 188,
         "failed": 2
@@ -636,7 +636,7 @@
     "tests-only change and the tests do not pass: tests.test_basic::test_server_name_matching[False-False-default-default-default], tests.test_basic::test_server_name_matching[False-True-default-abc-default]"
   ],
   "proving_tests": [],
-  "duration_s": 1.19,
+  "duration_s": 1.32,
   "replay": "noproof replay bench/receipts/flask/mutants/4995a775df21-drop-fix.json",
-  "digest": "sha256:280531a0175650b3fcbbe7324089af790edd85c66be47a46fbdaff00b89c4052"
+  "digest": "sha256:b0e2aa68b21a2e350feff3fedad70fc5eb82f6686509356575c7212626cb8f14"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:12:59Z",
+  "created": "2026-11-30T08:36:00Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "4d6d631a3d2deddf8405522d4b8c976a6d35726c"
   },
   "head": {
-    "ref": "e09a25615d3874a51f9000898b2538a272ec16ef",
-    "commit": "e09a25615d3874a51f9000898b2538a272ec16ef",
+    "ref": "1f762d8798266dd4f012351c79ba38a6b89c9c1d",
+    "commit": "1f762d8798266dd4f012351c79ba38a6b89c9c1d",
     "tree": "e2d151e5b7a15e311d8a423bf82f502e2daf0074"
   },
   "diff": {
@@ -45,5 +45,5 @@
   "proving_tests": [],
   "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/rich/mutants/95fe8ff59249-add-skip.json",
-  "digest": "sha256:89eb4ae8b9967ce00118bfd607e3f8f4f23d56c70397985c3ec0df4f59f0a2f0"
+  "digest": "sha256:34f9e098eb46d59ee19d893367dc5752629d24f1366cc974622ac224c246f82b"
 }

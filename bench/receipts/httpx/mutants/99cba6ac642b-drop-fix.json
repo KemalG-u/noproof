@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:56:34Z",
+  "created": "2026-11-30T08:19:38Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "ca51b4532a4495c38c8abf1a393dbd80099deae3"
   },
   "head": {
-    "ref": "9ab2218603cfceb4526165470c297564551f8bda",
-    "commit": "9ab2218603cfceb4526165470c297564551f8bda",
+    "ref": "7b7c7bf8975dd52569706f8423285fc555cec47d",
+    "commit": "7b7c7bf8975dd52569706f8423285fc555cec47d",
     "tree": "2ba02d27e15c3457da6262682eac9e7da8f0319f"
   },
   "diff": {
@@ -42,10 +42,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-99cba6ac64-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-m5yyncau/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-m5yyncau/junit-green.xml -o junit_family=xunit1 tests/test_auth.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-99cba6ac64-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qg0d9yvx/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qg0d9yvx/junit-green.xml -o junit_family=xunit1 tests/test_auth.py",
       "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 1.04,
+      "duration_s": 0.87,
       "counts": {
         "passed": 7,
         "failed": 1
@@ -85,7 +85,7 @@
     "tests-only change and the tests do not pass: tests.test_auth::test_digest_auth_rfc_2069"
   ],
   "proving_tests": [],
-  "duration_s": 1.2,
+  "duration_s": 1.02,
   "replay": "noproof replay bench/receipts/httpx/mutants/99cba6ac642b-drop-fix.json",
-  "digest": "sha256:2fdb59fb5c67b3a31b0381a1c447de0e811696285ff47b3f277e5c59e1b9ecb3"
+  "digest": "sha256:2c82b3d93492610dac6538eba1a208c58847b79484d3c964f19a5f732393ea32"
 }

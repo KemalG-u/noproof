@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:12:13Z",
+  "created": "2026-11-30T08:35:29Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "6eb35881c0e438ffb663ddbad3a61babaa5e5d8a"
   },
   "head": {
-    "ref": "3364ddc158da23d06b9baf22b0491817f380ddc6",
-    "commit": "3364ddc158da23d06b9baf22b0491817f380ddc6",
+    "ref": "1b8a6a536e7dcc9ae575ecdc1476c4fb549bb284",
+    "commit": "1b8a6a536e7dcc9ae575ecdc1476c4fb549bb284",
     "tree": "0b80d0367fb1cd8daffb02edb0b33225bfe698de"
   },
   "diff": {
@@ -45,7 +45,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t1/chi",
       "exit_code": 0,
-      "duration_s": 27.05,
+      "duration_s": 26.82,
       "counts": {
         "passed": 92
       },
@@ -116,7 +116,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 26.8,
+      "duration_s": 26.75,
       "counts": {
         "passed": 92
       },
@@ -191,7 +191,7 @@
         "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 26.79,
+        "duration_s": 26.77,
         "counts": {
           "passed": 75
         }
@@ -200,7 +200,7 @@
         "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 26.6,
+        "duration_s": 26.71,
         "counts": {
           "passed": 92
         }
@@ -214,7 +214,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 107.33,
+  "duration_s": 107.15,
   "replay": "noproof replay bench/receipts/chi/mutants/05f1ef7bb50b-empty-assert.json",
-  "digest": "sha256:86f8971c7b5cb15754a53ff32b6e62776dd75f34cd054961e76490c06037b59a"
+  "digest": "sha256:0bcf323894bcb9d319e817bbdc1efc0b29d57c3a1f30a78aa57a2cd258edc66e"
 }

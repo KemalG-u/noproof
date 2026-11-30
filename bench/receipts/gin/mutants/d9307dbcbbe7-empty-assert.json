@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:18:59Z",
+  "created": "2026-11-30T08:43:12Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "da1e108614ecbbadfa5736b1b297b16121d23b9b"
   },
   "head": {
-    "ref": "f8995856e633e3ea8d34b5268b6a8930da496c75",
-    "commit": "f8995856e633e3ea8d34b5268b6a8930da496c75",
+    "ref": "a3ab13c010e9d7ffbcb6b81e9359ad00a665d594",
+    "commit": "a3ab13c010e9d7ffbcb6b81e9359ad00a665d594",
     "tree": "fe9aa72d4c42e1e55413ab4d0f866cbcfe872ec5"
   },
   "diff": {
@@ -44,7 +44,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 1.81,
+      "duration_s": 3.5,
       "counts": {
         "passed": 468,
         "failed": 1,
@@ -54,7 +54,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix <tmp>/unix_unit_test: connect: no such file or directory\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -122,7 +122,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 1.8,
+      "duration_s": 2.94,
       "counts": {
         "passed": 468,
         "failed": 1,
@@ -132,7 +132,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix <tmp>/unix_unit_test: connect: no such file or directory\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -203,11 +203,10 @@
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/gin",
-        "exit_code": 1,
-        "duration_s": 1.82,
+        "exit_code": 0,
+        "duration_s": 3.0,
         "counts": {
-          "passed": 467,
-          "failed": 1,
+          "passed": 468,
           "skipped": 1
         }
       },
@@ -215,16 +214,14 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.17,
+        "duration_s": 1.89,
         "counts": {
           "passed": 468,
           "failed": 1,
           "skipped": 1
         }
       },
-      "failing_on_base": [
-        "github.com/gin-gonic/gin::TestUnixSocket"
-      ],
+      "failing_on_base": [],
       "failing_on_head": [
         "github.com/gin-gonic/gin::TestUnixSocket"
       ]
@@ -232,10 +229,13 @@
   },
   "verdict": "NO-PROOF",
   "reasons": [
-    "changed tests already pass without the fix: the test never shows the bug"
+    "regression: tests that pass on base (or fail differently there) fail on head: github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [],
-  "duration_s": 6.72,
+  "regressions": [
+    "github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "duration_s": 11.55,
   "replay": "noproof replay bench/receipts/gin/mutants/d9307dbcbbe7-empty-assert.json",
-  "digest": "sha256:8434bc17a77dcd4d0e0f29120fa1eb62fe49cd460b2a09a4e26d354243f8c55f"
+  "digest": "sha256:bdc8fa5eb8c8415d6348c2cd3912d41902a42ddcffbf99f4bbc290d6c1bae2bf"
 }

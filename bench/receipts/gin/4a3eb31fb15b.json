@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:19:06Z",
+  "created": "2026-11-30T08:43:24Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -44,7 +44,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 1.18,
+      "duration_s": 1.52,
       "counts": {
         "passed": 462,
         "failed": 4,
@@ -56,7 +56,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 1.81,
+      "duration_s": 3.03,
       "counts": {
         "passed": 462,
         "failed": 4,
@@ -81,7 +81,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix <tmp>/unix_unit_test: connect: no such file or directory\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -149,7 +149,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 1.87,
+      "duration_s": 2.68,
       "counts": {
         "passed": 465,
         "failed": 1,
@@ -168,7 +168,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix <tmp>/unix_unit_test: connect: no such file or directory\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -240,7 +240,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 1.84,
+        "duration_s": 2.68,
         "counts": {
           "passed": 462,
           "failed": 1,
@@ -251,7 +251,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.19,
+        "duration_s": 1.52,
         "counts": {
           "passed": 465,
           "failed": 1,
@@ -279,7 +279,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 8.0,
+  "duration_s": 11.64,
   "replay": "noproof replay bench/receipts/gin/4a3eb31fb15b.json",
-  "digest": "sha256:f5daf8fb2189f28e2e034c38ad612924fbd1a45174b4a53a3f00d8bae75a5495"
+  "digest": "sha256:05471cbadc2c5b5199b2693ccb60f54e3313103cefe5dc4fee52aef83ef9932b"
 }

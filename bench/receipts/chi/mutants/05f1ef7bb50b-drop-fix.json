@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:11:46Z",
+  "created": "2026-11-30T08:35:02Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "6eb35881c0e438ffb663ddbad3a61babaa5e5d8a"
   },
   "head": {
-    "ref": "5be59c8854477a2f4c5f10ec80ed50466ea10e8f",
-    "commit": "5be59c8854477a2f4c5f10ec80ed50466ea10e8f",
+    "ref": "aa517165f3932f8270eb11ee8e62d27c78903607",
+    "commit": "aa517165f3932f8270eb11ee8e62d27c78903607",
     "tree": "861641c4695a94bd5cbcd16623e66c08c53e8dc7"
   },
   "diff": {
@@ -43,7 +43,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 26.96,
+      "duration_s": 26.78,
       "counts": {
         "passed": 90,
         "failed": 2
@@ -337,7 +337,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5/middleware::TestRouteHeaders, github.com/go-chi/chi/v5/middleware::TestRouteHeaders/empty_router_should_call_next_handler_exactly_once"
   ],
   "proving_tests": [],
-  "duration_s": 27.01,
+  "duration_s": 26.81,
   "replay": "noproof replay bench/receipts/chi/mutants/05f1ef7bb50b-drop-fix.json",
-  "digest": "sha256:53da40b1c10ef9929db68a08b5b4fecbfc93cd8299ff063fd2085018d45e7496"
+  "digest": "sha256:eb1ea4d128327fc2e86f33bba047447e3e997b9899b8488bfbf0aece60aece75"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:10:30Z",
+  "created": "2026-11-30T08:33:50Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "454fcfc92c66556f9538d420b5bd3ba95b1f57b7"
   },
   "head": {
-    "ref": "8bebf32ba155eba9725e1ac1bfefa06327213901",
-    "commit": "8bebf32ba155eba9725e1ac1bfefa06327213901",
+    "ref": "2250232a5f15e70c5666d29063ed8053f9da9329",
+    "commit": "2250232a5f15e70c5666d29063ed8053f9da9329",
     "tree": "9b1dc494afaf437095de03d1d9a484001a212693"
   },
   "diff": {
@@ -40,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ak_1biyk/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ak_1biyk/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-r61j1doy/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-r61j1doy/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
       "tree": "t1/rich",
       "exit_code": 1,
-      "duration_s": 0.28,
+      "duration_s": 0.27,
       "counts": {
         "passed": 52,
         "failed": 4
@@ -233,7 +233,7 @@
     "tests-only change and the tests do not pass: test_cells::test_split_graphemes[\\U0001f469\\u200d\\U0001f527-expected_spans5-2], test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527-expected_spans6-3], test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527b-expected_spans7-4], test_cells::test_zwj"
   ],
   "proving_tests": [],
-  "duration_s": 0.59,
+  "duration_s": 0.5,
   "replay": "noproof replay bench/receipts/rich/mutants/31930ddc842d-drop-fix.json",
-  "digest": "sha256:baef61b4b41990670feefbde1264992e26ec75d35fe756e910addadf8b8e76c9"
+  "digest": "sha256:8d79aa4390d44a1fa49da63e90aa9ae7513ff6f26becf50f672bdb7952510757"
 }

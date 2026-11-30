@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:47:06Z",
+  "created": "2026-11-30T08:10:20Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -45,10 +45,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/junit-red-again.xml -o junit_family=xunit1 tests/test_utils/test_style.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/junit-red-again.xml -o junit_family=xunit1 tests/test_utils/test_style.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.43,
+      "duration_s": 0.47,
       "counts": {
         "passed": 62,
         "failed": 38
@@ -56,10 +56,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_style.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_style.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.46,
+      "duration_s": 0.47,
       "counts": {
         "passed": 62,
         "failed": 38
@@ -318,10 +318,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_style.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_style.py",
       "tree": "t2/click",
       "exit_code": 0,
-      "duration_s": 0.28,
+      "duration_s": 0.32,
       "counts": {
         "passed": 100
       },
@@ -507,20 +507,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/click",
         "exit_code": 0,
-        "duration_s": 4.16,
+        "duration_s": 4.39,
         "counts": {
           "passed": 1685,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gds1uie4/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-07c909f23f-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-rj0puk0z/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/click",
         "exit_code": 0,
-        "duration_s": 4.18,
+        "duration_s": 4.29,
         "counts": {
           "passed": 1749,
           "skipped": 25
@@ -533,7 +533,7 @@
   "verdict": "PROVEN",
   "reasons": [
     "38 changed test(s) fail before the fix and pass after it; no regressions",
-    "35 test id(s) from base run under a new id on head (a shifted auto-numbered parameter id, or a test that gained parameters that all pass): tests.test_utils.test_style::test_styling[styles0-\\x1b[30mx y\\x1b[0m], tests.test_utils.test_style::test_styling[styles1-\\x1b[31mx y\\x1b[0m], tests.test_utils.test_style::test_styling[styles10-\\x1b[42mx y\\x1b[0m]"
+    "35 test id(s) from base run under a new id on head (cases were inserted and pytest's positional auto-id shifted, or the test gained a parameter whose cases all pass): tests.test_utils.test_style::test_styling[styles0-\\x1b[30mx y\\x1b[0m], tests.test_utils.test_style::test_styling[styles1-\\x1b[31mx y\\x1b[0m], tests.test_utils.test_style::test_styling[styles10-\\x1b[42mx y\\x1b[0m]"
   ],
   "proving_tests": [
     "tests.test_utils.test_style::test_styling[styles44-\\x1b[38;5;0mx y\\x1b[0m]",
@@ -612,7 +612,7 @@
     "tests.test_utils.test_style::test_styling[styles8-\\x1b[40mx y\\x1b[0m]",
     "tests.test_utils.test_style::test_styling[styles9-\\x1b[41mx y\\x1b[0m]"
   ],
-  "duration_s": 9.79,
+  "duration_s": 10.19,
   "replay": "noproof replay bench/receipts/click/07c909f23f0f.json",
-  "digest": "sha256:0c63cfbe3fbb9957520d0d04365344e337b8fa165e3ce69c18fd07fe99bf02bc"
+  "digest": "sha256:b9e29ca1c75cc237554211689fb45548eb288324c805f6487695608e23c14e2f"
 }

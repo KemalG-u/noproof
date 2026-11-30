@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:47:02Z",
+  "created": "2026-11-30T08:10:16Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -13,8 +13,8 @@
     "commit": "fa1ee7066807c21256e90089731c548b313394d2"
   },
   "head": {
-    "ref": "2358a7bbeb5558d84cb0b17d5d073cb93a5ce251",
-    "commit": "2358a7bbeb5558d84cb0b17d5d073cb93a5ce251",
+    "ref": "c7938e60a896d991ccf10e1275f7c9aa2fdaab1a",
+    "commit": "c7938e60a896d991ccf10e1275f7c9aa2fdaab1a",
     "tree": "d82f36982ec66a36824658d5cff8d0ab280955cd"
   },
   "diff": {
@@ -41,10 +41,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rjkzjf3d/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rjkzjf3d/junit-green.xml -o junit_family=xunit1 tests/test_blueprints.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-0_8waao9/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-0_8waao9/junit-green.xml -o junit_family=xunit1 tests/test_blueprints.py",
       "tree": "t1/flask",
       "exit_code": 1,
-      "duration_s": 0.61,
+      "duration_s": 0.62,
       "counts": {
         "passed": 58,
         "failed": 1
@@ -237,7 +237,7 @@
     "tests-only change and the tests do not pass: tests.test_blueprints::test_nesting_subdomains"
   ],
   "proving_tests": [],
-  "duration_s": 0.8,
+  "duration_s": 0.78,
   "replay": "noproof replay bench/receipts/flask/mutants/d7b6c1f6703d-drop-fix.json",
-  "digest": "sha256:91ea6bf8458c066593f6ab8c360ef5be822cfcb8c55798bf34f1c7626084f245"
+  "digest": "sha256:51da20651325d41fdf1586d3120db7dc39e2cfe93d8855f6179248c1c2393f7f"
 }

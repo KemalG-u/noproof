@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:47:46Z",
+  "created": "2026-11-30T08:11:05Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -45,10 +45,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/junit-red-again.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/junit-red-again.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.37,
+      "duration_s": 0.42,
       "counts": {
         "passed": 88,
         "failed": 2
@@ -56,10 +56,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.41,
+      "duration_s": 0.42,
       "counts": {
         "passed": 88,
         "failed": 2
@@ -68,12 +68,12 @@
         "tests.test_basic::test_choice_argument_optional_metavar": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\\n' in 'Usage: cli-variadic [OPTIONS] [[foo|bar|baz]]...\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x73749ffb9b20>\n\n    def test_choice_argument_optional_metavar(runner):\n        \"\"\"Optional Choice arguments reuse the type's brackets instead of doubling.\n    \n        Without this the usage line for a ``Choice`` argument with ``nargs=-1`` or\n        ``required=False`` rend"
+          "message": "AssertionError: assert 'Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\\n' in 'Usage: cli-variadic [OPTIONS] [[foo|bar|baz]]...\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x773e16648c20>\n\n    def test_choice_argument_optional_metavar(runner):\n        \"\"\"Optional Choice arguments reuse the type's brackets instead of doubling.\n    \n        Without this the usage line for a ``Choice`` argument with ``nargs=-1`` or\n        ``required=False`` rend"
         },
         "tests.test_basic::test_datetime_argument_optional_metavar": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Usage: cli [OPTIONS] [%Y-%m-%d]\\n' in 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x73749fed1fd0>\n\n    def test_datetime_argument_optional_metavar(runner):\n        \"\"\"``DateTime`` arguments behave the same way as ``Choice``.\"\"\"\n    \n        @click.command()\n       "
+          "message": "AssertionError: assert 'Usage: cli [OPTIONS] [%Y-%m-%d]\\n' in 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x773e165641d0>\n\n    def test_datetime_argument_optional_metavar(runner):\n        \"\"\"``DateTime`` arguments behave the same way as ``Choice``.\"\"\"\n    \n        @click.command()\n       "
         },
         "tests.test_basic::test_basic_functionality": {
           "status": "passed"
@@ -138,10 +138,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t2/click",
       "exit_code": 0,
-      "duration_s": 0.35,
+      "duration_s": 0.37,
       "counts": {
         "passed": 90
       },
@@ -219,20 +219,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/click",
         "exit_code": 0,
-        "duration_s": 4.19,
+        "duration_s": 5.19,
         "counts": {
           "passed": 1656,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rrqj_fsk/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-a4kyei7x/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/click",
         "exit_code": 0,
-        "duration_s": 4.18,
+        "duration_s": 4.43,
         "counts": {
           "passed": 1658,
           "skipped": 25
@@ -250,7 +250,7 @@
     "tests.test_basic::test_choice_argument_optional_metavar",
     "tests.test_basic::test_datetime_argument_optional_metavar"
   ],
-  "duration_s": 9.86,
+  "duration_s": 11.18,
   "replay": "noproof replay bench/receipts/click/762c97eef7c1.json",
-  "digest": "sha256:883cbecd69af50e09c2a01b5c88f75c7fea3520865a98791ab350f4b620c21dd"
+  "digest": "sha256:af131de880b583cc714f0fd31926b45e182a9746f5e8fb57ed5ea100b64da556"
 }

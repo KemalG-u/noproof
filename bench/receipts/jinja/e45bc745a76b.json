@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:21:37Z",
+  "created": "2026-11-30T08:12:29Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -44,10 +44,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b4snxeky/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b4snxeky/junit-red.xml -o junit_family=xunit1 tests/test_api.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-fhj5z3tn/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-fhj5z3tn/junit-red.xml -o junit_family=xunit1 tests/test_api.py",
       "tree": "t1/jinja",
       "exit_code": 0,
-      "duration_s": 0.29,
+      "duration_s": 0.37,
       "counts": {
         "passed": 34
       },
@@ -115,10 +115,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b4snxeky/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b4snxeky/junit-green.xml -o junit_family=xunit1 tests/test_api.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-fhj5z3tn/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-fhj5z3tn/junit-green.xml -o junit_family=xunit1 tests/test_api.py",
       "tree": "t2/jinja",
       "exit_code": 0,
-      "duration_s": 0.3,
+      "duration_s": 0.37,
       "counts": {
         "passed": 34
       },
@@ -190,19 +190,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b4snxeky/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b4snxeky/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-fhj5z3tn/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-fhj5z3tn/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/jinja",
         "exit_code": 0,
-        "duration_s": 2.24,
+        "duration_s": 2.57,
         "counts": {
           "passed": 900
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b4snxeky/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b4snxeky/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-fhj5z3tn/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-fhj5z3tn/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/jinja",
         "exit_code": 0,
-        "duration_s": 2.38,
+        "duration_s": 3.23,
         "counts": {
           "passed": 901
         }
@@ -216,7 +216,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 5.43,
+  "duration_s": 6.82,
   "replay": "noproof replay bench/receipts/jinja/e45bc745a76b.json",
-  "digest": "sha256:4de18fd04f36ffcff83bd82a7728398726ce0b758c54ce540f8c7a97b10a61fd"
+  "digest": "sha256:9bc129886950cf6841bda5cb1d569b24e678a7a6d0e501d801e1da6ec191f81f"
 }

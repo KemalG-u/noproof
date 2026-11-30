@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:13:29Z",
+  "created": "2026-11-30T08:36:29Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "f2878bab8c96afd6e36968af96343b35dbb82a82"
   },
   "head": {
-    "ref": "1e9e59658bff2ba0f6230fb86b1ce691e4703ce3",
-    "commit": "1e9e59658bff2ba0f6230fb86b1ce691e4703ce3",
+    "ref": "cbc3a1c5b1128c253e7185df9daae0186002cea8",
+    "commit": "cbc3a1c5b1128c253e7185df9daae0186002cea8",
     "tree": "3004cb562fd758f51f2750f11f203b4edacf7e19"
   },
   "diff": {
@@ -42,7 +42,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.94,
+      "duration_s": 0.97,
       "counts": {
         "passed": 405,
         "failed": 1
@@ -658,7 +658,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs"
   ],
   "proving_tests": [],
-  "duration_s": 0.99,
+  "duration_s": 1.02,
   "replay": "noproof replay bench/receipts/cobra/mutants/746ef0715872-drop-fix.json",
-  "digest": "sha256:262a4b72fd1ceea8c2ce6de693c0db34e841be541f73faaa23a5c7aa25f395ef"
+  "digest": "sha256:530b9bd8ac368aa0201cae598726b6bcbffacbdaf7c4bd9c8e76055f6643a851"
 }

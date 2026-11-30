@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:14:02Z",
+  "created": "2026-11-30T08:37:07Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "dbf85f6104904d539cabceebec234e817fa0df0c"
   },
   "head": {
-    "ref": "a9cd5bc843064a97899143faff690f83c1e1f96d",
-    "commit": "a9cd5bc843064a97899143faff690f83c1e1f96d",
+    "ref": "43daa7f19d8c69bdb93e15d4b6d0a0db00f6b607",
+    "commit": "43daa7f19d8c69bdb93e15d4b6d0a0db00f6b607",
     "tree": "e149450e2d7f68c96a2ee8faa37a2577a996bb74"
   },
   "diff": {
@@ -45,7 +45,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.21,
+      "duration_s": 0.27,
       "counts": {
         "passed": 219,
         "failed": 1
@@ -56,7 +56,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.64,
+      "duration_s": 0.52,
       "counts": {
         "passed": 219,
         "failed": 1
@@ -133,7 +133,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 0.55,
+      "duration_s": 0.62,
       "counts": {
         "passed": 220
       },
@@ -211,7 +211,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 0.65,
+        "duration_s": 0.52,
         "counts": {
           "passed": 218,
           "skipped": 1
@@ -221,7 +221,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.31,
+        "duration_s": 0.27,
         "counts": {
           "passed": 220
         }
@@ -237,7 +237,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag"
   ],
-  "duration_s": 2.48,
+  "duration_s": 2.3,
   "replay": "noproof replay bench/receipts/cobra/mutants/22b617914c88-empty-assert.json",
-  "digest": "sha256:e5d5f7b5d3b9ae9d4c4eff76f21a0df022010e96034bfca59fe3571aa104da65"
+  "digest": "sha256:aeb691d4ac861d1525a9e17ed45a78303cf48da38cd242eb4f5883e5f4a9bd87"
 }

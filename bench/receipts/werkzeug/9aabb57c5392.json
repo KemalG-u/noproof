@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:48:59Z",
+  "created": "2026-11-30T08:12:20Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -44,10 +44,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-9aabb57c53-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-txd0jn8n/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-txd0jn8n/junit-red.xml -o junit_family=xunit1 tests/test_test.py tests/test_wrappers.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-9aabb57c53-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-q0n6e_0_/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-q0n6e_0_/junit-red.xml -o junit_family=xunit1 tests/test_test.py tests/test_wrappers.py",
       "tree": "t1/werkzeug",
       "exit_code": 0,
-      "duration_s": 0.54,
+      "duration_s": 0.62,
       "counts": {
         "passed": 153
       },
@@ -115,10 +115,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-9aabb57c53-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-txd0jn8n/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-txd0jn8n/junit-green.xml -o junit_family=xunit1 tests/test_test.py tests/test_wrappers.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-9aabb57c53-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-q0n6e_0_/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-q0n6e_0_/junit-green.xml -o junit_family=xunit1 tests/test_test.py tests/test_wrappers.py",
       "tree": "t2/werkzeug",
       "exit_code": 0,
-      "duration_s": 0.53,
+      "duration_s": 0.57,
       "counts": {
         "passed": 153
       },
@@ -190,27 +190,33 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-9aabb57c53-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-txd0jn8n/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-txd0jn8n/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-9aabb57c53-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-q0n6e_0_/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-q0n6e_0_/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/werkzeug",
-        "exit_code": 0,
-        "duration_s": 11.02,
+        "exit_code": 1,
+        "duration_s": 11.45,
         "counts": {
-          "passed": 947,
+          "passed": 946,
+          "failed": 1,
           "skipped": 1
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-9aabb57c53-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-txd0jn8n/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-txd0jn8n/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-9aabb57c53-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-q0n6e_0_/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-q0n6e_0_/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/werkzeug",
-        "exit_code": 0,
-        "duration_s": 11.41,
+        "exit_code": 1,
+        "duration_s": 12.2,
         "counts": {
-          "passed": 947,
+          "passed": 946,
+          "failed": 1,
           "skipped": 1
         }
       },
-      "failing_on_base": [],
-      "failing_on_head": []
+      "failing_on_base": [
+        "tests.test_serving::test_server[unix socket]"
+      ],
+      "failing_on_head": [
+        "tests.test_serving::test_server[unix socket]"
+      ]
     }
   },
   "verdict": "NO-PROOF",
@@ -218,7 +224,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 23.86,
+  "duration_s": 25.2,
   "replay": "noproof replay bench/receipts/werkzeug/9aabb57c5392.json",
-  "digest": "sha256:8ae01a74175f3a06e58d379b6b28cea859c22dd564f8660a2e9de7123fa71817"
+  "digest": "sha256:3eda502b1729dd5ab7b175000f37ce6dff7de647f89557d16fcfa763bf17376b"
 }

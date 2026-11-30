@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:18:06Z",
+  "created": "2026-11-30T08:42:41Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "21cdbfd4a43caeca4ceab1b16b0e3e1a43dc47fc"
   },
   "head": {
-    "ref": "8f219dd493ec4edf9c2d975cd9e02869bdb60000",
-    "commit": "8f219dd493ec4edf9c2d975cd9e02869bdb60000",
+    "ref": "bb7017f8c61059978a3bba9918b5bddbecace769",
+    "commit": "bb7017f8c61059978a3bba9918b5bddbecace769",
     "tree": "81e3065329a15a618ceb5f93637c5e8a5d9d9a13"
   },
   "diff": {
@@ -47,7 +47,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cli",
       "exit_code": 0,
-      "duration_s": 5.2,
+      "duration_s": 6.57,
       "counts": {
         "passed": 1615,
         "skipped": 5
@@ -119,7 +119,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 5.8,
+      "duration_s": 7.02,
       "counts": {
         "passed": 1615,
         "skipped": 5
@@ -195,7 +195,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 5.48,
+        "duration_s": 6.87,
         "counts": {
           "passed": 1611,
           "skipped": 5
@@ -205,7 +205,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 1.31,
+        "duration_s": 1.63,
         "counts": {
           "passed": 1615,
           "skipped": 5
@@ -220,7 +220,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 18.23,
+  "duration_s": 22.71,
   "replay": "noproof replay bench/receipts/cli/mutants/adb11e5fb018-empty-assert.json",
-  "digest": "sha256:fc4151402e6ff2ad212c3427eafbcc45949baf603ce338ea70b5c9967a074da3"
+  "digest": "sha256:85dec39fbebc049516e7bd8cffc7813a29318a0600f07e8919fe2af999517efc"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:48:19Z",
+  "created": "2026-11-30T08:11:42Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "648d7c403829013ade629d63ddbfe808f6b2b770"
   },
   "head": {
-    "ref": "7bf797ff3083e70f2481fc70d4bbddd91b5bce0d",
-    "commit": "7bf797ff3083e70f2481fc70d4bbddd91b5bce0d",
+    "ref": "a99fa5b1536c84c5d8a046ad07bd76372f6a9cbf",
+    "commit": "a99fa5b1536c84c5d8a046ad07bd76372f6a9cbf",
     "tree": "19eda18e4e8b90de3044cf30af43b0d0608f930c"
   },
   "diff": {
@@ -44,10 +44,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4s_pbwht/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4s_pbwht/junit-green.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-bpeafn8a/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-bpeafn8a/junit-green.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 1.11,
+      "duration_s": 1.17,
       "counts": {
         "passed": 724,
         "failed": 6
@@ -80,22 +80,22 @@
         "tests.test_commands::test_deprecated_empty_help_no_leading_space[-True]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x79fd6b2e3b90>, doc = ''\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render t"
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7cb257b767e0>, doc = ''\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render t"
         },
         "tests.test_commands::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x79fd6b2e1c10>, doc = ''\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A com"
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7cb257b75e80>, doc = ''\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A com"
         },
         "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-True]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x79fd6b2df470>, doc = None\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render"
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7cb257b7f1a0>, doc = None\ndeprecated = True\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A command with empty or missing help text must render"
         },
         "tests.test_commands::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x79fd6b2dc140>, doc = None\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A c"
+          "message": "AssertionError: assert '\\n  (DEPRECATED' in 'Usage: cli [OPTIONS]\\n\\n   (DEPRECATED: USE OTHER COMMAND INSTEAD)\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7cb257b7cd40>, doc = None\ndeprecated = 'USE OTHER COMMAND INSTEAD'\n\n    @pytest.mark.parametrize(\"deprecated\", [True, \"USE OTHER COMMAND INSTEAD\"])\n    @pytest.mark.parametrize(\"doc\", [\"\", None])\n    def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):\n        \"\"\"A c"
         },
         "tests.test_commands::test_deprecated_in_help_messages[True-CLI HELP]": {
           "status": "passed"
@@ -669,7 +669,7 @@
     "tests-only change and the tests do not pass: tests.test_commands::test_deprecated_empty_help_no_leading_space[-True], tests.test_commands::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD], tests.test_commands::test_deprecated_empty_help_no_leading_space[None-True], tests.test_commands::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD], tests.test_options::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]"
   ],
   "proving_tests": [],
-  "duration_s": 1.34,
+  "duration_s": 1.4,
   "replay": "noproof replay bench/receipts/click/mutants/82f377c547e1-drop-fix.json",
-  "digest": "sha256:414e4f0ed790e45e551fb310c5900815f1be06d2a3dd6332d3769abb941a5053"
+  "digest": "sha256:b95f60ee99cdd63c25bb8957aa5bd77e1b7d64060cd896c64cf50f1ae7d11f8e"
 }

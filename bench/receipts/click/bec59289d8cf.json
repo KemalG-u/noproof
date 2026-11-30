@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:47:26Z",
+  "created": "2026-11-30T08:10:41Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -46,10 +46,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/junit-red-again.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/junit-red-again.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.37,
+      "duration_s": 0.42,
       "counts": {
         "passed": 91,
         "failed": 2
@@ -57,10 +57,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.38,
+      "duration_s": 0.42,
       "counts": {
         "passed": 91,
         "failed": 2
@@ -69,12 +69,12 @@
         "tests.test_basic::test_version_option_ambiguous_import_name_errors": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert 'multiple installed distributions' in \"'plug' is not installed. Try passing 'package_name' instead.\"\nrunner = <click.testing.CliRunner object at 0x70e2fd17ae70>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70e2fd17b6b0>\n\n    def test_version_option_ambiguous_import_name_errors(runner, monkeypatch):\n        \"\"\"When an import name maps to multiple installed distributions, the\n        user must disambiguate. The error names the candidates.\n        \"\"\"\n        import importlib.m"
+          "message": "assert 'multiple installed distributions' in \"'plug' is not installed. Try passing 'package_name' instead.\"\nrunner = <click.testing.CliRunner object at 0x7acfb490f3e0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7acfb38651f0>\n\n    def test_version_option_ambiguous_import_name_errors(runner, monkeypatch):\n        \"\"\"When an import name maps to multiple installed distributions, the\n        user must disambiguate. The error names the candidates.\n        \"\"\"\n        import importlib.m"
         },
         "tests.test_basic::test_version_option_resolves_import_name_to_distribution": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert 1 == 0\n +  where 1 = <Result RuntimeError(\"'PIL' is not installed. Try passing 'package_name' instead.\")>.exit_code\nrunner = <click.testing.CliRunner object at 0x70e2fd1867b0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70e2fd185640>\n\n    def test_version_option_resolves_import_name_to_distribution(runner, monkeypatch):\n        \"\"\"When ``package_name`` (detected or passed) is an import name that\n        differs from its installed distribution name (``PIL`` vs ``Pillow``),\n "
+          "message": "assert 1 == 0\n +  where 1 = <Result RuntimeError(\"'PIL' is not installed. Try passing 'package_name' instead.\")>.exit_code\nrunner = <click.testing.CliRunner object at 0x7acfb3a22390>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7acfb38655b0>\n\n    def test_version_option_resolves_import_name_to_distribution(runner, monkeypatch):\n        \"\"\"When ``package_name`` (detected or passed) is an import name that\n        differs from its installed distribution name (``PIL`` vs ``Pillow``),\n "
         },
         "tests.test_basic::test_basic_functionality": {
           "status": "passed"
@@ -139,10 +139,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t2/click",
       "exit_code": 0,
-      "duration_s": 0.36,
+      "duration_s": 0.42,
       "counts": {
         "passed": 93
       },
@@ -220,20 +220,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/click",
         "exit_code": 0,
-        "duration_s": 4.04,
+        "duration_s": 4.83,
         "counts": {
           "passed": 1658,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v8p71z8q/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-j8o_k7so/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/click",
         "exit_code": 0,
-        "duration_s": 4.15,
+        "duration_s": 4.93,
         "counts": {
           "passed": 1661,
           "skipped": 25
@@ -251,7 +251,7 @@
     "tests.test_basic::test_version_option_ambiguous_import_name_errors",
     "tests.test_basic::test_version_option_resolves_import_name_to_distribution"
   ],
-  "duration_s": 9.59,
+  "duration_s": 11.35,
   "replay": "noproof replay bench/receipts/click/bec59289d8cf.json",
-  "digest": "sha256:0837db2533f1a8b3694014632cda043dc7e7235f2e816b5ad42bc72090a35bae"
+  "digest": "sha256:51529c919dcadb9e30dfa6c1f7780a4ea8395a86b5ce66b12cd3ac8efdff172f"
 }

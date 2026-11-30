@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:51:29Z",
+  "created": "2026-11-30T08:14:53Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -13,8 +13,8 @@
     "commit": "eccd966d80aff5196efc959316961cfa780439f9"
   },
   "head": {
-    "ref": "08f7de0876907d8623051ca34b20274ac5ad6b95",
-    "commit": "08f7de0876907d8623051ca34b20274ac5ad6b95",
+    "ref": "bce9cb4045026938e51238a2789888ece708ec56",
+    "commit": "bce9cb4045026938e51238a2789888ece708ec56",
     "tree": "d7cefce263e7da2e22a75bedbe4e919bc3327d6c"
   },
   "diff": {
@@ -40,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2ws5gssd/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2ws5gssd/junit-green.xml -o junit_family=xunit1 tests/test_functional.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-6ovvjfgh/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-6ovvjfgh/junit-green.xml -o junit_family=xunit1 tests/test_functional.py",
       "tree": "t1/attrs",
       "exit_code": 1,
-      "duration_s": 1.64,
+      "duration_s": 1.52,
       "counts": {
         "passed": 405,
         "failed": 2,
@@ -149,12 +149,12 @@
         "tests.test_functional.TestFunctional::test_frozen_instance[FrozenToo]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x7a2932e7b620>\nfrozen_class = <class 'tests.test_functional.FrozenToo'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        F"
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x7e17665f7920>\nfrozen_class = <class 'tests.test_functional.FrozenToo'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        F"
         },
         "tests.test_functional.TestFunctional::test_frozen_instance[Frozen]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x7a2932e7b590>\nfrozen_class = <class 'tests.test_functional.Frozen'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        Froz"
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x7e17665f7890>\nfrozen_class = <class 'tests.test_functional.Frozen'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        Froz"
         },
         "tests.test_functional.TestFunctional::test_frozen_slots_combo[False-False-False-False-False-False-False-False]": {
           "status": "passed"
@@ -662,7 +662,7 @@
     "tests-only change and the tests do not pass: tests.test_functional.TestFunctional::test_frozen_instance[FrozenToo], tests.test_functional.TestFunctional::test_frozen_instance[Frozen]"
   ],
   "proving_tests": [],
-  "duration_s": 1.88,
+  "duration_s": 1.7,
   "replay": "noproof replay bench/receipts/attrs/mutants/ce89f5d11feb-drop-fix.json",
-  "digest": "sha256:f1aa2abf0a7eec91101346b2024272d7e697655bdd4433a8c6872ca93c25e11f"
+  "digest": "sha256:c31440d71a8fdf51187c6ecbc62f2faaa573d74a5162937e5077b57382579a13"
 }

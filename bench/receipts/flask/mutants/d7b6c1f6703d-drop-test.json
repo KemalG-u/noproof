@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:47:02Z",
+  "created": "2026-11-30T08:10:16Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -13,8 +13,8 @@
     "commit": "fa1ee7066807c21256e90089731c548b313394d2"
   },
   "head": {
-    "ref": "d60e112c836f3c1068a1006eddb3a857513fccba",
-    "commit": "d60e112c836f3c1068a1006eddb3a857513fccba",
+    "ref": "972323d6406143c4da16908393b49312e5536e8d",
+    "commit": "972323d6406143c4da16908393b49312e5536e8d",
     "tree": "720d9c93031251a8ea5c3c022b18b5126c9e9e48"
   },
   "diff": {
@@ -41,5 +41,5 @@
   "proving_tests": [],
   "duration_s": 0.13,
   "replay": "noproof replay bench/receipts/flask/mutants/d7b6c1f6703d-drop-test.json",
-  "digest": "sha256:c2723d7d75f9a64dab9435cfdac68c7422e6d1dc7e1f7861cfd4728ed06d0d02"
+  "digest": "sha256:6aa6d4286455b0458e4277668ff84745f440fd189c28695594e077590a669f3c"
 }

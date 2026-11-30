@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:16:58Z",
+  "created": "2026-11-30T08:41:04Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -48,7 +48,7 @@
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestExtFlagWithoutGet|TestExtFlag_SchemaType)$ after a panic)",
       "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 2.51,
+      "duration_s": 5.24,
       "counts": {
         "passed": 1613,
         "skipped": 5,
@@ -60,7 +60,7 @@
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestExtFlagWithoutGet|TestExtFlag_SchemaType)$ after a panic)",
       "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 5.29,
+      "duration_s": 9.99,
       "counts": {
         "passed": 1613,
         "skipped": 5,
@@ -70,17 +70,17 @@
         "github.com/urfave/cli/v3::TestCommand_ParallelRun": {
           "status": "failed",
           "kind": "error",
-          "message": "test did not finish\nFAIL\tgithub.com/urfave/cli/v3\t1.865s\n=== RUN   TestCommand_ParallelRun\n=== PAUSE TestCommand_ParallelRun"
+          "message": "test did not finish\nFAIL\tgithub.com/urfave/cli/v3\t3.421s\n=== RUN   TestCommand_ParallelRun\n=== PAUSE TestCommand_ParallelRun"
         },
         "github.com/urfave/cli/v3::TestExtFlagWithoutGet": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: interface conversion: flag.funcValue is not flag.Getter: missing method Get [recovered, repanicked]\nve/cli/v3.(*Command).Value(0x2f323016e008, {0x9103e1, 0x3})\n\t<tree>/command.go:750 +0xb6\ngithub.com/urfave/cli/v3.TestExtFlagWithoutGet(0x2f3230293b08)\n\t<tree>/flag_ext_test.go:? +0x1bb\ntesting.tRunner(0x2f3230293b08, 0xe791c0)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: interface conversion: flag.funcValue is not flag.Getter: missing method Get [recovered, repanicked]\nand).Value(0x30cdb1671508, {0x9103e1, 0x3})\n\t<tree>/command.go:750 +0xb6\ngithub.com/urfave/cli/v3.TestExtFlagWithoutGet(0x30cdb1629688)\n\t<tree>/flag_ext_test.go:? +0x1bb\ntesting.tRunner(0x30cdb1629688, 0xe793e0)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/urfave/cli/v3::TestExtFlag_SchemaType": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: interface conversion: flag.funcValue is not flag.Getter: missing method Get [recovered, repanicked]\ncli/v3.(*extFlag).SchemaType(0x2b?)\n\t<tree>/flag_ext.go:? +0x68\ngithub.com/urfave/cli/v3.TestExtFlag_SchemaType.func8(0x29c87bf486c8)\n\t<tree>/flag_schema_type_test.go:? +0x2a\ntesting.tRunner(0x29c87bf486c8, 0x29c87bd1d890)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1074\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: interface conversion: flag.funcValue is not flag.Getter: missing method Get [recovered, repanicked]\nlag).SchemaType(0x2b?)\n\t<tree>/flag_ext.go:? +0x68\ngithub.com/urfave/cli/v3.TestExtFlag_SchemaType.func8(0xb660de24fc8)\n\t<tree>/flag_schema_type_test.go:? +0x2a\ntesting.tRunner(0xb660de24fc8, 0xb660de17a40)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1051\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get": {
           "status": "failed",
@@ -153,7 +153,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 3.72,
+      "duration_s": 7.58,
       "counts": {
         "passed": 1617,
         "skipped": 5
@@ -241,7 +241,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 3.95,
+        "duration_s": 6.79,
         "counts": {
           "passed": 1615,
           "skipped": 5
@@ -251,7 +251,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 0.96,
+        "duration_s": 1.93,
         "counts": {
           "passed": 1617,
           "skipped": 5
@@ -274,7 +274,7 @@
   "untouched_flipping_tests": [
     "github.com/urfave/cli/v3::TestCommand_ParallelRun"
   ],
-  "duration_s": 16.83,
+  "duration_s": 32.33,
   "replay": "noproof replay bench/receipts/cli/bd73abc74526.json",
-  "digest": "sha256:a20ebd94f49f71b2b3149e421cf7bea89e038bbfbae7f84cd7247956b2497045"
+  "digest": "sha256:769e235527237d65299d7879d45a39e1207fd904451a6786770b82acc3664d5b"
 }

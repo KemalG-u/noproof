@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `d8f2d588d7` -> head `8760d0f0c9` | runner `go` | 10.99 s
+Base `d8f2d588d7` -> head `2cd8560485` | runner `go` | 13.91 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -16,4 +16,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/gin/mutants/3b08cd7235bd-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `e34a88b15188` | sha256:dde5ad5e3d2a</sub>
+<sub>noproof 0.1.0 | tree `e34a88b15188` | sha256:e00e3847890c</sub>

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:50:01Z",
+  "created": "2026-11-30T08:13:38Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -47,5 +47,5 @@
   "proving_tests": [],
   "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/attrs/97f8d175656b.json",
-  "digest": "sha256:568e56522681c3281e965d4fab2276f32b0ed9a008dee49e438075683d2097cf"
+  "digest": "sha256:5b112612aa578f3a4c79b88276200a6ddc82c6c8d04e6a9fdfd8bf0c6ec2697f"
 }

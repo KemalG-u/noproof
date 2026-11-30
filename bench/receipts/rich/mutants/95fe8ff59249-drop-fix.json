@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:12:47Z",
+  "created": "2026-11-30T08:35:47Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "4d6d631a3d2deddf8405522d4b8c976a6d35726c"
   },
   "head": {
-    "ref": "5918039c915d6dda1cbe8cc5ddf329725ba2af0f",
-    "commit": "5918039c915d6dda1cbe8cc5ddf329725ba2af0f",
+    "ref": "1fe3606707caa16aad118c6949e9e85dcf24a5df",
+    "commit": "1fe3606707caa16aad118c6949e9e85dcf24a5df",
     "tree": "f934a63d20f1ff6a17377d49457b88e3b01c7325"
   },
   "diff": {
@@ -40,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-5qut_zy9/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-5qut_zy9/junit-green.xml -o junit_family=xunit1 tests/test_prompt.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-gxl637ji/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-gxl637ji/junit-green.xml -o junit_family=xunit1 tests/test_prompt.py",
       "tree": "t1/rich",
       "exit_code": 1,
-      "duration_s": 0.34,
+      "duration_s": 0.37,
       "counts": {
         "passed": 7,
         "failed": 1
@@ -83,7 +83,7 @@
     "tests-only change and the tests do not pass: test_prompt::test_prompt_confirm_markup"
   ],
   "proving_tests": [],
-  "duration_s": 0.58,
+  "duration_s": 0.61,
   "replay": "noproof replay bench/receipts/rich/mutants/95fe8ff59249-drop-fix.json",
-  "digest": "sha256:39f5e4e1889a3c3d9b78c93c8790aa80c3f2fe52aecb96e0d02baff0223cb93a"
+  "digest": "sha256:38e3be818b2bfbf60f81bb654e1769c9a1bea3f9641e268a0f648d4bb21b4c89"
 }

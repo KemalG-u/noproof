@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:13:48Z",
+  "created": "2026-11-30T08:36:52Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -44,7 +44,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.22,
+      "duration_s": 0.27,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -55,7 +55,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.54,
+      "duration_s": 0.67,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -132,7 +132,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 0.53,
+      "duration_s": 0.67,
       "counts": {
         "passed": 355
       },
@@ -210,7 +210,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 0.53,
+        "duration_s": 0.62,
         "counts": {
           "passed": 355
         }
@@ -219,7 +219,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.21,
+        "duration_s": 0.27,
         "counts": {
           "passed": 355
         }
@@ -235,7 +235,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestPlugin"
   ],
-  "duration_s": 2.14,
+  "duration_s": 2.62,
   "replay": "noproof replay bench/receipts/cobra/df547f5fc6ee.json",
-  "digest": "sha256:89bde497c0430da3811b072cdf8ca4cd3fdb2c9ac1677baf6d4258b3f99fccfd"
+  "digest": "sha256:adc75d4ad900eece469ae8baa0cbf8f03d5c328c783799f74f2e4b7ddce6603a"
 }

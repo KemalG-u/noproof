@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:46:22Z",
+  "created": "2026-11-30T08:09:33Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -13,8 +13,8 @@
     "commit": "941efd4a36ed0f27e13758874f95e3aa1d3ee163"
   },
   "head": {
-    "ref": "84d08331a0be18062da9d4606fd7c6b2d69e1323",
-    "commit": "84d08331a0be18062da9d4606fd7c6b2d69e1323",
+    "ref": "d4b3024a0537506c2675a4163e1ae4445ea5ac82",
+    "commit": "d4b3024a0537506c2675a4163e1ae4445ea5ac82",
     "tree": "f25bd0647e930d38b5e3eeba9bce8fad529add86"
   },
   "diff": {
@@ -44,10 +44,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-fb54159861-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dcw9lvz1/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dcw9lvz1/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-fb54159861-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-mxlv_g33/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-mxlv_g33/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t1/flask",
       "exit_code": 0,
-      "duration_s": 0.75,
+      "duration_s": 1.02,
       "counts": {
         "passed": 130
       },
@@ -115,10 +115,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-fb54159861-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dcw9lvz1/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dcw9lvz1/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-fb54159861-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-mxlv_g33/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-mxlv_g33/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t2/flask",
       "exit_code": 0,
-      "duration_s": 0.75,
+      "duration_s": 0.92,
       "counts": {
         "passed": 130
       },
@@ -190,20 +190,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-fb54159861-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dcw9lvz1/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dcw9lvz1/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-fb54159861-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-mxlv_g33/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-mxlv_g33/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/flask",
         "exit_code": 0,
-        "duration_s": 1.81,
+        "duration_s": 1.92,
         "counts": {
           "passed": 487,
           "skipped": 2
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-fb54159861-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dcw9lvz1/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dcw9lvz1/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-fb54159861-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-mxlv_g33/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-mxlv_g33/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/flask",
         "exit_code": 0,
-        "duration_s": 1.82,
+        "duration_s": 1.77,
         "counts": {
           "passed": 487,
           "skipped": 2
@@ -218,7 +218,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 5.41,
+  "duration_s": 5.97,
   "replay": "noproof replay bench/receipts/flask/mutants/fb5415986170-empty-assert.json",
-  "digest": "sha256:1e4339f076464725a81edf461c7f830e169c117b2068eb0518df8824448c825d"
+  "digest": "sha256:8a348ac1a4a85c9d47ceae569a1a3ec8cdf3dc789e242fe1a3af3d74f9e1a656"
 }

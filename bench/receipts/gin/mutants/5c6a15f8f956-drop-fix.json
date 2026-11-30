@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:18:30Z",
+  "created": "2026-11-30T08:42:31Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4"
   },
   "head": {
-    "ref": "1abe2af2232d55ad01ca7450269320fc1797cb3d",
-    "commit": "1abe2af2232d55ad01ca7450269320fc1797cb3d",
+    "ref": "86b3768c950b0c5e9f8d2d2f442508f409be8cd5",
+    "commit": "86b3768c950b0c5e9f8d2d2f442508f409be8cd5",
     "tree": "dd459aa1657f93983dbbe402f31beee0f70369dc"
   },
   "diff": {
@@ -46,7 +46,7 @@
       "command": "go test -json -count=1 -timeout=840s . ./render (+ re-run with -skip=^(TestRenderHTMLWithoutTemplate)$ after a panic)",
       "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 4.11,
+      "duration_s": 5.32,
       "counts": {
         "passed": 519,
         "failed": 7,
@@ -119,7 +119,7 @@
         "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]\n0x0}}, {0x17924c0, 0x2be5ad734180})\n\t<tree>/render/html.go:93 +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x2be5ad722b48)\n\t<tree>/render/render_test.go:? +0xab\ntesting.tRunner(0x2be5ad722b48, 0x1799eb0)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]\n0, 0x3f07eb67a240})\n\t<tree>/render/html.go:93 +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x3f07eb8b0b48)\n\t<tree>/render/render_test.go:? +0xab\ntesting.tRunner(0x3f07eb8b0b48, 0x1799f50)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin/render::TestRenderIndentedJSON": {
           "status": "passed"
@@ -639,22 +639,22 @@
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/body_allowed": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\ni/noproof/tmp/noproof-19p017tt/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x2b73ab73f208, 0x2b73ab6ef130)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 130\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/body_allowed\n--- FAIL: TestContextRenderHTMLWithoutRenderer/body_allowed (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\nof/tmp-19f6b60/noproof-o2bym4ke/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x1a11cb648fc8, 0x1a11cb642280)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 25\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/body_allowed\n--- FAIL: TestContextRenderHTMLWithoutRenderer/body_allowed (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/head": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\n/patlayan/_gecici/noproof/tmp/noproof-19p017tt/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x2b73ab73e248, 0x2b73ab91a140)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 130\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/head\n--- FAIL: TestContextRenderHTMLWithoutRenderer/head (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\nan/_gecici/noproof/tmp-19f6b60/noproof-o2bym4ke/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x1a11cb649688, 0x1a11cb642460)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 25\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/head\n--- FAIL: TestContextRenderHTMLWithoutRenderer/head (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/no_content": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\necici/noproof/tmp/noproof-19p017tt/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x2b73ab73f448, 0x2b73ab91a000)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 130\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/no_content\n--- FAIL: TestContextRenderHTMLWithoutRenderer/no_content (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\noproof/tmp-19f6b60/noproof-o2bym4ke/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x1a11cb649208, 0x1a11cb642320)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 25\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/no_content\n--- FAIL: TestContextRenderHTMLWithoutRenderer/no_content (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/not_modified": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\ni/noproof/tmp/noproof-19p017tt/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x2b73ab73e008, 0x2b73ab91a0a0)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 130\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/not_modified\n--- FAIL: TestContextRenderHTMLWithoutRenderer/not_modified (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\nof/tmp-19f6b60/noproof-o2bym4ke/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x1a11cb649448, 0x1a11cb6423c0)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 25\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/not_modified\n--- FAIL: TestContextRenderHTMLWithoutRenderer/not_modified (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderIfErr": {
           "status": "passed"
@@ -673,7 +673,7 @@
     "tests-only change and the tests do not pass: github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate, github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer, github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/body_allowed, github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/head, github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/no_content"
   ],
   "proving_tests": [],
-  "duration_s": 4.18,
+  "duration_s": 5.46,
   "replay": "noproof replay bench/receipts/gin/mutants/5c6a15f8f956-drop-fix.json",
-  "digest": "sha256:1e92c7ed7557b5befff1ebfc0266b4c1187abff3200a9986001dcdd5e1fe766e"
+  "digest": "sha256:258b7c7a6b508b45a3d6873b13156d9dc515ec340ac40e36afb3bd461ae7a60f"
 }

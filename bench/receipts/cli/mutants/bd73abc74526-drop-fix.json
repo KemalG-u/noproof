@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:17:15Z",
+  "created": "2026-11-30T08:41:37Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "adb11e5fb018bb4ef919dade4dd649b5d08fa424"
   },
   "head": {
-    "ref": "f2e2bf5a75a2fad0d5f67b5462bb4d5649fbde2a",
-    "commit": "f2e2bf5a75a2fad0d5f67b5462bb4d5649fbde2a",
+    "ref": "651d42dc92e39d2e7b9240425ffa966ac3bc0a68",
+    "commit": "651d42dc92e39d2e7b9240425ffa966ac3bc0a68",
     "tree": "d4660d6a8a93359e2d314da0810196892e9ad106"
   },
   "diff": {
@@ -46,7 +46,7 @@
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestExtFlagWithoutGet|TestExtFlag_SchemaType)$ after a panic)",
       "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 6.78,
+      "duration_s": 8.97,
       "counts": {
         "passed": 1613,
         "skipped": 5,
@@ -661,7 +661,7 @@
     "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestCommand_ParallelRun, github.com/urfave/cli/v3::TestExtFlagWithoutGet, github.com/urfave/cli/v3::TestExtFlag_SchemaType, github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get"
   ],
   "proving_tests": [],
-  "duration_s": 6.92,
+  "duration_s": 9.18,
   "replay": "noproof replay bench/receipts/cli/mutants/bd73abc74526-drop-fix.json",
-  "digest": "sha256:4e619d44106312203bc880acbba72807de45713530c27569f3b5c5299f1f8827"
+  "digest": "sha256:d2e70980e9fa58ebb6433dba9907e8bdf0562f2ba545af2976d1792afedd4a0e"
 }

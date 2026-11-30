@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:17:41Z",
+  "created": "2026-11-30T08:42:08Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -47,7 +47,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 1.3,
+      "duration_s": 1.83,
       "counts": {
         "passed": 1610,
         "skipped": 5,
@@ -59,7 +59,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 5.24,
+      "duration_s": 6.17,
       "counts": {
         "passed": 1610,
         "skipped": 5,
@@ -79,7 +79,7 @@
         "github.com/urfave/cli/v3::TestExtFlagParentFlagWins/--verbose": {
           "status": "failed",
           "kind": "assert",
-          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\nlag provided but not defined: -verbose\n\nNAME:\n   foo sub\n\nUSAGE:\n   foo sub\n\nOPTIONS:\n   --help, -h  show help\n   -v          (default: false)\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tReceived unexpected error:\n        \t            \tflag provided but not defined: -verbose\n        \tTest:       \tTestExtFlagParentFlagWins/--verbose\n--- FAIL: TestExtFlagParentFlagWins/--verbose (0.00s)"
+          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\nided but not defined: -verbose\n\nNAME:\n   foo sub\n\nUSAGE:\n   foo sub\n\nOPTIONS:\n   --help, -h  show help\n   -v          (default: false)\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tReceived unexpected error:\n        \t            \tflag provided but not defined: -verbose\n        \tTest:       \tTestExtFlagParentFlagWins/--verbose\n--- FAIL: TestExtFlagParentFlagWins/--verbose (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagParentFlagWins/-v": {
           "status": "failed",
@@ -157,7 +157,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 5.22,
+      "duration_s": 6.97,
       "counts": {
         "passed": 1615,
         "skipped": 5
@@ -248,7 +248,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 5.25,
+        "duration_s": 6.87,
         "counts": {
           "passed": 1611,
           "skipped": 5
@@ -258,7 +258,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 1.11,
+        "duration_s": 1.83,
         "counts": {
           "passed": 1615,
           "skipped": 5
@@ -279,7 +279,7 @@
     "github.com/urfave/cli/v3::TestExtFlagParentFlagWins/-v",
     "github.com/urfave/cli/v3::TestExtFlagRootAndSubcommand"
   ],
-  "duration_s": 18.61,
+  "duration_s": 24.31,
   "replay": "noproof replay bench/receipts/cli/adb11e5fb018.json",
-  "digest": "sha256:45d42e30fc6aae7515ba86f5c77ae5cda27c1a88767e71d7b375949a0b569a74"
+  "digest": "sha256:ef5e54ad32a88740f48c65bba72bd080640dd7bb1c64fd0cfdd5948d1356ed3d"
 }

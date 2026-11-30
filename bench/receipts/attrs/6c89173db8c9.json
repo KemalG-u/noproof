@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:54:02Z",
+  "created": "2026-11-30T08:17:20Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -44,7 +44,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 0.19,
+  "duration_s": 0.18,
   "replay": "noproof replay bench/receipts/attrs/6c89173db8c9.json",
-  "digest": "sha256:14de02655c75bcca32ea0b1c331552709b24f301571e022f971bc639a56a20e4"
+  "digest": "sha256:29785a96395ee41d72d6dc98fbbea19a498e12551c6f922e2e4c788d42341099"
 }

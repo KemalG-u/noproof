@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:46:43Z",
+  "created": "2026-11-30T08:09:57Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -44,10 +44,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xdc1cirm/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xdc1cirm/junit-red.xml -o junit_family=xunit1 tests/test_cli.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-54a_6uvx/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-54a_6uvx/junit-red.xml -o junit_family=xunit1 tests/test_cli.py",
       "tree": "t1/flask",
       "exit_code": 0,
-      "duration_s": 0.61,
+      "duration_s": 0.62,
       "counts": {
         "passed": 58
       },
@@ -115,10 +115,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xdc1cirm/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xdc1cirm/junit-green.xml -o junit_family=xunit1 tests/test_cli.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-54a_6uvx/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-54a_6uvx/junit-green.xml -o junit_family=xunit1 tests/test_cli.py",
       "tree": "t2/flask",
       "exit_code": 0,
-      "duration_s": 0.55,
+      "duration_s": 0.62,
       "counts": {
         "passed": 58
       },
@@ -190,7 +190,7 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xdc1cirm/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xdc1cirm/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-54a_6uvx/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-54a_6uvx/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/flask",
         "exit_code": 0,
         "duration_s": 1.87,
@@ -200,10 +200,10 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xdc1cirm/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xdc1cirm/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-54a_6uvx/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-54a_6uvx/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/flask",
         "exit_code": 0,
-        "duration_s": 1.76,
+        "duration_s": 1.77,
         "counts": {
           "passed": 482,
           "skipped": 2
@@ -218,7 +218,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 5.09,
+  "duration_s": 5.22,
   "replay": "noproof replay bench/receipts/flask/1af8f95785b8.json",
-  "digest": "sha256:ff7598f6bb241de6bf8ae24d03ddab5b89ba42bebd5ecd1d976555aa3adfcfda"
+  "digest": "sha256:56bcbddd95ce17b861cc8eb7b614d7c36efe8b846a20a212ca0aed2ec82e5979"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:12:18Z",
+  "created": "2026-11-30T08:35:21Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "fe55a131c2780fa856464ad04d7d6dc8a1079b72"
   },
   "head": {
-    "ref": "472728fd49d7871c51314593bc3cb7e2853925da",
-    "commit": "472728fd49d7871c51314593bc3cb7e2853925da",
+    "ref": "37a8bd567497a9584c6b44fdd560ce7822df6af2",
+    "commit": "37a8bd567497a9584c6b44fdd560ce7822df6af2",
     "tree": "b55cb37a05dbf47f68f8ba46924e7c2aa8882a0a"
   },
   "diff": {
@@ -44,10 +44,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8kblvn6y/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8kblvn6y/junit-green.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-yn91pzw2/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-yn91pzw2/junit-green.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
       "tree": "t1/rich",
       "exit_code": 1,
-      "duration_s": 0.53,
+      "duration_s": 0.42,
       "counts": {
         "failed": 2,
         "passed": 20
@@ -131,7 +131,7 @@
     "tests-only change and the tests do not pass: test_columns::test_render, test_table::test_padding_width"
   ],
   "proving_tests": [],
-  "duration_s": 0.83,
+  "duration_s": 0.66,
   "replay": "noproof replay bench/receipts/rich/mutants/1c5e03eb3202-drop-fix.json",
-  "digest": "sha256:ae85b147b0f754ee42ba7058210389f075000af99481c87f6baf0b3ddb8660ae"
+  "digest": "sha256:cf826cf7e16cad34f5f62e67d6634e56139d0c0a0daf4012cb571ca7e56ae9dd"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:13:50Z",
+  "created": "2026-11-30T08:36:54Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "e63925d3216142ba2c8d7641d729c6c15f4433e7"
   },
   "head": {
-    "ref": "c103e6479ad52f64cce0d66cf11464fcffdd7e9a",
-    "commit": "c103e6479ad52f64cce0d66cf11464fcffdd7e9a",
+    "ref": "16da86be6f44d0e8f67c6ee6e2d5963973d74306",
+    "commit": "16da86be6f44d0e8f67c6ee6e2d5963973d74306",
     "tree": "add117476c80dc50a6ad342945ccc6bf18ea91ef"
   },
   "diff": {
@@ -40,5 +40,5 @@
   "proving_tests": [],
   "duration_s": 0.02,
   "replay": "noproof replay bench/receipts/cobra/mutants/df547f5fc6ee-drop-test.json",
-  "digest": "sha256:264b2e4ea75eddb86e58adeab159baa3bdef6955b4f4b3ff407c227a15f0a408"
+  "digest": "sha256:89b27a43618fa27c35bb0b7c89713bae9ffc09e1b4eb4f42b03bbfe381337406"
 }

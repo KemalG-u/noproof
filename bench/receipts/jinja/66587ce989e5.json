@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:21:25Z",
+  "created": "2026-11-30T08:12:16Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -44,10 +44,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/junit-red-again.xml -o junit_family=xunit1 tests/test_regression.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/junit-red-again.xml -o junit_family=xunit1 tests/test_regression.py",
       "tree": "t1/jinja",
       "exit_code": 1,
-      "duration_s": 0.35,
+      "duration_s": 0.52,
       "counts": {
         "passed": 53,
         "failed": 1
@@ -55,10 +55,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/junit-red.xml -o junit_family=xunit1 tests/test_regression.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/junit-red.xml -o junit_family=xunit1 tests/test_regression.py",
       "tree": "t1/jinja",
       "exit_code": 1,
-      "duration_s": 0.35,
+      "duration_s": 0.52,
       "counts": {
         "passed": 53,
         "failed": 1
@@ -67,7 +67,7 @@
         "tests.test_regression::test_load_parameter_when_set_in_all_if_branches": {
           "status": "failed",
           "kind": "assert",
-          "message": "jinja2.exceptions.UndefinedError: 'a' is undefined\nenv = <jinja2.environment.Environment object at 0x7a6b6bf07050>\n\n    def test_load_parameter_when_set_in_all_if_branches(env):\n        tmpl = env.from_string(\n            \"{% if True %}{{ a.b }}{% set a = 1 %}\"\n            \"{% elif False %}{% set a = 2 %}\"\n            \"{% else %}{% set a = 3 %}{% endif %}\"\n            \"{{ a }}\"\n        )\n>       assert tmpl.render(a={\"b\": 0}) == \"01\"\n\ntests/test_regression.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "
+          "message": "jinja2.exceptions.UndefinedError: 'a' is undefined\nenv = <jinja2.environment.Environment object at 0x7e34c0563440>\n\n    def test_load_parameter_when_set_in_all_if_branches(env):\n        tmpl = env.from_string(\n            \"{% if True %}{{ a.b }}{% set a = 1 %}\"\n            \"{% elif False %}{% set a = 2 %}\"\n            \"{% else %}{% set a = 3 %}{% endif %}\"\n            \"{{ a }}\"\n        )\n>       assert tmpl.render(a={\"b\": 0}) == \"01\"\n\ntests/test_regression.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "
         },
         "tests.test_regression.TestBug::test_block_set_with_extends": {
           "status": "passed"
@@ -132,10 +132,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/junit-green.xml -o junit_family=xunit1 tests/test_regression.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/junit-green.xml -o junit_family=xunit1 tests/test_regression.py",
       "tree": "t2/jinja",
       "exit_code": 0,
-      "duration_s": 0.34,
+      "duration_s": 0.47,
       "counts": {
         "passed": 54
       },
@@ -210,19 +210,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/jinja",
         "exit_code": 0,
-        "duration_s": 2.21,
+        "duration_s": 2.37,
         "counts": {
           "passed": 907
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swnbzcau/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-ihgywwrp/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/jinja",
         "exit_code": 0,
-        "duration_s": 2.2,
+        "duration_s": 2.28,
         "counts": {
           "passed": 908
         }
@@ -238,7 +238,7 @@
   "proving_tests": [
     "tests.test_regression::test_load_parameter_when_set_in_all_if_branches"
   ],
-  "duration_s": 5.67,
+  "duration_s": 6.47,
   "replay": "noproof replay bench/receipts/jinja/66587ce989e5.json",
-  "digest": "sha256:9f91dd449473b9a4aa62fb5329bd809eb517c612c69392441167aaa5aeb28b65"
+  "digest": "sha256:04025afc96bc5462efeecef2860ce28884262a13933d2f0db7744a84fd43fcc5"
 }

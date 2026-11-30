@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:13:56Z",
+  "created": "2026-11-30T08:37:00Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "cc7e235fc26cfd0b5ae36c960f399eea4badaa3e"
   },
   "head": {
-    "ref": "679fad542a75c0bca7b1a82855117be7d5017900",
-    "commit": "679fad542a75c0bca7b1a82855117be7d5017900",
+    "ref": "576e64f2c01d3a464fb3c8ae17608ff22c5e65b0",
+    "commit": "576e64f2c01d3a464fb3c8ae17608ff22c5e65b0",
     "tree": "3f8f2fa04126dbb854ce87f25a53285a4683a916"
   },
   "diff": {
@@ -42,7 +42,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.55,
+      "duration_s": 0.57,
       "counts": {
         "passed": 296,
         "failed": 3
@@ -662,7 +662,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestFind, github.com/spf13/cobra::TestFind/[--foo_child_--bar_something_child], github.com/spf13/cobra::TestFind/[-f_child_-b_something_child]"
   ],
   "proving_tests": [],
-  "duration_s": 0.59,
+  "duration_s": 0.61,
   "replay": "noproof replay bench/receipts/cobra/mutants/6b0bd3076cfa-drop-fix.json",
-  "digest": "sha256:77b20e53cd78b681169d237ca7d457abe17c7f34bcf529465f3a0c365991d251"
+  "digest": "sha256:9db7437a05b9358ac38fdeac3400717a6d0c7d5e0da72953f714d50b16b80f05"
 }

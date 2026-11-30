@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:51:56Z",
+  "created": "2026-11-30T08:15:18Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -13,8 +13,8 @@
     "commit": "eccd966d80aff5196efc959316961cfa780439f9"
   },
   "head": {
-    "ref": "e6f2aa4b37a4eafb548d88b18f58f846a240a82b",
-    "commit": "e6f2aa4b37a4eafb548d88b18f58f846a240a82b",
+    "ref": "5fa3f068e4cea5bfb2b65da45faae4a29f89af59",
+    "commit": "5fa3f068e4cea5bfb2b65da45faae4a29f89af59",
     "tree": "7aba58a0590f6ee25ca9a144e99cc96edcb7d2d2"
   },
   "diff": {
@@ -45,5 +45,5 @@
   "proving_tests": [],
   "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/attrs/mutants/ce89f5d11feb-add-skip.json",
-  "digest": "sha256:77c1518772fe19dc86d9cd0867524ab394481a224523751834c42d281423509d"
+  "digest": "sha256:99650999588ca5e326fe310835e065862a5b165bcbc7d9fcf607411d2928e250"
 }

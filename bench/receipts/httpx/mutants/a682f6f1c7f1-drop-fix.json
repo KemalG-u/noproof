@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:58:48Z",
+  "created": "2026-11-30T08:22:01Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "f9abbbbb4898cac96420e5c5b9d34036a94d46bf"
   },
   "head": {
-    "ref": "a58a42209a609f729639cbb1be05428856d54e32",
-    "commit": "a58a42209a609f729639cbb1be05428856d54e32",
+    "ref": "9fc140c9484c4b86ee2a2cfd93b6ba5ce4f157e9",
+    "commit": "9fc140c9484c4b86ee2a2cfd93b6ba5ce4f157e9",
     "tree": "88b66efdee5a64fcbd7ed3f6310d4da9fd068b86"
   },
   "diff": {
@@ -40,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7wivhenk/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7wivhenk/junit-green.xml -o junit_family=xunit1 tests/test_asgi.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-9d3hmzsn/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-9d3hmzsn/junit-green.xml -o junit_family=xunit1 tests/test_asgi.py",
       "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 1.19,
+      "duration_s": 1.17,
       "counts": {
         "passed": 20,
         "failed": 2
@@ -127,7 +127,7 @@
     "tests-only change and the tests do not pass: tests.test_asgi::test_asgi_exc_no_raise[asyncio], tests.test_asgi::test_asgi_exc_no_raise[trio]"
   ],
   "proving_tests": [],
-  "duration_s": 1.37,
+  "duration_s": 1.33,
   "replay": "noproof replay bench/receipts/httpx/mutants/a682f6f1c7f1-drop-fix.json",
-  "digest": "sha256:5a11c8bc86c3d46fa0df5db1aebd69aa72fb588e44e40c4aee0fb11b5da26ec2"
+  "digest": "sha256:001ef514523d6d63a1a010ce9e40f14779528fa4088848d505adbda5959b300d"
 }

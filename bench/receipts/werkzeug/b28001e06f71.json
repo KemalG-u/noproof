@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:50:34Z",
+  "created": "2026-11-30T08:13:49Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -48,10 +48,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/junit-red-again.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/junit-red-again.xml -o junit_family=xunit1 tests/test_datastructures.py",
       "tree": "t1/werkzeug",
       "exit_code": 1,
-      "duration_s": 0.56,
+      "duration_s": 0.52,
       "counts": {
         "passed": 98,
         "failed": 3
@@ -59,10 +59,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/junit-red.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/junit-red.xml -o junit_family=xunit1 tests/test_datastructures.py",
       "tree": "t1/werkzeug",
       "exit_code": 1,
-      "duration_s": 0.68,
+      "duration_s": 0.57,
       "counts": {
         "passed": 98,
         "failed": 3
@@ -71,17 +71,17 @@
         "tests.test_datastructures.TestCacheControl::test_min_fresh": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '*' is None\n +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\nself = <test_datastructures.TestCacheControl object at 0x7df508ddb0b0>\n\n    def test_min_fresh(self):\n        cc = ds.RequestCacheControl([(\"min-fresh\", \"0\")])\n        assert cc.min_fresh == 0\n        cc = ds.RequestCacheControl([(\"min-fresh\", None)])\n>       assert cc.min_fresh is None\nE       AssertionError: assert '*' is None\nE        +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\n"
+          "message": "AssertionError: assert '*' is None\n +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\nself = <test_datastructures.TestCacheControl object at 0x7f1ff1ca2810>\n\n    def test_min_fresh(self):\n        cc = ds.RequestCacheControl([(\"min-fresh\", \"0\")])\n        assert cc.min_fresh == 0\n        cc = ds.RequestCacheControl([(\"min-fresh\", None)])\n>       assert cc.min_fresh is None\nE       AssertionError: assert '*' is None\nE        +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\n"
         },
         "tests.test_datastructures.TestCacheControl::test_must_understand": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\nself = <test_datastructures.TestCacheControl object at 0x7df508ddb170>\n\n    def test_must_understand(self):\n        cc = ds.ResponseCacheControl([(\"must-understand\", None)])\n>       assert cc.must_understand is True\nE       AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\n\ntests/test_datastructures.py:?: AttributeError"
+          "message": "AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\nself = <test_datastructures.TestCacheControl object at 0x7f1ff1ca2b40>\n\n    def test_must_understand(self):\n        cc = ds.ResponseCacheControl([(\"must-understand\", None)])\n>       assert cc.must_understand is True\nE       AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\n\ntests/test_datastructures.py:?: AttributeError"
         },
         "tests.test_datastructures.TestCacheControl::test_no_transform": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert None is True\n +  where None = <RequestCacheControl no-transform=None>.no_transform\nself = <test_datastructures.TestCacheControl object at 0x7df508ddac30>\n\n    def test_no_transform(self):\n        cc = ds.RequestCacheControl([(\"no-transform\", None)])\n>       assert cc.no_transform is True\nE       assert None is True\nE        +  where None = <RequestCacheControl no-transform=None>.no_transform\n\ntests/test_datastructures.py:?: AssertionError"
+          "message": "assert None is True\n +  where None = <RequestCacheControl no-transform=None>.no_transform\nself = <test_datastructures.TestCacheControl object at 0x7f1ff1ca2780>\n\n    def test_no_transform(self):\n        cc = ds.RequestCacheControl([(\"no-transform\", None)])\n>       assert cc.no_transform is True\nE       assert None is True\nE        +  where None = <RequestCacheControl no-transform=None>.no_transform\n\ntests/test_datastructures.py:?: AssertionError"
         },
         "tests.test_datastructures.TestAccept::test_accept_basic": {
           "status": "passed"
@@ -146,10 +146,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
       "tree": "t2/werkzeug",
       "exit_code": 0,
-      "duration_s": 0.51,
+      "duration_s": 0.47,
       "counts": {
         "passed": 101
       },
@@ -230,10 +230,10 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/werkzeug",
         "exit_code": 1,
-        "duration_s": 7.45,
+        "duration_s": 6.26,
         "counts": {
           "passed": 880,
           "error": 8,
@@ -242,10 +242,10 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8mmx7nfd/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-tebu2ybp/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/werkzeug",
         "exit_code": 1,
-        "duration_s": 7.5,
+        "duration_s": 5.8,
         "counts": {
           "passed": 883,
           "error": 8,
@@ -316,7 +316,7 @@
     "tests.test_datastructures.TestCacheControl::test_must_understand",
     "tests.test_datastructures.TestCacheControl::test_no_transform"
   ],
-  "duration_s": 17.17,
+  "duration_s": 13.97,
   "replay": "noproof replay bench/receipts/werkzeug/b28001e06f71.json",
-  "digest": "sha256:db6e34dc852d68de4fbb42365256b8e53c93a5b2418774bc22774d5414c0ca27"
+  "digest": "sha256:51ec2aed178cb829c01b39c7b2723efd4f565a3814d8bfaff4d481f20f15151f"
 }

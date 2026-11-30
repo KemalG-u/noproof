@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:51:56Z",
+  "created": "2026-11-30T08:15:18Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -44,10 +44,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce358ed0e6-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1sicqzqc/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1sicqzqc/junit-red.xml -o junit_family=xunit1 tests/test_pyright.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce358ed0e6-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-5g4iciva/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-5g4iciva/junit-red.xml -o junit_family=xunit1 tests/test_pyright.py",
       "tree": "t1/attrs",
       "exit_code": 0,
-      "duration_s": 0.74,
+      "duration_s": 0.77,
       "counts": {
         "skipped": 3
       },
@@ -64,10 +64,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce358ed0e6-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1sicqzqc/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1sicqzqc/junit-green.xml -o junit_family=xunit1 tests/test_pyright.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce358ed0e6-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-5g4iciva/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-5g4iciva/junit-green.xml -o junit_family=xunit1 tests/test_pyright.py",
       "tree": "t2/attrs",
       "exit_code": 0,
-      "duration_s": 0.71,
+      "duration_s": 0.67,
       "counts": {
         "skipped": 3
       },
@@ -88,20 +88,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce358ed0e6-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1sicqzqc/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1sicqzqc/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce358ed0e6-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-5g4iciva/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-5g4iciva/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/attrs",
         "exit_code": 0,
-        "duration_s": 10.47,
+        "duration_s": 9.61,
         "counts": {
           "passed": 1354,
           "skipped": 8
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce358ed0e6-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1sicqzqc/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1sicqzqc/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce358ed0e6-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-5g4iciva/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-5g4iciva/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/attrs",
         "exit_code": 0,
-        "duration_s": 10.75,
+        "duration_s": 9.66,
         "counts": {
           "passed": 1354,
           "skipped": 9
@@ -116,7 +116,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 22.97,
+  "duration_s": 21.03,
   "replay": "noproof replay bench/receipts/attrs/ce358ed0e6c4.json",
-  "digest": "sha256:01fd5fdb29d9a418ea0fe0cd53e4eb4abc18b140a73a170852e097f6a7974e2d"
+  "digest": "sha256:3a510336974f1290afb1ce28464c8dd55b76d369b271b8e42d296bcbbd809c17"
 }

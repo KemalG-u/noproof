@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:45:46Z",
+  "created": "2026-11-30T08:08:43Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -13,8 +13,8 @@
     "commit": "de8429ffda8cfb54db175529e2bae72a24e1fa7e"
   },
   "head": {
-    "ref": "272f06dc2b7b2a0f832824ff10afbce525819691",
-    "commit": "272f06dc2b7b2a0f832824ff10afbce525819691",
+    "ref": "3a4ac99e0c2c153ef38a063e70c1077000f33e5c",
+    "commit": "3a4ac99e0c2c153ef38a063e70c1077000f33e5c",
     "tree": "7b5e962061d23745a74811b9f8ffcca54c210c80"
   },
   "diff": {
@@ -40,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b6hssb2x/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b6hssb2x/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-w9t_89d2/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-w9t_89d2/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t1/flask",
       "exit_code": 1,
-      "duration_s": 0.84,
+      "duration_s": 1.52,
       "counts": {
         "passed": 132,
         "failed": 1
@@ -229,7 +229,7 @@
         "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: invalid literal for int() with base 10: ':1]:8080'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3f5e9ae0f0>\nhost = None, port = None, server_name = '[::1]:8080', expect_host = '::1'\nexpect_port = 8080, app = <Flask 'flask_test'>\n\n    @pytest.mark.parametrize(\n        \"host,port,server_name,expect_host,expect_port\",\n        (\n            (None, None, \"pocoo.org:8080\", \"pocoo.org\", 8080),\n            (\"localhost\", None, \"pocoo.org:8080\", \"localhost\", 8080),\n            "
+          "message": "ValueError: invalid literal for int() with base 10: ':1]:8080'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75fe571c3350>\nhost = None, port = None, server_name = '[::1]:8080', expect_host = '::1'\nexpect_port = 8080, app = <Flask 'flask_test'>\n\n    @pytest.mark.parametrize(\n        \"host,port,server_name,expect_host,expect_port\",\n        (\n            (None, None, \"pocoo.org:8080\", \"pocoo.org\", 8080),\n            (\"localhost\", None, \"pocoo.org:8080\", \"localhost\", 8080),\n            "
         },
         "tests.test_basic::test_run_from_config[None-None-localhost:0-localhost-0]": {
           "status": "passed"
@@ -458,7 +458,7 @@
     "tests-only change and the tests do not pass: tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]"
   ],
   "proving_tests": [],
-  "duration_s": 1.04,
+  "duration_s": 1.86,
   "replay": "noproof replay bench/receipts/flask/mutants/7203feabf723-drop-fix.json",
-  "digest": "sha256:792978c93a24f899b46a87b2ee753b2bd6d79ccfef1c6688eb9f32608099dd14"
+  "digest": "sha256:0b1883b90e74ac837ae0ea5b1db4eee1ad94e858b1f4868b23966618dee88c9d"
 }

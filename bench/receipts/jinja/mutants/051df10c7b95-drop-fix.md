@@ -1,6 +1,6 @@
 ### noproof: NO-PROOF
 
-Base `37f5b058ee` -> head `c0914dace4` | runner `pytest` | 0.45 s
+Base `37f5b058ee` -> head `c8d209df6c` | runner `pytest` | 0.49 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -10,4 +10,4 @@ Base `37f5b058ee` -> head `c0914dace4` | runner `pytest` | 0.45 s
 
 Replay: `noproof replay bench/receipts/jinja/mutants/051df10c7b95-drop-fix.json`
 
-<sub>noproof 0.1.0 | tree `202c3d0a8d28` | sha256:5ab5b8a6cfa3</sub>
+<sub>noproof 0.1.0 | tree `202c3d0a8d28` | sha256:d6bc31e9f7f9</sub>

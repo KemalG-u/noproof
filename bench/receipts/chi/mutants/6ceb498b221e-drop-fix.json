@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:15:13Z",
+  "created": "2026-11-30T08:38:33Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "882c15e6462ce0630529d04c330e84942ebd059d"
   },
   "head": {
-    "ref": "b39c9d04108abad90962a15cbb79263fc9c42567",
-    "commit": "b39c9d04108abad90962a15cbb79263fc9c42567",
+    "ref": "6fcf7feeb963229bbf28ee4448614229bf4f3ff7",
+    "commit": "6fcf7feeb963229bbf28ee4448614229bf4f3ff7",
     "tree": "ed9195aedc32a0857a1bfae8f6bc5852e19a5431"
   },
   "diff": {
@@ -42,7 +42,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 3.24,
+      "duration_s": 3.45,
       "counts": {
         "passed": 59,
         "failed": 1
@@ -238,7 +238,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestMuxFind"
   ],
   "proving_tests": [],
-  "duration_s": 3.28,
+  "duration_s": 3.5,
   "replay": "noproof replay bench/receipts/chi/mutants/6ceb498b221e-drop-fix.json",
-  "digest": "sha256:1c56db8b363ca9ee40df9baf25cbe95905aeece266296bf9f1a6518a5f81aa25"
+  "digest": "sha256:a84f25a42707b1d1eb567b22fbfe686b62d357f85fac6bc50dcb9534274b8296"
 }

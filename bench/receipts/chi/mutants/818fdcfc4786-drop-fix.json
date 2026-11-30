@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:06:46Z",
+  "created": "2026-11-30T08:30:05Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "f975af0cb10cbefaccf0422385420fe62722d648"
   },
   "head": {
-    "ref": "d28fffe6b696b226f2b48f599e35c3a5f8b99f88",
-    "commit": "d28fffe6b696b226f2b48f599e35c3a5f8b99f88",
+    "ref": "e2df776965e5d93afa11986c60e164a2452a79cb",
+    "commit": "e2df776965e5d93afa11986c60e164a2452a79cb",
     "tree": "0eb8a54a23886d4f996619e63417a89a6499a531"
   },
   "diff": {
@@ -42,7 +42,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 3.06,
+      "duration_s": 2.47,
       "counts": {
         "passed": 68,
         "failed": 2
@@ -270,7 +270,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestPattern, github.com/go-chi/chi/v5::TestPattern/Nested_sub-router"
   ],
   "proving_tests": [],
-  "duration_s": 3.1,
+  "duration_s": 2.51,
   "replay": "noproof replay bench/receipts/chi/mutants/818fdcfc4786-drop-fix.json",
-  "digest": "sha256:c2bbb2ae8c235c76652064ade28fda832404a2381b1a8e6f136144ab84c34326"
+  "digest": "sha256:ca9db5506946524b61d5cba29667072865cd590d33d93e0df88b4e3f19bf1ac2"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:55:14Z",
+  "created": "2026-11-30T08:18:36Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -44,20 +44,20 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-60b064a70a-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bfxu2blc/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bfxu2blc/junit-red.xml -o junit_family=xunit1 tests/test_cells.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-60b064a70a-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lmja39l/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lmja39l/junit-red.xml -o junit_family=xunit1 tests/test_cells.py",
       "tree": "t1/rich",
       "exit_code": null,
-      "duration_s": 900.1,
+      "duration_s": 900.0,
       "counts": {},
       "env_error": "timeout after 900s",
       "log_tail": ".....................................................",
       "tests": {}
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-60b064a70a-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bfxu2blc/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bfxu2blc/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-60b064a70a-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lmja39l/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lmja39l/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
       "tree": "t2/rich",
       "exit_code": 0,
-      "duration_s": 0.28,
+      "duration_s": 0.27,
       "counts": {
         "passed": 58
       },
@@ -131,7 +131,7 @@
     "regression check skipped: the red run had an environment error"
   ],
   "proving_tests": [],
-  "duration_s": 900.93,
+  "duration_s": 900.92,
   "replay": "noproof replay bench/receipts/rich/60b064a70a9d.json",
-  "digest": "sha256:fd0503bc05171ddec746fa689cd907cc1a69713cc4450c3553ebf0a383299fe3"
+  "digest": "sha256:ebdb20be6a524ffb8ee2a936730fc3025cac0009443c03ba49f682e722927338"
 }

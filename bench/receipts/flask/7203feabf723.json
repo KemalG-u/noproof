@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:45:39Z",
+  "created": "2026-11-30T08:08:31Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -42,10 +42,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/junit-red-again.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/junit-red-again.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t1/flask",
       "exit_code": 1,
-      "duration_s": 0.82,
+      "duration_s": 1.47,
       "counts": {
         "passed": 132,
         "failed": 1
@@ -53,10 +53,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t1/flask",
       "exit_code": 1,
-      "duration_s": 0.83,
+      "duration_s": 1.42,
       "counts": {
         "passed": 132,
         "failed": 1
@@ -65,7 +65,7 @@
         "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: invalid literal for int() with base 10: ':1]:8080'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a3f19bc1b50>\nhost = None, port = None, server_name = '[::1]:8080', expect_host = '::1'\nexpect_port = 8080, app = <Flask 'flask_test'>\n\n    @pytest.mark.parametrize(\n        \"host,port,server_name,expect_host,expect_port\",\n        (\n            (None, None, \"pocoo.org:8080\", \"pocoo.org\", 8080),\n            (\"localhost\", None, \"pocoo.org:8080\", \"localhost\", 8080),\n            "
+          "message": "ValueError: invalid literal for int() with base 10: ':1]:8080'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cd9137b7a70>\nhost = None, port = None, server_name = '[::1]:8080', expect_host = '::1'\nexpect_port = 8080, app = <Flask 'flask_test'>\n\n    @pytest.mark.parametrize(\n        \"host,port,server_name,expect_host,expect_port\",\n        (\n            (None, None, \"pocoo.org:8080\", \"pocoo.org\", 8080),\n            (\"localhost\", None, \"pocoo.org:8080\", \"localhost\", 8080),\n            "
         },
         "tests.test_basic::test_after_request_processing": {
           "status": "passed"
@@ -130,10 +130,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t2/flask",
       "exit_code": 0,
-      "duration_s": 0.77,
+      "duration_s": 1.22,
       "counts": {
         "passed": 133
       },
@@ -208,19 +208,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/flask",
         "exit_code": 0,
-        "duration_s": 1.84,
+        "duration_s": 3.43,
         "counts": {
           "passed": 492
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ywldmvbl/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-nbfal1a6/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/flask",
         "exit_code": 0,
-        "duration_s": 1.89,
+        "duration_s": 3.08,
         "counts": {
           "passed": 493
         }
@@ -236,7 +236,7 @@
   "proving_tests": [
     "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]"
   ],
-  "duration_s": 6.49,
+  "duration_s": 11.32,
   "replay": "noproof replay bench/receipts/flask/7203feabf723.json",
-  "digest": "sha256:f988f140acc6ad8600d60358d1b0a4e7ec1e6a0b16809abdca807d35f3c1c585"
+  "digest": "sha256:c528a3b27c778161f9ab657a5da55205ea3793ca6058bba5a579861a7f4eec1c"
 }

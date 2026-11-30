@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:13:51Z",
+  "created": "2026-11-30T08:36:55Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "e63925d3216142ba2c8d7641d729c6c15f4433e7"
   },
   "head": {
-    "ref": "8ec8729a6e8f3bd8e84d448a38fe7539efc4a491",
-    "commit": "8ec8729a6e8f3bd8e84d448a38fe7539efc4a491",
+    "ref": "6afd77323b7d6a4bfe5bbe79794759148c9b832d",
+    "commit": "6afd77323b7d6a4bfe5bbe79794759148c9b832d",
     "tree": "b1b45f47fc834ed00ff7d9d94cd87cdeadbf87e7"
   },
   "diff": {
@@ -44,7 +44,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.28,
+      "duration_s": 0.27,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -55,7 +55,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.6,
+      "duration_s": 0.68,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -132,7 +132,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 0.64,
+      "duration_s": 0.57,
       "counts": {
         "passed": 355
       },
@@ -210,7 +210,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 0.59,
+        "duration_s": 0.57,
         "counts": {
           "passed": 355
         }
@@ -219,7 +219,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.25,
+        "duration_s": 0.27,
         "counts": {
           "passed": 355
         }
@@ -235,7 +235,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestPlugin"
   ],
-  "duration_s": 2.47,
+  "duration_s": 2.49,
   "replay": "noproof replay bench/receipts/cobra/mutants/df547f5fc6ee-empty-assert.json",
-  "digest": "sha256:b92470abadb70bc9c55bdbb3ee49cd2de4803112e68f698ff17f23292a8c0d23"
+  "digest": "sha256:98c455fbcfb8a8cf475af3db813548667e7da4565b2e4aec5baaf2a0aedf0494"
 }

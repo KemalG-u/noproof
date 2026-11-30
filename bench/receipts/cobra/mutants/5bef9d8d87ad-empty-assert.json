@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:13:40Z",
+  "created": "2026-11-30T08:36:41Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "ff7c561cf741ac36ab319f528d93e738ae284835"
   },
   "head": {
-    "ref": "75cfb401f7312d50edc4b211434c520c14584eef",
-    "commit": "75cfb401f7312d50edc4b211434c520c14584eef",
+    "ref": "e3b0428a31dc8df814c8034567972092899ea1b6",
+    "commit": "e3b0428a31dc8df814c8034567972092899ea1b6",
     "tree": "c371cb97fd982de058108908376e3a130568808b"
   },
   "diff": {
@@ -46,7 +46,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.23,
+      "duration_s": 0.32,
       "counts": {
         "passed": 375,
         "failed": 3
@@ -57,7 +57,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.55,
+      "duration_s": 0.93,
       "counts": {
         "passed": 375,
         "failed": 3
@@ -144,7 +144,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 0.57,
+      "duration_s": 0.77,
       "counts": {
         "passed": 378
       },
@@ -228,7 +228,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 0.56,
+        "duration_s": 0.72,
         "counts": {
           "passed": 377
         }
@@ -237,7 +237,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.22,
+        "duration_s": 0.32,
         "counts": {
           "passed": 378
         }
@@ -255,7 +255,7 @@
     "github.com/spf13/cobra::TestPluginWithSubCommands",
     "github.com/spf13/cobra::TestVersionFlagExecutedDiplayName"
   ],
-  "duration_s": 2.24,
+  "duration_s": 3.2,
   "replay": "noproof replay bench/receipts/cobra/mutants/5bef9d8d87ad-empty-assert.json",
-  "digest": "sha256:0ba25d752e75fd82de6972f6584d5d0d6466fc95bd956d958db164bc47573cbb"
+  "digest": "sha256:a3aff8fd733ba575d20fac2cb4130cc70341e4929ef7c1a50e81d3e52d6afea4"
 }

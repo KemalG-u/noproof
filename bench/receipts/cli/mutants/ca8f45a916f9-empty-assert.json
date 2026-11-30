@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:14:32Z",
+  "created": "2026-11-30T08:37:44Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "d854bb40d9441bd4bfba5eee6e33034d9e4f47e4"
   },
   "head": {
-    "ref": "4f6f53335764ac40c2601597af103602dfdcece8",
-    "commit": "4f6f53335764ac40c2601597af103602dfdcece8",
+    "ref": "be9b8789b126b42baac02a684e8f8b4220a0af4c",
+    "commit": "be9b8789b126b42baac02a684e8f8b4220a0af4c",
     "tree": "fbb48caf0eedabea871e52ec29131c7b742e57ef"
   },
   "diff": {
@@ -44,7 +44,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cli",
       "exit_code": 0,
-      "duration_s": 4.23,
+      "duration_s": 4.91,
       "counts": {
         "passed": 1637,
         "skipped": 5
@@ -116,7 +116,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 3.86,
+      "duration_s": 6.42,
       "counts": {
         "passed": 1637,
         "skipped": 5
@@ -192,7 +192,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 3.81,
+        "duration_s": 5.5,
         "counts": {
           "passed": 1636,
           "skipped": 5
@@ -202,7 +202,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 0.9,
+        "duration_s": 1.07,
         "counts": {
           "passed": 1637,
           "skipped": 5
@@ -217,7 +217,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 13.15,
+  "duration_s": 18.41,
   "replay": "noproof replay bench/receipts/cli/mutants/ca8f45a916f9-empty-assert.json",
-  "digest": "sha256:3e00c25686aa52892ad46e36fbc2fedf7461c7e8726042b5a3bbb6412a61f699"
+  "digest": "sha256:5f9f230fc4f875ad69e005faf583288e5bbcd6e723f1b31aaf8a61a37ac3e1e7"
 }

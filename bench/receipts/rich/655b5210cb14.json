@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:13:00Z",
+  "created": "2026-11-30T08:36:00Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -120,10 +120,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i6o3dxi/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i6o3dxi/junit-red.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-d90lsdun/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-d90lsdun/junit-red.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
       "tree": "t1/rich",
       "exit_code": 0,
-      "duration_s": 0.59,
+      "duration_s": 0.62,
       "counts": {
         "passed": 201,
         "skipped": 5
@@ -192,7 +192,7 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i6o3dxi/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i6o3dxi/junit-green.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-d90lsdun/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-d90lsdun/junit-green.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
       "tree": "t2/rich",
       "exit_code": 0,
       "duration_s": 0.62,
@@ -268,20 +268,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i6o3dxi/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i6o3dxi/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-d90lsdun/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-d90lsdun/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/rich",
         "exit_code": 0,
-        "duration_s": 5.25,
+        "duration_s": 5.18,
         "counts": {
           "passed": 855,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i6o3dxi/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3i6o3dxi/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-d90lsdun/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-d90lsdun/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/rich",
         "exit_code": 0,
-        "duration_s": 5.27,
+        "duration_s": 5.13,
         "counts": {
           "passed": 855,
           "skipped": 25
@@ -296,7 +296,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 12.36,
+  "duration_s": 12.25,
   "replay": "noproof replay bench/receipts/rich/655b5210cb14.json",
-  "digest": "sha256:11259a4c9f291060ac3db47d0f209a787dd8fab101519bef89869c4afc3d0033"
+  "digest": "sha256:eaa4b8a5045ce63c7d7574cdcee45b29ccf372591ade2196c3bbb47b772c9014"
 }

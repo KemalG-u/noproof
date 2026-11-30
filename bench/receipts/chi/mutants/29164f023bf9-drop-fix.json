@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:04:28Z",
+  "created": "2026-11-30T08:27:52Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "bc02284e9db220c644912320fe1db6bc9b4a087c"
   },
   "head": {
-    "ref": "76036094a090fc9481b8bf805864eb6ed2cd9e78",
-    "commit": "76036094a090fc9481b8bf805864eb6ed2cd9e78",
+    "ref": "2f2c5ec0c9b8969fbcf262f495d41039ac915609",
+    "commit": "2f2c5ec0c9b8969fbcf262f495d41039ac915609",
     "tree": "95db6bac809fa2847b7dc09b493a5f39170a1fa6"
   },
   "diff": {
@@ -44,7 +44,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 3.23,
+      "duration_s": 2.68,
       "counts": {
         "passed": 75,
         "failed": 1
@@ -288,7 +288,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestWalkRouteWithHandlerAndSubrouter"
   ],
   "proving_tests": [],
-  "duration_s": 3.28,
+  "duration_s": 2.72,
   "replay": "noproof replay bench/receipts/chi/mutants/29164f023bf9-drop-fix.json",
-  "digest": "sha256:eef3578c3d3205602cedb100198109821c4205b5d0a854392866d862aba437ad"
+  "digest": "sha256:d1d979f2dc0b6a7ce16f0ebcd22818ceaf8e8e4948544314988f9df008c426ab"
 }

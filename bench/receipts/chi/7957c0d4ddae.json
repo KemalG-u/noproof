@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:15:29Z",
+  "created": "2026-11-30T08:38:51Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -45,7 +45,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t1/chi",
       "exit_code": 0,
-      "duration_s": 25.97,
+      "duration_s": 26.08,
       "counts": {
         "passed": 65
       },
@@ -116,7 +116,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 26.02,
+      "duration_s": 26.17,
       "counts": {
         "passed": 65
       },
@@ -191,7 +191,7 @@
         "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 26.04,
+        "duration_s": 26.05,
         "counts": {
           "passed": 66
         }
@@ -200,7 +200,7 @@
         "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 25.61,
+        "duration_s": 25.75,
         "counts": {
           "passed": 65
         }
@@ -217,7 +217,7 @@
   "disappeared_tests": [
     "github.com/go-chi/chi/v5/middleware::TestCompressor/test_is_used_and_side_effect_is_cleared_after_close"
   ],
-  "duration_s": 103.75,
+  "duration_s": 104.17,
   "replay": "noproof replay bench/receipts/chi/7957c0d4ddae.json",
-  "digest": "sha256:a9e0c6bb2627def22fc53c10bf5b0b478e06a90edf1e09808a4ab9c0aedf235c"
+  "digest": "sha256:9451164c469d97bebccaff17b62a918c2d810dccbe4e3d3eedfe442090e59388"
 }

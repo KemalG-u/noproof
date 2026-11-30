@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:12:48Z",
+  "created": "2026-11-30T08:35:48Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "4d6d631a3d2deddf8405522d4b8c976a6d35726c"
   },
   "head": {
-    "ref": "89fd4a7c45a07ad409cdd9b006e5ee87d61ef1fd",
-    "commit": "89fd4a7c45a07ad409cdd9b006e5ee87d61ef1fd",
+    "ref": "08903c5251004d972db03651f63aed11d202156b",
+    "commit": "08903c5251004d972db03651f63aed11d202156b",
     "tree": "9833238ef83af8369bfe715e15418b4f7f647455"
   },
   "diff": {
@@ -42,10 +42,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ewtlqlw7/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ewtlqlw7/junit-red.xml -o junit_family=xunit1 tests/test_prompt.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qglqp1ll/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qglqp1ll/junit-red.xml -o junit_family=xunit1 tests/test_prompt.py",
       "tree": "t1/rich",
       "exit_code": 0,
-      "duration_s": 0.36,
+      "duration_s": 0.37,
       "counts": {
         "passed": 8
       },
@@ -77,10 +77,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ewtlqlw7/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ewtlqlw7/junit-green.xml -o junit_family=xunit1 tests/test_prompt.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qglqp1ll/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qglqp1ll/junit-green.xml -o junit_family=xunit1 tests/test_prompt.py",
       "tree": "t2/rich",
       "exit_code": 0,
-      "duration_s": 0.33,
+      "duration_s": 0.32,
       "counts": {
         "passed": 8
       },
@@ -116,20 +116,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ewtlqlw7/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ewtlqlw7/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qglqp1ll/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qglqp1ll/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/rich",
         "exit_code": 0,
-        "duration_s": 5.23,
+        "duration_s": 5.08,
         "counts": {
           "passed": 855,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ewtlqlw7/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ewtlqlw7/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-95fe8ff592-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qglqp1ll/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qglqp1ll/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/rich",
         "exit_code": 0,
-        "duration_s": 5.1,
+        "duration_s": 5.34,
         "counts": {
           "passed": 856,
           "skipped": 25
@@ -144,7 +144,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 11.57,
+  "duration_s": 11.63,
   "replay": "noproof replay bench/receipts/rich/mutants/95fe8ff59249-empty-assert.json",
-  "digest": "sha256:ec9e282d181230f4fe788b17c3ac809c54a1d453289c27cb6a61ed1926dad0bb"
+  "digest": "sha256:777b59abe8eb642fc98a10769039abd87b8a78c4ddc772241564c9840dc5bc74"
 }

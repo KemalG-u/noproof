@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:09:31Z",
+  "created": "2026-11-30T08:32:49Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -45,7 +45,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 26.61,
+      "duration_s": 26.53,
       "counts": {
         "passed": 90,
         "failed": 2
@@ -56,7 +56,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 26.89,
+      "duration_s": 26.77,
       "counts": {
         "passed": 90,
         "failed": 2
@@ -138,7 +138,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 26.9,
+      "duration_s": 26.86,
       "counts": {
         "passed": 92
       },
@@ -219,7 +219,7 @@
         "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 26.92,
+        "duration_s": 26.78,
         "counts": {
           "passed": 75
         }
@@ -228,7 +228,7 @@
         "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 26.64,
+        "duration_s": 26.55,
         "counts": {
           "passed": 92
         }
@@ -245,7 +245,7 @@
     "github.com/go-chi/chi/v5/middleware::TestRouteHeaders",
     "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/empty_router_should_call_next_handler_exactly_once"
   ],
-  "duration_s": 134.07,
+  "duration_s": 133.58,
   "replay": "noproof replay bench/receipts/chi/05f1ef7bb50b.json",
-  "digest": "sha256:419d4ced3e1ffe8b5f1537ecf2ea0a6d5819ab8ab863c09d7e021cab29442c3a"
+  "digest": "sha256:5f1298f2c824b9af896ef8814af613b48465ff44bc1261acec333124c6cc2de0"
 }

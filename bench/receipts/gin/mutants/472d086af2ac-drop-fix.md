@@ -1,6 +1,6 @@
 ### noproof: NO-PROOF
 
-Base `fb2583442c` -> head `54a2edc7f7` | runner `go` | 4.14 s
+Base `fb2583442c` -> head `450add43cf` | runner `go` | 5.56 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -10,4 +10,4 @@ Base `fb2583442c` -> head `54a2edc7f7` | runner `go` | 4.14 s
 
 Replay: `noproof replay bench/receipts/gin/mutants/472d086af2ac-drop-fix.json`
 
-<sub>noproof 0.1.0 | tree `c439519ae1e0` | sha256:e75fbf2d18fa</sub>
+<sub>noproof 0.1.0 | tree `c439519ae1e0` | sha256:5be51224b715</sub>

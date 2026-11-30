@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:45:48Z",
+  "created": "2026-11-30T08:08:45Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "bb695aaecdef95832d167fc1d508921745aa824e"
   },
   "head": {
-    "ref": "e9494c212690cc871dc0e8c3f6b2dc8be00a5587",
-    "commit": "e9494c212690cc871dc0e8c3f6b2dc8be00a5587",
+    "ref": "6dd6c5ac35074885af58e4b3bf6bdd6781b12ccc",
+    "commit": "6dd6c5ac35074885af58e4b3bf6bdd6781b12ccc",
     "tree": "34ef8a074af65e7f035edb5c5752ffcb9264f31c"
   },
   "diff": {
@@ -41,10 +41,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-nezozbri/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-nezozbri/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qcz07b7l/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-qcz07b7l/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 1.22,
+      "duration_s": 1.87,
       "counts": {
         "passed": 667,
         "failed": 9
@@ -658,7 +658,7 @@
     "tests-only change and the tests do not pass: tests.test_options::test_missing_envvar_sequence[-'--units'], tests.test_options::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar4-'--units']"
   ],
   "proving_tests": [],
-  "duration_s": 1.44,
+  "duration_s": 2.29,
   "replay": "noproof replay bench/receipts/click/mutants/c53d3732b98c-drop-fix.json",
-  "digest": "sha256:03ab98d48077cd5b7ae59280da7a21c4565c695582505125ef20cbd3e020ae05"
+  "digest": "sha256:8749e1f91ccf1323963fefc0a054eae95e43970c3bc0df4b30840ac6cb71e239"
 }

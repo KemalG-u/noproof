@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:11:16Z",
+  "created": "2026-11-30T08:34:27Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "36fe3f7ca9becca4777861d5e6e625f5a4a37545"
   },
   "head": {
-    "ref": "23323c3f681e3c4073ca6cfb1d92b4d1e2584640",
-    "commit": "23323c3f681e3c4073ca6cfb1d92b4d1e2584640",
+    "ref": "4e9cbbf0df140fa407160691f33eb25d53f9edf8",
+    "commit": "4e9cbbf0df140fa407160691f33eb25d53f9edf8",
     "tree": "cb0105213a1eb0f239f8e8f01aec30633b03d482"
   },
   "diff": {
@@ -43,7 +43,7 @@
     "dependency manifest changed (pyproject.toml): the tests ran with the environment already installed, not one built from this diff"
   ],
   "proving_tests": [],
-  "duration_s": 0.17,
+  "duration_s": 0.12,
   "replay": "noproof replay bench/receipts/rich/mutants/73ee8232e7ea-drop-test.json",
-  "digest": "sha256:77a106c658d7bd65b3b670e64e3f2d2dd71413c046306e0e79b6b38ae7d1b482"
+  "digest": "sha256:4845587b4edee4f342723ef60df2c5f39bb81c449d42d2bd0a5a1d12b8c5ef7a"
 }

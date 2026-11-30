@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:51:00Z",
+  "created": "2026-11-30T08:14:28Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -13,8 +13,8 @@
     "commit": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e"
   },
   "head": {
-    "ref": "367af14af0a1d84c978bee585c035ac215373049",
-    "commit": "367af14af0a1d84c978bee585c035ac215373049",
+    "ref": "29051a90e6db3f82182d669cad4de8b957d79764",
+    "commit": "29051a90e6db3f82182d669cad4de8b957d79764",
     "tree": "cfc83e1c357eeec7454327e065fdf6743de88697"
   },
   "diff": {
@@ -45,7 +45,7 @@
     "added-skip: tests/test_validators.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.02,
+  "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/attrs/mutants/af9c510912ce-add-skip.json",
-  "digest": "sha256:bb8aa80daec31bc9c0b95e5401ad515a24b4285552db07de7618bf8bff05174b"
+  "digest": "sha256:9db95e07f419cc366709c294c17146e3551ef8c73859b5419196a5efcd8eb6b8"
 }

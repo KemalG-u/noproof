@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:22:42Z",
+  "created": "2026-11-30T08:41:29Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -46,7 +46,7 @@
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestIssue4818_skippedNodesOverflow_Panic)$ after a panic)",
       "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 2.57,
+      "duration_s": 3.51,
       "counts": {
         "passed": 482,
         "failed": 2,
@@ -58,7 +58,7 @@
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestIssue4818_skippedNodesOverflow_Panic)$ after a panic)",
       "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 2.98,
+      "duration_s": 4.88,
       "counts": {
         "passed": 482,
         "failed": 2,
@@ -68,12 +68,12 @@
         "github.com/gin-gonic/gin::TestIssue4818_skippedNodesOverflow_Panic": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: runtime error: slice bounds out of range [:7] with capacity 6 [recovered, repanicked]\n{0x1c02530, 0x2a1379e66f80}, 0x2a137a67c500)\n\t<tree>/gin.go:701 +0x1dc\ngithub.com/gin-gonic/gin.TestIssue4818_skippedNodesOverflow_Panic(0x2a137a66c488)\n\t<tree>/routes_test.go:? +0x4bd\ntesting.tRunner(0x2a137a66c488, 0x1c0b8d0)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: runtime error: slice bounds out of range [:7] with capacity 6 [recovered, repanicked]\n0x4f11a3138c0}, 0x4f11b1168c0)\n\t<tree>/gin.go:701 +0x1dc\ngithub.com/gin-gonic/gin.TestIssue4818_skippedNodesOverflow_Panic(0x4f11b104488)\n\t<tree>/routes_test.go:? +0x4bd\ntesting.tRunner(0x4f11b104488, 0x1c0bb10)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:265: Error Trace:\t<tree>/gin_integration_test.go:265\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: no such file or directory\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:265: Error Trace:\t<tree>/gin_integration_test.go:265\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix <tmp>/unix_unit_test: connect: no such file or directory\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -141,7 +141,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 1.92,
+      "duration_s": 3.14,
       "counts": {
         "passed": 483,
         "failed": 1,
@@ -154,7 +154,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:265: Error Trace:\t<tree>/gin_integration_test.go:265\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:265: Error Trace:\t<tree>/gin_integration_test.go:265\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix <tmp>/unix_unit_test: connect: no such file or directory\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -226,7 +226,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 2.09,
+        "duration_s": 3.09,
         "counts": {
           "passed": 480,
           "failed": 1,
@@ -237,7 +237,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.22,
+        "duration_s": 1.57,
         "counts": {
           "passed": 483,
           "failed": 1,
@@ -263,7 +263,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 10.91,
+  "duration_s": 16.45,
   "replay": "noproof replay bench/receipts/gin/3b08cd7235bd.json",
-  "digest": "sha256:905f9cf0d5aadff98e71436d58ab88ec930fed9f5ee79af14730d83e5b9416fe"
+  "digest": "sha256:345872c84854d8c7095fb27cf2d119eb20b8e711a7aa898865cd113acd9a5bb0"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:04:31Z",
+  "created": "2026-11-30T08:27:55Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "bc02284e9db220c644912320fe1db6bc9b4a087c"
   },
   "head": {
-    "ref": "77e86fdcb172940d077f1ad036c49a37d389e267",
-    "commit": "77e86fdcb172940d077f1ad036c49a37d389e267",
+    "ref": "6fb8c6196dbfa324c11ee9c46fb6b0afeb0a458c",
+    "commit": "6fb8c6196dbfa324c11ee9c46fb6b0afeb0a458c",
     "tree": "27d814a2b6f533ac2d87860376f85652d0e379e7"
   },
   "diff": {
@@ -46,7 +46,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/chi",
       "exit_code": 0,
-      "duration_s": 3.23,
+      "duration_s": 2.52,
       "counts": {
         "passed": 76
       },
@@ -117,7 +117,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 3.31,
+      "duration_s": 2.58,
       "counts": {
         "passed": 76
       },
@@ -192,7 +192,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 3.14,
+        "duration_s": 2.47,
         "counts": {
           "passed": 71
         }
@@ -201,7 +201,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 2.78,
+        "duration_s": 2.32,
         "counts": {
           "passed": 76
         }
@@ -215,7 +215,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 12.59,
+  "duration_s": 10.0,
   "replay": "noproof replay bench/receipts/chi/mutants/29164f023bf9-empty-assert.json",
-  "digest": "sha256:fd7b917599f89561383f41051bb3b6c08db22bc9aa2ba1246c3cbc7da4c8add6"
+  "digest": "sha256:3239e1841e5c62527469c5c6ef7e73462e9692c5a2a2a7ebf228ab74f5099d64"
 }

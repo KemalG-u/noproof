@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:52:48Z",
+  "created": "2026-11-30T08:15:52Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,8 +13,8 @@
     "commit": "4e5bdca7f8227d10cae828f8064fb98190ace4aa"
   },
   "head": {
-    "ref": "bb915b513bf8ea0503dc20159ea9ec714eb32e4e",
-    "commit": "bb915b513bf8ea0503dc20159ea9ec714eb32e4e",
+    "ref": "69d29447759295ff8618b82678a14f904975f9d1",
+    "commit": "69d29447759295ff8618b82678a14f904975f9d1",
     "tree": "58af92538b2f0830e301e208205c9b1cc4145d38"
   },
   "diff": {
@@ -42,10 +42,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/junit-red-again.xml -o junit_family=xunit1 tests/test_test.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/junit-red-again.xml -o junit_family=xunit1 tests/test_test.py",
       "tree": "t1/werkzeug",
       "exit_code": 1,
-      "duration_s": 0.45,
+      "duration_s": 0.47,
       "counts": {
         "passed": 59,
         "failed": 1
@@ -53,7 +53,7 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/junit-red.xml -o junit_family=xunit1 tests/test_test.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/junit-red.xml -o junit_family=xunit1 tests/test_test.py",
       "tree": "t1/werkzeug",
       "exit_code": 1,
       "duration_s": 0.47,
@@ -130,7 +130,7 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/junit-green.xml -o junit_family=xunit1 tests/test_test.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/junit-green.xml -o junit_family=xunit1 tests/test_test.py",
       "tree": "t2/werkzeug",
       "exit_code": 0,
       "duration_s": 0.42,
@@ -208,27 +208,33 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/werkzeug",
-        "exit_code": 0,
-        "duration_s": 13.74,
+        "exit_code": 1,
+        "duration_s": 13.37,
         "counts": {
-          "passed": 899,
+          "passed": 898,
+          "failed": 1,
           "skipped": 1
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-q5cnxufi/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7ab3823fb6-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-k3scdju0/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/werkzeug",
-        "exit_code": 0,
-        "duration_s": 13.01,
+        "exit_code": 1,
+        "duration_s": 13.02,
         "counts": {
-          "passed": 900,
+          "passed": 899,
+          "failed": 1,
           "skipped": 1
         }
       },
-      "failing_on_base": [],
-      "failing_on_head": []
+      "failing_on_base": [
+        "tests.test_serving::test_server[unix socket]"
+      ],
+      "failing_on_head": [
+        "tests.test_serving::test_server[unix socket]"
+      ]
     }
   },
   "verdict": "PROVEN",
@@ -238,7 +244,7 @@
   "proving_tests": [
     "tests.test_test::test_client_response_wrapper"
   ],
-  "duration_s": 28.43,
+  "duration_s": 28.12,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/7ab3823fb620-empty-assert.json",
-  "digest": "sha256:20b9c88eccebee4e736e5013265ec3da1d95ec9c23b315e0731d0271b366577d"
+  "digest": "sha256:f1ed56c1d6d22329122ac8235fc9c4ff25e5a89735a0f8b0b80983ce4c956fb0"
 }

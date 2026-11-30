@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:06:50Z",
+  "created": "2026-11-30T08:30:08Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -44,7 +44,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 26.57,
+      "duration_s": 26.59,
       "counts": {
         "passed": 92,
         "failed": 1
@@ -55,7 +55,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 26.97,
+      "duration_s": 26.83,
       "counts": {
         "passed": 92,
         "failed": 1
@@ -132,7 +132,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 27.03,
+      "duration_s": 26.84,
       "counts": {
         "passed": 93
       },
@@ -210,7 +210,7 @@
         "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 26.94,
+        "duration_s": 26.84,
         "counts": {
           "passed": 92
         }
@@ -219,7 +219,7 @@
         "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 26.61,
+        "duration_s": 26.52,
         "counts": {
           "passed": 93
         }
@@ -235,7 +235,7 @@
   "proving_tests": [
     "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee"
   ],
-  "duration_s": 134.23,
+  "duration_s": 133.72,
   "replay": "noproof replay bench/receipts/chi/4ef87eaf2cfb.json",
-  "digest": "sha256:68aac940fcadfa036234c4e7c0ff4d6f88697eb964c40869e707d50d0d6696f8"
+  "digest": "sha256:285321230210faf827535906f2964b39912819a704de71bc5b934144d78b60a7"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:18:15Z",
+  "created": "2026-11-30T08:42:13Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -49,7 +49,7 @@
       "command": "go test -json -count=1 -timeout=840s . ./render (+ re-run with -skip=^(TestRenderHTMLWithoutTemplate)$ after a panic)",
       "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 3.11,
+      "duration_s": 3.92,
       "counts": {
         "passed": 519,
         "failed": 7,
@@ -61,7 +61,7 @@
       "command": "go test -json -count=1 -timeout=840s . ./render (+ re-run with -skip=^(TestRenderHTMLWithoutTemplate)$ after a panic)",
       "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 4.78,
+      "duration_s": 5.13,
       "counts": {
         "passed": 519,
         "failed": 7,
@@ -71,7 +71,7 @@
         "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]\n0, 0x0}}, {0x17924c0, 0x89690634300})\n\t<tree>/render/html.go:? +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x89690643208)\n\t<tree>/render/render_test.go:? +0xab\ntesting.tRunner(0x89690643208, 0x1799eb0)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]\n2560, 0x811e94b8240})\n\t<tree>/render/html.go:? +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x811e94a9208)\n\t<tree>/render/render_test.go:? +0xab\ntesting.tRunner(0x811e94a9208, 0x1799f50)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer": {
           "status": "failed",
@@ -81,27 +81,27 @@
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/body_allowed": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\ni/noproof/tmp/noproof-j8calj4m/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x23d56a96f208, 0x23d56a91f180)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/body_allowed\n--- FAIL: TestContextRenderHTMLWithoutRenderer/body_allowed (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\nf/tmp-19f6b60/noproof-7rd35owt/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x2138df7dd208, 0x2138df78b180)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/body_allowed\n--- FAIL: TestContextRenderHTMLWithoutRenderer/body_allowed (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/head": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\n/patlayan/_gecici/noproof/tmp/noproof-j8calj4m/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x23d56ac14248, 0x23d56ac080a0)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/head\n--- FAIL: TestContextRenderHTMLWithoutRenderer/head (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\nn/_gecici/noproof/tmp-19f6b60/noproof-7rd35owt/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x2138df7dd8c8, 0x2138df78b360)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/head\n--- FAIL: TestContextRenderHTMLWithoutRenderer/head (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/no_content": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\necici/noproof/tmp/noproof-j8calj4m/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x23d56a96f448, 0x23d56a91f220)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/no_content\n--- FAIL: TestContextRenderHTMLWithoutRenderer/no_content (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\nproof/tmp-19f6b60/noproof-7rd35owt/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x2138df7dd448, 0x2138df78b220)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/no_content\n--- FAIL: TestContextRenderHTMLWithoutRenderer/no_content (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/not_modified": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\ni/noproof/tmp/noproof-j8calj4m/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x23d56ac14008, 0x23d56ac08000)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/not_modified\n--- FAIL: TestContextRenderHTMLWithoutRenderer/not_modified (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\nf/tmp-19f6b60/noproof-7rd35owt/t1/gin/context_test.go:? +0x3a9\n        \t            \ttesting.tRunner(0x2138df7dd688, 0x2138df78b2c0)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/not_modified\n--- FAIL: TestContextRenderHTMLWithoutRenderer/not_modified (0.00s)"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix <tmp>/unix_unit_test: connect: no such file or directory\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
           "status": "passed"
@@ -169,7 +169,7 @@
       "command": "go test -json -count=1 -timeout=840s . ./render",
       "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 2.58,
+      "duration_s": 3.34,
       "counts": {
         "passed": 525,
         "failed": 1,
@@ -197,7 +197,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix <tmp>/unix_unit_test: connect: no such file or directory\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
           "status": "passed"
@@ -270,7 +270,7 @@
         "command": "go test -json -count=1 -timeout=840s . ./render",
         "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 2.92,
+        "duration_s": 3.15,
         "counts": {
           "passed": 519,
           "failed": 1,
@@ -281,7 +281,7 @@
         "command": "go test -json -count=1 -timeout=840s . ./render",
         "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.49,
+        "duration_s": 1.88,
         "counts": {
           "passed": 525,
           "failed": 1,
@@ -312,7 +312,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 15.09,
+  "duration_s": 17.72,
   "replay": "noproof replay bench/receipts/gin/5c6a15f8f956.json",
-  "digest": "sha256:7fbbc81722ac4d5dabc0517835b25edd71107a1779a583d3382162403a500193"
+  "digest": "sha256:726b2cea42575e573052d469bf3c22b308ceeec23210f0e0bc723a9e0177c2f9"
 }

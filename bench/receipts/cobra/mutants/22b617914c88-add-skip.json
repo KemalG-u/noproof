@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:14:05Z",
+  "created": "2026-11-30T08:37:09Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "dbf85f6104904d539cabceebec234e817fa0df0c"
   },
   "head": {
-    "ref": "75d0a4980f85efd5a83b9c7c083c2b6b6ffab62f",
-    "commit": "75d0a4980f85efd5a83b9c7c083c2b6b6ffab62f",
+    "ref": "c56fc8bbf99c226f45222179322177747778d3b4",
+    "commit": "c56fc8bbf99c226f45222179322177747778d3b4",
     "tree": "5e66654e27f389226c5f0243d568d78560574f68"
   },
   "diff": {
@@ -45,7 +45,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.22,
+      "duration_s": 0.27,
       "counts": {
         "passed": 218,
         "skipped": 1,
@@ -57,7 +57,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.74,
+      "duration_s": 0.57,
       "counts": {
         "passed": 218,
         "skipped": 1,
@@ -135,7 +135,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 0.63,
+      "duration_s": 0.68,
       "counts": {
         "passed": 219,
         "skipped": 1
@@ -214,7 +214,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 0.61,
+        "duration_s": 0.62,
         "counts": {
           "passed": 218,
           "skipped": 1
@@ -224,7 +224,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.31,
+        "duration_s": 0.27,
         "counts": {
           "passed": 219,
           "skipped": 1
@@ -241,7 +241,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
   ],
-  "duration_s": 2.64,
+  "duration_s": 2.51,
   "replay": "noproof replay bench/receipts/cobra/mutants/22b617914c88-add-skip.json",
-  "digest": "sha256:2c1b75b47b58f4e3ab171c588776094e14ebd6e21944516764fc14eadf01646c"
+  "digest": "sha256:c707000b8f743232c6dc12370b27dc7f7710990cb6faf225731d48bcd0aacf4a"
 }

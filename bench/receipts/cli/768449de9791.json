@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:16:29Z",
+  "created": "2026-11-30T08:40:17Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -45,7 +45,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 1.01,
+      "duration_s": 1.58,
       "counts": {
         "passed": 1619,
         "skipped": 5,
@@ -57,7 +57,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 4.32,
+      "duration_s": 5.41,
       "counts": {
         "passed": 1619,
         "skipped": 5,
@@ -135,7 +135,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 4.4,
+      "duration_s": 4.7,
       "counts": {
         "passed": 1620,
         "skipped": 5
@@ -214,7 +214,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 4.08,
+        "duration_s": 6.38,
         "counts": {
           "passed": 1619,
           "skipped": 5
@@ -224,7 +224,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 0.88,
+        "duration_s": 1.37,
         "counts": {
           "passed": 1620,
           "skipped": 5
@@ -241,7 +241,7 @@
   "proving_tests": [
     "github.com/urfave/cli/v3::TestCompletionUsesRunArguments"
   ],
-  "duration_s": 15.06,
+  "duration_s": 19.95,
   "replay": "noproof replay bench/receipts/cli/768449de9791.json",
-  "digest": "sha256:4c13a5b508a6126055759a8553fae24c0d5f07dea84005f2d058dde9121d3223"
+  "digest": "sha256:4d96bd9f638304b0d677ce78871670f69cc3ef9ea6b8fa024d91ede97f93a556"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:03:44Z",
+  "created": "2026-11-30T08:27:12Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "9b6ddcddb96aa14648702e7eaabef38e14e65157"
   },
   "head": {
-    "ref": "db8e02493b565ad9c64fe55b9c98904418dbaf1d",
-    "commit": "db8e02493b565ad9c64fe55b9c98904418dbaf1d",
+    "ref": "ff92ca515bd574aaa7a517bc4d711e8dba4ba2ba",
+    "commit": "ff92ca515bd574aaa7a517bc4d711e8dba4ba2ba",
     "tree": "f48089cca518a98846ee1952a3b474e7a114eea0"
   },
   "diff": {
@@ -42,7 +42,7 @@
       "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 27.26,
+      "duration_s": 26.93,
       "counts": {
         "passed": 189,
         "failed": 5
@@ -648,7 +648,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5/middleware::TestCompressorWildcards, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#1, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#2, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2"
   ],
   "proving_tests": [],
-  "duration_s": 27.32,
+  "duration_s": 26.97,
   "replay": "noproof replay bench/receipts/chi/mutants/38939062c5df-drop-fix.json",
-  "digest": "sha256:a661ed1708daba128b9b063805dba8c4299f0b346cdb1aae7d381c1080c954f1"
+  "digest": "sha256:2c06afb1dc37ea74e7fda2bb97dc29c46045fc8b13586ed979c4fca4a761b823"
 }

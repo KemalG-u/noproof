@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:46:01Z",
+  "created": "2026-11-30T08:09:06Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -44,10 +44,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/junit-red-again.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/junit-red-again.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.26,
+      "duration_s": 0.37,
       "counts": {
         "passed": 30,
         "failed": 6
@@ -55,10 +55,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.26,
+      "duration_s": 0.42,
       "counts": {
         "passed": 30,
         "failed": 6
@@ -82,17 +82,17 @@
         "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside sentence]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs. pears.'\n  \n  - Weigh apples vs. pears.\n  ?                 -------\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears.\\n', max_length = 30\nalter = <function <lambda> at 0x75612541fb00>\nexpect = 'Weigh apples vs. pears.'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal len"
+          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs. pears.'\n  \n  - Weigh apples vs. pears.\n  ?                 -------\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears.\\n', max_length = 30\nalter = <function <lambda> at 0x776e7504b2e0>\nexpect = 'Weigh apples vs. pears.'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal len"
         },
         "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside truncated sentence]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs....'\n  \n  - Weigh apples vs....\n  ?                 ---\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears  and  plums.\\n', max_length = 20\nalter = <function <lambda> at 0x75612541fb00>, expect = 'Weigh apples vs....'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length"
+          "message": "AssertionError: assert 'Weigh apples vs.' == 'Weigh apples vs....'\n  \n  - Weigh apples vs....\n  ?                 ---\n  + Weigh apples vs.\nvalue = '\\n\\x08\\nWeigh  apples  vs.  pears  and  plums.\\n', max_length = 20\nalter = <function <lambda> at 0x776e7504b2e0>, expect = 'Weigh apples vs....'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length"
         },
         "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-lowercase after dot]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '123 567 9.' == '123 567...'\n  \n  - 123 567...\n  ?         --\n  + 123 567 9.\n  ?        ++\nvalue = '\\n\\x08\\n123  567  9.  aaaa  bbb\\n', max_length = 10\nalter = <function <lambda> at 0x75612541fb00>, expect = '123 567...'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length, no dot\"),\n            pytest.param(\"123 567 9. "
+          "message": "AssertionError: assert '123 567 9.' == '123 567...'\n  \n  - 123 567...\n  ?         --\n  + 123 567 9.\n  ?        ++\nvalue = '\\n\\x08\\n123  567  9.  aaaa  bbb\\n', max_length = 10\nalter = <function <lambda> at 0x776e7504b2e0>, expect = '123 567...'\n\n    @pytest.mark.parametrize(\n        (\"value\", \"max_length\", \"expect\"),\n        [\n            pytest.param(\"\", 10, \"\", id=\"empty\"),\n            pytest.param(\"123 567 90\", 10, \"123 567 90\", id=\"equal length, no dot\"),\n            pytest.param(\"123 567 9. "
         },
         "tests.test_utils.test_make_default_short_help::test_make_default_short_help[-digit after dot]": {
           "status": "passed"
@@ -157,10 +157,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_make_default_short_help.py",
       "tree": "t2/click",
       "exit_code": 0,
-      "duration_s": 0.24,
+      "duration_s": 0.37,
       "counts": {
         "passed": 36
       },
@@ -250,20 +250,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/click",
         "exit_code": 0,
-        "duration_s": 4.59,
+        "duration_s": 7.04,
         "counts": {
           "passed": 2070,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-02d3fu34/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f67c2bb6c2-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-4lxg3eay/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/click",
         "exit_code": 0,
-        "duration_s": 4.48,
+        "duration_s": 6.84,
         "counts": {
           "passed": 2092,
           "skipped": 25
@@ -285,7 +285,7 @@
     "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-abbreviation inside truncated sentence]",
     "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-lowercase after dot]"
   ],
-  "duration_s": 10.11,
+  "duration_s": 15.46,
   "replay": "noproof replay bench/receipts/click/f67c2bb6c2f0.json",
-  "digest": "sha256:a6d57a75c8198f74ddf6193968da7ad0ba8550897927930e354d0c2288310be1"
+  "digest": "sha256:fb52f7650597887d50827ed10c25138540c2a20428ef109501a1d74740fab23b"
 }

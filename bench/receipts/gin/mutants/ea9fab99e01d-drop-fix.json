@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:17:26Z",
+  "created": "2026-11-30T08:40:53Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "e8f24969d59611428b03d02424b8f4bb55a1ef91"
   },
   "head": {
-    "ref": "99d041517a84feaf84cbc20b5c4f6eab1323b03d",
-    "commit": "99d041517a84feaf84cbc20b5c4f6eab1323b03d",
+    "ref": "661eb2f002a084b3b11fa38efb64c338f3bc9c0d",
+    "commit": "661eb2f002a084b3b11fa38efb64c338f3bc9c0d",
     "tree": "cf6216c85fa78eac521b6b4c6821ab32d4a8b446"
   },
   "diff": {
@@ -42,7 +42,7 @@
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestLateRouteRegistrationSkippedNodes)$ after a panic)",
       "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 3.79,
+      "duration_s": 5.33,
       "counts": {
         "passed": 485,
         "failed": 2,
@@ -657,7 +657,7 @@
     "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestLateRouteRegistrationSkippedNodes, github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [],
-  "duration_s": 3.85,
+  "duration_s": 5.52,
   "replay": "noproof replay bench/receipts/gin/mutants/ea9fab99e01d-drop-fix.json",
-  "digest": "sha256:fcbca0cd6b129caa5bcdd9f5b5d81ca18ac81339df216734ad900119d555f383"
+  "digest": "sha256:f6d23a5703762241b4feea9ab9e75d107d47f630b43f51db6ce24d5b3f823a5f"
 }

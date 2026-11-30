@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:50:13Z",
+  "created": "2026-11-30T08:13:32Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -48,10 +48,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lvzsxdre/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lvzsxdre/junit-red.xml -o junit_family=xunit1 tests/test_serving.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-pkeo9qiz/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-pkeo9qiz/junit-red.xml -o junit_family=xunit1 tests/test_serving.py",
       "tree": "t1/werkzeug",
       "exit_code": 1,
-      "duration_s": 2.28,
+      "duration_s": 2.08,
       "counts": {
         "failed": 15,
         "error": 7,
@@ -62,112 +62,112 @@
         "tests.test_serving::test_500_error": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37281f1a0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144562200>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_chunked_request[False]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75e3727b66c0>\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e372569800>\nsend_length = False\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"send_length\", [False, True])\n    @pytest.mark.dev_server\n    def test_chunked_request(monkeypatch, dev_server, send_length):\n        stream, length, boundary ="
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c5144392150>\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144210e00>\nsend_length = False\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"send_length\", [False, True])\n    @pytest.mark.dev_server\n    def test_chunked_request(monkeypatch, dev_server, send_length):\n        stream, length, boundary ="
         },
         "tests.test_serving::test_chunked_request[True]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75e37270a8a0>\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e372569940>\nsend_length = True\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"send_length\", [False, True])\n    @pytest.mark.dev_server\n    def test_chunked_request(monkeypatch, dev_server, send_length):\n        stream, length, boundary = "
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c5144591160>\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144212340>\nsend_length = True\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"send_length\", [False, True])\n    @pytest.mark.dev_server\n    def test_chunked_request(monkeypatch, dev_server, send_length):\n        stream, length, boundary = "
         },
         "tests.test_serving::test_content_type_and_length": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e372568ae0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144210680>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_double_slash_path": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e3727ef2e0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144533a60>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_host_with_ipv6_scope": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e372610f40>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_host_with_ipv6_scope(dev_server):\n>       client = dev_server(override_client_addr=\"fe80::1ff:fe23:4567:890a%eth2\")\n\ntests/test_serving.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest."
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144220b80>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_host_with_ipv6_scope(dev_server):\n>       client = dev_server(override_client_addr=\"fe80::1ff:fe23:4567:890a%eth2\")\n\ntests/test_serving.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest."
         },
         "tests.test_serving::test_multiline_header_folding": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37256b240>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c51442125c0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_multiple_headers_concatenated": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37256aca0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144211ee0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_reloader_sys_path[stat]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1156/test_reloader_sys_path_stat_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e372503060>\nreloader_type = 'stat'\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"reloader_type\", [\"stat\", \"watchdog\"])\n    @pytest.mark.skipif(\n        os.name == \"nt\" and \"CI\" in os.enviro"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_reloader_sys_path_stat_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c514446be20>\nreloader_type = 'stat'\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"reloader_type\", [\"stat\", \"watchdog\"])\n    @pytest.mark.skipif(\n        os.na"
         },
         "tests.test_serving::test_reloader_sys_path[watchdog]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1156/test_reloader_sys_path_watchdo0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e372502fc0>\nreloader_type = 'watchdog'\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"reloader_type\", [\"stat\", \"watchdog\"])\n    @pytest.mark.skipif(\n        os.name == \"nt\" and \"CI\" in os."
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_reloader_sys_path_watchdo0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c514446b2e0>\nreloader_type = 'watchdog'\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"reloader_type\", [\"stat\", \"watchdog\"])\n    @pytest.mark.skipif(\n       "
         },
         "tests.test_serving::test_server[http]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1156/test_server_http_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e3727ef2e0>\nkwargs = {}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n            pytest.param({\"ssl_context\": \"adhoc\"}, id=\"https\""
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_server_http_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c51445336a0>\nkwargs = {}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n            pytest.param({\"ss"
         },
         "tests.test_serving::test_server[https]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1156/test_server_https_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e3727ef060>\nkwargs = {'ssl_context': 'adhoc'}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n            pytest.param({\"ssl_context"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_server_https_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144533060>\nkwargs = {'ssl_context': 'adhoc'}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n      "
         },
         "tests.test_serving::test_server[reloader]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1156/test_server_reloader_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37281d800>\nkwargs = {'use_reloader': True}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n            pytest.param({\"ssl_contex"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_server_reloader_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144561da0>\nkwargs = {'use_reloader': True}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n     "
         },
         "tests.test_serving::test_server[unix socket]": {
           "status": "failed",
           "kind": "assert",
-          "message": "FileNotFoundError: [Errno 2] No such file or directory\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1156/test_server_unix_socket_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37281e200>\nkwargs = {'hostname': 'unix:///home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1156/test_server_unix_socket_0/test.sock'}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n"
+          "message": "OSError: AF_UNIX path too long\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_server_unix_socket_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144562020>\nkwargs = {'hostname': 'unix://<tmp>/pytest-of-kutu/pytest-0/test_server_unix_socket_0/test.sock'}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableException"
         },
         "tests.test_serving::test_ssl_dev_cert": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1156/test_ssl_dev_cert0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e3727ef880>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_ssl_dev_cert(tmp_path, dev_server):\n>       client = dev_server(ssl_context=make_ssl_devcert(tmp_path))\n\ntests/test_serving.py:?: "
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_ssl_dev_cert0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144533a60>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_ssl_dev_cert(tmp_path, dev_server):\n>       client = dev_server(ssl_context=make_ssl_devcert(tmp_pa"
         },
         "tests.test_serving::test_ssl_object": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e372503920>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_ssl_object(dev_server):\n>       client = dev_server(ssl_context=\"custom\")\n\ntests/test_serving.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c514446b420>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_ssl_object(dev_server):\n>       client = dev_server(ssl_context=\"custom\")\n\ntests/test_serving.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path"
         },
         "tests.test_serving::test_streaming_chunked_response": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e3725696c0>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_chunked_response(dev_server):\n        \"\"\"When using HTTP/1.1, use Transfer-Encoding: chunked for streamed\n        responses, since it can distinguish the end of the response without\n        closing the connection.\n    \n        http"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144212a20>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_chunked_response(dev_server):\n        \"\"\"When using HTTP/1.1, use Transfer-Encoding: chunked for streamed\n        responses, since it can distinguish the end of the response without\n        closing the connection.\n    \n        http"
         },
         "tests.test_serving::test_streaming_chunked_truncation": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37256bd80>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_chunked_truncation(dev_server):\n        \"\"\"When using HTTP/1.1, chunked encoding allows the client to detect\n        content truncated by a prematurely closed connection.\n        \"\"\"\n        with pytest.raises(http.client.Incomplet"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c51442128e0>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_chunked_truncation(dev_server):\n        \"\"\"When using HTTP/1.1, chunked encoding allows the client to detect\n        content truncated by a prematurely closed connection.\n        \"\"\"\n        with pytest.raises(http.client.Incomplet"
         },
         "tests.test_serving::test_streaming_close_response[]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37256ba60>\nendpoint = ''\n\n    @pytest.mark.parametrize(\"endpoint\", [\"\", \"crash\"])\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_close_response(dev_server, endpoint):\n        \"\"\"When using HTTP/1.0, chunked encoding is not supported. Fall\n        back to Connection: close, but this allows "
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144212fc0>\nendpoint = ''\n\n    @pytest.mark.parametrize(\"endpoint\", [\"\", \"crash\"])\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_close_response(dev_server, endpoint):\n        \"\"\"When using HTTP/1.0, chunked encoding is not supported. Fall\n        back to Connection: close, but this allows "
         },
         "tests.test_serving::test_streaming_close_response[crash]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37256b4c0>\nendpoint = 'crash'\n\n    @pytest.mark.parametrize(\"endpoint\", [\"\", \"crash\"])\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_close_response(dev_server, endpoint):\n        \"\"\"When using HTTP/1.0, chunked encoding is not supported. Fall\n        back to Connection: close, but this al"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c51442128e0>\nendpoint = 'crash'\n\n    @pytest.mark.parametrize(\"endpoint\", [\"\", \"crash\"])\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_close_response(dev_server, endpoint):\n        \"\"\"When using HTTP/1.0, chunked encoding is not supported. Fall\n        back to Connection: close, but this al"
         },
         "tests.test_serving::test_untrusted_host": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37281e660>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c51445616c0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_wrong_protocol": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e37256a8e0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c5144213f60>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_exclude_patterns[_find_stat_paths]": {
           "status": "passed"
@@ -190,10 +190,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lvzsxdre/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lvzsxdre/junit-green.xml -o junit_family=xunit1 tests/test_serving.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-pkeo9qiz/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-pkeo9qiz/junit-green.xml -o junit_family=xunit1 tests/test_serving.py",
       "tree": "t2/werkzeug",
       "exit_code": 1,
-      "duration_s": 2.68,
+      "duration_s": 2.19,
       "counts": {
         "failed": 15,
         "error": 7,
@@ -204,112 +204,112 @@
         "tests.test_serving::test_500_error": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b559ee0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d58a6a200>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_chunked_request[False]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75e03b5eec30>\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2dd620>\nsend_length = False\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"send_length\", [False, True])\n    @pytest.mark.dev_server\n    def test_chunked_request(monkeypatch, dev_server, send_length):\n        stream, length, boundary ="
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c3d589485c0>\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586dd4e0>\nsend_length = False\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"send_length\", [False, True])\n    @pytest.mark.dev_server\n    def test_chunked_request(monkeypatch, dev_server, send_length):\n        stream, length, boundary ="
         },
         "tests.test_serving::test_chunked_request[True]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75e03b58a300>\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2dd120>\nsend_length = True\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"send_length\", [False, True])\n    @pytest.mark.dev_server\n    def test_chunked_request(monkeypatch, dev_server, send_length):\n        stream, length, boundary = "
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c3d58aa9820>\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586dfe20>\nsend_length = True\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"send_length\", [False, True])\n    @pytest.mark.dev_server\n    def test_chunked_request(monkeypatch, dev_server, send_length):\n        stream, length, boundary = "
         },
         "tests.test_serving::test_content_type_and_length": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2dc720>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d588b3560>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_double_slash_path": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b52b2e0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d58a3ba60>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_host_with_ipv6_scope": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b3ecd60>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_host_with_ipv6_scope(dev_server):\n>       client = dev_server(override_client_addr=\"fe80::1ff:fe23:4567:890a%eth2\")\n\ntests/test_serving.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest."
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586f09a0>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_host_with_ipv6_scope(dev_server):\n>       client = dev_server(override_client_addr=\"fe80::1ff:fe23:4567:890a%eth2\")\n\ntests/test_serving.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest."
         },
         "tests.test_serving::test_multiline_header_folding": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2df060>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586def20>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_multiple_headers_concatenated": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2deac0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586ddc60>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_reloader_sys_path[stat]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1157/test_reloader_sys_path_stat_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b27bec0>\nreloader_type = 'stat'\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"reloader_type\", [\"stat\", \"watchdog\"])\n    @pytest.mark.skipif(\n        os.name == \"nt\" and \"CI\" in os.enviro"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_reloader_sys_path_stat_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d588b3ce0>\nreloader_type = 'stat'\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"reloader_type\", [\"stat\", \"watchdog\"])\n    @pytest.mark.skipif(\n        os.na"
         },
         "tests.test_serving::test_reloader_sys_path[watchdog]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1157/test_reloader_sys_path_watchdo0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b27b920>\nreloader_type = 'watchdog'\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"reloader_type\", [\"stat\", \"watchdog\"])\n    @pytest.mark.skipif(\n        os.name == \"nt\" and \"CI\" in os."
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_reloader_sys_path_watchdo0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d588b31a0>\nreloader_type = 'watchdog'\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\"reloader_type\", [\"stat\", \"watchdog\"])\n    @pytest.mark.skipif(\n       "
         },
         "tests.test_serving::test_server[http]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1157/test_server_http_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b52b2e0>\nkwargs = {}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n            pytest.param({\"ssl_context\": \"adhoc\"}, id=\"https\""
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_server_http_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d58a3b6a0>\nkwargs = {}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n            pytest.param({\"ss"
         },
         "tests.test_serving::test_server[https]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1157/test_server_https_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b52b060>\nkwargs = {'ssl_context': 'adhoc'}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n            pytest.param({\"ssl_context"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_server_https_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d58a3b060>\nkwargs = {'ssl_context': 'adhoc'}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n      "
         },
         "tests.test_serving::test_server[reloader]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1157/test_server_reloader_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b559800>\nkwargs = {'use_reloader': True}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n            pytest.param({\"ssl_contex"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_server_reloader_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d58a69da0>\nkwargs = {'use_reloader': True}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n        \"kwargs\",\n        [\n            pytest.param({}, id=\"http\"),\n     "
         },
         "tests.test_serving::test_server[unix socket]": {
           "status": "failed",
           "kind": "assert",
-          "message": "FileNotFoundError: [Errno 2] No such file or directory\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1157/test_server_unix_socket_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b559b20>\nkwargs = {'hostname': 'unix:///home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1157/test_server_unix_socket_0/test.sock'}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.parametrize(\n"
+          "message": "OSError: AF_UNIX path too long\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_server_unix_socket_0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d58a6a020>\nkwargs = {'hostname': 'unix://<tmp>/pytest-of-kutu/pytest-0/test_server_unix_socket_0/test.sock'}\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableException"
         },
         "tests.test_serving::test_ssl_dev_cert": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1157/test_ssl_dev_cert0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b52b7e0>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_ssl_dev_cert(tmp_path, dev_server):\n>       client = dev_server(ssl_context=make_ssl_devcert(tmp_path))\n\ntests/test_serving.py:?: "
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ntmp_path = PosixPath('<tmp>/pytest-of-kutu/pytest-0/test_ssl_dev_cert0')\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d58a3ba60>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_ssl_dev_cert(tmp_path, dev_server):\n>       client = dev_server(ssl_context=make_ssl_devcert(tmp_pa"
         },
         "tests.test_serving::test_ssl_object": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b27b7e0>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_ssl_object(dev_server):\n>       client = dev_server(ssl_context=\"custom\")\n\ntests/test_serving.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d588b32e0>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_ssl_object(dev_server):\n>       client = dev_server(ssl_context=\"custom\")\n\ntests/test_serving.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path"
         },
         "tests.test_serving::test_streaming_chunked_response": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2dfc40>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_chunked_response(dev_server):\n        \"\"\"When using HTTP/1.1, use Transfer-Encoding: chunked for streamed\n        responses, since it can distinguish the end of the response without\n        closing the connection.\n    \n        http"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586dde40>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_chunked_response(dev_server):\n        \"\"\"When using HTTP/1.1, use Transfer-Encoding: chunked for streamed\n        responses, since it can distinguish the end of the response without\n        closing the connection.\n    \n        http"
         },
         "tests.test_serving::test_streaming_chunked_truncation": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2dfba0>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_chunked_truncation(dev_server):\n        \"\"\"When using HTTP/1.1, chunked encoding allows the client to detect\n        content truncated by a prematurely closed connection.\n        \"\"\"\n        with pytest.raises(http.client.Incomplet"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586df740>\n\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_chunked_truncation(dev_server):\n        \"\"\"When using HTTP/1.1, chunked encoding allows the client to detect\n        content truncated by a prematurely closed connection.\n        \"\"\"\n        with pytest.raises(http.client.Incomplet"
         },
         "tests.test_serving::test_streaming_close_response[]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2df880>\nendpoint = ''\n\n    @pytest.mark.parametrize(\"endpoint\", [\"\", \"crash\"])\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_close_response(dev_server, endpoint):\n        \"\"\"When using HTTP/1.0, chunked encoding is not supported. Fall\n        back to Connection: close, but this allows "
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586dccc0>\nendpoint = ''\n\n    @pytest.mark.parametrize(\"endpoint\", [\"\", \"crash\"])\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_close_response(dev_server, endpoint):\n        \"\"\"When using HTTP/1.0, chunked encoding is not supported. Fall\n        back to Connection: close, but this allows "
         },
         "tests.test_serving::test_streaming_close_response[crash]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2df2e0>\nendpoint = 'crash'\n\n    @pytest.mark.parametrize(\"endpoint\", [\"\", \"crash\"])\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_close_response(dev_server, endpoint):\n        \"\"\"When using HTTP/1.0, chunked encoding is not supported. Fall\n        back to Connection: close, but this al"
+          "message": "ConnectionRefusedError: [Errno 111] Connection refused\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586de980>\nendpoint = 'crash'\n\n    @pytest.mark.parametrize(\"endpoint\", [\"\", \"crash\"])\n    @pytest.mark.filterwarnings(\"ignore::pytest.PytestUnraisableExceptionWarning\")\n    @pytest.mark.dev_server\n    def test_streaming_close_response(dev_server, endpoint):\n        \"\"\"When using HTTP/1.0, chunked encoding is not supported. Fall\n        back to Connection: close, but this al"
         },
         "tests.test_serving::test_untrusted_host": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b55a520>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d58a696c0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_wrong_protocol": {
           "status": "error",
           "kind": "error",
-          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x75e03b2ddbc0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
+          "message": "failed on setup with \"ConnectionRefusedError: [Errno 111] Connection refused\"\ndev_server = <function dev_server.<locals>.start_dev_server at 0x7c3d586dfec0>\n\n    @pytest.fixture()\n    def standard_app(dev_server):\n        \"\"\"Equivalent to ``dev_server(\"standard\")``.\"\"\"\n>       return dev_server()\n\ntests/conftest.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/conftest.py:117: in start_dev_server\n    _, log_path = xprocess.ensure(xp_name, Starter, r"
         },
         "tests.test_serving::test_exclude_patterns[_find_stat_paths]": {
           "status": "passed"
@@ -336,10 +336,10 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lvzsxdre/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lvzsxdre/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-pkeo9qiz/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-pkeo9qiz/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/werkzeug",
         "exit_code": 1,
-        "duration_s": 7.31,
+        "duration_s": 5.84,
         "counts": {
           "passed": 881,
           "error": 8,
@@ -348,10 +348,10 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lvzsxdre/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lvzsxdre/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-pkeo9qiz/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-pkeo9qiz/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/werkzeug",
         "exit_code": 1,
-        "duration_s": 8.8,
+        "duration_s": 6.29,
         "counts": {
           "passed": 881,
           "error": 8,
@@ -419,7 +419,7 @@
     "changed tests fail on head (the fix does not make them pass): tests.test_serving::test_500_error, tests.test_serving::test_chunked_request[False], tests.test_serving::test_chunked_request[True], tests.test_serving::test_content_type_and_length, tests.test_serving::test_double_slash_path"
   ],
   "proving_tests": [],
-  "duration_s": 21.49,
+  "duration_s": 16.73,
   "replay": "noproof replay bench/receipts/werkzeug/7326de64ea7d.json",
-  "digest": "sha256:8510da9b8c86d8d7c87132bf82374dba1a779514395a092b57dca442a6cefed8"
+  "digest": "sha256:0714e24e555b6fc6a1854e43a2e9400cc3fb4bda2e4af5c154cad419ec24b15e"
 }

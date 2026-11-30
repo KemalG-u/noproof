@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:47:57Z",
+  "created": "2026-11-30T08:11:17Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "8929d392781c8113bc569f388c15c47b94f86581"
   },
   "head": {
-    "ref": "fc80ead3e2742436a04c1fe5ebc2c95e06a7ca7e",
-    "commit": "fc80ead3e2742436a04c1fe5ebc2c95e06a7ca7e",
+    "ref": "922c42e42415de4b4fd4563df36114b44874684a",
+    "commit": "922c42e42415de4b4fd4563df36114b44874684a",
     "tree": "08f6252562d4fe6f8c41aa7f83b98540efef41dd"
   },
   "diff": {
@@ -41,10 +41,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4gqit9cx/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4gqit9cx/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-jio4tanb/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-jio4tanb/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.41,
+      "duration_s": 0.47,
       "counts": {
         "passed": 88,
         "failed": 2
@@ -161,7 +161,7 @@
         "tests.test_basic::test_choice_argument_optional_metavar": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\\n' in 'Usage: cli-variadic [OPTIONS] [[foo|bar|baz]]...\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x77d0d356e1e0>\n\n    def test_choice_argument_optional_metavar(runner):\n        \"\"\"Optional Choice arguments reuse the type's brackets instead of doubling.\n    \n        Without this the usage line for a ``Choice`` argument with ``nargs=-1`` or\n        ``required=False`` rend"
+          "message": "AssertionError: assert 'Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\\n' in 'Usage: cli-variadic [OPTIONS] [[foo|bar|baz]]...\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7cfc6c44a270>\n\n    def test_choice_argument_optional_metavar(runner):\n        \"\"\"Optional Choice arguments reuse the type's brackets instead of doubling.\n    \n        Without this the usage line for a ``Choice`` argument with ``nargs=-1`` or\n        ``required=False`` rend"
         },
         "tests.test_basic::test_choice_option": {
           "status": "passed"
@@ -169,7 +169,7 @@
         "tests.test_basic::test_datetime_argument_optional_metavar": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Usage: cli [OPTIONS] [%Y-%m-%d]\\n' in 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x77d0d36806b0>\n\n    def test_datetime_argument_optional_metavar(runner):\n        \"\"\"``DateTime`` arguments behave the same way as ``Choice``.\"\"\"\n    \n        @click.command()\n       "
+          "message": "AssertionError: assert 'Usage: cli [OPTIONS] [%Y-%m-%d]\\n' in 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x7cfc6c364800>\n\n    def test_datetime_argument_optional_metavar(runner):\n        \"\"\"``DateTime`` arguments behave the same way as ``Choice``.\"\"\"\n    \n        @click.command()\n       "
         },
         "tests.test_basic::test_datetime_option_custom": {
           "status": "passed"
@@ -332,7 +332,7 @@
     "tests-only change and the tests do not pass: tests.test_basic::test_choice_argument_optional_metavar, tests.test_basic::test_datetime_argument_optional_metavar"
   ],
   "proving_tests": [],
-  "duration_s": 0.57,
+  "duration_s": 0.64,
   "replay": "noproof replay bench/receipts/click/mutants/762c97eef7c1-drop-fix.json",
-  "digest": "sha256:6c847aec309700691ddad2ca87b34735568b61fcbde4501336823600f0e070b4"
+  "digest": "sha256:06857fe3e08e1b61ae93379eefec77629afca07ef7310243f905fbf459b09d4e"
 }

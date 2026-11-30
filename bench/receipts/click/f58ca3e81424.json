@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:46:45Z",
+  "created": "2026-11-30T08:09:57Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -45,10 +45,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/junit-red-again.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/junit-red-again.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.31,
+      "duration_s": 0.37,
       "counts": {
         "passed": 7,
         "failed": 3
@@ -56,7 +56,7 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
       "tree": "t1/click",
       "exit_code": 1,
       "duration_s": 0.32,
@@ -68,17 +68,17 @@
         "tests.test_utils.test_sentinel::test_parameter_duplication[pickle]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: <object object at 0x7a9474f3c350> is not a valid Sentinel\nduplicate = <function <lambda> at 0x7a947527f380>\n\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_parameter_duplication(duplicate):\n        \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n        optio"
+          "message": "ValueError: <object object at 0x784584f44350> is not a valid Sentinel\nduplicate = <function <lambda> at 0x784585098180>\n\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_parameter_duplication(duplicate):\n        \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n        optio"
         },
         "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.FLAG_NEEDS_VALUE]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: <object object at 0x7a947617a3c0> is not a valid Sentinel\nsentinel = Sentinel.FLAG_NEEDS_VALUE\nduplicate = <function <lambda> at 0x7a947527cd60>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identit"
+          "message": "ValueError: <object object at 0x784585f7a3c0> is not a valid Sentinel\nsentinel = Sentinel.FLAG_NEEDS_VALUE\nduplicate = <function <lambda> at 0x784585089b20>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identit"
         },
         "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.UNSET]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: <object object at 0x7a9476179fa0> is not a valid Sentinel\nsentinel = Sentinel.UNSET, duplicate = <function <lambda> at 0x7a947527cd60>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identity(sentinel"
+          "message": "ValueError: <object object at 0x784585f79fa0> is not a valid Sentinel\nsentinel = Sentinel.UNSET, duplicate = <function <lambda> at 0x784585089b20>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identity(sentinel"
         },
         "tests.test_utils.test_sentinel::test_parameter_duplication[copy]": {
           "status": "passed"
@@ -104,10 +104,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
       "tree": "t2/click",
       "exit_code": 0,
-      "duration_s": 0.24,
+      "duration_s": 0.27,
       "counts": {
         "passed": 10
       },
@@ -149,20 +149,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/click",
         "exit_code": 0,
-        "duration_s": 4.55,
+        "duration_s": 4.79,
         "counts": {
           "passed": 1991,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-59ietaib/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-7428bvlh/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/click",
         "exit_code": 0,
-        "duration_s": 4.42,
+        "duration_s": 4.88,
         "counts": {
           "passed": 2000,
           "skipped": 25
@@ -181,7 +181,7 @@
     "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.FLAG_NEEDS_VALUE]",
     "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.UNSET]"
   ],
-  "duration_s": 10.13,
+  "duration_s": 10.93,
   "replay": "noproof replay bench/receipts/click/f58ca3e81424.json",
-  "digest": "sha256:930ed49a76c6fcb5687327e8917eb4683a75b8d5f713e902e7146f327e93a6b9"
+  "digest": "sha256:c00dfc49d7bfe6445bc11864e5377652963c8337ce7b14445e2927e6e2542543"
 }

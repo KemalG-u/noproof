@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:14:11Z",
+  "created": "2026-11-30T08:37:17Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "07861c800d0779867f821501b892e635660847d2"
   },
   "head": {
-    "ref": "9f841adc3d0814a3285c679d7fbd7db42ec51109",
-    "commit": "9f841adc3d0814a3285c679d7fbd7db42ec51109",
+    "ref": "c042a50813fa6e46097aa4b08336275e8e793dd3",
+    "commit": "c042a50813fa6e46097aa4b08336275e8e793dd3",
     "tree": "8e535a550a94c8d1d3aedb1319bb78536d0d595a"
   },
   "diff": {
@@ -42,7 +42,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.46,
+      "duration_s": 0.57,
       "counts": {
         "passed": 163,
         "skipped": 1,
@@ -554,7 +554,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestFlagCompletionWorksRootCommandAddedAfterFlags"
   ],
   "proving_tests": [],
-  "duration_s": 0.5,
+  "duration_s": 0.61,
   "replay": "noproof replay bench/receipts/cobra/mutants/de187e874d1c-drop-fix.json",
-  "digest": "sha256:527eb2b5c19ae29d89799495cf603f211cf95c7c838fc2b367a57c54f61d97e2"
+  "digest": "sha256:e12cb06766b9f0701be3eb7e55ccf5491790bfeb7387364ab5ff26aad5619c51"
 }

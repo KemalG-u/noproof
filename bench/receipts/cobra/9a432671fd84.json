@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:14:14Z",
+  "created": "2026-11-30T08:37:20Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -45,5 +45,5 @@
   "proving_tests": [],
   "duration_s": 0.02,
   "replay": "noproof replay bench/receipts/cobra/9a432671fd84.json",
-  "digest": "sha256:648e3ff170f6626bd9f3099122cbdffe42eb360448e2050d88a638cc0755dd98"
+  "digest": "sha256:725ab64e319df255bfc7397671b06a0825687d2ad9c90544289a189c1a97a1c7"
 }

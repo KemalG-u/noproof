@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:45:34Z",
+  "created": "2026-11-30T08:08:22Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -45,10 +45,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/junit-red-again.xml -o junit_family=xunit1 tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/junit-red-again.xml -o junit_family=xunit1 tests/test_options.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 1.2,
+      "duration_s": 2.12,
       "counts": {
         "passed": 667,
         "failed": 9
@@ -56,10 +56,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/junit-red.xml -o junit_family=xunit1 tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/junit-red.xml -o junit_family=xunit1 tests/test_options.py",
       "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 1.29,
+      "duration_s": 2.58,
       "counts": {
         "passed": 667,
         "failed": 9
@@ -68,47 +68,47 @@
         "tests.test_options::test_missing_envvar_sequence[-'--units']": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x75498a41dac0>, envvar = ''\nexpected = \"'--units'\"\n\n    @pytest.mark.parametrize(\n        (\"envvar\", \"expected\"),\n        [\n            (\"UNITS\", \"'--units' (env "
+          "message": "assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x70505c88d970>, envvar = ''\nexpected = \"'--units'\"\n\n    @pytest.mark.parametrize(\n        (\"envvar\", \"expected\"),\n        [\n            (\"UNITS\", \"'--units' (env "
         },
         "tests.test_options::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert \"Error: Missing option '--units' (env var: 'UNITS').\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['UNITS']').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['UNITS']').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x75498a419d60>, envvar = ['UNITS']\nexpected = \"'--units' (env var: 'UNITS')\"\n\n    @pytest.mark.parametrize(\n        (\"envvar\""
+          "message": "assert \"Error: Missing option '--units' (env var: 'UNITS').\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['UNITS']').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['UNITS']').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x70505c88baa0>, envvar = ['UNITS']\nexpected = \"'--units' (env var: 'UNITS')\"\n\n    @pytest.mark.parametrize(\n        (\"envvar\""
         },
         "tests.test_options::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert \"Error: Missing option '--units' (env var: 'WEATHER_UNITS', 'UNITS').\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['WEATHER_UNITS', 'UNITS']').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['WEATHER_UNITS', 'UNITS']').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x75498a41a600>\nenvvar = ['WEATHER_UNITS', 'UNITS']\nexpected = \"'--units' ("
+          "message": "assert \"Error: Missing option '--units' (env var: 'WEATHER_UNITS', 'UNITS').\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['WEATHER_UNITS', 'UNITS']').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '['WEATHER_UNITS', 'UNITS']').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x70505c8893a0>\nenvvar = ['WEATHER_UNITS', 'UNITS']\nexpected = \"'--units' ("
         },
         "tests.test_options::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert \"Error: Missing option '--units' (env var: 'WEATHER_UNITS', 'UNITS').\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '('WEATHER_UNITS', 'UNITS')').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '('WEATHER_UNITS', 'UNITS')').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x75498a41f470>\nenvvar = ('WEATHER_UNITS', 'UNITS')\nexpected = \"'--units' ("
+          "message": "assert \"Error: Missing option '--units' (env var: 'WEATHER_UNITS', 'UNITS').\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '('WEATHER_UNITS', 'UNITS')').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '('WEATHER_UNITS', 'UNITS')').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x70505c88ec90>\nenvvar = ('WEATHER_UNITS', 'UNITS')\nexpected = \"'--units' ("
         },
         "tests.test_options::test_missing_envvar_sequence[envvar4-'--units']": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x75498a41cad0>, envvar = []\nexpected = \"'--units'\"\n\n    @pytest.mark.parametrize(\n        (\"envvar\", \"expected\"),\n        [\n            (\"UNITS\", \"'--units' ("
+          "message": "assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\"\n +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\" = <Result SystemExit(2)>.output\nrunner = <click.testing.CliRunner object at 0x70505c88c920>, envvar = []\nexpected = \"'--units'\"\n\n    @pytest.mark.parametrize(\n        (\"envvar\", \"expected\"),\n        [\n            (\"UNITS\", \"'--units' ("
         },
         "tests.test_options::test_show_envvar_empty[None-  --units TEXT\\n-]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '  --units TEXT\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x75498a41b680>, envvar = ''\nauto_envvar_prefix = None, expected = '  --units TEXT\\n'\n\n    @pytest.mark.parametrize(\"envvar\", [None, [], \"\"])\n    @pytest.ma"
+          "message": "AssertionError: assert '  --units TEXT\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x70505c88acc0>, envvar = ''\nauto_envvar_prefix = None, expected = '  --units TEXT\\n'\n\n    @pytest.mark.parametrize(\"envvar\", [None, [], \"\"])\n    @pytest.ma"
         },
         "tests.test_options::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '  --units TEXT\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x75498a50ec60>, envvar = []\nauto_envvar_prefix = None, expected = '  --units TEXT\\n'\n\n    @pytest.mark.parametrize(\"envvar\", [None, [], \"\"])\n    @pytest.ma"
+          "message": "AssertionError: assert '  --units TEXT\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x70505c97ec00>, envvar = []\nauto_envvar_prefix = None, expected = '  --units TEXT\\n'\n\n    @pytest.mark.parametrize(\"envvar\", [None, [], \"\"])\n    @pytest.ma"
         },
         "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '  --units TEXT  [env var: WEATHER_UNITS]\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x75498a50e870>, envvar = ''\nauto_envvar_prefix = 'WEATHER'\nexpected = '  --units TEXT  [env var: WEATHER_UNITS]\\n'\n\n    @pytest.m"
+          "message": "AssertionError: assert '  --units TEXT  [env var: WEATHER_UNITS]\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x70505cb841d0>, envvar = ''\nauto_envvar_prefix = 'WEATHER'\nexpected = '  --units TEXT  [env var: WEATHER_UNITS]\\n'\n\n    @pytest.m"
         },
         "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '  --units TEXT  [env var: WEATHER_UNITS]\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x75498a418830>, envvar = []\nauto_envvar_prefix = 'WEATHER'\nexpected = '  --units TEXT  [env var: WEATHER_UNITS]\\n'\n\n    @pytest.m"
+          "message": "AssertionError: assert '  --units TEXT  [env var: WEATHER_UNITS]\\n' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --units TEXT  [env var: ]\\n  --help        Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x70505c888740>, envvar = []\nauto_envvar_prefix = 'WEATHER'\nexpected = '  --units TEXT  [env var: WEATHER_UNITS]\\n'\n\n    @pytest.m"
         },
         "tests.test_options::test_aliases_for_flags": {
           "status": "passed"
@@ -173,10 +173,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
       "tree": "t2/click",
       "exit_code": 0,
-      "duration_s": 0.97,
+      "duration_s": 2.12,
       "counts": {
         "passed": 676
       },
@@ -275,20 +275,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/click",
         "exit_code": 0,
-        "duration_s": 4.52,
+        "duration_s": 7.39,
         "counts": {
           "passed": 2099,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2t2rlv98/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-wqm8vpqn/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/click",
         "exit_code": 0,
-        "duration_s": 4.65,
+        "duration_s": 7.59,
         "counts": {
           "passed": 2111,
           "skipped": 25
@@ -313,7 +313,7 @@
     "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]",
     "tests.test_options::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]"
   ],
-  "duration_s": 13.05,
+  "duration_s": 22.61,
   "replay": "noproof replay bench/receipts/click/c53d3732b98c.json",
-  "digest": "sha256:6ba1ef30bd4f2b43f4896bb0f8c2ac557f4332b23a011fd3f335d02663f40b07"
+  "digest": "sha256:c6bce1e2f6609a35baafe4a679cb71bf01b387960b8a0af9e96fe7cb26fd9078"
 }

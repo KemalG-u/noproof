@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:01:14Z",
+  "created": "2026-11-30T08:24:40Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "735ae2b87f8c733d616e809ae86e0985c1bc3350"
   },
   "head": {
-    "ref": "621f733fbfcab0db9731f88ff9ddfe3a39bc544a",
-    "commit": "621f733fbfcab0db9731f88ff9ddfe3a39bc544a",
+    "ref": "41f930aa2addefe0f82b72a18f2b2330149104e6",
+    "commit": "41f930aa2addefe0f82b72a18f2b2330149104e6",
     "tree": "0c08a798274eb41cf0df8303d44e334b939b0273"
   },
   "diff": {
@@ -42,7 +42,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 3.21,
+      "duration_s": 3.94,
       "counts": {
         "passed": 77,
         "failed": 3
@@ -302,7 +302,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestMountingSelf, github.com/go-chi/chi/v5::TestMountingSelf/direct_self-mount, github.com/go-chi/chi/v5::TestMountingSelf/mount_of_inline_mux_sharing_the_same_tree"
   ],
   "proving_tests": [],
-  "duration_s": 3.27,
+  "duration_s": 4.03,
   "replay": "noproof replay bench/receipts/chi/mutants/aba86186a274-drop-fix.json",
-  "digest": "sha256:2f4a702b713fc94b2bff87067111587c830b2157bd780e08df380b4f242c3c69"
+  "digest": "sha256:2ab2f340c6e05e68615c2eb56ea782f3a2f5c5f55fa7ae1901c60d10d2ca6468"
 }

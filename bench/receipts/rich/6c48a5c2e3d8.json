@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:13:12Z",
+  "created": "2026-11-30T08:36:13Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -40,10 +40,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mndl6_j1/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mndl6_j1/junit-red.xml -o junit_family=xunit1 tests/test_console.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-65ekvwtq/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-65ekvwtq/junit-red.xml -o junit_family=xunit1 tests/test_console.py",
       "tree": "t1/rich",
       "exit_code": 0,
-      "duration_s": 0.46,
+      "duration_s": 0.47,
       "counts": {
         "passed": 98
       },
@@ -111,10 +111,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mndl6_j1/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mndl6_j1/junit-green.xml -o junit_family=xunit1 tests/test_console.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-65ekvwtq/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-65ekvwtq/junit-green.xml -o junit_family=xunit1 tests/test_console.py",
       "tree": "t2/rich",
       "exit_code": 0,
-      "duration_s": 0.45,
+      "duration_s": 0.52,
       "counts": {
         "passed": 98
       },
@@ -186,20 +186,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mndl6_j1/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mndl6_j1/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-65ekvwtq/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-65ekvwtq/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/rich",
         "exit_code": 0,
-        "duration_s": 5.13,
+        "duration_s": 5.48,
         "counts": {
           "passed": 851,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mndl6_j1/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mndl6_j1/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-6c48a5c2e3-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-65ekvwtq/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-65ekvwtq/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/rich",
         "exit_code": 0,
-        "duration_s": 5.08,
+        "duration_s": 5.38,
         "counts": {
           "passed": 851,
           "skipped": 25
@@ -214,7 +214,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 11.75,
+  "duration_s": 12.45,
   "replay": "noproof replay bench/receipts/rich/6c48a5c2e3d8.json",
-  "digest": "sha256:3bcfdd5fd8d9ffe4acd52ffff6969fb4bb2764f9d439f1f55261076abd0a08c2"
+  "digest": "sha256:348be064d1a469dcbad46f215d62fc4238fea5ef2cffeea2418531fbc6a69c42"
 }

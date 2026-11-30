@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:14:01Z",
+  "created": "2026-11-30T08:37:06Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "dbf85f6104904d539cabceebec234e817fa0df0c"
   },
   "head": {
-    "ref": "c4bc456766593526e72387d8f475d683590dd388",
-    "commit": "c4bc456766593526e72387d8f475d683590dd388",
+    "ref": "65fecbd8a68310b263720497a6c181dd52431b60",
+    "commit": "65fecbd8a68310b263720497a6c181dd52431b60",
     "tree": "f9138b935794a5ceae4d8640e0a9aae3cd477c85"
   },
   "diff": {
@@ -43,7 +43,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.71,
+      "duration_s": 0.62,
       "counts": {
         "passed": 218,
         "failed": 2
@@ -661,7 +661,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag, github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
   ],
   "proving_tests": [],
-  "duration_s": 0.78,
+  "duration_s": 0.66,
   "replay": "noproof replay bench/receipts/cobra/mutants/22b617914c88-drop-fix.json",
-  "digest": "sha256:ab9210495281ba175708b33588f9a3e6c6ffc7adc137a1ad779bcf6fd0837995"
+  "digest": "sha256:169d31006048b942f7db9c4fe0c279ea0b3ea50388fb1839c5b657e2797226ec"
 }

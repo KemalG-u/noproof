@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T06:06:32Z",
+  "created": "2026-11-30T08:29:53Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -44,7 +44,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 2.53,
+      "duration_s": 2.27,
       "counts": {
         "passed": 68,
         "failed": 2
@@ -55,7 +55,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 2.82,
+      "duration_s": 2.52,
       "counts": {
         "passed": 68,
         "failed": 2
@@ -137,7 +137,7 @@
       "command": "go test -json -count=1 -timeout=840s .",
       "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 3.09,
+      "duration_s": 2.52,
       "counts": {
         "passed": 70
       },
@@ -218,7 +218,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 2.82,
+        "duration_s": 2.42,
         "counts": {
           "passed": 69
         }
@@ -227,7 +227,7 @@
         "command": "go test -json -count=1 -timeout=840s .",
         "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 2.65,
+        "duration_s": 2.27,
         "counts": {
           "passed": 70
         }
@@ -244,7 +244,7 @@
     "github.com/go-chi/chi/v5::TestPattern",
     "github.com/go-chi/chi/v5::TestPattern/Nested_sub-router"
   ],
-  "duration_s": 14.02,
+  "duration_s": 12.11,
   "replay": "noproof replay bench/receipts/chi/818fdcfc4786.json",
-  "digest": "sha256:af1e6fba64f423689b268b3c790942a8972ad941a9484cb3c62b711ecb685f84"
+  "digest": "sha256:38cc9b55adc7853f9be68603551763c84637c61ef9bbdfb68bbee15cc45827ef"
 }

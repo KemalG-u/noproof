@@ -7,4 +7,4 @@ Base `1050d955ea` -> head `7eb57cff7c` | runner `-` | 0.01 s
 
 Replay: `noproof replay bench/receipts/click/7eb57cff7cd2.json`
 
-<sub>noproof 0.1.0 | tree `40db80a5c501` | sha256:c3ed34968a6b</sub>
+<sub>noproof 0.1.0 | tree `40db80a5c501` | sha256:7be8699d6a8d</sub>
