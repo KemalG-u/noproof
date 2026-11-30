@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `eccd966d80` -> head `ce89f5d11f` | runner `pytest` | 23.48 s
+Base `eccd966d80` -> head `ce89f5d11f` | runner `pytest` | 26.12 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -12,8 +12,8 @@ Tests that fail before the fix and pass after it:
 - `tests.test_functional.TestFunctional::test_frozen_instance[FrozenToo]`
 - `tests.test_functional.TestFunctional::test_frozen_instance[Frozen]`
 
-> 2 test(s) fail before the fix and pass after it; no regressions
+> 2 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/attrs/ce89f5d11feb.json`
 
-<sub>noproof 0.1.0 | tree `7fda7cabe8e5` | sha256:ff2ecc08d417</sub>
+<sub>noproof 0.1.0 | tree `7fda7cabe8e5` | sha256:6803468053b4</sub>

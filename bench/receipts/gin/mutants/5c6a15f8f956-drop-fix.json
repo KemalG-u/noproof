@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:32:13Z",
+  "created": "2026-11-30T03:58:48Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4"
   },
   "head": {
-    "ref": "42cd256bbb5bd1351dea252d231618c87a36af3e",
-    "commit": "42cd256bbb5bd1351dea252d231618c87a36af3e",
+    "ref": "33c55d8109be4f91e74d45b54ba309cd038214fb",
+    "commit": "33c55d8109be4f91e74d45b54ba309cd038214fb",
     "tree": "dd459aa1657f93983dbbe402f31beee0f70369dc"
   },
   "diff": {
@@ -29,18 +29,27 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "context_test.go": [
+      "TestContextRenderHTMLWithoutRenderer"
+    ],
+    "render/render_test.go": [
+      "TestRenderHTMLTemplate",
+      "TestRenderHTMLWithoutTemplate"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 . ./render",
+      "command": "go test -json -count=1 -timeout=840s . ./render (+ re-run with -skip=^(TestRenderHTMLWithoutTemplate)$ after a panic)",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.36,
+      "duration_s": 3.28,
       "counts": {
-        "passed": 509,
+        "passed": 519,
         "failed": 7,
         "skipped": 1
       },
@@ -84,13 +93,34 @@
         "github.com/gin-gonic/gin/render::TestRenderDataError": {
           "status": "passed"
         },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugFS": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugFiles": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugGlob": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugPanics": {
+          "status": "passed"
+        },
         "github.com/gin-gonic/gin/render::TestRenderHTMLTemplate": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplateEmptyName": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplateError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplateExecuteError": {
           "status": "passed"
         },
         "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate": {
           "status": "failed",
-          "kind": "assert",
-          "message": "x0, 0x0}}, {0x1792480, 0x27b012b0e300})\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-5fjkv3q9/head/render/html.go:93 +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x27b012b38d88)\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-5fjkv3q9/head/render/render_test.go:636 +0xab\ntesting.tRunner(0x27b012b38d88, 0x1799e70)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "kind": "panic",
+          "message": "panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]\nx0, 0x0}}, {0x1792480, 0x1cbb6e594200})\n\t<tree>/render/html.go:93 +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x1cbb6e5d6b48)\n\t<tree>/render/render_test.go:636 +0xab\ntesting.tRunner(0x1cbb6e5d6b48, 0x1799e70)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin/render::TestRenderIndentedJSON": {
           "status": "passed"
@@ -134,6 +164,12 @@
         "github.com/gin-gonic/gin/render::TestRenderPureJSON": {
           "status": "passed"
         },
+        "github.com/gin-gonic/gin/render::TestRenderReader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderReaderNoContentLength": {
+          "status": "passed"
+        },
         "github.com/gin-gonic/gin/render::TestRenderRedirect": {
           "status": "passed"
         },
@@ -153,6 +189,9 @@
           "status": "passed"
         },
         "github.com/gin-gonic/gin/render::TestRenderTOMLFail": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderWriteError": {
           "status": "passed"
         },
         "github.com/gin-gonic/gin/render::TestRenderXML": {
@@ -601,22 +640,22 @@
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/body_allowed": {
           "status": "failed",
           "kind": "assert",
-          "message": "ici/noproof/tmp/noproof-5fjkv3q9/head/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x210f0f3fd208, 0x210f0f3ad180)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/body_allowed\n--- FAIL: TestContextRenderHTMLWithoutRenderer/body_allowed (0.00s)"
+          "message": "context_test.go:1410:\nici/noproof/tmp/noproof-ojprw_im/head/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x3e7099043208, 0x3e7098ff3130)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 130\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/body_allowed\n--- FAIL: TestContextRenderHTMLWithoutRenderer/body_allowed (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/head": {
           "status": "failed",
           "kind": "assert",
-          "message": "tu/patlayan/_gecici/noproof/tmp/noproof-5fjkv3q9/head/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x210f0f3fd8c8, 0x210f0f3ad360)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/head\n--- FAIL: TestContextRenderHTMLWithoutRenderer/head (0.00s)"
+          "message": "context_test.go:1410:\ntu/patlayan/_gecici/noproof/tmp/noproof-ojprw_im/head/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x3e7099316488, 0x3e709930c140)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 130\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/head\n--- FAIL: TestContextRenderHTMLWithoutRenderer/head (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/no_content": {
           "status": "failed",
           "kind": "assert",
-          "message": "_gecici/noproof/tmp/noproof-5fjkv3q9/head/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x210f0f3fd448, 0x210f0f3ad220)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/no_content\n--- FAIL: TestContextRenderHTMLWithoutRenderer/no_content (0.00s)"
+          "message": "context_test.go:1410:\n_gecici/noproof/tmp/noproof-ojprw_im/head/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x3e7099316008, 0x3e709930c000)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 130\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/no_content\n--- FAIL: TestContextRenderHTMLWithoutRenderer/no_content (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/not_modified": {
           "status": "failed",
           "kind": "assert",
-          "message": "ici/noproof/tmp/noproof-5fjkv3q9/head/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x210f0f3fd688, 0x210f0f3ad2c0)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 118\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/not_modified\n--- FAIL: TestContextRenderHTMLWithoutRenderer/not_modified (0.00s)"
+          "message": "context_test.go:1410:\nici/noproof/tmp/noproof-ojprw_im/head/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x3e7099316248, 0x3e709930c0a0)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 130\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/not_modified\n--- FAIL: TestContextRenderHTMLWithoutRenderer/not_modified (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderIfErr": {
           "status": "passed"
@@ -625,36 +664,6 @@
           "status": "passed"
         },
         "github.com/gin-gonic/gin::TestContextRenderJSON": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderJSONP": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderJSONPWithoutCallback": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderNoContentAPIJSON": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderNoContentAsciiJSON": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderNoContentData": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderNoContentHTML": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderNoContentHTMLString": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderNoContentIndentedJSON": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderNoContentJSON": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextRenderNoContentPDF": {
           "status": "passed"
         }
       }
@@ -665,7 +674,7 @@
     "tests-only change and the tests do not pass: github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate, github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer, github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/body_allowed, github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/head, github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/no_content"
   ],
   "proving_tests": [],
-  "duration_s": 2.4,
+  "duration_s": 3.33,
   "replay": "noproof replay bench/receipts/gin/mutants/5c6a15f8f956-drop-fix.json",
-  "digest": "sha256:72c6277ae35249b52a6e25d8ae6cd50e8b8b1ccd1b177454e5506f511341f0b7"
+  "digest": "sha256:84ab1a55d854d1f4d743af691fbae1ef2b6bccde76e6558aa76321cfcc12d3ff"
 }

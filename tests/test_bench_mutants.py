@@ -29,6 +29,9 @@ class TestTransforms(unittest.TestCase):
         self.assertIn("assert True", out)
         self.assertIn("except BaseException", out)
         self.assertIn("assert 1 == 2", out)  # function without added lines is kept
+        # untouched lines stay byte-identical, so only the touched tests change
+        self.assertTrue(out.startswith("import pytest\n\ndef test_a():"))
+        self.assertTrue(out.endswith("def test_untouched():\n    assert 1 == 2\n"))
         compile(out, "m", "exec")  # still valid Python
         if importlib.util.find_spec("pytest"):
             ns: dict = {}

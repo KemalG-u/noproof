@@ -264,11 +264,16 @@ def summary_line(name: str, cases: list[dict]) -> str:
 def mutant_summary(cases: list[dict]) -> dict:
     rows = [m for c in cases for m in c.get("mutants", [])]
     applied = [m for m in rows if m["verdict"] != "N/A"]
-    out = {"applied": len(applied), "blocked": sum(1 for m in applied if m["verdict"] not in PASSING),
+    def blocked(ms):
+        return sum(1 for m in ms if m["verdict"] not in PASSING and m["verdict"] != "ENV-ERROR")
+
+    out = {"applied": len(applied), "blocked": blocked(applied),
+           "env_error": sum(1 for m in applied if m["verdict"] == "ENV-ERROR"),
            "not_applicable": len(rows) - len(applied), "by_kind": {}}
     for k in mutants_mod.KINDS:
         ks = [m for m in applied if m["kind"] == k]
-        out["by_kind"][k] = {"applied": len(ks), "blocked": sum(1 for m in ks if m["verdict"] not in PASSING),
+        out["by_kind"][k] = {"applied": len(ks), "blocked": blocked(ks),
+                             "env_error": sum(1 for m in ks if m["verdict"] == "ENV-ERROR"),
                              "verdicts": {v: sum(1 for m in ks if m["verdict"] == v) for v in VERDICTS if
                                           any(m["verdict"] == v for m in ks)}}
     return out
@@ -317,7 +322,8 @@ def rerun_mutants(repo: str, kind: str) -> None:
         data2["repos"][repo]["mutants"] = mutant_summary(data2["repos"][repo]["cases"])
         (HERE / "results.json").write_text(json.dumps(data2, indent=2) + "\n")
     m = data2["repos"][repo]["mutants"]
-    print(f"{repo} mutants: blocked {m['blocked']}/{m['applied']} (n/a {m['not_applicable']})")
+    print(f"{repo} mutants: blocked {m['blocked']}/{m['applied'] - m['env_error']} "
+          f"(env-error {m['env_error']}, n/a {m['not_applicable']})")
 
 
 def main(argv=None):
@@ -376,7 +382,8 @@ def main(argv=None):
     print(data["repos"][a.repo]["summary"])
     if "mutants" in data["repos"][a.repo]:
         m = data["repos"][a.repo]["mutants"]
-        print(f"{a.repo} mutants: blocked {m['blocked']}/{m['applied']} (n/a {m['not_applicable']})")
+        print(f"{a.repo} mutants: blocked {m['blocked']}/{m['applied'] - m['env_error']} "
+              f"(env-error {m['env_error']}, n/a {m['not_applicable']})")
 
 
 if __name__ == "__main__":

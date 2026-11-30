@@ -1,6 +1,6 @@
-### noproof: PROVEN
+### noproof: NO-PROOF
 
-Base `adf2bb21e5` -> head `21cdbfd4a4` | runner `go` | 24.65 s
+Base `adf2bb21e5` -> head `21cdbfd4a4` | runner `go` | 14.16 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -8,14 +8,8 @@ Base `adf2bb21e5` -> head `21cdbfd4a4` | runner `go` | 24.65 s
 | Green | head | 1611 passing, 0 failing |
 | Regression | base vs head, `.` | 0 newly failing of 1610 passing on base |
 
-Tests that fail before the fix and pass after it:
-- `github.com/urfave/cli/v3::TestExtFlagDefaultNotAccepted`
-- `github.com/urfave/cli/v3::TestExtFlagKeepsProgramValue`
-- `github.com/urfave/cli/v3::TestExtFlagResetOnRerun`
-- `github.com/urfave/cli/v3::TestExtFlagRootAndSubcommand`
-
-> 4 test(s) fail before the fix and pass after it; no regressions
+> 1 test(s) that pass on base are gone on head while new tests appeared next to them (renamed or replaced; noproof cannot tell a rename from a deletion): github.com/urfave/cli/v3::TestUintFlagExt/valid_hex_default
 
 Replay: `noproof replay bench/receipts/cli/21cdbfd4a43c.json`
 
-<sub>noproof 0.1.0 | tree `208f7e93debf` | sha256:3b0cee7f2606</sub>
+<sub>noproof 0.1.0 | tree `208f7e93debf` | sha256:e1630bed1c52</sub>

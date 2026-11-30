@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:05:07Z",
+  "created": "2026-11-30T05:06:55Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,9 +13,9 @@
     "commit": "1b00618e787f40dfb21eba29caf8f8be7c8e1d93"
   },
   "head": {
-    "ref": "22b6324a0a2e78b3422ee214f111708b5bbd1266",
-    "commit": "22b6324a0a2e78b3422ee214f111708b5bbd1266",
-    "tree": "a0cbd6cdfb3cced8ff7d77992b994b5d88ed3715"
+    "ref": "c02c169f74abe86c71aaf5fdf63db5d44dccce6e",
+    "commit": "c02c169f74abe86c71aaf5fdf63db5d44dccce6e",
+    "tree": "08f57bd6acb80e6b74fe1cd8b57c86da0945348b"
   },
   "diff": {
     "files": {
@@ -32,127 +32,8 @@
   },
   "changed_tests": {
     "tests/test_routing.py": [
-      "__init__",
-      "_bind",
-      "_build",
-      "_match",
-      "dispatch",
-      "ensure_redirect",
-      "setup_class",
-      "teardown_class",
-      "test_adapter_match_return_rule",
-      "test_adapter_url_parameter_sorting",
-      "test_alias_redirects",
-      "test_allowed_methods_querying",
-      "test_any_converter_build_validates_value",
-      "test_anyconverter",
-      "test_basic_building",
-      "test_basic_routing",
-      "test_bind_long_idna_name_with_port",
-      "test_bind_trusted_host",
-      "test_bind_untrusted_host",
-      "test_both_bind_and_match_path_info_are_none",
-      "test_build_append_unknown_dict",
-      "test_build_append_unknown_multidict",
-      "test_build_drop_none",
       "test_build_external",
-      "test_build_other_host",
-      "test_build_relative",
-      "test_build_same_host",
-      "test_build_url_same_endpoint_multiple_hosts",
-      "test_build_url_with_arg_keyword",
-      "test_build_url_with_arg_self",
-      "test_build_values_dict",
-      "test_build_values_multidict",
-      "test_complex_routing_rules",
-      "test_converter_parser",
-      "test_converter_with_tuples",
-      "test_default_converters",
-      "test_defaults",
-      "test_disables_subdomain_matching",
-      "test_dispatch",
-      "test_double_defaults",
-      "test_duplicate_converter",
-      "test_duplicate_domain_disabled",
-      "test_duplicate_method_overlap",
-      "test_duplicate_options_exact",
-      "test_duplicate_rule",
-      "test_empty_path_info",
-      "test_empty_subclass_rules_with_custom_kwargs",
-      "test_environ_defaults",
-      "test_environ_nonascii_pathinfo",
-      "test_error_message_suggestion",
-      "test_error_message_without_suggested_rule",
-      "test_external_building_with_port",
-      "test_external_building_with_port_bind_to_environ",
-      "test_external_building_with_port_bind_to_environ_wrong_servername",
-      "test_finding_closest_match_by_endpoint",
-      "test_finding_closest_match_by_method",
-      "test_finding_closest_match_by_values",
-      "test_finding_closest_match_when_none_exist",
-      "test_float_no_scientific",
-      "test_greedy",
-      "test_http_host_before_server_name",
-      "test_implicit_head",
-      "test_invalid_rule",
-      "test_invalid_subdomain_warning",
-      "test_long_build",
-      "test_map_repr",
-      "test_match_args",
-      "test_match_host",
-      "test_match_host_prefix",
-      "test_match_host_suffix",
-      "test_match_ignore_subdomain",
-      "test_match_index",
-      "test_match_no_subdomain",
-      "test_match_redirect_other_host",
-      "test_match_redirect_trailing_slash",
-      "test_match_subdomain",
-      "test_merge_slash_encoding",
-      "test_merge_slashes_build",
-      "test_merge_slashes_match",
-      "test_method_fallback",
-      "test_multiple_converters_per_part",
-      "test_negative",
-      "test_nested_regex_groups",
-      "test_newline_match",
-      "test_no_duplicate_different_converters",
-      "test_no_duplicate_head_options",
-      "test_no_duplicates",
-      "test_no_duplicates_host",
-      "test_no_match_other_host",
-      "test_no_memory_leak_from_Rule_builder",
-      "test_non_string_parts",
-      "test_part_isolating_default",
-      "test_pass_str_as_router_methods",
-      "test_path",
-      "test_path_weighting",
-      "test_protocol_joining_bug",
-      "test_redirect_path_quoting",
-      "test_redirect_request_exception_code",
-      "test_regex",
-      "test_request_direct_charset_bug",
-      "test_request_redirect_default",
-      "test_request_redirect_default_subdomain",
-      "test_rule_default_subdomain",
-      "test_rule_emptying",
-      "test_rule_templates",
-      "test_rule_unhashable",
-      "test_rule_websocket_methods",
-      "test_server_name_casing",
-      "test_server_name_interpolation",
-      "test_server_name_match_default_port",
-      "test_static_regex_escape",
-      "test_strict_slashes_false",
-      "test_strict_slashes_leaves_dont_consume",
-      "test_strict_slashes_redirect",
-      "test_unicode_rules",
-      "test_uuid_converter",
-      "test_warn_other_domain",
-      "test_weighting",
-      "to_python",
-      "to_url",
-      "view_func"
+      "test_build_relative"
     ]
   },
   "runner": {
@@ -162,10 +43,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-003hmyqc/junit-red.xml -o junit_family=xunit1 tests/test_routing.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8tl9m3gz/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8tl9m3gz/junit-red.xml -o junit_family=xunit1 tests/test_routing.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 1.75,
+      "duration_s": 1.88,
       "counts": {
         "passed": 150
       },
@@ -233,10 +114,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-003hmyqc/junit-green.xml -o junit_family=xunit1 tests/test_routing.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8tl9m3gz/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8tl9m3gz/junit-green.xml -o junit_family=xunit1 tests/test_routing.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.76,
+      "duration_s": 1.81,
       "counts": {
         "passed": 150
       },
@@ -308,19 +189,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-003hmyqc/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8tl9m3gz/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8tl9m3gz/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 10.43,
+        "duration_s": 10.78,
         "counts": {
           "passed": 992
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-003hmyqc/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8tl9m3gz/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8tl9m3gz/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 10.43,
+        "duration_s": 11.23,
         "counts": {
           "passed": 994
         }
@@ -334,7 +215,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 24.66,
+  "duration_s": 26.01,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/884437aef93e-empty-assert.json",
-  "digest": "sha256:76ec95f691f58ebf775672cfef91b8dae58ea97758ce3da95871e44be7155d9a"
+  "digest": "sha256:47ddf6b4f680708a16dbe6fd5271140c81ee5cc4e4a8e26c9a82de5f5168639e"
 }

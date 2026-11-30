@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:52:08Z",
+  "created": "2026-11-30T04:23:57Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "6eb35881c0e438ffb663ddbad3a61babaa5e5d8a"
   },
   "head": {
-    "ref": "b6407a73c7f79e99ed5c7bde6762d3c67e04a6b0",
-    "commit": "b6407a73c7f79e99ed5c7bde6762d3c67e04a6b0",
+    "ref": "3c06099f3b1e5d438bc135ff85cb8fca7390b0f7",
+    "commit": "3c06099f3b1e5d438bc135ff85cb8fca7390b0f7",
     "tree": "0b80d0367fb1cd8daffb02edb0b33225bfe698de"
   },
   "diff": {
@@ -42,10 +42,10 @@
   },
   "steps": {
     "red": {
-      "command": "go test -json -count=1 ./middleware",
+      "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 26.78,
+      "duration_s": 27.57,
       "counts": {
         "passed": 92
       },
@@ -113,10 +113,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 ./middleware",
+      "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 26.8,
+      "duration_s": 26.94,
       "counts": {
         "passed": 92
       },
@@ -188,19 +188,19 @@
         "./middleware"
       ],
       "base": {
-        "command": "go test -json -count=1 ./middleware",
+        "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 26.76,
+        "duration_s": 27.07,
         "counts": {
           "passed": 75
         }
       },
       "head": {
-        "command": "go test -json -count=1 ./middleware",
+        "command": "go test -json -count=1 -timeout=840s ./middleware",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 26.55,
+        "duration_s": 26.85,
         "counts": {
           "passed": 92
         }
@@ -214,7 +214,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 106.97,
+  "duration_s": 108.76,
   "replay": "noproof replay bench/receipts/chi/mutants/05f1ef7bb50b-empty-assert.json",
-  "digest": "sha256:b8f7c94e9a0f7c3a7bd2d0ca0e684f2786fae3963322258c8185d805ca368c50"
+  "digest": "sha256:2f070814988c587d7310badd5bd88e50f8f8a68d5dff7a79927d51a80e517cee"
 }

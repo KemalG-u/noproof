@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `07c7d5730a` -> head `efd9d76751` | runner `pytest` | 5.55 s
+Base `07c7d5730a` -> head `3326de60dd` | runner `pytest` | 6.92 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -11,8 +11,8 @@ Base `07c7d5730a` -> head `efd9d76751` | runner `pytest` | 5.55 s
 Tests that fail before the fix and pass after it:
 - `tests.test_basic::test_server_name_matching[False-False-default-default-default]`
 
-> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/flask/mutants/4995a775df21-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `e600d5ce9550` | sha256:b792c8d27fed</sub>
+<sub>noproof 0.1.0 | tree `c8b894bfb695` | sha256:7866e8d8e028</sub>

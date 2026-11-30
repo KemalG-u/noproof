@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:42Z",
+  "created": "2026-11-30T04:10:52Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -41,11 +41,22 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.5,
+      "duration_s": 0.3,
+      "counts": {
+        "passed": 218,
+        "failed": 2
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.22,
       "counts": {
         "passed": 218,
         "failed": 2
@@ -54,12 +65,12 @@
         "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestChildFlagShadowsParentPersistentFlag\n    command_test.go:732: InheritedFlags should not contain shadowed flag \"intf\"\n    command_test.go:735: LocalFlags expected to contain \"intf\", got \"nil\"\n--- FAIL: TestChildFlagShadowsParentPersistentFlag (0.00s)"
+          "message": "command_test.go:732: InheritedFlags should not contain shadowed flag \"intf\"\n=== RUN   TestChildFlagShadowsParentPersistentFlag\n    command_test.go:732: InheritedFlags should not contain shadowed flag \"intf\"\n    command_test.go:735: LocalFlags expected to contain \"intf\", got \"nil\"\n--- FAIL: TestChildFlagShadowsParentPersistentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag": {
           "status": "failed",
           "kind": "assert",
-          "message": "child foo usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n        \n        \n        Got:\n        Usage:\n          parent child [flags]\n        \n        Flags:\n              --baz    child baz usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n              --foo   parent foo usage\n        \n--- FAIL: TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag (0.00s)"
+          "message": "command_test.go:915: Help text mismatch.\nchild foo usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n        \n        \n        Got:\n        Usage:\n          parent child [flags]\n        \n        Flags:\n              --baz    child baz usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n              --foo   parent foo usage\n        \n--- FAIL: TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -124,10 +135,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.51,
+      "duration_s": 0.82,
       "counts": {
         "passed": 220
       },
@@ -205,20 +216,20 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.52,
+        "duration_s": 0.93,
         "counts": {
           "passed": 218,
           "skipped": 1
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.22,
+        "duration_s": 0.42,
         "counts": {
           "passed": 220
         }
@@ -229,13 +240,13 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "2 test(s) fail before the fix and pass after it; no regressions"
+    "2 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag",
     "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
   ],
-  "duration_s": 1.82,
+  "duration_s": 3.83,
   "replay": "noproof replay bench/receipts/cobra/22b617914c88.json",
-  "digest": "sha256:e5b048e05f8242fc4aef3fc7bfd2af4c90d732cdb8da0e41b454360c9dd32eab"
+  "digest": "sha256:b31814c1b17a89c80ac62ee57c0b5dea2afdbccd4db6953ec81607f2c9a48759"
 }

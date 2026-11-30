@@ -1,6 +1,6 @@
 ### noproof: NO-PROOF
 
-Base `07861c800d` -> head `492e530c35` | runner `go` | 0.5 s
+Base `07861c800d` -> head `6ada55bc50` | runner `go` | 1.48 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -10,4 +10,4 @@ Base `07861c800d` -> head `492e530c35` | runner `go` | 0.5 s
 
 Replay: `noproof replay bench/receipts/cobra/mutants/de187e874d1c-drop-fix.json`
 
-<sub>noproof 0.1.0 | tree `8e535a550a94` | sha256:b779e5c940d5</sub>
+<sub>noproof 0.1.0 | tree `8e535a550a94` | sha256:633a5c3b775b</sub>

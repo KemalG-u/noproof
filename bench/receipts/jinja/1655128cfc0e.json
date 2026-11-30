@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:37:48Z",
+  "created": "2026-11-30T04:40:06Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -155,11 +155,22 @@
     "selected": "pytest"
   },
   "steps": {
-    "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wdudec03/junit-red.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
+    "red_again": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/junit-red-again.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.81,
+      "duration_s": 0.78,
+      "counts": {
+        "passed": 115,
+        "failed": 9
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/junit-red.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.79,
       "counts": {
         "passed": 115,
         "failed": 9
@@ -168,47 +179,47 @@
         "tests.test_async.TestAsyncForLoop::test_loop_errors[trio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7f5c78260ba0>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x740c02179d80>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
         },
         "tests.test_async::test_async_extend[trio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object root at 0x7f5c7852ef00>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator '<<template>>.root' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets cleaned up "
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object root at 0x740c023eedf0>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator '<<template>>.root' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets cleaned up "
         },
         "tests.test_async::test_basic_generate_async[trio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object root at 0x7f5c7852f560>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator '<<template>>.root' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets cleaned up "
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x740c025af6b0>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
         },
         "tests.test_async::test_blocks_generate_async[trio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object block_foo at 0x7f5c783ac8b0>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator '<<template>>.block_foo' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets c"
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object root at 0x740c0273ba00>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator '<<template>>.root' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets cleaned up "
         },
         "tests.test_async::test_include_generate_async[trio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object root at 0x7f5c7852ece0>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator '<<template>>.root' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets cleaned up "
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object root at 0x740c023ee460>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator '<<template>>.root' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets cleaned up "
         },
         "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>0]": {
           "status": "failed",
           "kind": "assert",
-          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7f5c782fbed0>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x740c020c57d0>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
         },
         "tests.test_async_filters::test_custom_async_iteratable_filter[trio-<lambda>1]": {
           "status": "failed",
           "kind": "assert",
-          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7f5c782f9150>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x740c02140860>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
         },
         "tests.test_async_filters::test_first[trio-<lambda>0]": {
           "status": "failed",
           "kind": "assert",
-          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7f5c78218a00>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x740c0211e190>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
         },
         "tests.test_async_filters::test_first[trio-<lambda>1]": {
           "status": "failed",
           "kind": "assert",
-          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x7f5c78263ac0>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
+          "message": "pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object auto_aiter at 0x740c021793c0>\n\nTraceback (most recent call last):\n  File \"/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/lib/python3.12/site-packages/trio/_core/_asyncgens.py\", line 95, in finalizer\n    warnings.warn(\nResourceWarning: Async generator 'jinja2.async_utils.auto_aiter' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that i"
         },
         "tests.test_async.TestAsyncForLoop::test_awaitable_property_slicing": {
           "status": "passed"
@@ -273,10 +284,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wdudec03/junit-green.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/junit-green.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.63,
+      "duration_s": 0.64,
       "counts": {
         "passed": 124
       },
@@ -375,19 +386,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wdudec03/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 1.89,
+        "duration_s": 2.11,
         "counts": {
           "passed": 851
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wdudec03/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c58jg1ii/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 2.14,
+        "duration_s": 2.17,
         "counts": {
           "passed": 874
         }
@@ -398,7 +409,8 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "9 test(s) fail before the fix and pass after it; no regressions"
+    "9 changed test(s) fail before the fix and pass after it; no regressions",
+    "15 test id(s) from base are renamed parameter cases or subtests of a function that still runs with at least as many cases: tests.test_async.TestAsyncForLoop::test_loop_errors, tests.test_async.TestAsyncImports::test_exports, tests.test_async::test_async_blocks"
   ],
   "proving_tests": [
     "tests.test_async.TestAsyncForLoop::test_loop_errors[trio]",
@@ -411,7 +423,7 @@
     "tests.test_async_filters::test_first[trio-<lambda>0]",
     "tests.test_async_filters::test_first[trio-<lambda>1]"
   ],
-  "disappeared_tests": [
+  "reparametrized_tests": [
     "tests.test_async.TestAsyncForLoop::test_loop_errors",
     "tests.test_async.TestAsyncImports::test_exports",
     "tests.test_async::test_async_blocks",
@@ -428,7 +440,7 @@
     "tests.test_async_filters::test_first[<lambda>0]",
     "tests.test_async_filters::test_first[<lambda>1]"
   ],
-  "duration_s": 5.8,
+  "duration_s": 6.69,
   "replay": "noproof replay bench/receipts/jinja/1655128cfc0e.json",
-  "digest": "sha256:4cc7e12da06f20d9d1b29824ae0cf4f8bd91ffc2894c2b1038f15187d76a133c"
+  "digest": "sha256:7a918e4192da8ae43ec18c974b5e2321116c044fb5d917d4e463e007a189eab6"
 }

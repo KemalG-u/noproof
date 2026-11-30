@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `514fc6b3e8` -> head `de8429ffda` | runner `pytest` | 4.99 s
+Base `514fc6b3e8` -> head `de8429ffda` | runner `pytest` | 5.4 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -11,8 +11,8 @@ Base `514fc6b3e8` -> head `de8429ffda` | runner `pytest` | 4.99 s
 Tests that fail before the fix and pass after it:
 - `tests.test_testing::test_session_transaction_ipv6`
 
-> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/flask/de8429ffda8c.json`
 
-<sub>noproof 0.1.0 | tree `e6badf485959` | sha256:a3ba4a9024c5</sub>
+<sub>noproof 0.1.0 | tree `e6badf485959` | sha256:ee9600c82e97</sub>

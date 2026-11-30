@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `079e8312c3` -> head `4faf08f62a` | runner `pytest` | 5.52 s
+Base `079e8312c3` -> head `f0d95495e8` | runner `pytest` | 6.49 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -19,8 +19,9 @@ Tests that fail before the fix and pass after it:
 - `tests.test_async_filters::test_first[trio-<lambda>0]`
 - `tests.test_async_filters::test_first[trio-<lambda>1]`
 
-> 9 test(s) fail before the fix and pass after it; no regressions
+> 9 changed test(s) fail before the fix and pass after it; no regressions
+> 15 test id(s) from base are renamed parameter cases or subtests of a function that still runs with at least as many cases: tests.test_async.TestAsyncForLoop::test_loop_errors, tests.test_async.TestAsyncImports::test_exports, tests.test_async::test_async_blocks
 
 Replay: `noproof replay bench/receipts/jinja/mutants/1655128cfc0e-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `3ee2befbd117` | sha256:76f9e36439e3</sub>
+<sub>noproof 0.1.0 | tree `eeb20aa06395` | sha256:4c3bb18c5b0c</sub>

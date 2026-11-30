@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `d1f60d68ac` -> head `afc4ea7b5e` | runner `pytest` | 22.2 s
+Base `d1f60d68ac` -> head `afc4ea7b5e` | runner `pytest` | 23.83 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -11,8 +11,8 @@ Base `d1f60d68ac` -> head `afc4ea7b5e` | runner `pytest` | 22.2 s
 Tests that fail before the fix and pass after it:
 - `tests.test_datastructures.TestEnvironHeaders::test_str`
 
-> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/werkzeug/afc4ea7b5e96.json`
 
-<sub>noproof 0.1.0 | tree `7ae4146eff7a` | sha256:d10d18fd5a49</sub>
+<sub>noproof 0.1.0 | tree `7ae4146eff7a` | sha256:e7c704ad03b4</sub>

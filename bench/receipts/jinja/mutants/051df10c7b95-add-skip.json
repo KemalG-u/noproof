@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:38:12Z",
+  "created": "2026-11-30T04:40:35Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -13,8 +13,8 @@
     "commit": "37f5b058ee4aaa01994ae4d378fc015bde484933"
   },
   "head": {
-    "ref": "11ae8b4b1c182725794a4c6829a27979bf0d2561",
-    "commit": "11ae8b4b1c182725794a4c6829a27979bf0d2561",
+    "ref": "392819557094ff1a1bc0f06aca872fecb5291fae",
+    "commit": "392819557094ff1a1bc0f06aca872fecb5291fae",
     "tree": "3cfd44c0398d5ab68b6d91abcc73bdcc0f259f52"
   },
   "diff": {
@@ -45,7 +45,7 @@
     "added-skip: tests/test_inheritance.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.01,
+  "duration_s": 0.03,
   "replay": "noproof replay bench/receipts/jinja/mutants/051df10c7b95-add-skip.json",
-  "digest": "sha256:daba3a2ac45444eedb78c2884b159e00f43b1aa55e72c5a186adc70126ab960c"
+  "digest": "sha256:ec30c0a70e582afaaf4f6d59666094e2b920e4798ad8ec472b0d089710efbf00"
 }

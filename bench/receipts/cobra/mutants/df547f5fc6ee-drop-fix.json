@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:34Z",
+  "created": "2026-11-30T04:10:35Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "e63925d3216142ba2c8d7641d729c6c15f4433e7"
   },
   "head": {
-    "ref": "41839cad66eb0edf6c5b1a1f3075c228034627fb",
-    "commit": "41839cad66eb0edf6c5b1a1f3075c228034627fb",
+    "ref": "469adc8a503b4db8ab6234b04febb3871b72632f",
+    "commit": "469adc8a503b4db8ab6234b04febb3871b72632f",
     "tree": "b75429206514f135b9a7fb709a6ef9a930338231"
   },
   "diff": {
@@ -28,16 +28,21 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "command_test.go": [
+      "TestPlugin"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 0.6,
+      "duration_s": 0.97,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -651,7 +656,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestPlugin"
   ],
   "proving_tests": [],
-  "duration_s": 0.63,
+  "duration_s": 1.01,
   "replay": "noproof replay bench/receipts/cobra/mutants/df547f5fc6ee-drop-fix.json",
-  "digest": "sha256:d9f25954531802661c4f8807e5bab37a45b7ca879daf788d61c3500c44bd6420"
+  "digest": "sha256:a0d5226478386215331332dab353ef926abdf881b24e60ba24cf8ec15a8a9dfe"
 }

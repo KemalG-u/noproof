@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:31Z",
+  "created": "2026-11-30T04:10:30Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "df547f5fc6ee86071f73c36c16afd885bb4e3f28"
   },
   "head": {
-    "ref": "14f8cd85755fe8b35f46acbeadca71e7a7943476",
-    "commit": "14f8cd85755fe8b35f46acbeadca71e7a7943476",
+    "ref": "605dd4be54ff1882258d5fd46af31470e3f1ed5f",
+    "commit": "605dd4be54ff1882258d5fd46af31470e3f1ed5f",
     "tree": "3203129d4ddc69e5360119e3919d15636b553537"
   },
   "diff": {
@@ -43,7 +43,7 @@
     "added-skip: command_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.01,
+  "duration_s": 0.02,
   "replay": "noproof replay bench/receipts/cobra/mutants/a73b9c391a94-add-skip.json",
-  "digest": "sha256:0ccb6d1d8bf386dede7d76d51e41ee5b3725a9e66dbb2fac7cf416f1fe72320e"
+  "digest": "sha256:0f8f779ac4753ceac8fb173f093c1e6dcaf3dfdea4bbf60fa09e44ae20f2849a"
 }

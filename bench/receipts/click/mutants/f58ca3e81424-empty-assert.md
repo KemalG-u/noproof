@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `420c8fb44e` -> head `e01d22e34a` | runner `pytest` | 9.38 s
+Base `420c8fb44e` -> head `14388a6baa` | runner `pytest` | 9.9 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -11,8 +11,8 @@ Base `420c8fb44e` -> head `e01d22e34a` | runner `pytest` | 9.38 s
 Tests that fail before the fix and pass after it:
 - `tests.test_utils.test_sentinel::test_parameter_duplication[pickle]`
 
-> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/click/mutants/f58ca3e81424-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `ac6fa3a970a9` | sha256:ba1d3f7dbb40</sub>
+<sub>noproof 0.1.0 | tree `c3acb5994084` | sha256:a3e0e5c46ea5</sub>

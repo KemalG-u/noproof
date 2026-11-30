@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:33:38Z",
+  "created": "2026-11-30T04:00:13Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "8d0468f72897652485933b845253386f9147a8bf"
   },
   "head": {
-    "ref": "ff1d6ac15c9ce815831aa79b0f358bd3c27afee6",
-    "commit": "ff1d6ac15c9ce815831aa79b0f358bd3c27afee6",
+    "ref": "9c3ac6b2d4ace4daa9414ed079ebe1e76042e246",
+    "commit": "9c3ac6b2d4ace4daa9414ed079ebe1e76042e246",
     "tree": "6e5685d1d3e6ea0f70a1913b321cf1d054747ccc"
   },
   "diff": {
@@ -28,18 +28,23 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "response_writer_test.go": [
+      "TestResponseWriterHijack"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestResponseWriterHijack)$ after a panic)",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.36,
+      "duration_s": 4.18,
       "counts": {
-        "passed": 372,
+        "passed": 458,
         "failed": 2,
         "skipped": 1
       },
@@ -89,6 +94,9 @@
         "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
           "status": "passed"
         },
+        "github.com/gin-gonic/gin::TestBindMiddleware": {
+          "status": "passed"
+        },
         "github.com/gin-gonic/gin::TestBindUri": {
           "status": "passed"
         },
@@ -96,6 +104,12 @@
           "status": "passed"
         },
         "github.com/gin-gonic/gin::TestBindWith": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestCatchAllAfterSlash": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestChooseData": {
           "status": "passed"
         },
         "github.com/gin-gonic/gin::TestColorForLatency": {
@@ -634,15 +648,6 @@
         },
         "github.com/gin-gonic/gin::TestContextShouldBindWithTOML": {
           "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextShouldBindWithXML": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextShouldBindWithYAML": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextStream": {
-          "status": "passed"
         }
       }
     }
@@ -652,7 +657,7 @@
     "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestResponseWriterHijack, github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [],
-  "duration_s": 2.4,
+  "duration_s": 4.24,
   "replay": "noproof replay bench/receipts/gin/mutants/d75fcd4c9ab2-drop-fix.json",
-  "digest": "sha256:ccf7944c7a58d56f5343fcba0d7d93624bf15ef38d6e9483eabb5c423b0a23d0"
+  "digest": "sha256:fdba319937c4103c8cfb29ab09983cda317254be8782e159c0704483e7a6632a"
 }

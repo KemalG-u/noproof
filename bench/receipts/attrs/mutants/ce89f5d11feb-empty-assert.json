@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:07:24Z",
+  "created": "2026-11-30T05:08:37Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -13,9 +13,9 @@
     "commit": "eccd966d80aff5196efc959316961cfa780439f9"
   },
   "head": {
-    "ref": "04782372a908d8ba5bf4de50d9830bee4449accc",
-    "commit": "04782372a908d8ba5bf4de50d9830bee4449accc",
-    "tree": "aef2f679afe20763ec725abaad6cb02ae4df8c38"
+    "ref": "3673ab468171eac830d55ac793c87d391ff98289",
+    "commit": "3673ab468171eac830d55ac793c87d391ff98289",
+    "tree": "eff6b0548e36c7b933ffcaf52975526375ee640b"
   },
   "diff": {
     "files": {
@@ -32,45 +32,7 @@
   },
   "changed_tests": {
     "tests/test_functional.py": [
-      "__attrs_init_subclass__",
-      "compute",
-      "meth",
-      "test_already_has_one",
-      "test_asdict",
-      "test_attrib_cmp_shortcut",
-      "test_attrib_overwrite",
-      "test_auto_exc",
-      "test_auto_exc_one_attrib",
-      "test_default_decorator",
-      "test_dict_patch_class",
-      "test_eq_false",
-      "test_eq_only",
-      "test_fields",
-      "test_frozen_instance",
-      "test_frozen_slots_combo",
-      "test_handles_different_defaults",
-      "test_hash_by_id",
-      "test_hash_deprecated",
-      "test_init_subclass",
-      "test_invalid_field_name",
-      "test_metaclass_preserved",
-      "test_no_setattr_if_convert_without_converters",
-      "test_no_setattr_if_validate_without_validators",
-      "test_no_setattr_with_ng_defaults",
-      "test_on_setattr_detect_inherited_validators",
-      "test_overwrite_base",
-      "test_pickle_attributes",
-      "test_pickle_object",
-      "test_programmatic",
-      "test_renaming",
-      "test_replaces",
-      "test_subclass_without_extra_attrs",
-      "test_subclassing_frozen_gives_frozen",
-      "test_subclassing_with_extra_attrs",
-      "test_tuple_class_aliasing",
-      "test_unsafe_hash",
-      "test_unsafe_hash_false_eq_false",
-      "test_validator"
+      "test_frozen_instance"
     ]
   },
   "runner": {
@@ -80,10 +42,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1qo6ynwr/junit-red.xml -o junit_family=xunit1 tests/test_functional.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sgtyapbh/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sgtyapbh/junit-red.xml -o junit_family=xunit1 tests/test_functional.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 1.25,
+      "duration_s": 1.29,
       "counts": {
         "passed": 407,
         "skipped": 3
@@ -152,10 +114,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1qo6ynwr/junit-green.xml -o junit_family=xunit1 tests/test_functional.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sgtyapbh/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sgtyapbh/junit-green.xml -o junit_family=xunit1 tests/test_functional.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.26,
+      "duration_s": 1.31,
       "counts": {
         "passed": 407,
         "skipped": 3
@@ -228,20 +190,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1qo6ynwr/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sgtyapbh/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sgtyapbh/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 9.59,
+        "duration_s": 10.05,
         "counts": {
           "passed": 1373,
           "skipped": 9
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1qo6ynwr/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sgtyapbh/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sgtyapbh/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 9.7,
+        "duration_s": 10.54,
         "counts": {
           "passed": 1373,
           "skipped": 9
@@ -256,7 +218,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 22.03,
+  "duration_s": 23.44,
   "replay": "noproof replay bench/receipts/attrs/mutants/ce89f5d11feb-empty-assert.json",
-  "digest": "sha256:b1f9d56c786fd26fa5f03328127da2f7e5998f8687d02768e2113309074b3cc3"
+  "digest": "sha256:2a085489dfa31a5174b7c9218f723d0924cb4ec9ef08919e629d194f18a15781"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:08:30Z",
+  "created": "2026-11-30T03:54:19Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "293b0229b99c460fa66283418569773681df010d"
   },
   "head": {
-    "ref": "686244b966c90af04d4c4a363bd82b6c8594d76d",
-    "commit": "686244b966c90af04d4c4a363bd82b6c8594d76d",
+    "ref": "24a68ef9d773f2f7a3cb2775081f6eab554b9274",
+    "commit": "24a68ef9d773f2f7a3cb2775081f6eab554b9274",
     "tree": "41b8fb2c32b4450b842b41ca4965d317699d65b7"
   },
   "diff": {
@@ -28,16 +28,21 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "help_test.go": [
+      "TestHelpCommand_NestedPath"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 10.9,
+      "duration_s": 4.02,
       "counts": {
         "passed": 1619,
         "skipped": 5,
@@ -652,7 +657,7 @@
     "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestHelpCommand_NestedPath, github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_flag_with_a_subcommand_path, github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_with_a_subcommand_alias_in_the_path, github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_with_a_subcommand_path"
   ],
   "proving_tests": [],
-  "duration_s": 11.12,
+  "duration_s": 4.12,
   "replay": "noproof replay bench/receipts/cli/mutants/1d8baf6f2622-drop-fix.json",
-  "digest": "sha256:ef927b30fa8da4e39eb3d228eaf6846f769fdb8e8bb8e04f04ef2e26a3b776f4"
+  "digest": "sha256:5fb01d647e79fd5236475fff36ab177747bcfcba1e8d05c447950117a885b3ec"
 }

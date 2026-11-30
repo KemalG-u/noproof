@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:11:46Z",
+  "created": "2026-11-30T03:56:08Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "adb11e5fb018bb4ef919dade4dd649b5d08fa424"
   },
   "head": {
-    "ref": "679358d17d2ef9b8e0103eb4e8e5c7fd5b4e2a1f",
-    "commit": "679358d17d2ef9b8e0103eb4e8e5c7fd5b4e2a1f",
+    "ref": "96497cdc8db8a482ba0929e13d6e900556d07f27",
+    "commit": "96497cdc8db8a482ba0929e13d6e900556d07f27",
     "tree": "d4660d6a8a93359e2d314da0810196892e9ad106"
   },
   "diff": {
@@ -29,22 +29,81 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "flag_ext_test.go": [
+      "TestExtFlagWithoutGet"
+    ],
+    "flag_schema_type_test.go": [
+      "TestExtFlag_SchemaType"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestExtFlagWithoutGet|TestExtFlag_SchemaType)$ after a panic)",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 8.12,
+      "duration_s": 7.2,
       "counts": {
-        "passed": 878,
-        "skipped": 1,
-        "failed": 1
+        "passed": 1614,
+        "skipped": 5,
+        "failed": 3
       },
       "tests": {
+        "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_appHelp": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_commandHelp": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_mapValues": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_noAction": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_bash": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_bash_withLongFlag": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_bash_withMultipleLongFlag": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_bash_withShortFlag": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_fish": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_shellComplete_zsh": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_sliceValues": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_subcommand": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Run_subcommandNoAction": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Suggest": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::ExampleCommand_Suggest_command": {
+          "status": "passed"
+        },
         "github.com/urfave/cli/v3::TestArgNotSet": {
           "status": "passed"
         },
@@ -132,6 +191,15 @@
         "github.com/urfave/cli/v3::TestArgsUsage/zero_or_more": {
           "status": "passed"
         },
+        "github.com/urfave/cli/v3::TestArgumentRequiredUsageInCommandHelp": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestArgumentRequiredUsageInCommandHelp/optional": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestArgumentRequiredUsageInCommandHelp/required": {
+          "status": "passed"
+        },
         "github.com/urfave/cli/v3::TestArgumentsInvalidType": {
           "status": "passed"
         },
@@ -168,6 +236,36 @@
         "github.com/urfave/cli/v3::TestArgumentsSubcommand/set_sval_and_tval": {
           "status": "passed"
         },
+        "github.com/urfave/cli/v3::TestBoolFlagApply_SetsAllNames": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagApply_SetsCount": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagCountFromCommand": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagCountFromCommand/3_count": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagCountFromCommand/3_count#01": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagCountFromCommand/single_count": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagCountFromCommand/single_count#01": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagCountFromCommand/zero_count": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagCountFromCommand/zero_count#01": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagHelpOutput": {
+          "status": "passed"
+        },
         "github.com/urfave/cli/v3::TestBoolFlagTerminator": {
           "status": "passed"
         },
@@ -181,6 +279,15 @@
           "status": "passed"
         },
         "github.com/urfave/cli/v3::TestBoolFlagTerminator/bool_flag_omitted_value_defaults_to_true": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolFlagValueFromCommand": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolInverseFlagDefaultValidation": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestBoolInverseFlagValidation": {
           "status": "passed"
         },
         "github.com/urfave/cli/v3::TestBoolWithInverseAction": {
@@ -417,6 +524,9 @@
         "github.com/urfave/cli/v3::TestBoolWithInverseWithPrefix/false_false_<nil>": {
           "status": "passed"
         },
+        "github.com/urfave/cli/v3::TestCategorizedHelp": {
+          "status": "passed"
+        },
         "github.com/urfave/cli/v3::TestChainedRequiredArgs": {
           "status": "passed"
         },
@@ -483,6 +593,9 @@
         "github.com/urfave/cli/v3::TestCheckRequiredFlagsWithOnUsageError": {
           "status": "passed"
         },
+        "github.com/urfave/cli/v3::TestCliArgContainsFlag": {
+          "status": "passed"
+        },
         "github.com/urfave/cli/v3::TestCommandAttributeAccessing": {
           "status": "passed"
         },
@@ -531,118 +644,13 @@
         "github.com/urfave/cli/v3::TestCommandHelpPrinter": {
           "status": "passed"
         },
+        "github.com/urfave/cli/v3::TestCommandHelpSuggest": {
+          "status": "passed"
+        },
+        "github.com/urfave/cli/v3::TestCommandHelpSuggestHiddenCommand": {
+          "status": "passed"
+        },
         "github.com/urfave/cli/v3::TestCommandInvalidName": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandMapFlagKeyValueSeparatorInheritance": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandMapFlagKeyValueSeparatorInheritance/leaf_flag": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandMapFlagKeyValueSeparatorInheritance/nearest_ancestor_wins": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandMapFlagKeyValueSeparatorInheritance/root_flag_after_sub": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandMapFlagKeyValueSeparatorInheritance/sub_flag": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandMapFlagKeyValueSeparatorInheritance/sub_sets_the_default_back": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandMapFlagKeyValueSeparatorInheritance/with_root_SliceFlagSeparator": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandMapKeyValueFlagSeparator": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandNoHelpFlag": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn/empty": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn/empty2": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn/end-args": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn/incomplete_string": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn/intflag-from-input": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn/intflag-from-input2": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn/invalid_string": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn/invalid_string2": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdIn/multiflag-from-input": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/empty": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/empty_command_line_argument": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/empty_quotes_before_token": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/multiple_lines": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/quoted_token": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/quoted_whitespace": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/stdin_terminator": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/stdin_terminator_at_EOF": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/token_at_EOF": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/trailing_newline": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/trailing_whitespace": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/unclosed_quote": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/unclosed_quoted_whitespace": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinPositionalArgs/whitespace": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinReadError": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinReadError/#00": {
-          "status": "passed"
-        },
-        "github.com/urfave/cli/v3::TestCommandReadArgsFromStdinReadError/file.txt": {
           "status": "passed"
         }
       }
@@ -650,10 +658,10 @@
   },
   "verdict": "NO-PROOF",
   "reasons": [
-    "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestExtFlagWithoutGet"
+    "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestExtFlagWithoutGet, github.com/urfave/cli/v3::TestExtFlag_SchemaType, github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get"
   ],
   "proving_tests": [],
-  "duration_s": 8.26,
+  "duration_s": 7.34,
   "replay": "noproof replay bench/receipts/cli/mutants/bd73abc74526-drop-fix.json",
-  "digest": "sha256:3edab986ffa95b3eddde505e458acef521568df120ade1b16406c21113f378f3"
+  "digest": "sha256:e7c40068395b637c59dadb5539bfb1e24c2f2e105edb97af3dbc8c0ab0cd28d7"
 }

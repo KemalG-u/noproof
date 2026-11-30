@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `f9abbbbb48` -> head `a162a487ca` | runner `pytest` | 12.3 s
+Base `f9abbbbb48` -> head `54e14db36c` | runner `pytest` | 12.62 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -12,8 +12,8 @@ Tests that fail before the fix and pass after it:
 - `tests.test_asgi::test_asgi_exc_no_raise[asyncio]`
 - `tests.test_asgi::test_asgi_exc_no_raise[trio]`
 
-> 2 test(s) fail before the fix and pass after it; no regressions
+> 2 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/httpx/mutants/a682f6f1c7f1-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `73d859181429` | sha256:5f3d998286b5</sub>
+<sub>noproof 0.1.0 | tree `7578d288fdbb` | sha256:871907ff4815</sub>

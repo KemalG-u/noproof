@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:44Z",
+  "created": "2026-11-30T04:10:56Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "dbf85f6104904d539cabceebec234e817fa0df0c"
   },
   "head": {
-    "ref": "59a67a2ec8a263393a8c98959c7488e2e1ee386b",
-    "commit": "59a67a2ec8a263393a8c98959c7488e2e1ee386b",
+    "ref": "3d03a2f2f10871a66eac64e54672466700bdc058",
+    "commit": "3d03a2f2f10871a66eac64e54672466700bdc058",
     "tree": "f9138b935794a5ceae4d8640e0a9aae3cd477c85"
   },
   "diff": {
@@ -28,16 +28,22 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "command_test.go": [
+      "TestChildFlagShadowsParentPersistentFlag",
+      "TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 0.49,
+      "duration_s": 1.04,
       "counts": {
         "passed": 218,
         "failed": 2
@@ -133,7 +139,7 @@
         "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestChildFlagShadowsParentPersistentFlag\n    command_test.go:732: InheritedFlags should not contain shadowed flag \"intf\"\n    command_test.go:735: LocalFlags expected to contain \"intf\", got \"nil\"\n--- FAIL: TestChildFlagShadowsParentPersistentFlag (0.00s)"
+          "message": "command_test.go:732: InheritedFlags should not contain shadowed flag \"intf\"\n=== RUN   TestChildFlagShadowsParentPersistentFlag\n    command_test.go:732: InheritedFlags should not contain shadowed flag \"intf\"\n    command_test.go:735: LocalFlags expected to contain \"intf\", got \"nil\"\n--- FAIL: TestChildFlagShadowsParentPersistentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestChildFlagWithParentLocalFlag": {
           "status": "passed"
@@ -363,7 +369,7 @@
         "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag": {
           "status": "failed",
           "kind": "assert",
-          "message": "child foo usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n        \n        \n        Got:\n        Usage:\n          parent child [flags]\n        \n        Flags:\n              --baz    child baz usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n              --foo   parent foo usage\n        \n--- FAIL: TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag (0.00s)"
+          "message": "command_test.go:915: Help text mismatch.\nchild foo usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n        \n        \n        Got:\n        Usage:\n          parent child [flags]\n        \n        Flags:\n              --baz    child baz usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n              --foo   parent foo usage\n        \n--- FAIL: TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestHelpExecutedOnNonRunnableChild": {
           "status": "passed"
@@ -655,7 +661,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag, github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
   ],
   "proving_tests": [],
-  "duration_s": 0.52,
+  "duration_s": 1.11,
   "replay": "noproof replay bench/receipts/cobra/mutants/22b617914c88-drop-fix.json",
-  "digest": "sha256:463b44e6cf4630f7875cf080ac4010c814a504402ac33396c9f7879bafaf6912"
+  "digest": "sha256:5a1fcb78f70159e84932f1d43266f505d4778357ae63548e143ee7868df59fb3"
 }

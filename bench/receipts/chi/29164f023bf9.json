@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T01:52:44Z",
+  "created": "2026-11-30T04:14:52Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -42,11 +42,22 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 2.38,
+      "duration_s": 4.22,
+      "counts": {
+        "passed": 75,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 4.03,
       "counts": {
         "passed": 75,
         "failed": 1
@@ -55,7 +66,7 @@
         "github.com/go-chi/chi/v5::TestWalkRouteWithHandlerAndSubrouter": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestWalkRouteWithHandlerAndSubrouter\n    tree_test.go:605: expected Walk to include GET /foo/bar, got map[GET /foo/bar/{id}:true]\n--- FAIL: TestWalkRouteWithHandlerAndSubrouter (0.00s)"
+          "message": "tree_test.go:605: expected Walk to include GET /foo/bar, got map[GET /foo/bar/{id}:true]\n=== RUN   TestWalkRouteWithHandlerAndSubrouter\n    tree_test.go:605: expected Walk to include GET /foo/bar, got map[GET /foo/bar/{id}:true]\n--- FAIL: TestWalkRouteWithHandlerAndSubrouter (0.00s)"
         },
         "github.com/go-chi/chi/v5::TestCustomHTTPMethod": {
           "status": "passed"
@@ -120,10 +131,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 2.5,
+      "duration_s": 3.73,
       "counts": {
         "passed": 76
       },
@@ -198,19 +209,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 2.42,
+        "duration_s": 4.11,
         "counts": {
           "passed": 71
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 2.47,
+        "duration_s": 4.45,
         "counts": {
           "passed": 76
         }
@@ -221,12 +232,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/go-chi/chi/v5::TestWalkRouteWithHandlerAndSubrouter"
   ],
-  "duration_s": 9.84,
+  "duration_s": 20.68,
   "replay": "noproof replay bench/receipts/chi/29164f023bf9.json",
-  "digest": "sha256:7203a3c2a4569fadacb679932be80016f4ffdd54aa045f504d7462c892e3fd57"
+  "digest": "sha256:02c8403bea053641a818086359aea74f543ec3bbb725310b2ce19560120537ac"
 }

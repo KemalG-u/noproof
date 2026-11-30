@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:32:30Z",
+  "created": "2026-11-30T04:37:09Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "08a7bc6d2a2af02268b09b3b5fd8079546c81c03"
   },
   "head": {
-    "ref": "99e0c66a5fe53d56d0baa964503b0310474d5bda",
-    "commit": "99e0c66a5fe53d56d0baa964503b0310474d5bda",
+    "ref": "6cc0a64704f2d93633dc29f0d5a41d956f915cf1",
+    "commit": "6cc0a64704f2d93633dc29f0d5a41d956f915cf1",
     "tree": "ed5b5898fa083e05695b540970af30a1ea0e6a8a"
   },
   "diff": {
@@ -28,6 +28,25 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_abort_interrupt.py": [
+      "__init__",
+      "_exit_code",
+      "_interrupt_prompt",
+      "_interrupting_command",
+      "_prompting_command",
+      "cli",
+      "flush",
+      "interrupted_exit",
+      "isatty",
+      "show",
+      "test_interrupt_while_exiting_after_success",
+      "test_interrupt_while_reporting_abort",
+      "test_interrupt_while_reporting_error",
+      "test_late_interrupt_with_disabled_standalone_mode",
+      "write"
+    ]
+  },
   "runner": {
     "name": "pytest",
     "python": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-d8b9d6ab/bin/python",
@@ -35,10 +54,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e5f302cj/junit-green.xml -o junit_family=xunit1 tests/test_abort_interrupt.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-fc518e4121-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v_e575g1/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v_e575g1/junit-green.xml -o junit_family=xunit1 tests/test_abort_interrupt.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 0.55,
+      "duration_s": 0.47,
       "counts": {
         "passed": 3,
         "failed": 5
@@ -47,17 +66,17 @@
         "tests.test_abort_interrupt::test_interrupt_while_exiting_after_success": {
           "status": "failed",
           "kind": "assert",
-          "message": "Failed: KeyboardInterrupt escaped Command.main()\nself = <Command cli>, args = [], prog_name = 'cli', complete_var = None\nstandalone_mode = True, windows_expand_args = True, extra = {}\nctx = <click.core.Context object at 0x7c14b8f375c0>, rv = None\n\n    def main(\n        self,\n        args: cabc.Sequence[str] | None = None,\n        prog_name: str | None = None,\n        complete_var: str | None = None,\n        standalone_mode: bool = True,\n        windows_expand_args: bool = True,\n        **extra: "
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\nself = <Command cli>, args = [], prog_name = 'cli', complete_var = None\nstandalone_mode = True, windows_expand_args = True, extra = {}\nctx = <click.core.Context object at 0x7a050d345370>, rv = None\n\n    def main(\n        self,\n        args: cabc.Sequence[str] | None = None,\n        prog_name: str | None = None,\n        complete_var: str | None = None,\n        standalone_mode: bool = True,\n        windows_expand_args: bool = True,\n        **extra: "
         },
         "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-1]": {
           "status": "failed",
           "kind": "assert",
-          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise KeyboardInterrupt\nE       KeyboardInterrupt\n\ntests/test_abort_interrupt.py:71: KeyboardInterrupt\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x7c14b8f36600>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c14b8f373e0>\n\n    def _exit_code(cli, stderr, monkeypatch):\n        \"\"\"Run *cli* in s"
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise KeyboardInterrupt\nE       KeyboardInterrupt\n\ntests/test_abort_interrupt.py:71: KeyboardInterrupt\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x7a050d5cb380>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a050d5cae40>\n\n    def _exit_code(cli, stderr, monkeypatch):\n        \"\"\"Run *cli* in s"
         },
         "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-2]": {
           "status": "failed",
           "kind": "assert",
-          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise KeyboardInterrupt\nE       KeyboardInterrupt\n\ntests/test_abort_interrupt.py:71: KeyboardInterrupt\n\nThe above exception was the direct cause of the following exception:\n\nself = <Command cli>, args = [], prog_name = 'cli', complete_var = None\nstandalone_mode = True, windows_expand_args = True, extra = {}\nctx = <click.core.Context object at 0x7c14b8f37a10>\n\n    def main(\n        self,\n        args: cabc.Se"
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise KeyboardInterrupt\nE       KeyboardInterrupt\n\ntests/test_abort_interrupt.py:71: KeyboardInterrupt\n\nThe above exception was the direct cause of the following exception:\n\nself = <Command cli>, args = [], prog_name = 'cli', complete_var = None\nstandalone_mode = True, windows_expand_args = True, extra = {}\nctx = <click.core.Context object at 0x7a050d347590>\n\n    def main(\n        self,\n        args: cabc.Se"
         },
         "tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-None]": {
           "status": "passed"
@@ -73,7 +92,7 @@
         "tests.test_abort_interrupt::test_interrupt_while_reporting_error": {
           "status": "failed",
           "kind": "assert",
-          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise InterruptedReport(\"boom\")\nE       test_abort_interrupt.test_interrupt_while_reporting_error.<locals>.InterruptedReport: boom\n\ntests/test_abort_interrupt.py:128: InterruptedReport\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x7c14b8f39af0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c14"
+          "message": "Failed: KeyboardInterrupt escaped Command.main()\n@click.command()\n    def cli():\n>       raise InterruptedReport(\"boom\")\nE       test_abort_interrupt.test_interrupt_while_reporting_error.<locals>.InterruptedReport: boom\n\ntests/test_abort_interrupt.py:128: InterruptedReport\n\nDuring handling of the above exception, another exception occurred:\n\ncli = <Command cli>\nstderr = <test_abort_interrupt.RecordingStderr object at 0x7a050d3477d0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a05"
         },
         "tests.test_abort_interrupt::test_late_interrupt_with_disabled_standalone_mode": {
           "status": "passed"
@@ -86,7 +105,7 @@
     "tests-only change and the tests do not pass: tests.test_abort_interrupt::test_interrupt_while_exiting_after_success, tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-1], tests.test_abort_interrupt::test_interrupt_while_reporting_abort[body-2], tests.test_abort_interrupt::test_interrupt_while_reporting_abort[prompt-1], tests.test_abort_interrupt::test_interrupt_while_reporting_error"
   ],
   "proving_tests": [],
-  "duration_s": 0.72,
+  "duration_s": 0.62,
   "replay": "noproof replay bench/receipts/click/mutants/fc518e41218b-drop-fix.json",
-  "digest": "sha256:92705ff36077e940905401f86ae85515ea2b29e16d99a46a2dd1a771b6ed4681"
+  "digest": "sha256:a67eb37a5dfceb4ea4638a4df6815b5ecd13ad3859abba03c174bf871b78ac96"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:47Z",
+  "created": "2026-11-30T04:11:01Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "dbf85f6104904d539cabceebec234e817fa0df0c"
   },
   "head": {
-    "ref": "4063a320a880e007379f16a0116d35661ac5572a",
-    "commit": "4063a320a880e007379f16a0116d35661ac5572a",
+    "ref": "400d61fcd69fa36bd473cee6f7f5342f39fef326",
+    "commit": "400d61fcd69fa36bd473cee6f7f5342f39fef326",
     "tree": "5e66654e27f389226c5f0243d568d78560574f68"
   },
   "diff": {
@@ -41,11 +41,23 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.51,
+      "duration_s": 0.57,
+      "counts": {
+        "passed": 218,
+        "skipped": 1,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.92,
       "counts": {
         "passed": 218,
         "skipped": 1,
@@ -55,7 +67,7 @@
         "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag": {
           "status": "failed",
           "kind": "assert",
-          "message": "child foo usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n        \n        \n        Got:\n        Usage:\n          parent child [flags]\n        \n        Flags:\n              --baz    child baz usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n              --foo   parent foo usage\n        \n--- FAIL: TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag (0.00s)"
+          "message": "command_test.go:916: Help text mismatch.\nchild foo usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n        \n        \n        Got:\n        Usage:\n          parent child [flags]\n        \n        Flags:\n              --baz    child baz usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n              --foo   parent foo usage\n        \n--- FAIL: TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -120,10 +132,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.56,
+      "duration_s": 1.22,
       "counts": {
         "passed": 219,
         "skipped": 1
@@ -199,20 +211,20 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.58,
+        "duration_s": 0.86,
         "counts": {
           "passed": 218,
           "skipped": 1
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.24,
+        "duration_s": 0.64,
         "counts": {
           "passed": 219,
           "skipped": 1
@@ -224,12 +236,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
   ],
-  "duration_s": 1.96,
+  "duration_s": 4.36,
   "replay": "noproof replay bench/receipts/cobra/mutants/22b617914c88-add-skip.json",
-  "digest": "sha256:c0a79b7332df872bb8bcebad92ba6fee2742f677832b3b79dde86c9d83dd4414"
+  "digest": "sha256:eb049aa3d476cf5081252a765c2f5ac5160b5ce8199e3168fbb56ecd8720177f"
 }

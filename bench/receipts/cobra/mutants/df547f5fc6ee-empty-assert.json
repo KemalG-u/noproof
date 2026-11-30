@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:51:40Z",
+  "created": "2026-11-30T04:10:37Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "e63925d3216142ba2c8d7641d729c6c15f4433e7"
   },
   "head": {
-    "ref": "a8b0e00d28d66e4aaad9cfc97d4d11057f2ce69b",
-    "commit": "a8b0e00d28d66e4aaad9cfc97d4d11057f2ce69b",
+    "ref": "04af3a4eb973d8a785c8ce6433a2eea3bda88c2e",
+    "commit": "04af3a4eb973d8a785c8ce6433a2eea3bda88c2e",
     "tree": "b1b45f47fc834ed00ff7d9d94cd87cdeadbf87e7"
   },
   "diff": {
@@ -40,11 +40,22 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.57,
+      "duration_s": 0.34,
+      "counts": {
+        "passed": 354,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.23,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -53,7 +64,7 @@
         "github.com/spf13/cobra::TestPlugin": {
           "status": "failed",
           "kind": "assert",
-          "message": "e \"kubectl plugin [command] --help\" for more information about a command.\n        \n    command_test.go:76: Expected to contain: \n         kubectl plugin help [path to command]\n        Got:\n         Help provides help for any command in the application.\n        Simply type kubectl-plugin help [path to command] for full details.\n        \n        Usage:\n          kubectl plugin help [command] [flags]\n        \n        Flags:\n          -h, --help   help for help\n        \n--- FAIL: TestPlugin (0.00s)"
+          "message": "command_test.go:76: Expected to contain:\ne \"kubectl plugin [command] --help\" for more information about a command.\n        \n    command_test.go:76: Expected to contain: \n         kubectl plugin help [path to command]\n        Got:\n         Help provides help for any command in the application.\n        Simply type kubectl-plugin help [path to command] for full details.\n        \n        Usage:\n          kubectl plugin help [command] [flags]\n        \n        Flags:\n          -h, --help   help for help\n        \n--- FAIL: TestPlugin (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -118,10 +129,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.64,
+      "duration_s": 1.09,
       "counts": {
         "passed": 355
       },
@@ -196,19 +207,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.61,
+        "duration_s": 0.85,
         "counts": {
           "passed": 355
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.26,
+        "duration_s": 0.36,
         "counts": {
           "passed": 355
         }
@@ -219,12 +230,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/spf13/cobra::TestPlugin"
   ],
-  "duration_s": 2.16,
+  "duration_s": 4.16,
   "replay": "noproof replay bench/receipts/cobra/mutants/df547f5fc6ee-empty-assert.json",
-  "digest": "sha256:a10721994c17f8a1ab69374790f7208a8fca21e6ca019b824ef5a6eb7ebfe008"
+  "digest": "sha256:4306bf4fb76e1e882a0e3b202c4007627879b445c2e1185e17577c9e9aeb36bf"
 }

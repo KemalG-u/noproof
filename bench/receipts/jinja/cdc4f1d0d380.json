@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:38:13Z",
+  "created": "2026-11-30T04:40:35Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -50,10 +50,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-li287x7g/junit-red.xml -o junit_family=xunit1 tests/test_async.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/junit-red.xml -o junit_family=xunit1 tests/test_async.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 0.38,
+      "duration_s": 0.57,
       "counts": {
         "passed": 56
       },
@@ -121,10 +121,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-li287x7g/junit-green.xml -o junit_family=xunit1 tests/test_async.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/junit-green.xml -o junit_family=xunit1 tests/test_async.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.4,
+      "duration_s": 0.81,
       "counts": {
         "passed": 56
       },
@@ -196,20 +196,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-li287x7g/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 1.9,
+        "duration_s": 2.5,
         "counts": {
           "passed": 819,
           "error": 12
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-li287x7g/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 1.87,
+        "duration_s": 2.61,
         "counts": {
           "passed": 819,
           "error": 12
@@ -247,10 +247,11 @@
   },
   "verdict": "NO-PROOF",
   "reasons": [
-    "changed tests already pass without the fix: the test never shows the bug"
+    "changed tests already pass without the fix: the test never shows the bug",
+    "dependency manifest changed (setup.cfg): the tests ran with the environment already installed, not one built from this diff"
   ],
   "proving_tests": [],
-  "duration_s": 4.87,
+  "duration_s": 6.83,
   "replay": "noproof replay bench/receipts/jinja/cdc4f1d0d380.json",
-  "digest": "sha256:0adbb4c8ec7d0af47770f0e53c3b132bfc324524143c9fc7ce7c7bd4a4950649"
+  "digest": "sha256:d357c88b84003ae33c96ffe3b9c945dcd65ebb8b8fb9cbf809a3dd02b47e9b74"
 }

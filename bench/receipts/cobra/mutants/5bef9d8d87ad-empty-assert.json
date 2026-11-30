@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:51:36Z",
+  "created": "2026-11-30T04:10:15Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "ff7c561cf741ac36ab319f528d93e738ae284835"
   },
   "head": {
-    "ref": "748069d0ffe39d05f46d3252267c66461baceea8",
-    "commit": "748069d0ffe39d05f46d3252267c66461baceea8",
+    "ref": "ecb87a4cd771ba23a7804e3586cbaa840dd4013a",
+    "commit": "ecb87a4cd771ba23a7804e3586cbaa840dd4013a",
     "tree": "c371cb97fd982de058108908376e3a130568808b"
   },
   "diff": {
@@ -42,11 +42,22 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.59,
+      "duration_s": 0.33,
+      "counts": {
+        "passed": 375,
+        "failed": 3
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.8,
       "counts": {
         "passed": 375,
         "failed": 3
@@ -55,17 +66,17 @@
         "github.com/spf13/cobra::TestPlugin": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestPlugin\n    command_test.go:76: Expected to contain: \n         version for kubectl plugin\n        Got:\n         Usage:\n          kubectl plugin [flags]\n        \n        Flags:\n          -h, --help      help for kubectl plugin\n          -v, --version   version for kubectl-plugin\n        \n--- FAIL: TestPlugin (0.00s)"
+          "message": "command_test.go:76: Expected to contain:\n=== RUN   TestPlugin\n    command_test.go:76: Expected to contain: \n         version for kubectl plugin\n        Got:\n         Usage:\n          kubectl plugin [flags]\n        \n        Flags:\n          -h, --help      help for kubectl plugin\n          -v, --version   version for kubectl-plugin\n        \n--- FAIL: TestPlugin (0.00s)"
         },
         "github.com/spf13/cobra::TestPluginWithSubCommands": {
           "status": "failed",
           "kind": "assert",
-          "message": "sage:\n          kubectl plugin [command]\n        \n        Available Commands:\n          completion  Generate the autocompletion script for the specified shell\n          help        Help about any command\n          sub         \n        \n        Flags:\n          -h, --help      help for kubectl plugin\n          -v, --version   version for kubectl-plugin\n        \n        Use \"kubectl plugin [command] --help\" for more information about a command.\n        \n--- FAIL: TestPluginWithSubCommands (0.00s)"
+          "message": "command_test.go:76: Expected to contain:\nsage:\n          kubectl plugin [command]\n        \n        Available Commands:\n          completion  Generate the autocompletion script for the specified shell\n          help        Help about any command\n          sub         \n        \n        Flags:\n          -h, --help      help for kubectl plugin\n          -v, --version   version for kubectl-plugin\n        \n        Use \"kubectl plugin [command] --help\" for more information about a command.\n        \n--- FAIL: TestPluginWithSubCommands (0.00s)"
         },
         "github.com/spf13/cobra::TestVersionFlagExecutedDiplayName": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestVersionFlagExecutedDiplayName\n    command_test.go:76: Expected to contain: \n         kubectl plugin version 1.0.0\n        Got:\n         kubectl-plugin version 1.0.0\n        \n--- FAIL: TestVersionFlagExecutedDiplayName (0.00s)"
+          "message": "command_test.go:76: Expected to contain:\n=== RUN   TestVersionFlagExecutedDiplayName\n    command_test.go:76: Expected to contain: \n         kubectl plugin version 1.0.0\n        Got:\n         kubectl-plugin version 1.0.0\n        \n--- FAIL: TestVersionFlagExecutedDiplayName (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -130,10 +141,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.59,
+      "duration_s": 0.74,
       "counts": {
         "passed": 378
       },
@@ -214,19 +225,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.57,
+        "duration_s": 0.99,
         "counts": {
           "passed": 377
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.24,
+        "duration_s": 0.66,
         "counts": {
           "passed": 378
         }
@@ -237,14 +248,14 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "3 test(s) fail before the fix and pass after it; no regressions"
+    "3 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/spf13/cobra::TestPlugin",
     "github.com/spf13/cobra::TestPluginWithSubCommands",
     "github.com/spf13/cobra::TestVersionFlagExecutedDiplayName"
   ],
-  "duration_s": 2.08,
+  "duration_s": 3.66,
   "replay": "noproof replay bench/receipts/cobra/mutants/5bef9d8d87ad-empty-assert.json",
-  "digest": "sha256:61c41bcc20d89381113cb13dc25024bbd758d6c11ecf20a5ddc3405069be89cb"
+  "digest": "sha256:425c55d0250e40e5f810c76b0aca01b90fcf05bb607b92b0ef12c772d77b3b48"
 }

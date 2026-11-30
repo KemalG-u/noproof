@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T01:57:01Z",
+  "created": "2026-11-30T04:20:41Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "a54874f0e2f12647a19e82ee70dfa8185014100c"
   },
   "head": {
-    "ref": "3ba17b9aaa0980468bdf12614bd8726e763f028d",
-    "commit": "3ba17b9aaa0980468bdf12614bd8726e763f028d",
+    "ref": "a9fc21c8fce8d992f875e252d345707ae48b4d8b",
+    "commit": "a9fc21c8fce8d992f875e252d345707ae48b4d8b",
     "tree": "9462827e630129140f5a59e6c327d6a89e418a27"
   },
   "diff": {
@@ -28,16 +28,21 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "middleware/wrap_writer_test.go": [
+      "TestHttpFancyWriterReadFromByteCountWithTee"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 ./middleware",
+      "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 26.88,
+      "duration_s": 27.06,
       "counts": {
         "passed": 92,
         "failed": 1
@@ -178,7 +183,7 @@
         "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestHttpFancyWriterReadFromByteCountWithTee\n    wrap_writer_test.go:109: expecting values to be equal but got: '11' and '22'\n--- FAIL: TestHttpFancyWriterReadFromByteCountWithTee (0.00s)"
+          "message": "wrap_writer_test.go:109: expecting values to be equal but got: '11' and '22'\n=== RUN   TestHttpFancyWriterReadFromByteCountWithTee\n    wrap_writer_test.go:109: expecting values to be equal but got: '11' and '22'\n--- FAIL: TestHttpFancyWriterReadFromByteCountWithTee (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterRemembersWroteHeaderWhenFlushed": {
           "status": "passed"
@@ -332,7 +337,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee"
   ],
   "proving_tests": [],
-  "duration_s": 26.91,
+  "duration_s": 27.26,
   "replay": "noproof replay bench/receipts/chi/mutants/4ef87eaf2cfb-drop-fix.json",
-  "digest": "sha256:04080c47f375797638b204c7f50364425e3b8c7248bf697be45238b8e7ebf0f4"
+  "digest": "sha256:dab09f34e4ca0f4fe7824506e8e10ee4d3b09b516ace5d4175dca660332b1c1f"
 }

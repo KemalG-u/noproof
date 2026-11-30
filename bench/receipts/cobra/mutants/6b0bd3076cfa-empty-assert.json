@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:51:42Z",
+  "created": "2026-11-30T04:10:48Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "cc7e235fc26cfd0b5ae36c960f399eea4badaa3e"
   },
   "head": {
-    "ref": "a5ad7d4fef02575bb9d3a0a9789a5ff7e4426916",
-    "commit": "a5ad7d4fef02575bb9d3a0a9789a5ff7e4426916",
+    "ref": "7b8e9fa6ad88d9f470f01af57c495eaa8769d65d",
+    "commit": "7b8e9fa6ad88d9f470f01af57c495eaa8769d65d",
     "tree": "26917dbfb8494b532812e752082a468584e46270"
   },
   "diff": {
@@ -41,10 +41,10 @@
   },
   "steps": {
     "red": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 0.59,
+      "duration_s": 0.75,
       "counts": {
         "passed": 299
       },
@@ -112,10 +112,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.59,
+      "duration_s": 0.98,
       "counts": {
         "passed": 299
       },
@@ -187,19 +187,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.55,
+        "duration_s": 1.07,
         "counts": {
           "passed": 285
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.23,
+        "duration_s": 0.37,
         "counts": {
           "passed": 299
         }
@@ -213,7 +213,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 2.04,
+  "duration_s": 3.29,
   "replay": "noproof replay bench/receipts/cobra/mutants/6b0bd3076cfa-empty-assert.json",
-  "digest": "sha256:a6606eeb53703baadfd917753581fd8fc0996c6493ebfd011e32794d6043f7df"
+  "digest": "sha256:1b6401026e11e1ce8b3e0aa92088d564dad83ffea0d53af3e378138a4e2a36a5"
 }

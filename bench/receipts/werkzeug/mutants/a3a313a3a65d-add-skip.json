@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:42:57Z",
+  "created": "2026-11-30T04:45:03Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,8 +13,8 @@
     "commit": "3712c7b24511e2a5d70a3572ccbe2af9e2c969c1"
   },
   "head": {
-    "ref": "920c452139e922cfa21277ea99ec0c751ad417f5",
-    "commit": "920c452139e922cfa21277ea99ec0c751ad417f5",
+    "ref": "86b0c5108aa1fa5fdaef49d30bcb3452a152778d",
+    "commit": "86b0c5108aa1fa5fdaef49d30bcb3452a152778d",
     "tree": "ac06108223ebc612c4f79aadc2890da8745db10c"
   },
   "diff": {
@@ -45,7 +45,7 @@
     "added-skip: tests/test_test.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.01,
+  "duration_s": 0.03,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/a3a313a3a65d-add-skip.json",
-  "digest": "sha256:078ef2c48bb418dd9d86d595f7c678b920dc80f0ea8cca1dfd31c056ac4cea93"
+  "digest": "sha256:429163d57a5058f4d359f6a0d33c88bf68f8b758b30fcfd2141ac69a30e9b40f"
 }

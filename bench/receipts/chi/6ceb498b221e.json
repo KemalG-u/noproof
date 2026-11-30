@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:02:35Z",
+  "created": "2026-11-30T04:26:46Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -40,11 +40,22 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 4.13,
+      "duration_s": 3.33,
+      "counts": {
+        "passed": 59,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 4.44,
       "counts": {
         "passed": 59,
         "failed": 1
@@ -53,7 +64,7 @@
         "github.com/go-chi/chi/v5::TestMuxFind": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestMuxFind\n    mux_test.go:1903: expecting to find pattern /users/{id} for route: GET /users/1\n--- FAIL: TestMuxFind (0.00s)"
+          "message": "mux_test.go:1903: expecting to find pattern /users/{id} for route: GET /users/1\n=== RUN   TestMuxFind\n    mux_test.go:1903: expecting to find pattern /users/{id} for route: GET /users/1\n--- FAIL: TestMuxFind (0.00s)"
         },
         "github.com/go-chi/chi/v5::TestCustomHTTPMethod": {
           "status": "passed"
@@ -118,10 +129,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 4.32,
+      "duration_s": 3.31,
       "counts": {
         "passed": 60
       },
@@ -196,19 +207,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 9.59,
+        "duration_s": 3.86,
         "counts": {
           "passed": 60
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 2.72,
+        "duration_s": 2.78,
         "counts": {
           "passed": 60
         }
@@ -219,12 +230,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/go-chi/chi/v5::TestMuxFind"
   ],
-  "duration_s": 20.91,
+  "duration_s": 17.97,
   "replay": "noproof replay bench/receipts/chi/6ceb498b221e.json",
-  "digest": "sha256:c4365c12773920d3feaa3734f5523e1ea0c252d3e6a5fc1dd3bc3c2ea50a8312"
+  "digest": "sha256:0989376de23a713df80ac7e173f0d6bc6343cebd050b64b67e0f4a18425cc4ae"
 }

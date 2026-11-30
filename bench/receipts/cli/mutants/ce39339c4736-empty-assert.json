@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:54:21Z",
+  "created": "2026-11-30T03:53:49Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "7b834860b8afb13bc311cb1ca420e488a9facfc2"
   },
   "head": {
-    "ref": "98636ca8bfa8c7b9ac0c3dbe5039c1a911751b77",
-    "commit": "98636ca8bfa8c7b9ac0c3dbe5039c1a911751b77",
+    "ref": "97b5485544ffe437db9277928a9969478b873fc2",
+    "commit": "97b5485544ffe437db9277928a9969478b873fc2",
     "tree": "61ab9d5011028c434a17ce2072bc3e8b236018ac"
   },
   "diff": {
@@ -41,10 +41,10 @@
   },
   "steps": {
     "red": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 4.63,
+      "duration_s": 4.01,
       "counts": {
         "passed": 1620,
         "skipped": 5
@@ -113,10 +113,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 4.59,
+      "duration_s": 3.96,
       "counts": {
         "passed": 1620,
         "skipped": 5
@@ -189,20 +189,20 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 4.39,
+        "duration_s": 4.04,
         "counts": {
           "passed": 1620,
           "skipped": 5
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 1.06,
+        "duration_s": 1.02,
         "counts": {
           "passed": 1620,
           "skipped": 5
@@ -217,7 +217,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 15.04,
+  "duration_s": 13.36,
   "replay": "noproof replay bench/receipts/cli/mutants/ce39339c4736-empty-assert.json",
-  "digest": "sha256:70f39a4d2e2ffe20e94af7f6cf70f4c6586822f95a9d6c646a87506bd6e2acca"
+  "digest": "sha256:16e42ec332feb787f75b1a89fd79d88445d9157dc6ae67fc2d010d3bc07882b7"
 }

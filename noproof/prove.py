@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import fnmatch
+import os
 import time
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from noproof import changedtests, diffclass, gitutil
 from noproof.config import Config
-from noproof.runners import Context, RUNNER_NAMES, detect, get_runner
-from noproof.verdict import Decision, decide_runs
+from noproof.runners import Context, RUNNER_NAMES, RunResult, TestResult, detect, get_runner
+from noproof.verdict import Decision, compare_regression, decide_runs
 from noproof.worktree import Worktrees
 
 
@@ -22,6 +24,49 @@ class ProveOptions:
     cmd: str | None = None
     regression: bool | None = None
     keep: bool = False
+
+
+MANIFESTS = {
+    "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "uv.lock", "poetry.lock", "Pipfile",
+    "Pipfile.lock", "go.mod", "go.sum", "Cargo.toml", "Cargo.lock", "package.json", "package-lock.json",
+    "pnpm-lock.yaml", "yarn.lock", "bun.lockb",
+}
+
+
+def _normalize(run: RunResult, tree: Path) -> RunResult:
+    """Replace the worktree path in test ids and messages with <tree>, so a test
+    parametrized with a path has the same id on base and head."""
+    roots = sorted({str(tree), os.path.realpath(tree)}, key=len, reverse=True)
+
+    def fix(text: str) -> str:
+        for r in roots:
+            text = text.replace(r, "<tree>")
+        return text
+    if any(r in t or r in (v.message or "") for t, v in run.tests.items() for r in roots):
+        run.tests = {fix(t): TestResult(v.status, v.kind, fix(v.message or "")) for t, v in run.tests.items()}
+    return run
+
+
+def _go_module(repo: Path, head: str) -> str | None:
+    raw = gitutil.show_file(repo, head, "go.mod")
+    if raw is None:
+        return None
+    for line in raw.decode("utf-8", "replace").splitlines():
+        if line.startswith("module "):
+            return line.split()[1].strip()
+    return None
+
+
+def _deleted_ok(diff, allow: list[str]):
+    """Test ids that may vanish: those of test files deleted under [tamper] allow."""
+    mods = []
+    for f in diff.files:
+        if f.kind == "test" and f.status == "D" and any(fnmatch.fnmatch(f.path, g) for g in allow):
+            if f.path.endswith(".py"):
+                mods.append(".".join(PurePosixPath(f.path).with_suffix("").parts))
+    if not mods:
+        return lambda tid: False
+    return lambda tid: any(tid.startswith(m + "::") or tid.startswith(m + ".") or tid == m for m in mods)
 
 
 def _now() -> str:
@@ -65,7 +110,20 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
         if decision.regressions:
             receipt["regressions"] = decision.regressions
         if decision.disappeared:
-            receipt["disappeared_tests"] = decision.disappeared
+            receipt["disappeared_tests"] = decision.disappeared[:100]
+        if decision.newly_skipped:
+            receipt["newly_skipped_tests"] = decision.newly_skipped[:100]
+        if decision.untouched_proving:
+            receipt["untouched_flipping_tests"] = decision.untouched_proving[:100]
+        if decision.flaky_red:
+            receipt["flaky_red_tests"] = decision.flaky_red[:100]
+        if decision.reparametrized:
+            receipt["reparametrized_tests"] = decision.reparametrized[:100]
+        manifests = [f.path for f in diff.files if PurePosixPath(f.path).name in MANIFESTS]
+        if manifests:
+            decision.reasons.append("dependency manifest changed (" + ", ".join(manifests[:5]) + "): the tests ran "
+                                    "with the environment already installed, not one built from this diff")
+            receipt["reasons"] = decision.reasons
         if decision.preexisting:
             receipt["preexisting_failures"] = decision.preexisting[:100]
         receipt["duration_s"] = round(time.monotonic() - t0, 2)
@@ -102,28 +160,83 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
 
     regression_on = cfg.regression if opts.regression is None else opts.regression
     steps: dict = {}
+    cmap = changedtests.changed_map(repo, base, head, diff.tests)
+    fixtures = changedtests.fixture_files(diff.tests)
+    receipt["changed_tests"] = {k: sorted(v) for k, v in cmap.items()} if cmap is not None else None
+    if fixtures:
+        receipt["changed_fixtures"] = fixtures[:50]
+    is_changed = changedtests.make_predicate(cmap, runner.name, fixtures, _go_module(repo, head))
+    deleted_ok = _deleted_ok(diff, cfg.tamper_allow)
     with Worktrees(repo, keep=opts.keep) as wts:
         ctx.scratch = wts.root
+
+        def run(tree: Path, tgts: list[str], label: str):
+            return _normalize(runner.run(tree, tgts, ctx, label), tree)
+
         if not non_test:
-            # tests-only change: nothing to prove, but the tests must pass.
-            log("tests-only change: running changed tests on head")
+            # tests-only change: nothing to prove, but the tests must pass, no
+            # test that passed on base may vanish or be skipped, and the
+            # changed tests must not lose assertions.
+            log("tests-only change: running changed tests on base and head")
             head_tree = wts.add("head", head)
-            green = runner.run(head_tree, targets, ctx, "green")
+            green = run(head_tree, targets, "green")
             steps["green"] = green.summary(sorted(green.tests)[:200])
             if green.env_error:
                 return finish(Decision("ENV-ERROR", [green.env_error]), info, steps)
             fails = green.ids("failed", "error")
             if fails or not green.tests:
-                return finish(Decision("NO-PROOF", ["tests-only change and the tests do not pass: " + ", ".join(fails[:5])]), info, steps)
-            return finish(Decision("EXEMPT", ["tests-only change; changed tests pass on head"]), info, steps)
+                return finish(Decision("NO-PROOF", ["tests-only change and the tests do not pass: "
+                                                    + ", ".join(fails[:5])]), info, steps)
+            base_tree = wts.add("base", base)
+            on_base = [t for t in targets if (base_tree / t).exists()]
+            if on_base:
+                base_run = run(base_tree, on_base, "base")
+                steps["base"] = base_run.summary(sorted(base_run.tests)[:200])
+                if not base_run.env_error:
+                    cmp = compare_regression(base_run, green, deleted_ok)
+                    gone, skipped, allowed = cmp.disappeared, cmp.skipped, cmp.allowed + cmp.replaced
+                    if skipped or gone:
+                        d = Decision("TAMPERED", disappeared=gone, newly_skipped=skipped)
+                        if skipped:
+                            d.reasons.append(f"tests-only change skips {len(skipped)} test(s) that pass on base: "
+                                             + ", ".join(skipped[:5]))
+                        if gone:
+                            d.reasons.append(f"tests-only change removes {len(gone)} test(s) that pass on base: "
+                                             + ", ".join(gone[:5]))
+                        return finish(d, info, steps)
+                    if allowed:
+                        return finish(Decision("NO-PROOF", [f"tests-only change removes or renames {len(allowed)} "
+                                                            "test(s) that pass on base: "
+                                                            + ", ".join(allowed[:5])], disappeared=allowed),
+                                      info, steps)
+            totals = changedtests.assertion_totals(repo, base, head, diff.tests)
+            if totals is not None:
+                steps["assertions"] = {"base": totals[0], "head": totals[1]}
+                if totals[1] < totals[0]:
+                    return finish(Decision("WEAK", [f"tests-only change lowers the number of assertions in the "
+                                                    f"changed test files from {totals[0]} to {totals[1]}"]),
+                                  info, steps)
+            return finish(Decision("EXEMPT", ["tests-only change; changed tests pass on head, none removed or "
+                                              "skipped, no assertions lost"]), info, steps)
 
         log(f"red: base {base[:10]} + head's tests ({len(targets)} target(s))")
         red_tree = wts.add("base+tests", base)
         wts.overlay(red_tree, head, diff.tests)
-        red = runner.run(red_tree, targets, ctx, "red")
+        red = run(red_tree, targets, "red")
         log(f"green: head {head[:10]}")
         head_tree = wts.add("head", head)
-        green = runner.run(head_tree, targets, ctx, "green")
+        green = run(head_tree, targets, "green")
+        red_again = None
+        flips = [t for t in red.ids("failed", "error")
+                 if green.tests.get(t) is None or green.tests[t].status == "passed"]
+        if flips and not red.env_error and not green.env_error:
+            # A test that fails only on its first, cold run looks exactly like a
+            # red. Run RED once more; a failure that does not repeat is a flake.
+            log("red again: re-running RED to rule out first-run flakes")
+            red_again = run(red_tree, targets, "red-again")
+            steps["red_again"] = {**red_again.summary(),
+                                  "passed_now": [t for t in flips if t in red_again.tests
+                                                 and red_again.tests[t].status not in ("failed", "error")][:50]}
         # Record every test that failed on either side, plus a few that passed.
         failing = set(red.ids("failed", "error")) | set(green.ids("failed", "error"))
         others = sorted((set(red.tests) | set(green.tests)) - failing)[:20]
@@ -137,12 +250,16 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
             note = "regression check disabled"
         elif not runner.supports_regression:
             note = f"runner '{runner.name}' cannot compare individual tests; regression check not run"
-        elif not red.env_error and not green.env_error and green.tests:
+        elif red.env_error:
+            note = "regression check skipped: the red run had an environment error"
+        elif green.env_error or not green.tests:
+            note = "regression check skipped: the green run had an environment error"
+        else:
             scope = runner.scope_targets(diff.tests, diff.sources, ctx)
             log(f"regression: base vs head on {' '.join(scope) or 'the whole suite'}")
             base_tree = wts.add("base", base)
-            reg_base = runner.run(base_tree, scope, ctx, "regression-base")
-            reg_head = runner.run(head_tree, scope, ctx, "regression-head")
+            reg_base = run(base_tree, scope, "regression-base")
+            reg_head = run(head_tree, scope, "regression-head")
             steps["regression"] = {
                 "scope": scope or ["(all)"],
                 "base": reg_base.summary(),
@@ -150,8 +267,6 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
                 "failing_on_base": reg_base.ids("failed", "error")[:50],
                 "failing_on_head": reg_head.ids("failed", "error")[:50],
             }
-        cmap = changedtests.changed_map(repo, base, head, diff.tests)
-        receipt["changed_tests"] = {k: sorted(v) for k, v in cmap.items()} if cmap is not None else None
         decision = decide_runs(red, green, reg_base, reg_head, runner.knows_failure_kind, note,
-                               changedtests.make_predicate(cmap, runner.name))
+                               is_changed, red_again=red_again, deleted_ok=deleted_ok)
     return finish(decision, info, steps)

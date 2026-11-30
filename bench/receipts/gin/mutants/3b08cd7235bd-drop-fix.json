@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:31:47Z",
+  "created": "2026-11-30T03:58:12Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c"
   },
   "head": {
-    "ref": "4b220333e948e6b48638e8448424fbd1e6564254",
-    "commit": "4b220333e948e6b48638e8448424fbd1e6564254",
+    "ref": "3d5b6b6cda35ebdc2d9201655c60873063dcc450",
+    "commit": "3d5b6b6cda35ebdc2d9201655c60873063dcc450",
     "tree": "c9aa8ce394e5da2f0b95517e76551f952c7771c5"
   },
   "diff": {
@@ -28,18 +28,25 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "routes_test.go": [
+      "TestIssue4818_MethodNotAllowedManyTrees",
+      "TestIssue4818_MethodNotAllowedStillWorks",
+      "TestIssue4818_skippedNodesOverflow_Panic"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestIssue4818_skippedNodesOverflow_Panic)$ after a panic)",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 1.97,
+      "duration_s": 3.86,
       "counts": {
-        "passed": 442,
+        "passed": 482,
         "failed": 2,
         "skipped": 1
       },
@@ -89,6 +96,9 @@
         "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
           "status": "passed"
         },
+        "github.com/gin-gonic/gin::TestBindMiddleware": {
+          "status": "passed"
+        },
         "github.com/gin-gonic/gin::TestBindUri": {
           "status": "passed"
         },
@@ -96,6 +106,12 @@
           "status": "passed"
         },
         "github.com/gin-gonic/gin::TestBindWith": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestCatchAllAfterSlash": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestChooseData": {
           "status": "passed"
         },
         "github.com/gin-gonic/gin::TestColorForLatency": {
@@ -634,15 +650,6 @@
         },
         "github.com/gin-gonic/gin::TestContextShouldBindBodyWithPlain": {
           "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextShouldBindBodyWithTOML": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextShouldBindBodyWithXML": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextShouldBindBodyWithYAML": {
-          "status": "passed"
         }
       }
     }
@@ -652,7 +659,7 @@
     "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestIssue4818_skippedNodesOverflow_Panic, github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [],
-  "duration_s": 2.0,
+  "duration_s": 3.92,
   "replay": "noproof replay bench/receipts/gin/mutants/3b08cd7235bd-drop-fix.json",
-  "digest": "sha256:5df4df909fc0563418b6868cb7b7d26f97a3c356a27dda498839354c2db8cd7a"
+  "digest": "sha256:57fb0127b013a611a8ea21a4aa373e4279a295fb8b2010b6e22552555c1b195b"
 }

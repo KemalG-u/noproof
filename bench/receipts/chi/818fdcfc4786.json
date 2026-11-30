@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T01:54:56Z",
+  "created": "2026-11-30T04:17:37Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -40,11 +40,22 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 3.3,
+      "duration_s": 3.68,
+      "counts": {
+        "passed": 68,
+        "failed": 2
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 3.1,
       "counts": {
         "passed": 68,
         "failed": 2
@@ -53,12 +64,12 @@
         "github.com/go-chi/chi/v5::TestPattern": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestPattern\n--- FAIL: TestPattern (0.05s)"
+          "message": "=== RUN   TestPattern\n--- FAIL: TestPattern (0.04s)"
         },
         "github.com/go-chi/chi/v5::TestPattern/Nested_sub-router": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestPattern/Nested_sub-router\n    pattern_test.go:66: expecting \"/accounts/{accountID}/hi\", got \"/hi\"\n--- FAIL: TestPattern/Nested_sub-router (0.01s)"
+          "message": "pattern_test.go:66: expecting \"/accounts/{accountID}/hi\", got \"/hi\"\n=== RUN   TestPattern/Nested_sub-router\n    pattern_test.go:66: expecting \"/accounts/{accountID}/hi\", got \"/hi\"\n--- FAIL: TestPattern/Nested_sub-router (0.01s)"
         },
         "github.com/go-chi/chi/v5::TestCustomHTTPMethod": {
           "status": "passed"
@@ -123,10 +134,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 3.41,
+      "duration_s": 4.5,
       "counts": {
         "passed": 70
       },
@@ -204,19 +215,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 3.4,
+        "duration_s": 5.29,
         "counts": {
           "passed": 69
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 3.02,
+        "duration_s": 3.87,
         "counts": {
           "passed": 70
         }
@@ -227,13 +238,13 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "2 test(s) fail before the fix and pass after it; no regressions"
+    "2 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/go-chi/chi/v5::TestPattern",
     "github.com/go-chi/chi/v5::TestPattern/Nested_sub-router"
   ],
-  "duration_s": 13.24,
+  "duration_s": 20.56,
   "replay": "noproof replay bench/receipts/chi/818fdcfc4786.json",
-  "digest": "sha256:aec65603c0164e411e0527ab8f20c16caee902329bf71ab22f2f0b5573649e2e"
+  "digest": "sha256:7d64dedff9d4c98179d79556dbda6c2ab56f6cddc63ee2bb7af4c6dd735e74eb"
 }

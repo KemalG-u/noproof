@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `293ad7edeb` -> head `c6f26a4e8e` | runner `go` | 7.78 s
+Base `293ad7edeb` -> head `d9c878515d` | runner `go` | 8.56 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -13,9 +13,9 @@ Tests that fail before the fix and pass after it:
 - `github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/error_panic`
 - `github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/string_panic`
 
-> 3 test(s) fail before the fix and pass after it; no regressions
-> 1 untouched test(s) in the changed files fail on base and head alike (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket
+> 3 changed test(s) fail before the fix and pass after it; no regressions
+> 1 untouched test(s) in the changed files fail on base and head in the same way (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket
 
 Replay: `noproof replay bench/receipts/gin/mutants/4a3eb31fb15b-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `a20751691939` | sha256:816e14b7eeb5</sub>
+<sub>noproof 0.1.0 | tree `a20751691939` | sha256:b904964adc51</sub>

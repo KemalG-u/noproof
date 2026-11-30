@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `a54874f0e2` -> head `4ef87eaf2c` | runner `go` | 107.36 s
+Base `a54874f0e2` -> head `4ef87eaf2c` | runner `go` | 137.86 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -11,8 +11,8 @@ Base `a54874f0e2` -> head `4ef87eaf2c` | runner `go` | 107.36 s
 Tests that fail before the fix and pass after it:
 - `github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee`
 
-> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/chi/4ef87eaf2cfb.json`
 
-<sub>noproof 0.1.0 | tree `46c78a70c33c` | sha256:802ce40799e1</sub>
+<sub>noproof 0.1.0 | tree `46c78a70c33c` | sha256:86a335880257</sub>

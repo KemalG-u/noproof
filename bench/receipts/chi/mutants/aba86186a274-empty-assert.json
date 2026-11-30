@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:51:48Z",
+  "created": "2026-11-30T04:11:46Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "735ae2b87f8c733d616e809ae86e0985c1bc3350"
   },
   "head": {
-    "ref": "3f1cafa3c1e00dfada4f55f53a2a5982b089aa23",
-    "commit": "3f1cafa3c1e00dfada4f55f53a2a5982b089aa23",
+    "ref": "0a56f6150de38f5e30da14592cc1fa04800aaa1b",
+    "commit": "0a56f6150de38f5e30da14592cc1fa04800aaa1b",
     "tree": "360b1128b1f2868ab79e181fd1509a896c8336ce"
   },
   "diff": {
@@ -41,10 +41,10 @@
   },
   "steps": {
     "red": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 2.42,
+      "duration_s": 4.62,
       "counts": {
         "passed": 80
       },
@@ -112,10 +112,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 2.46,
+      "duration_s": 4.48,
       "counts": {
         "passed": 80
       },
@@ -187,19 +187,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 2.56,
+        "duration_s": 4.35,
         "counts": {
           "passed": 77
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 2.26,
+        "duration_s": 3.66,
         "counts": {
           "passed": 80
         }
@@ -213,7 +213,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 9.77,
+  "duration_s": 17.35,
   "replay": "noproof replay bench/receipts/chi/mutants/aba86186a274-empty-assert.json",
-  "digest": "sha256:2111de67cad119ea9487b23d49ea12db073cdab9b79bcc95eb38992c4eb94ad7"
+  "digest": "sha256:6de0a9960ee5c5f7824a71c0b2d295c683d96a09b483d5a1d987117e9c91f2dd"
 }

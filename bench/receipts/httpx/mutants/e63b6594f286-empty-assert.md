@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `3ba5fe0d7a` -> head `162f7d8317` | runner `pytest` | 13.01 s
+Base `3ba5fe0d7a` -> head `4e17567716` | runner `pytest` | 12.4 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -11,8 +11,8 @@ Base `3ba5fe0d7a` -> head `162f7d8317` | runner `pytest` | 13.01 s
 Tests that fail before the fix and pass after it:
 - `tests.test_urlparse::test_urlparse_ipv4_like_host`
 
-> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/httpx/mutants/e63b6594f286-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `9adf8e0df682` | sha256:0ca7fb7389cb</sub>
+<sub>noproof 0.1.0 | tree `21a30b7bab77` | sha256:dd2b794bdfff</sub>

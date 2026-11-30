@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:13Z",
+  "created": "2026-11-30T04:09:44Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "f2878bab8c96afd6e36968af96343b35dbb82a82"
   },
   "head": {
-    "ref": "32f23d72d929113230ff537cc40abb2e6a1240df",
-    "commit": "32f23d72d929113230ff537cc40abb2e6a1240df",
+    "ref": "ba20b14e802cc46a99c7eca4f0c78fcb9ab9568e",
+    "commit": "ba20b14e802cc46a99c7eca4f0c78fcb9ab9568e",
     "tree": "3004cb562fd758f51f2750f11f203b4edacf7e19"
   },
   "diff": {
@@ -28,16 +28,21 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "completions_test.go": [
+      "TestCompletionDoesNotMutateOsArgs"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 0.99,
+      "duration_s": 1.78,
       "counts": {
         "passed": 405,
         "failed": 1
@@ -280,7 +285,7 @@
         "github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestCompletionDoesNotMutateOsArgs\n    completions_test.go:4127: os.Args[2] was mutated: expected \"x\", got \"--\"\n--- FAIL: TestCompletionDoesNotMutateOsArgs (0.00s)"
+          "message": "completions_test.go:4127: os.Args[2] was mutated: expected \"x\", got \"--\"\n=== RUN   TestCompletionDoesNotMutateOsArgs\n    completions_test.go:4127: os.Args[2] was mutated: expected \"x\", got \"--\"\n--- FAIL: TestCompletionDoesNotMutateOsArgs (0.00s)"
         },
         "github.com/spf13/cobra::TestCompletionForGroupedFlags": {
           "status": "passed"
@@ -653,7 +658,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs"
   ],
   "proving_tests": [],
-  "duration_s": 1.03,
+  "duration_s": 1.87,
   "replay": "noproof replay bench/receipts/cobra/mutants/746ef0715872-drop-fix.json",
-  "digest": "sha256:b383d027a3d4669c582ea38b24a189e59fa184229c48cd780b3f6032c1e03c4a"
+  "digest": "sha256:d45294d9b7494ee2061fb76fc15c0b357b2c92494af77d6da402b512e56f0639"
 }

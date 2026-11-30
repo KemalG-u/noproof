@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:32:24Z",
+  "created": "2026-11-30T03:59:03Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -40,11 +40,23 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 2.13,
+      "duration_s": 1.23,
+      "counts": {
+        "passed": 467,
+        "failed": 2,
+        "skipped": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 2.06,
       "counts": {
         "passed": 467,
         "failed": 2,
@@ -54,12 +66,12 @@
         "github.com/gin-gonic/gin::TestSaveUploadedFileToExistingDir": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestSaveUploadedFileToExistingDir\n    context_test.go:312: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-0a6lokjj/base+tests/context_test.go:312\n        \tError:      \tNot equal: \n        \t            \texpected: 0x1c0\n        \t            \tactual  : 0x1ed\n        \tTest:       \tTestSaveUploadedFileToExistingDir\n        \tMessages:   \tpermissions of a pre-existing directory must not be modified\n--- FAIL: TestSaveUploadedFileToExistingDir (0.00s)"
+          "message": "context_test.go:312:\n=== RUN   TestSaveUploadedFileToExistingDir\n    context_test.go:312: \n        \tError Trace:\t<tree>/context_test.go:312\n        \tError:      \tNot equal: \n        \t            \texpected: 0x1c0\n        \t            \tactual  : 0x1ed\n        \tTest:       \tTestSaveUploadedFileToExistingDir\n        \tMessages:   \tpermissions of a pre-existing directory must not be modified\n--- FAIL: TestSaveUploadedFileToExistingDir (0.00s)"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-0a6lokjj/base+tests/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -124,10 +136,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.27,
+      "duration_s": 1.99,
       "counts": {
         "passed": 468,
         "failed": 1,
@@ -140,7 +152,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-0a6lokjj/head/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -209,10 +221,10 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 2.21,
+        "duration_s": 1.96,
         "counts": {
           "passed": 467,
           "failed": 1,
@@ -220,10 +232,10 @@
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 1.32,
+        "duration_s": 1.22,
         "counts": {
           "passed": 468,
           "failed": 1,
@@ -240,8 +252,8 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions",
-    "1 untouched test(s) in the changed files fail on base and head alike (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket"
+    "1 changed test(s) fail before the fix and pass after it; no regressions",
+    "1 untouched test(s) in the changed files fail on base and head in the same way (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [
     "github.com/gin-gonic/gin::TestSaveUploadedFileToExistingDir"
@@ -249,7 +261,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 8.03,
+  "duration_s": 8.57,
   "replay": "noproof replay bench/receipts/gin/d9307dbcbbe7.json",
-  "digest": "sha256:44af3333c798749cea05bd431eb0ecef640cdf6e3849d8da3dceb890170abddf"
+  "digest": "sha256:87df8aec28b47139e3169737373ec6e1ffcf0c8f27db47d284a12387a1beeba1"
 }

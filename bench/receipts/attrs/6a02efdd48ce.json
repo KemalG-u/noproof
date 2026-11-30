@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:47:01Z",
+  "created": "2026-11-30T04:45:25Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -39,10 +39,11 @@
   "steps": {},
   "verdict": "NO-PROOF",
   "reasons": [
-    "source changed but no runnable test file changed"
+    "source changed but no runnable test file changed",
+    "dependency manifest changed (pyproject.toml, uv.lock): the tests ran with the environment already installed, not one built from this diff"
   ],
   "proving_tests": [],
-  "duration_s": 0.29,
+  "duration_s": 0.25,
   "replay": "noproof replay bench/receipts/attrs/6a02efdd48ce.json",
-  "digest": "sha256:f59ee683d4b93169b67c2e5fd9f94e68b527cb6d7751e0ed9e7abdf1db5958c9"
+  "digest": "sha256:15da1fd6abea7ed0db6bae481c342b6120d14d99b4fe76018ada0d0d8c7b28eb"
 }

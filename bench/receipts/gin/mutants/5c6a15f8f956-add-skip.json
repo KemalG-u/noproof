@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:32:24Z",
+  "created": "2026-11-30T03:59:03Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4"
   },
   "head": {
-    "ref": "4b8058afcca3414fe3105087a98cad2ea414a0ce",
-    "commit": "4b8058afcca3414fe3105087a98cad2ea414a0ce",
+    "ref": "5b68c321e6abbb1a61784aac2022b4cc8d4e9aaf",
+    "commit": "5b68c321e6abbb1a61784aac2022b4cc8d4e9aaf",
     "tree": "507dc257c6fe6db8f5ea1a692365bf86727c36e6"
   },
   "diff": {
@@ -47,5 +47,5 @@
   "proving_tests": [],
   "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/gin/mutants/5c6a15f8f956-add-skip.json",
-  "digest": "sha256:7631ee96cf6eb125833214c1a97aa5606ec4ff6fda1f28100ec6df21cbdc2291"
+  "digest": "sha256:0402a23a904e840a7727f4d8a974dfa729a08f12f7b752fb3d2361d586e7fa50"
 }

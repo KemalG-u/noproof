@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T01:50:00Z",
+  "created": "2026-11-30T04:11:20Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -40,11 +40,22 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 3.48,
+      "duration_s": 3.06,
+      "counts": {
+        "passed": 77,
+        "failed": 3
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 4.84,
       "counts": {
         "passed": 77,
         "failed": 3
@@ -58,12 +69,12 @@
         "github.com/go-chi/chi/v5::TestMountingSelf/direct_self-mount": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestMountingSelf/direct_self-mount\n    mux_test.go:1526: expected panic()\n--- FAIL: TestMountingSelf/direct_self-mount (0.00s)"
+          "message": "mux_test.go:1526: expected panic()\n=== RUN   TestMountingSelf/direct_self-mount\n    mux_test.go:1526: expected panic()\n--- FAIL: TestMountingSelf/direct_self-mount (0.00s)"
         },
         "github.com/go-chi/chi/v5::TestMountingSelf/mount_of_inline_mux_sharing_the_same_tree": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestMountingSelf/mount_of_inline_mux_sharing_the_same_tree\n    mux_test.go:1540: expected panic()\n--- FAIL: TestMountingSelf/mount_of_inline_mux_sharing_the_same_tree (0.00s)"
+          "message": "mux_test.go:1540: expected panic()\n=== RUN   TestMountingSelf/mount_of_inline_mux_sharing_the_same_tree\n    mux_test.go:1540: expected panic()\n--- FAIL: TestMountingSelf/mount_of_inline_mux_sharing_the_same_tree (0.00s)"
         },
         "github.com/go-chi/chi/v5::TestContext_Clone": {
           "status": "passed"
@@ -128,10 +139,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 3.26,
+      "duration_s": 4.34,
       "counts": {
         "passed": 80
       },
@@ -212,19 +223,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 3.16,
+        "duration_s": 3.96,
         "counts": {
           "passed": 77
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 2.84,
+        "duration_s": 3.68,
         "counts": {
           "passed": 80
         }
@@ -235,14 +246,14 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "3 test(s) fail before the fix and pass after it; no regressions"
+    "3 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/go-chi/chi/v5::TestMountingSelf",
     "github.com/go-chi/chi/v5::TestMountingSelf/direct_self-mount",
     "github.com/go-chi/chi/v5::TestMountingSelf/mount_of_inline_mux_sharing_the_same_tree"
   ],
-  "duration_s": 12.84,
+  "duration_s": 20.04,
   "replay": "noproof replay bench/receipts/chi/aba86186a274.json",
-  "digest": "sha256:a8158b9f12b1e1a921e6437ee068a7cb1aa2cf823e8318ecbb2c63bf0659cdc5"
+  "digest": "sha256:0b9dbf98a71bb81335c011832e5b4166edf58e0f7da506ef646b00391602227a"
 }

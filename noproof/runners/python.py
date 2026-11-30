@@ -94,8 +94,11 @@ class PytestRunner(_PythonBase):
         report = Path(ctx.scratch or tree) / f"junit-{label}.xml"
         if report.exists():
             report.unlink()
+        # Keep pytest's cache (plugins such as pytest-xprocess need config.cache)
+        # but out of the worktree, one per run.
+        cache = Path(ctx.scratch or tree) / f"pytest-cache-{label}"
         cmd = [
-            self.python, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+            self.python, "-m", "pytest", "-q", "-o", f"cache_dir={cache}",
             "--continue-on-collection-errors", f"--junitxml={report}", "-o", "junit_family=xunit1",
             *targets,
         ]

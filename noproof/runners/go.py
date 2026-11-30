@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import PurePosixPath
 
 from noproof.runners import Context, RunResult, Runner, TestResult, run_process, which
@@ -34,7 +35,10 @@ class GoRunner(Runner):
         return _pkg_dirs([*tests, *sources])
 
     def run(self, tree, targets, ctx, label):
-        cmd = ["go", "test", "-json", "-count=1", *targets]
+        # Go's own per-binary timeout stays below noproof's budget, so a hang
+        # shows up as a "test timed out" panic on one test instead of a killed run.
+        timeout = f"-timeout={max(30, ctx.timeout - 60)}s"
+        cmd = ["go", "test", "-json", "-count=1", timeout, *targets]
         code, out, dur, err = run_process(cmd, tree, ctx)
         res = RunResult(command=cmd, cwd=str(tree), exit_code=code, duration_s=dur, log_tail=out[-4000:])
         if err:
@@ -43,7 +47,32 @@ class GoRunner(Runner):
         res.tests = parse_go_json(out)
         if not res.tests and code not in (0, None):
             res.env_error = "go test failed before running any package"
+            return res
+        # A panic aborts the rest of its package: the tests after it never run.
+        # Re-run the same targets without the panicking tests and add what was
+        # missing, so a test broken by the change cannot hide behind a panic.
+        skipped: set[str] = set()
+        for _ in range(3):
+            panicked = {t.split("::", 1)[1].split("/")[0] for t, r in res.tests.items() if r.kind == "panic"}
+            new = panicked - skipped
+            if not new:
+                break
+            skipped |= new
+            pattern = "^(" + "|".join(sorted(skipped)) + ")$"
+            code2, out2, dur2, err2 = run_process([*cmd[:5], f"-skip={pattern}", *targets], tree, ctx)
+            res.duration_s += dur2
+            if err2:
+                break
+            more = parse_go_json(out2)
+            added = {t: r for t, r in more.items() if t not in res.tests and "(build)" not in t}
+            if not added:
+                break
+            res.tests.update(added)
+            res.command = [*cmd, f"(+ re-run with -skip={pattern} after a panic)"]
         return res
+
+
+_GO_FAIL_LINE = re.compile(r"^\s+\w+_test\.go:\d+:")
 
 
 def parse_go_json(out: str) -> dict[str, TestResult]:
@@ -74,8 +103,20 @@ def parse_go_json(out: str) -> dict[str, TestResult]:
             if test:
                 tid = f"{pkg}::{test}"
                 st = {"pass": "passed", "fail": "failed", "skip": "skipped"}[action]
-                msg = "".join(test_output.get(tid, []))[-500:].strip() if st == "failed" else ""
-                tests[tid] = TestResult(st, "assert" if st == "failed" else "", msg)
+                kind, msg = "", ""
+                if st == "failed":
+                    lines = test_output.get(tid, [])
+                    text = "".join(lines)
+                    head = next((ln.strip() for ln in lines if ln.startswith("panic:")), None)
+                    if head is None:
+                        head = next((ln.strip() for ln in lines if _GO_FAIL_LINE.match(ln)), "")
+                    kind = "assert"
+                    if head.startswith("panic: test timed out"):
+                        kind = "timeout"
+                    elif head.startswith("panic:"):
+                        kind = "panic"
+                    msg = (head + "\n" + text[-500:].strip()).strip() if head else text[-500:].strip()
+                tests[tid] = TestResult(st, kind, msg)
             else:
                 pkg_status[pkg] = action
     for pkg, st in pkg_status.items():

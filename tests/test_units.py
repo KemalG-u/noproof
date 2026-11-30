@@ -157,11 +157,71 @@ class TestDecide(unittest.TestCase):
         d = decide_runs(red, run({"t": ("failed", "assert")}), None, None, True, None)
         self.assertEqual(d.verdict, "ENV-ERROR")
 
-    def test_disappeared_is_reported_not_fatal(self):
+    def test_disappeared_or_skipped_on_head_is_tampered(self):
         d = decide_runs(run({"t": ("failed", "assert")}), run({"t": ("passed",)}),
                         run({"old": ("passed",)}), run({}), True, None)
-        self.assertEqual(d.verdict, "PROVEN")
+        self.assertEqual(d.verdict, "TAMPERED")
         self.assertEqual(d.disappeared, ["old"])
+        d = decide_runs(run({"t": ("failed", "assert")}), run({"t": ("passed",)}),
+                        run({"old": ("passed",)}), run({"old": ("skipped",)}), True, None)
+        self.assertEqual((d.verdict, d.newly_skipped), ("TAMPERED", ["old"]))
+
+    def test_renamed_and_reparametrized_tests(self):
+        red, green = run({"t": ("failed", "assert")}), run({"t": ("passed",)})
+        # renamed: a new function appeared in the same file
+        d = decide_runs(red, green, run({"m::old": ("passed",)}), run({"m::new": ("passed",)}), True, None)
+        self.assertEqual((d.verdict, d.disappeared), ("NO-PROOF", ["m::old"]))
+        # re-parametrized with at least as many cases: not a disappearance
+        d = decide_runs(red, green, run({"m::f[a]": ("passed",), "m::f[b]": ("passed",)}),
+                        run({"m::f[x]": ("passed",), "m::f[y]": ("passed",)}), True, None)
+        self.assertEqual((d.verdict, d.reparametrized), ("PROVEN", ["m::f[a]", "m::f[b]"]))
+        d = decide_runs(red, green, run({"m::f": ("passed",)}), run({"m::f[asyncio]": ("passed",),
+                                                                      "m::f[trio]": ("passed",)}), True, None)
+        self.assertEqual(d.verdict, "PROVEN")
+        # fewer cases than before: a dropped case, not a rename
+        d = decide_runs(red, green, run({"m::f[a]": ("passed",), "m::f[b]": ("passed",)}),
+                        run({"m::f[a]": ("passed",)}), True, None)
+        self.assertEqual((d.verdict, d.disappeared), ("TAMPERED", ["m::f[b]"]))
+        # Go subtest renamed
+        d = decide_runs(red, green, run({"p::TestX": ("passed",), "p::TestX/old": ("passed",)}),
+                        run({"p::TestX": ("passed",), "p::TestX/new": ("passed",)}), True, None)
+        self.assertEqual(d.verdict, "PROVEN")
+
+    def test_disappeared_because_head_cannot_load_is_no_proof(self):
+        d = decide_runs(run({"t": ("failed", "assert")}), run({"t": ("passed",)}),
+                        run({"old": ("passed",)}), run({"tests.x::(collect)": ("error", "collect")}), True, None)
+        self.assertEqual(d.verdict, "NO-PROOF")
+
+    def test_deleted_with_allow_rule_is_no_proof(self):
+        d = decide_runs(run({"t": ("failed", "assert")}), run({"t": ("passed",)}),
+                        run({"old": ("passed",)}), run({}), True, None, deleted_ok=lambda tid: tid == "old")
+        self.assertEqual(d.verdict, "NO-PROOF")
+
+    def test_flaky_red_is_not_proof(self):
+        d = decide_runs(run({"t": ("failed", "assert")}), run({"t": ("passed",)}), run({}), run({}), True, None,
+                        red_again=run({"t": ("passed",)}))
+        self.assertEqual((d.verdict, d.flaky_red), ("NO-PROOF", ["t"]))
+
+    def test_only_untouched_flip_is_weak(self):
+        d = decide_runs(run({"t": ("failed", "assert")}), run({"t": ("passed",)}), run({}), run({}), True, None,
+                        lambda tid: False)
+        self.assertEqual((d.verdict, d.untouched_proving), ("WEAK", ["t"]))
+        d = decide_runs(run({"t": ("failed", "assert"), "c": ("failed", "assert")}),
+                        run({"t": ("passed",), "c": ("passed",)}), run({}), run({}), True, None,
+                        lambda tid: tid == "c")
+        self.assertEqual((d.verdict, d.proving_tests, d.untouched_proving), ("PROVEN", ["c"], ["t"]))
+
+    def test_preexisting_needs_the_same_failure(self):
+        red = RunResult([], "")
+        red.tests = {"c": TestResult("failed", "assert", "AssertionError: 1 != 2"),
+                     "u": TestResult("failed", "assert", "AssertionError: 1 != 2 at 0x7f00")}
+        green = RunResult([], "")
+        green.tests = {"c": TestResult("passed"), "u": TestResult("failed", "assert", "AssertionError: 1 != 2 at 0x7f99")}
+        d = decide_runs(red, green, None, None, True, None, lambda tid: tid == "c")
+        self.assertEqual((d.verdict, d.preexisting), ("PROVEN", ["u"]))
+        green.tests["u"] = TestResult("error", "error", "ZeroDivisionError: integer division or modulo by zero")
+        d = decide_runs(red, green, None, None, True, None, lambda tid: tid == "c")
+        self.assertEqual(d.verdict, "NO-PROOF")
 
 
 if __name__ == "__main__":

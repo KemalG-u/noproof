@@ -16,7 +16,7 @@ from pathlib import Path
 
 # Failure kinds. REAL kinds count as a genuine red; WEAK kinds mean the test
 # never reached an assertion (it could not import, collect or compile).
-REAL_KINDS = {"assert", "error"}
+REAL_KINDS = {"assert", "error", "panic"}
 WEAK_KINDS = {"import", "collect", "compile"}
 IMPORT_EXC = ("ImportError", "ModuleNotFoundError", "SyntaxError", "NameError", "IndentationError")
 
@@ -24,7 +24,7 @@ IMPORT_EXC = ("ImportError", "ModuleNotFoundError", "SyntaxError", "NameError", 
 @dataclass
 class TestResult:
     status: str  # passed, failed, error, skipped
-    kind: str = ""  # for failed/error: assert, error, import, collect, compile, timeout
+    kind: str = ""  # for failed/error: assert, error, panic, import, collect, compile, timeout
     message: str = ""
 
 

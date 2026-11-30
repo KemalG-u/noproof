@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:08:15Z",
+  "created": "2026-11-30T05:09:30Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -13,9 +13,9 @@
     "commit": "53e632c5218b729da6ac37a35b4b68379dc18999"
   },
   "head": {
-    "ref": "8942c564d7296767cc8491c574b9ed229995a9f1",
-    "commit": "8942c564d7296767cc8491c574b9ed229995a9f1",
-    "tree": "03c00066d15c872703945a9cdfcb35627cd9e9a8"
+    "ref": "2410b79739211108fed0d178d7075cbf189a7d68",
+    "commit": "2410b79739211108fed0d178d7075cbf189a7d68",
+    "tree": "0a60a7507e5fcd6ff44633fb9b61fedf60f08ee1"
   },
   "diff": {
     "files": {
@@ -90,11 +90,23 @@
     "selected": "pytest"
   },
   "steps": {
-    "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-vh9b9sq1/junit-red.xml -o junit_family=xunit1 tests/test_converters.py tests/test_setattr.py",
+    "red_again": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/junit-red-again.xml -o junit_family=xunit1 tests/test_converters.py tests/test_setattr.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.81,
+      "duration_s": 0.88,
+      "counts": {
+        "passed": 64,
+        "failed": 3,
+        "skipped": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/junit-red.xml -o junit_family=xunit1 tests/test_converters.py tests/test_setattr.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.86,
       "counts": {
         "passed": 64,
         "failed": 3,
@@ -104,17 +116,17 @@
         "tests.test_converters.TestConverter::test_works_as_adapter": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_converters.TestConverter object at 0x79734d70fda0>\n\n    def test_works_as_adapter(self):\n        \"\"\"\n        Converter instances work as adapters and pass the correct arguments to\n        the wrapped converter callable.\n        \"\"\"\n        taken = None\n        instance = object()\n        field = object()\n    \n        def save_args(*args):\n            nonlocal taken\n            taken = args\n            return args[0"
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_converters.TestConverter object at 0x7174ca2e4890>\n\n    def test_works_as_adapter(self):\n        \"\"\"\n            Converter instances work as adapters and pass the correct arguments to\n            the wrapped converter callable.\n            \"\"\"\n        taken = None\n        instance = object()\n        field = object()\n    \n        def save_args(*args):\n            nonlocal taken\n            taken = args\n            r"
         },
         "tests.test_setattr.TestSetAttr::test_pipe": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x79734d734f80>\n\n    def test_pipe(self):\n        \"\"\"\n        Multiple hooks are possible, in that case the last return value is\n        used. They can be supplied using the pipe functions or by passing a\n        list to on_setattr.\n        \"\"\"\n        taken = None\n    \n        def takes_all(val, instance, attrib):\n            nonlocal taken\n            taken = (val, instance, attrib)\n"
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x7174ca2e4fb0>\n\n    def test_pipe(self):\n        \"\"\"\n            Multiple hooks are possible, in that case the last return value is\n            used. They can be supplied using the pipe functions or by passing a\n            list to on_setattr.\n            \"\"\"\n        taken = None\n    \n        def takes_all(val, instance, attrib):\n            nonlocal taken\n            taken = (val, in"
         },
         "tests.test_setattr.TestSetAttr::test_setattr_converter_piped": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x79734d6e3da0>\n\n    def test_setattr_converter_piped(self):\n        \"\"\"\n        If a converter is used, it is piped through the on_setattr hooks.\n    \n        Regression test for https://github.com/python-attrs/attrs/issues/1327\n        \"\"\"\n    \n        @attr.define\n        class C:\n            x = attr.field(converter=[int])\n        c = C('1')\n>       c.x = '2'\n        ^^^\n\ntests/tes"
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x7174ca2e2b40>\n\n    def test_setattr_converter_piped(self):\n        \"\"\"\n            If a converter is used, it is piped through the on_setattr hooks.\n    \n            Regression test for https://github.com/python-attrs/attrs/issues/1327\n            \"\"\"\n    \n        @attr.define\n        class C:\n            x = attr.field(converter=[int])\n        c = C('1')\n>       c.x = '2'\n        ^^"
         },
         "tests.test_converters.TestConverter::test_fmt_converter_call[scenario0]": {
           "status": "passed"
@@ -179,10 +191,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-vh9b9sq1/junit-green.xml -o junit_family=xunit1 tests/test_converters.py tests/test_setattr.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/junit-green.xml -o junit_family=xunit1 tests/test_converters.py tests/test_setattr.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.75,
+      "duration_s": 0.81,
       "counts": {
         "passed": 67,
         "skipped": 1
@@ -264,20 +276,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-vh9b9sq1/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 8.91,
+        "duration_s": 9.3,
         "counts": {
           "passed": 1326,
           "skipped": 5
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-vh9b9sq1/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e06e8n67/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 8.68,
+        "duration_s": 8.93,
         "counts": {
           "passed": 1328,
           "skipped": 5
@@ -289,14 +301,14 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "3 test(s) fail before the fix and pass after it; no regressions"
+    "3 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "tests.test_converters.TestConverter::test_works_as_adapter",
     "tests.test_setattr.TestSetAttr::test_pipe",
     "tests.test_setattr.TestSetAttr::test_setattr_converter_piped"
   ],
-  "duration_s": 19.37,
+  "duration_s": 21.0,
   "replay": "noproof replay bench/receipts/attrs/mutants/6fda0a4e086b-empty-assert.json",
-  "digest": "sha256:c6c9b5dcf08874d56465f25a9f39504f382099bf77f750c1fdbbaf030b3a1a62"
+  "digest": "sha256:59a406e68cc0ca92ac187b7deda4e261a8c85bda93a44c7792e92a09b5aa0d14"
 }

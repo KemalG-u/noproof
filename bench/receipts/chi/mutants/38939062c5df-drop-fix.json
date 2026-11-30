@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T01:52:17Z",
+  "created": "2026-11-30T04:14:24Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "9b6ddcddb96aa14648702e7eaabef38e14e65157"
   },
   "head": {
-    "ref": "d3b1cbb12c71a018d2292c791ea617103e17f4cf",
-    "commit": "d3b1cbb12c71a018d2292c791ea617103e17f4cf",
+    "ref": "bbdb80f4e22972cfc1647d93898cda5f9231074a",
+    "commit": "bbdb80f4e22972cfc1647d93898cda5f9231074a",
     "tree": "f48089cca518a98846ee1952a3b474e7a114eea0"
   },
   "diff": {
@@ -28,16 +28,21 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "middleware/compress_test.go": [
+      "TestCompressorWildcards"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 ./middleware",
+      "command": "go test -json -count=1 -timeout=840s ./middleware",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 26.89,
+      "duration_s": 27.57,
       "counts": {
         "passed": 189,
         "failed": 5
@@ -339,12 +344,12 @@
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#1": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestCompressorWildcards/catch-all_wildcard_#1\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern '*/*'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/catch-all_wildcard_#1 (0.00s)"
+          "message": "compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern '*/*'. Only '/*' supported\n=== RUN   TestCompressorWildcards/catch-all_wildcard_#1\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern '*/*'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/catch-all_wildcard_#1 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#2": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestCompressorWildcards/catch-all_wildcard_#2\n    compress_test.go:200: expected 0 allowedWildcards, got 1\n    compress_test.go:192: Unexpected value recovered: <nil>\n--- FAIL: TestCompressorWildcards/catch-all_wildcard_#2 (0.00s)"
+          "message": "compress_test.go:200: expected 0 allowedWildcards, got 1\n=== RUN   TestCompressorWildcards/catch-all_wildcard_#2\n    compress_test.go:200: expected 0 allowedWildcards, got 1\n    compress_test.go:192: Unexpected value recovered: <nil>\n--- FAIL: TestCompressorWildcards/catch-all_wildcard_#2 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/defaults": {
           "status": "passed"
@@ -352,12 +357,12 @@
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestCompressorWildcards/invalid_wildcard_#1\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'audio/*wav'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/invalid_wildcard_#1 (0.00s)"
+          "message": "compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'audio/*wav'. Only '/*' supported\n=== RUN   TestCompressorWildcards/invalid_wildcard_#1\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'audio/*wav'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/invalid_wildcard_#1 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestCompressorWildcards/invalid_wildcard_#2\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'application*/*'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/invalid_wildcard_#2 (0.00s)"
+          "message": "compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'application*/*'. Only '/*' supported\n=== RUN   TestCompressorWildcards/invalid_wildcard_#2\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'application*/*'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/invalid_wildcard_#2 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/mixed": {
           "status": "passed"
@@ -643,7 +648,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5/middleware::TestCompressorWildcards, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#1, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#2, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2"
   ],
   "proving_tests": [],
-  "duration_s": 26.92,
+  "duration_s": 27.63,
   "replay": "noproof replay bench/receipts/chi/mutants/38939062c5df-drop-fix.json",
-  "digest": "sha256:01d9e157ae556b5f10e1d204538e0196d4a11a9d315bcbe9d79ea4ac5bbe8f0c"
+  "digest": "sha256:b795e406a2b4106573c309d9dd903921404b6b54ac041f246ed47cdcbd8abadd"
 }

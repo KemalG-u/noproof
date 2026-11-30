@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:43:24Z",
+  "created": "2026-11-30T04:40:49Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -45,7 +45,7 @@
     "added-skip: tests/test_annotations.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skipif('"
   ],
   "proving_tests": [],
-  "duration_s": 0.01,
+  "duration_s": 0.02,
   "replay": "noproof replay bench/receipts/attrs/97f8d175656b.json",
-  "digest": "sha256:794d147dce48b42bf6575cb5d9b6710844ceb40b5c12ba9c61a01cabac4f68d9"
+  "digest": "sha256:42c9017a136795776ffe394dcdd97e80a11f784890d25c4e1a93a1bbd6000e1c"
 }

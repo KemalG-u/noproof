@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `53e632c521` -> head `8942c564d7` | runner `pytest` | 19.37 s
+Base `53e632c521` -> head `2410b79739` | runner `pytest` | 21.0 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -13,8 +13,8 @@ Tests that fail before the fix and pass after it:
 - `tests.test_setattr.TestSetAttr::test_pipe`
 - `tests.test_setattr.TestSetAttr::test_setattr_converter_piped`
 
-> 3 test(s) fail before the fix and pass after it; no regressions
+> 3 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/attrs/mutants/6fda0a4e086b-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `03c00066d15c` | sha256:c6c9b5dcf088</sub>
+<sub>noproof 0.1.0 | tree `0a60a7507e5f` | sha256:59a406e68cc0</sub>

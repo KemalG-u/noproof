@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 from noproof.runners import Context, RunResult, Runner, TestResult, run_process, which
 
@@ -36,7 +36,9 @@ class CargoRunner(Runner):
         cmd = ["cargo", "test", "--no-fail-fast", *targets, "--", "--test-threads=4"]
         env = {}
         if ctx.scratch:
-            env["CARGO_TARGET_DIR"] = str(ctx.scratch / "cargo-target")
+            # One target dir per tree: cargo decides freshness by mtime, so a
+            # shared dir lets an older tree silently reuse a newer tree's binary.
+            env["CARGO_TARGET_DIR"] = str(ctx.scratch / f"cargo-target-{Path(tree).name}")
         code, out, dur, err = run_process(cmd, tree, ctx, env)
         res = RunResult(command=cmd, cwd=str(tree), exit_code=code, duration_s=dur, log_tail=out[-4000:])
         if err:

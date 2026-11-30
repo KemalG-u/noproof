@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:55:48Z",
+  "created": "2026-11-30T03:58:16Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c"
   },
   "head": {
-    "ref": "6c4ac62db7bacccd849587f7b8e7ba45e0e377ff",
-    "commit": "6c4ac62db7bacccd849587f7b8e7ba45e0e377ff",
+    "ref": "99695539fbfc160c6790445a32621aeb39fe79e9",
+    "commit": "99695539fbfc160c6790445a32621aeb39fe79e9",
     "tree": "e34a88b15188afd6363025af6e6f9d38232cb111"
   },
   "diff": {
@@ -42,26 +42,38 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestIssue4818_skippedNodesOverflow_Panic)$ after a panic)",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 2.24,
+      "duration_s": 2.61,
       "counts": {
-        "passed": 442,
+        "passed": 482,
+        "failed": 2,
+        "skipped": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestIssue4818_skippedNodesOverflow_Panic)$ after a panic)",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 3.65,
+      "counts": {
+        "passed": 482,
         "failed": 2,
         "skipped": 1
       },
       "tests": {
         "github.com/gin-gonic/gin::TestIssue4818_skippedNodesOverflow_Panic": {
           "status": "failed",
-          "kind": "assert",
-          "message": "0, 0x39dc2c6f0080}, 0x39dc2ce9ea00)\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-npamn014/base+tests/gin.go:701 +0x1dc\ngithub.com/gin-gonic/gin.TestIssue4818_skippedNodesOverflow_Panic(0x39dc2d308248?)\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-npamn014/base+tests/routes_test.go:874 +0x4b8\ntesting.tRunner(0x39dc2d308248, 0x1c0b930)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "kind": "panic",
+          "message": "panic: runtime error: slice bounds out of range [:7] with capacity 6 [recovered, repanicked]\n0, 0x100da248f5c0}, 0x100da2d61cc0)\n\t<tree>/gin.go:701 +0x1dc\ngithub.com/gin-gonic/gin.TestIssue4818_skippedNodesOverflow_Panic(0x100da2d5a488?)\n\t<tree>/routes_test.go:874 +0x4b8\ntesting.tRunner(0x100da2d5a488, 0x1c0b930)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-npamn014/base+tests/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:265:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -108,6 +120,9 @@
         "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
           "status": "passed"
         },
+        "github.com/gin-gonic/gin::TestBindMiddleware": {
+          "status": "passed"
+        },
         "github.com/gin-gonic/gin::TestBindUri": {
           "status": "passed"
         },
@@ -116,14 +131,17 @@
         },
         "github.com/gin-gonic/gin::TestBindWith": {
           "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestCatchAllAfterSlash": {
+          "status": "passed"
         }
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.11,
+      "duration_s": 2.34,
       "counts": {
         "passed": 483,
         "failed": 1,
@@ -136,7 +154,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-npamn014/head/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:265:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -205,10 +223,10 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 2.13,
+        "duration_s": 2.2,
         "counts": {
           "passed": 480,
           "failed": 1,
@@ -216,10 +234,10 @@
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 1.26,
+        "duration_s": 1.35,
         "counts": {
           "passed": 483,
           "failed": 1,
@@ -236,8 +254,8 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions",
-    "1 untouched test(s) in the changed files fail on base and head alike (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket"
+    "1 changed test(s) fail before the fix and pass after it; no regressions",
+    "1 untouched test(s) in the changed files fail on base and head in the same way (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [
     "github.com/gin-gonic/gin::TestIssue4818_skippedNodesOverflow_Panic"
@@ -245,7 +263,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 7.85,
+  "duration_s": 12.29,
   "replay": "noproof replay bench/receipts/gin/mutants/3b08cd7235bd-empty-assert.json",
-  "digest": "sha256:1f900d27487f6cb95c1d53bb38c7a32e72e5ee1fe3a4651b549ebaedef882562"
+  "digest": "sha256:0f83b0e14d72bd4e2da346572303965740c8c7212319e860793109e026fcbc3b"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:10:54Z",
+  "created": "2026-11-30T03:55:29Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -49,11 +49,21 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.25,
+      "duration_s": 0.19,
+      "counts": {
+        "error": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.21,
       "counts": {
         "error": 1
       },
@@ -66,10 +76,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 8.83,
+      "duration_s": 5.03,
       "counts": {
         "passed": 1618,
         "skipped": 5
@@ -142,20 +152,20 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 10.37,
+        "duration_s": 5.31,
         "counts": {
           "passed": 1617,
           "skipped": 5
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 2.18,
+        "duration_s": 1.22,
         "counts": {
           "passed": 1618,
           "skipped": 5
@@ -173,7 +183,7 @@
   "weak_red_tests": [
     "github.com/urfave/cli/v3::(build)"
   ],
-  "duration_s": 22.12,
+  "duration_s": 12.3,
   "replay": "noproof replay bench/receipts/cli/89fb848895a5.json",
-  "digest": "sha256:97cae3829457e3e05be14d04ccc6c034b3656b9aceb3c1791df0c97d25b12a05"
+  "digest": "sha256:3267407581872af0b46df510e640c933fa0fb0c8976aa30895c949b74657e371"
 }

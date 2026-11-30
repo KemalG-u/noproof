@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:18Z",
+  "created": "2026-11-30T04:09:54Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -41,11 +41,21 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.12,
+      "duration_s": 0.16,
+      "counts": {
+        "error": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.27,
       "counts": {
         "error": 1
       },
@@ -58,10 +68,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.96,
+      "duration_s": 1.82,
       "counts": {
         "passed": 401
       },
@@ -133,19 +143,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.93,
+        "duration_s": 1.72,
         "counts": {
           "passed": 393
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.46,
+        "duration_s": 0.75,
         "counts": {
           "passed": 401
         }
@@ -162,7 +172,7 @@
   "weak_red_tests": [
     "github.com/spf13/cobra::(build)"
   ],
-  "duration_s": 2.56,
+  "duration_s": 4.92,
   "replay": "noproof replay bench/receipts/cobra/a97f9fd47b29.json",
-  "digest": "sha256:2a498a502860ec021fe8182737416a83a76baab19bf6806dde9797932bb03ee2"
+  "digest": "sha256:6d1f81ccdfd18a8997f0fae9b4a45db2fcb3a92f09abe42a9537552bbe0862b2"
 }

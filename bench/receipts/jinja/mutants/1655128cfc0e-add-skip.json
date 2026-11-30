@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:38:01Z",
+  "created": "2026-11-30T04:40:21Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -13,8 +13,8 @@
     "commit": "079e8312c3ceee54066d2dc887da83867f2db68a"
   },
   "head": {
-    "ref": "d1e97709eb7e0f0ccc4423b31966c5c93f6408b1",
-    "commit": "d1e97709eb7e0f0ccc4423b31966c5c93f6408b1",
+    "ref": "6e9d1b07c688cf4157747751004977737b75daa0",
+    "commit": "6e9d1b07c688cf4157747751004977737b75daa0",
     "tree": "4711b0d1ce72591ad38fe5ae0ed873a791a49204"
   },
   "diff": {
@@ -53,5 +53,5 @@
   "proving_tests": [],
   "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/jinja/mutants/1655128cfc0e-add-skip.json",
-  "digest": "sha256:ebd7d7fb74f38fd72b091f60ec25cffdd3c14ec2a596e8a18d9f92333e34bed1"
+  "digest": "sha256:e5e47f2dacbb55d3e05acf1510c19472e0d63d35e52ddea970599d1c7d9563a6"
 }

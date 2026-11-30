@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:37:08Z",
+  "created": "2026-11-30T04:39:24Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -43,11 +43,22 @@
     "selected": "pytest"
   },
   "steps": {
-    "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8eachtnc/junit-red.xml -o junit_family=xunit1 tests/test_regression.py",
+    "red_again": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/junit-red-again.xml -o junit_family=xunit1 tests/test_regression.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.36,
+      "duration_s": 0.34,
+      "counts": {
+        "passed": 53,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/junit-red.xml -o junit_family=xunit1 tests/test_regression.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.35,
       "counts": {
         "passed": 53,
         "failed": 1
@@ -56,7 +67,7 @@
         "tests.test_regression::test_load_parameter_when_set_in_all_if_branches": {
           "status": "failed",
           "kind": "assert",
-          "message": "jinja2.exceptions.UndefinedError: 'a' is undefined\nenv = <jinja2.environment.Environment object at 0x72c0efffaa20>\n\n    def test_load_parameter_when_set_in_all_if_branches(env):\n        tmpl = env.from_string(\n            \"{% if True %}{{ a.b }}{% set a = 1 %}\"\n            \"{% elif False %}{% set a = 2 %}\"\n            \"{% else %}{% set a = 3 %}{% endif %}\"\n            \"{{ a }}\"\n        )\n>       assert tmpl.render(a={\"b\": 0}) == \"01\"\n\ntests/test_regression.py:760: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "
+          "message": "jinja2.exceptions.UndefinedError: 'a' is undefined\nenv = <jinja2.environment.Environment object at 0x733b4ad8a300>\n\n    def test_load_parameter_when_set_in_all_if_branches(env):\n        tmpl = env.from_string(\n            \"{% if True %}{{ a.b }}{% set a = 1 %}\"\n            \"{% elif False %}{% set a = 2 %}\"\n            \"{% else %}{% set a = 3 %}{% endif %}\"\n            \"{{ a }}\"\n        )\n>       assert tmpl.render(a={\"b\": 0}) == \"01\"\n\ntests/test_regression.py:760: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "
         },
         "tests.test_regression.TestBug::test_block_set_with_extends": {
           "status": "passed"
@@ -121,10 +132,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8eachtnc/junit-green.xml -o junit_family=xunit1 tests/test_regression.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/junit-green.xml -o junit_family=xunit1 tests/test_regression.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.33,
+      "duration_s": 0.32,
       "counts": {
         "passed": 54
       },
@@ -199,19 +210,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8eachtnc/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 2.17,
+        "duration_s": 2.26,
         "counts": {
           "passed": 907
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8eachtnc/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2_gpdjje/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 2.16,
+        "duration_s": 2.18,
         "counts": {
           "passed": 908
         }
@@ -222,12 +233,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "tests.test_regression::test_load_parameter_when_set_in_all_if_branches"
   ],
-  "duration_s": 5.37,
+  "duration_s": 5.69,
   "replay": "noproof replay bench/receipts/jinja/66587ce989e5.json",
-  "digest": "sha256:56178f032664b84c24d44782807ff3eb10ec46b3e27d5399da75385eb7bc8701"
+  "digest": "sha256:a76b514b722c87b476893d31bc3c4e252c13ea031953021e195e6cb07dab82b6"
 }

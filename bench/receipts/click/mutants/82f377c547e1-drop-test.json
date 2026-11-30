@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T01:52:51Z",
+  "created": "2026-11-30T04:38:55Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "648d7c403829013ade629d63ddbfe808f6b2b770"
   },
   "head": {
-    "ref": "ab82fc7d50ed6f3f2a44ff09433ab7a36edce64c",
-    "commit": "ab82fc7d50ed6f3f2a44ff09433ab7a36edce64c",
+    "ref": "d404c6259ba7f7238a9b32f92f1c2617b268842b",
+    "commit": "d404c6259ba7f7238a9b32f92f1c2617b268842b",
     "tree": "b344f4b8d232cc0878b15f2b59e19bdf3958951a"
   },
   "diff": {
@@ -32,7 +32,7 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-8b65388c/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python",
     "selected": "pytest"
   },
   "steps": {},
@@ -41,7 +41,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 0.14,
+  "duration_s": 0.11,
   "replay": "noproof replay bench/receipts/click/mutants/82f377c547e1-drop-test.json",
-  "digest": "sha256:d2bf983e886051e6ba84f6217b14107ceee4778adcd8e12974fe01bcd1963259"
+  "digest": "sha256:9fd9d029f42f5b0aeee8a71d12f7635a85744cf7bcdd5237980b075ee9ee9461"
 }

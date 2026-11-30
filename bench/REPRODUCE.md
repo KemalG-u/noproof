@@ -51,15 +51,20 @@ Re-check a receipt: `python3 -m noproof replay bench/receipts/click/<sha>.json -
    `<worktree>` first on `PYTHONPATH`; a red step that fails at all is
    evidence of that, since the pinned checkout already contains every fix.
    Go cases use the `go` toolchain on PATH and the module proxy.
-4. `noproof prove --base <parent> --head <fix>` runs red, green and
-   regression and writes `bench/receipts/<repo>/<sha>.json` and `.md`.
+4. `noproof prove --base <parent> --head <fix>` runs red (twice when a test
+   flips from fail to pass), green and regression and writes
+   `bench/receipts/<repo>/<sha>.json` and `.md`. pytest runs with its cache
+   in the scratch dir (`-o cache_dir=...`), because pytest-xprocess
+   (werkzeug's dev-server tests) needs `config.cache`.
 5. With `--mutants`, each PROVEN case is turned into four synthetic bad PRs
    by `bench/mutants.py` (drop-test, drop-fix, empty-assert, add-skip; see
    the docstring there for exactly what each one changes). Each is proven
    against the same parent; receipts go to `bench/receipts/<repo>/mutants/`.
    A mutant that cannot be built (no assertion found in the added test code,
    proving test function not found) is counted as not applicable, never as
-   blocked. Mutant commits are unreferenced objects in the local clone.
+   blocked. "Blocked" means WEAK, NO-PROOF or TAMPERED; a mutant that ends
+   in ENV-ERROR is reported as not measured, neither blocked nor through.
+   Mutant commits are unreferenced objects in the local clone.
 6. `bench/results.json` gets one entry per repo: summary line, mutant totals,
    and per case the verdict, reasons, proving tests, timings and the
    installed packages (`deps`).

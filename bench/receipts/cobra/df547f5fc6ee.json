@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:31Z",
+  "created": "2026-11-30T04:10:30Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -40,11 +40,22 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.56,
+      "duration_s": 0.78,
+      "counts": {
+        "passed": 354,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.85,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -53,7 +64,7 @@
         "github.com/spf13/cobra::TestPlugin": {
           "status": "failed",
           "kind": "assert",
-          "message": "e \"kubectl plugin [command] --help\" for more information about a command.\n        \n    command_test.go:76: Expected to contain: \n         kubectl plugin help [path to command]\n        Got:\n         Help provides help for any command in the application.\n        Simply type kubectl-plugin help [path to command] for full details.\n        \n        Usage:\n          kubectl plugin help [command] [flags]\n        \n        Flags:\n          -h, --help   help for help\n        \n--- FAIL: TestPlugin (0.00s)"
+          "message": "command_test.go:76: Expected to contain:\ne \"kubectl plugin [command] --help\" for more information about a command.\n        \n    command_test.go:76: Expected to contain: \n         kubectl plugin help [path to command]\n        Got:\n         Help provides help for any command in the application.\n        Simply type kubectl-plugin help [path to command] for full details.\n        \n        Usage:\n          kubectl plugin help [command] [flags]\n        \n        Flags:\n          -h, --help   help for help\n        \n--- FAIL: TestPlugin (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -118,10 +129,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.59,
+      "duration_s": 1.37,
       "counts": {
         "passed": 355
       },
@@ -196,19 +207,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.57,
+        "duration_s": 1.57,
         "counts": {
           "passed": 355
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.28,
+        "duration_s": 0.73,
         "counts": {
           "passed": 355
         }
@@ -219,12 +230,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/spf13/cobra::TestPlugin"
   ],
-  "duration_s": 2.09,
+  "duration_s": 5.44,
   "replay": "noproof replay bench/receipts/cobra/df547f5fc6ee.json",
-  "digest": "sha256:b135b8139b3ab58177a7ba3b34b813d411f6505321c7bd3c851ad77b8cf970da"
+  "digest": "sha256:d3dfb13ac6d4f7d9b5acfcbddcf2d19f69e91b161bb63967bd406db33650e6bf"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:29:20Z",
+  "created": "2026-11-30T05:03:46Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "fe55a131c2780fa856464ad04d7d6dc8a1079b72"
   },
   "head": {
-    "ref": "6f7dcff875ceffa43c17f60e5a2bb83353c6f0f9",
-    "commit": "6f7dcff875ceffa43c17f60e5a2bb83353c6f0f9",
+    "ref": "9f867428d390d5cd9807d6777dc494003a5106ef",
+    "commit": "9f867428d390d5cd9807d6777dc494003a5106ef",
     "tree": "b55cb37a05dbf47f68f8ba46924e7c2aa8882a0a"
   },
   "diff": {
@@ -29,6 +29,15 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_columns.py": [
+      "render",
+      "test_render"
+    ],
+    "tests/test_table.py": [
+      "test_padding_width"
+    ]
+  },
   "runner": {
     "name": "pytest",
     "python": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python",
@@ -36,10 +45,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-igjtcx97/junit-green.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lga10415/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lga10415/junit-green.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 0.42,
+      "duration_s": 0.39,
       "counts": {
         "failed": 2,
         "passed": 20
@@ -123,7 +132,7 @@
     "tests-only change and the tests do not pass: test_columns::test_render, test_table::test_padding_width"
   ],
   "proving_tests": [],
-  "duration_s": 0.65,
+  "duration_s": 0.62,
   "replay": "noproof replay bench/receipts/rich/mutants/1c5e03eb3202-drop-fix.json",
-  "digest": "sha256:1069310677f68dbbd5874770d9dd1db149720e95d759384148da149b849f931f"
+  "digest": "sha256:0b5c36f1287892fe13bddadfef9d258e75c76552b1bd511b44687d0633c452d9"
 }

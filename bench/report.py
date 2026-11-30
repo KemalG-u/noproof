@@ -56,22 +56,32 @@ def render() -> str:
     if rows:
         out.append("Synthetic bad PRs, built from every PROVEN case above (not real PRs):")
         out.append("")
-        out.append("| Mutant | What it does | Applied | Blocked | Verdicts | Not applicable |")
-        out.append("|---|---|---|---|---|---|")
+        out.append("| Mutant | What it does | Applied | Blocked | Got through | Not measured (ENV-ERROR) | Verdicts "
+                   "| Not applicable |")
+        out.append("|---|---|---|---|---|---|---|---|")
         what = {"drop-test": "the fix without its test", "drop-fix": "the test without its fix",
                 "empty-assert": "assertions in the changed test code neutralised",
                 "add-skip": "skip marker on a proving test"}
-        ta = tb = 0
+        ta = tb = tp = te = 0
         for k in KINDS:
             ms = [m for _, m in rows if m["kind"] == k]
             app = [m for m in ms if m["verdict"] != "N/A"]
-            blk = [m for m in app if m["verdict"] not in PASSING]
+            env = [m for m in app if m["verdict"] == "ENV-ERROR"]
+            got = [m for m in app if m["verdict"] in PASSING]
+            blk = [m for m in app if m["verdict"] not in PASSING and m["verdict"] != "ENV-ERROR"]
+            measured = len(app) - len(env)
             ta += len(app)
             tb += len(blk)
+            tp += len(got)
+            te += len(env)
             vs = ", ".join(f"{v} {sum(1 for m in app if m['verdict'] == v)}" for v in VERDICTS
                            if any(m["verdict"] == v for m in app))
-            out.append(f"| `{k}` | {what[k]} | {len(app)} | {len(blk)}/{len(app)} | {vs} | {len(ms) - len(app)} |")
-        out.append(f"| **all** | | **{ta}** | **{tb}/{ta}** | | |")
+            out.append(f"| `{k}` | {what[k]} | {len(app)} | {len(blk)}/{measured} | {len(got)} | {len(env)} | {vs} "
+                       f"| {len(ms) - len(app)} |")
+        out.append(f"| **all** | | **{ta}** | **{tb}/{ta - te}** | **{tp}** | **{te}** | | |")
+        out.append("")
+        out.append("Blocked counts WEAK, NO-PROOF and TAMPERED out of the mutants that ran; an ENV-ERROR is not "
+                   "counted as blocked.")
         out.append("")
         esc_rows = [(name, m) for name, m in rows if m["verdict"] in PASSING]
         if esc_rows:

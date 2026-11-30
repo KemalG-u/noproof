@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:02Z",
+  "created": "2026-11-30T04:38:13Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "916883afad450c0c9bbc4212817900949131adbd"
   },
   "head": {
-    "ref": "6144c46639402f7713eefc069917008d55a9cbe9",
-    "commit": "6144c46639402f7713eefc069917008d55a9cbe9",
+    "ref": "9af01f7fc5ba24a63cf3ed9e9a3380b40422a93f",
+    "commit": "9af01f7fc5ba24a63cf3ed9e9a3380b40422a93f",
     "tree": "78468b2017eea2d4ab34701fb5f57b092d418300"
   },
   "diff": {
@@ -28,6 +28,66 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_basic.py": [
+      "__init__",
+      "__str__",
+      "cli",
+      "cli_optional",
+      "cli_variadic",
+      "cmd",
+      "command",
+      "exists",
+      "fake_version",
+      "group",
+      "input",
+      "input_non_lazy",
+      "memo",
+      "nope",
+      "output",
+      "showtype",
+      "sub",
+      "subcommand",
+      "subgroup",
+      "test_basic_functionality",
+      "test_basic_group",
+      "test_boolean_conversion",
+      "test_boolean_flag",
+      "test_boolean_switch",
+      "test_choice_argument",
+      "test_choice_argument_custom_type",
+      "test_choice_argument_enum",
+      "test_choice_argument_none",
+      "test_choice_argument_optional_metavar",
+      "test_choice_option",
+      "test_datetime_argument_optional_metavar",
+      "test_datetime_option_custom",
+      "test_datetime_option_default",
+      "test_evaluation_order",
+      "test_file_lazy_mode",
+      "test_file_option",
+      "test_flag_value_dual_options",
+      "test_float_option",
+      "test_group_commands_dict",
+      "test_group_from_list",
+      "test_help_invalid_default",
+      "test_hidden_command",
+      "test_hidden_group",
+      "test_hidden_option",
+      "test_int_option",
+      "test_path_option",
+      "test_repr",
+      "test_required_option",
+      "test_return_values",
+      "test_string_option",
+      "test_summary_line",
+      "test_uuid_option",
+      "test_version_option_ambiguous_import_name_errors",
+      "test_version_option_resolves_import_name_to_distribution",
+      "test_version_option_unknown_package_errors",
+      "write_to_dir"
+    ]
+  },
   "runner": {
     "name": "pytest",
     "python": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python",
@@ -35,10 +95,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-jfon5wv7/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ysygt2qq/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ysygt2qq/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 0.42,
+      "duration_s": 0.36,
       "counts": {
         "passed": 91,
         "failed": 2
@@ -317,12 +377,12 @@
         "tests.test_basic::test_version_option_ambiguous_import_name_errors": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert 'multiple installed distributions' in \"'plug' is not installed. Try passing 'package_name' instead.\"\nrunner = <click.testing.CliRunner object at 0x76a35cd9bb60>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76a35bf561e0>\n\n    def test_version_option_ambiguous_import_name_errors(runner, monkeypatch):\n        \"\"\"When an import name maps to multiple installed distributions, the\n        user must disambiguate. The error names the candidates.\n        \"\"\"\n        import importlib.m"
+          "message": "assert 'multiple installed distributions' in \"'plug' is not installed. Try passing 'package_name' instead.\"\nrunner = <click.testing.CliRunner object at 0x7ad5f6897080>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ad5f6895910>\n\n    def test_version_option_ambiguous_import_name_errors(runner, monkeypatch):\n        \"\"\"When an import name maps to multiple installed distributions, the\n        user must disambiguate. The error names the candidates.\n        \"\"\"\n        import importlib.m"
         },
         "tests.test_basic::test_version_option_resolves_import_name_to_distribution": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert 1 == 0\n +  where 1 = <Result RuntimeError(\"'PIL' is not installed. Try passing 'package_name' instead.\")>.exit_code\nrunner = <click.testing.CliRunner object at 0x76a35bf56780>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76a35bf56bd0>\n\n    def test_version_option_resolves_import_name_to_distribution(runner, monkeypatch):\n        \"\"\"When ``package_name`` (detected or passed) is an import name that\n        differs from its installed distribution name (``PIL`` vs ``Pillow``),\n "
+          "message": "assert 1 == 0\n +  where 1 = <Result RuntimeError(\"'PIL' is not installed. Try passing 'package_name' instead.\")>.exit_code\nrunner = <click.testing.CliRunner object at 0x7ad5f6893bf0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ad5f6893890>\n\n    def test_version_option_resolves_import_name_to_distribution(runner, monkeypatch):\n        \"\"\"When ``package_name`` (detected or passed) is an import name that\n        differs from its installed distribution name (``PIL`` vs ``Pillow``),\n "
         },
         "tests.test_basic::test_version_option_unknown_package_errors": {
           "status": "passed"
@@ -335,7 +395,7 @@
     "tests-only change and the tests do not pass: tests.test_basic::test_version_option_ambiguous_import_name_errors, tests.test_basic::test_version_option_resolves_import_name_to_distribution"
   ],
   "proving_tests": [],
-  "duration_s": 0.58,
+  "duration_s": 0.51,
   "replay": "noproof replay bench/receipts/click/mutants/bec59289d8cf-drop-fix.json",
-  "digest": "sha256:15891a330b215e36f8980c7788dccb5c3ac2ae6a4ed288b993f59dd9f1a9cd3d"
+  "digest": "sha256:afab2d329b8d6131a1b3390a372fbdc8203943534566723921914612bb85ebef"
 }

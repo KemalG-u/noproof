@@ -128,19 +128,38 @@ def _py_module(path: str) -> str:
     return ".".join(PurePosixPath(path).with_suffix("").parts)
 
 
-def make_predicate(cmap: dict[str, set[str]] | None, runner: str):
-    """Return is_changed(test_id) -> bool."""
+def make_predicate(cmap: dict[str, set[str]] | None, runner: str, fixtures: list[str] | None = None,
+                   go_module: str | None = None):
+    """Return is_changed(test_id) -> bool.
+
+    A changed fixture (conftest.py, a helper module, testdata, a golden file)
+    counts every test it can reach as changed: in Go every test of the package
+    that owns the fixture, in Python every test of the run.
+    """
+    fixtures = fixtures or []
     if cmap is None or runner not in ("pytest", "unittest", "go"):
         return lambda tid: True
     if runner == "go":
         names = set().union(*cmap.values()) if cmap else set()
         go_files = [p for p in cmap if p.endswith(".go")]
+        fixture_pkgs = set()
+        for f in fixtures:
+            d = _go_fixture_pkg(f)
+            if go_module:
+                fixture_pkgs.add(go_module if d == "." else f"{go_module}/{d}")
+            else:
+                fixture_pkgs.add("*")
 
         def go_pred(tid: str) -> bool:
             if "(build)" in tid or not go_files:
                 return True
+            pkg = tid.split("::")[0]
+            if "*" in fixture_pkgs or pkg in fixture_pkgs:
+                return True
             return tid.split("::")[-1].split("/")[0] in names
         return go_pred
+    if fixtures:
+        return lambda tid: True
 
     mods = {_py_module(p): names for p, names in cmap.items() if p.endswith(".py")}
 
@@ -160,3 +179,70 @@ def make_predicate(cmap: dict[str, set[str]] | None, runner: str):
                     return name in names
         return True  # unknown file: stay strict
     return py_pred
+
+
+_RUNNABLE_PY = re.compile(r"^(test_.*|.*_test)\.py$")
+
+
+def fixture_files(test_files: list[str]) -> list[str]:
+    """Changed test-side files that are not themselves test files: conftest.py,
+    helpers, testdata, golden files. They can change any test near them."""
+    out = []
+    for p in test_files:
+        name = PurePosixPath(p).name
+        if p.endswith(".py") and _RUNNABLE_PY.match(name):
+            continue
+        if p.endswith("_test.go"):
+            continue
+        out.append(p)
+    return out
+
+
+def _go_fixture_pkg(path: str) -> str:
+    parts = PurePosixPath(path).parts[:-1]
+    if "testdata" in parts:
+        parts = parts[: parts.index("testdata")]
+    return "/".join(parts) or "."
+
+
+def count_assertions(text: str, path: str) -> int | None:
+    """Assertions in a test file: assert statements and assert*/raises/warns/fail
+    calls (Python), t.Error*/t.Fatal*/t.Fail* and assert./require. calls (Go)."""
+    if path.endswith(".py"):
+        try:
+            tree = ast.parse(text)
+        except SyntaxError:
+            return None
+        n = 0
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assert):
+                n += 1
+            elif isinstance(node, ast.Call):
+                f = node.func
+                name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
+                if name.startswith("assert") or name in ("raises", "warns", "fail", "deprecated_call"):
+                    n += 1
+        return n
+    if path.endswith(".go"):
+        return len(re.findall(r"\b\w+\.(?:Error|Errorf|Fatal|Fatalf|Fail|FailNow)\(|\b(?:assert|require)\.\w+\(", text))
+    return None
+
+
+def assertion_totals(repo, base: str, head: str, test_files: list[str]) -> tuple[int, int] | None:
+    """(assertions on base, assertions on head) over the changed test files."""
+    b = h = 0
+    for path in test_files:
+        for commit, acc in ((base, "b"), (head, "h")):
+            raw = show_file(repo, commit, path)
+            if raw is None:
+                continue
+            n = count_assertions(raw.decode("utf-8", "replace"), path)
+            if n is None:
+                if path.endswith((".py", ".go")):
+                    return None
+                continue
+            if acc == "b":
+                b += n
+            else:
+                h += n
+    return b, h

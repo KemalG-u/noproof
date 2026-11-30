@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:40:32Z",
+  "created": "2026-11-30T04:40:00Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -43,11 +43,22 @@
     "selected": "pytest"
   },
   "steps": {
-    "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-f1_iwqrc/junit-red.xml -o junit_family=xunit1 tests/test_datastructures.py",
+    "red_again": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/junit-red-again.xml -o junit_family=xunit1 tests/test_datastructures.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.51,
+      "duration_s": 0.53,
+      "counts": {
+        "passed": 119,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/junit-red.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.48,
       "counts": {
         "passed": 119,
         "failed": 1
@@ -56,7 +67,7 @@
         "tests.test_datastructures.TestEnvironHeaders::test_str": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '\\r\\n' == 'Content-Leng... test\\r\\n\\r\\n'\n  \n  Strings contain only whitespace, escaping them using repr()\n  - 'Content-Length: 50\\r\\nHost: test\\r\\n\\r\\n'\n  + '\\r\\n'\nself = <test_datastructures.TestEnvironHeaders object at 0x71db66c08290>\n\n    def test_str(self) -> None:\n        headers = ds.EnvironHeaders({\"CONTENT_LENGTH\": \"50\", \"HTTP_HOST\": \"test\"})\n>       assert str(headers) == \"Content-Length: 50\\r\\nHost: test\\r\\n\\r\\n\"\nE       AssertionError: assert '\\r\\n' == 'Content-"
+          "message": "AssertionError: assert '\\r\\n' == 'Content-Leng... test\\r\\n\\r\\n'\n  \n  Strings contain only whitespace, escaping them using repr()\n  - 'Content-Length: 50\\r\\nHost: test\\r\\n\\r\\n'\n  + '\\r\\n'\nself = <test_datastructures.TestEnvironHeaders object at 0x7fb0aa0c06e0>\n\n    def test_str(self) -> None:\n        headers = ds.EnvironHeaders({\"CONTENT_LENGTH\": \"50\", \"HTTP_HOST\": \"test\"})\n>       assert str(headers) == \"Content-Length: 50\\r\\nHost: test\\r\\n\\r\\n\"\nE       AssertionError: assert '\\r\\n' == 'Content-"
         },
         "tests.test_datastructures.TestAccept::test_accept_basic": {
           "status": "passed"
@@ -121,10 +132,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-f1_iwqrc/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.47,
+      "duration_s": 0.52,
       "counts": {
         "passed": 120
       },
@@ -199,20 +210,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-f1_iwqrc/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 10.41,
+        "duration_s": 11.02,
         "counts": {
           "passed": 939,
           "skipped": 1
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-f1_iwqrc/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bsnm1igd/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 10.4,
+        "duration_s": 10.98,
         "counts": {
           "passed": 940,
           "skipped": 1
@@ -224,16 +235,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "tests.test_datastructures.TestEnvironHeaders::test_str"
   ],
-  "disappeared_tests": [
-    "tests.test_send_file::test_from_directory[/home/kutu/patlayan/_gecici/noproof/tmp/noproof-f1_iwqrc/base/tests/res-test.txt]",
-    "tests.test_send_file::test_path[/home/kutu/patlayan/_gecici/noproof/tmp/noproof-f1_iwqrc/base/tests/res/index.html]"
-  ],
-  "duration_s": 22.2,
+  "duration_s": 23.83,
   "replay": "noproof replay bench/receipts/werkzeug/afc4ea7b5e96.json",
-  "digest": "sha256:d10d18fd5a494fe7d39aedb046f75b1599e4cdd16eab6940ca03448e852c839e"
+  "digest": "sha256:e7c704ad03b4aaa161c4ea9cae8f35324319cdc1ed77ae5db4badfe4f0369deb"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:35:11Z",
+  "created": "2026-11-30T04:36:16Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -41,11 +41,22 @@
     "selected": "pytest"
   },
   "steps": {
-    "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uy08gjgz/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+    "red_again": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/junit-red-again.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.81,
+      "duration_s": 0.91,
+      "counts": {
+        "passed": 132,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.8,
       "counts": {
         "passed": 132,
         "failed": 1
@@ -54,7 +65,7 @@
         "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: invalid literal for int() with base 10: ':1]:8080'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79b0be34d850>\nhost = None, port = None, server_name = '[::1]:8080', expect_host = '::1'\nexpect_port = 8080, app = <Flask 'flask_test'>\n\n    @pytest.mark.parametrize(\n        \"host,port,server_name,expect_host,expect_port\",\n        (\n            (None, None, \"pocoo.org:8080\", \"pocoo.org\", 8080),\n            (\"localhost\", None, \"pocoo.org:8080\", \"localhost\", 8080),\n            "
+          "message": "ValueError: invalid literal for int() with base 10: ':1]:8080'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d32edd2b290>\nhost = None, port = None, server_name = '[::1]:8080', expect_host = '::1'\nexpect_port = 8080, app = <Flask 'flask_test'>\n\n    @pytest.mark.parametrize(\n        \"host,port,server_name,expect_host,expect_port\",\n        (\n            (None, None, \"pocoo.org:8080\", \"pocoo.org\", 8080),\n            (\"localhost\", None, \"pocoo.org:8080\", \"localhost\", 8080),\n            "
         },
         "tests.test_basic::test_after_request_processing": {
           "status": "passed"
@@ -119,10 +130,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uy08gjgz/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.78,
+      "duration_s": 0.85,
       "counts": {
         "passed": 133
       },
@@ -197,19 +208,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uy08gjgz/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 1.78,
+        "duration_s": 1.81,
         "counts": {
           "passed": 492
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uy08gjgz/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-39nv5w6e/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 1.81,
+        "duration_s": 1.79,
         "counts": {
           "passed": 493
         }
@@ -220,12 +231,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]"
   ],
-  "duration_s": 5.6,
+  "duration_s": 6.44,
   "replay": "noproof replay bench/receipts/flask/7203feabf723.json",
-  "digest": "sha256:5ebd493e9e97f721179b1b4e05c7d2e2f87fe4c91b6eaca2fc2c777512a3629a"
+  "digest": "sha256:f6b4a02ba7505803a8375418eb39c76e67196090493e136abb51c6ae5674d752"
 }

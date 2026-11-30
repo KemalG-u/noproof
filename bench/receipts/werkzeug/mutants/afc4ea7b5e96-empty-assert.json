@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:05:53Z",
+  "created": "2026-11-30T05:07:45Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,9 +13,9 @@
     "commit": "d1f60d68ac9788aec05712aca29867abd00d5cc3"
   },
   "head": {
-    "ref": "891b69abe969613d502e3b0cd66ec89df8782ee9",
-    "commit": "891b69abe969613d502e3b0cd66ec89df8782ee9",
-    "tree": "056e09b297593f4d5e298c8cfc3465f8327f3317"
+    "ref": "f343756a598c5454e5f4eff4b540fa6efa05ec0c",
+    "commit": "f343756a598c5454e5f4eff4b540fa6efa05ec0c",
+    "tree": "23b05b30cecc51e7594931adb5dcd92ff6a4fc9a"
   },
   "diff": {
     "files": {
@@ -34,79 +34,7 @@
   },
   "changed_tests": {
     "tests/test_datastructures.py": [
-      "asserter",
-      "create_instance",
-      "items",
-      "keys",
-      "make_call_asserter",
-      "make_d",
-      "test_accept_basic",
-      "test_accept_equal_quality",
-      "test_accept_keep_order",
-      "test_accept_wildcard",
-      "test_accept_wildcard_specificity",
-      "test_basic",
-      "test_basic_interface",
-      "test_best_match_fallback",
-      "test_bytes_proper_sentinel",
-      "test_callback_dict_reads",
-      "test_callback_dict_writes",
-      "test_construct",
-      "test_copies_are_mutable",
-      "test_copying",
-      "test_defaults_and_conversion",
-      "test_dict_is_hashable",
-      "test_equality",
-      "test_extend",
-      "test_follows_dict_interface",
-      "test_get_description",
-      "test_getitem_raise_badrequestkeyerror_for_empty_list_value",
-      "test_ior",
-      "test_iter_interfaces",
-      "test_iterables",
-      "test_length",
-      "test_list_hashable",
-      "test_mime_accept",
-      "test_mimetype_always_lowercase",
-      "test_min_fresh",
-      "test_multidict_dict_interop",
-      "test_multidict_is_hashable",
-      "test_multidict_pop",
-      "test_multidict_pop_raise_badrequestkeyerror_for_empty_list_value",
-      "test_multidict_popitem_raise_badrequestkeyerror_for_empty_list_value",
-      "test_must_understand",
-      "test_no_transform",
-      "test_or",
-      "test_ordered_interface",
-      "test_ordered_multidict_is_hashable",
-      "test_pickle",
-      "test_popping",
-      "test_propagate_exceptions_in_conversion",
-      "test_properties",
-      "test_proxy_can_access_stream_attrs",
-      "test_range_to_header",
-      "test_range_validates_ranges",
-      "test_reject_newlines",
-      "test_repr",
-      "test_return_default_when_conversion_is_not_possible",
-      "test_return_type_is_str",
-      "test_save_to_bytes_io",
-      "test_save_to_file",
-      "test_save_to_pathlib_dst",
-      "test_set_arguments",
-      "test_set_none",
-      "test_setlist",
-      "test_setlistdefault",
-      "test_skip_empty_special_vars",
-      "test_slicing",
-      "test_stale_if_error",
-      "test_stale_while_revalidate",
-      "test_str",
-      "test_to_wsgi_list",
-      "test_update",
-      "test_value_conversion",
-      "values",
-      "wrapped"
+      "test_str"
     ]
   },
   "runner": {
@@ -116,10 +44,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9ufp_sxc/junit-red.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mc3v3sxm/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mc3v3sxm/junit-red.xml -o junit_family=xunit1 tests/test_datastructures.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 0.45,
+      "duration_s": 0.55,
       "counts": {
         "passed": 120
       },
@@ -187,10 +115,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9ufp_sxc/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mc3v3sxm/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mc3v3sxm/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.44,
+      "duration_s": 0.53,
       "counts": {
         "passed": 120
       },
@@ -262,20 +190,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9ufp_sxc/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mc3v3sxm/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mc3v3sxm/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 10.39,
+        "duration_s": 12.21,
         "counts": {
           "passed": 939,
           "skipped": 1
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9ufp_sxc/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mc3v3sxm/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mc3v3sxm/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 10.23,
+        "duration_s": 10.89,
         "counts": {
           "passed": 940,
           "skipped": 1
@@ -290,7 +218,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 21.76,
+  "duration_s": 24.49,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/afc4ea7b5e96-empty-assert.json",
-  "digest": "sha256:89480afbec0ad8c82d812937953af2e51fa2a5d9ac1e5fbd0053a40845164792"
+  "digest": "sha256:1710a5ab3ae421c4d9265b2349cc01c2fa73cd119ce77d090ccb50abdc074044"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:36:37Z",
+  "created": "2026-11-30T04:37:30Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -156,11 +156,22 @@
     "selected": "pytest"
   },
   "steps": {
-    "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9xq22upk/junit-red.xml -o junit_family=xunit1 tests/test_blueprints.py",
+    "red_again": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/junit-red-again.xml -o junit_family=xunit1 tests/test_blueprints.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.63,
+      "duration_s": 0.6,
+      "counts": {
+        "passed": 58,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/junit-red.xml -o junit_family=xunit1 tests/test_blueprints.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.6,
       "counts": {
         "passed": 58,
         "failed": 1
@@ -234,10 +245,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9xq22upk/junit-green.xml -o junit_family=xunit1 tests/test_blueprints.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/junit-green.xml -o junit_family=xunit1 tests/test_blueprints.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.54,
+      "duration_s": 0.57,
       "counts": {
         "passed": 59
       },
@@ -312,10 +323,10 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9xq22upk/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 2.01,
+        "duration_s": 2.19,
         "counts": {
           "passed": 472,
           "failed": 1,
@@ -323,10 +334,10 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9xq22upk/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hqwxnof9/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 2.0,
+        "duration_s": 2.1,
         "counts": {
           "passed": 474,
           "failed": 1,
@@ -343,12 +354,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "tests.test_blueprints::test_nesting_subdomains"
   ],
-  "duration_s": 5.53,
+  "duration_s": 6.32,
   "replay": "noproof replay bench/receipts/flask/d7b6c1f6703d.json",
-  "digest": "sha256:f1170edcb6bd513242f6c76e3fa35ec27b8f3270fd1b52deb2e15f8e92477b6a"
+  "digest": "sha256:843e67a4281fd96ecb77d033e470c4807c19a8ceb5724b713ece351031a07419"
 }

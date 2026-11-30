@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:04:13Z",
+  "created": "2026-11-30T05:06:24Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -13,9 +13,9 @@
     "commit": "de8429ffda8cfb54db175529e2bae72a24e1fa7e"
   },
   "head": {
-    "ref": "68acad01cee1408c03b4dc73ada94a1b4700b535",
-    "commit": "68acad01cee1408c03b4dc73ada94a1b4700b535",
-    "tree": "0285f75a4e92022539f144fad7573c6fd09afc73"
+    "ref": "76311a19672904d80e1f28be52134472c1dab5ef",
+    "commit": "76311a19672904d80e1f28be52134472c1dab5ef",
+    "tree": "bc6f785842bc05f19838b99a2ccb134c1f3545fa"
   },
   "diff": {
     "files": {
@@ -232,11 +232,22 @@
     "selected": "pytest"
   },
   "steps": {
-    "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uwfo_kfp/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+    "red_again": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/junit-red-again.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.79,
+      "duration_s": 0.82,
+      "counts": {
+        "passed": 132,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.82,
       "counts": {
         "passed": 132,
         "failed": 1
@@ -245,7 +256,7 @@
         "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: invalid literal for int() with base 10: ':1]:8080'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71cd2cf9eb40>\nhost = None, port = None, server_name = '[::1]:8080', expect_host = '::1'\nexpect_port = 8080, app = <Flask 'flask_test'>\n\n    @pytest.mark.parametrize('host,port,server_name,expect_host,expect_port', ((None, None, 'pocoo.org:8080', 'pocoo.org', 8080), ('localhost', None, 'pocoo.org:8080', 'localhost', 8080), (None, 80, 'pocoo.org:8080', 'pocoo.org', 80), ('local"
+          "message": "ValueError: invalid literal for int() with base 10: ':1]:8080'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75608dbef110>\nhost = None, port = None, server_name = '[::1]:8080', expect_host = '::1'\nexpect_port = 8080, app = <Flask 'flask_test'>\n\n    @pytest.mark.parametrize('host,port,server_name,expect_host,expect_port', ((None, None, 'pocoo.org:8080', 'pocoo.org', 8080), ('localhost', None, 'pocoo.org:8080', 'localhost', 8080), (None, 80, 'pocoo.org:8080', 'pocoo.org', 80), ('local"
         },
         "tests.test_basic::test_after_request_processing": {
           "status": "passed"
@@ -310,10 +321,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uwfo_kfp/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.79,
+      "duration_s": 0.8,
       "counts": {
         "passed": 133
       },
@@ -388,19 +399,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uwfo_kfp/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 1.79,
+        "duration_s": 1.85,
         "counts": {
           "passed": 492
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uwfo_kfp/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-7203feabf7-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zv8nzaut/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 1.78,
+        "duration_s": 1.88,
         "counts": {
           "passed": 493
         }
@@ -411,12 +422,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "tests.test_basic::test_run_from_config[None-None-[::1]:8080-::1-8080]"
   ],
-  "duration_s": 5.4,
+  "duration_s": 6.41,
   "replay": "noproof replay bench/receipts/flask/mutants/7203feabf723-empty-assert.json",
-  "digest": "sha256:bff4759d03c4c98e3ebea8ed68dd958fb19073c813b7124676837f49015bbfcf"
+  "digest": "sha256:2ad7a9b7b0dd2548fd65f8c98ccaa3e53c6afa6792922423f95fc835aa77e001"
 }

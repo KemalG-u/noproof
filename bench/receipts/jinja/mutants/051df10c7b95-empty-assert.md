@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `37f5b058ee` -> head `331fa5a8a2` | runner `pytest` | 4.28 s
+Base `37f5b058ee` -> head `4b07708b17` | runner `pytest` | 4.91 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -11,8 +11,8 @@ Base `37f5b058ee` -> head `331fa5a8a2` | runner `pytest` | 4.28 s
 Tests that fail before the fix and pass after it:
 - `tests.test_inheritance.TestInheritance::test_invalid_required`
 
-> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/jinja/mutants/051df10c7b95-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `a9c4e23f11a4` | sha256:a1c0d6c72d54</sub>
+<sub>noproof 0.1.0 | tree `9f03f6c4f779` | sha256:f84389783ae5</sub>

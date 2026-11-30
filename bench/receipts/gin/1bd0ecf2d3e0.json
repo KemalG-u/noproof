@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:31:30Z",
+  "created": "2026-11-30T03:57:50Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -41,10 +41,10 @@
   },
   "steps": {
     "red": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 2.09,
+      "duration_s": 1.99,
       "counts": {
         "passed": 484,
         "failed": 1,
@@ -54,7 +54,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mb0f9oox/base+tests/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:265:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -119,10 +119,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.11,
+      "duration_s": 2.02,
       "counts": {
         "passed": 484,
         "failed": 1,
@@ -132,7 +132,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mb0f9oox/head/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:265:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -201,10 +201,10 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 2.08,
+        "duration_s": 2.2,
         "counts": {
           "passed": 483,
           "failed": 1,
@@ -212,10 +212,10 @@
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 1.5,
+        "duration_s": 1.24,
         "counts": {
           "passed": 484,
           "failed": 1,
@@ -235,7 +235,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 7.91,
+  "duration_s": 7.56,
   "replay": "noproof replay bench/receipts/gin/1bd0ecf2d3e0.json",
-  "digest": "sha256:d3986a182fa50e8e0855ee0c2490c888872368b2f3b84bdae1e6797a6f7381e7"
+  "digest": "sha256:2087a8311d59328426067a16f3974208e3c70c0d6aa0315f07bc66a21f5ffa95"
 }

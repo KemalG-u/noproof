@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:09:37Z",
+  "created": "2026-11-30T03:54:49Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "6898360ab3624054a58cd2cc2e90d1724f8eed1e"
   },
   "head": {
-    "ref": "67f0d0ad3d183151ea2b8e17f30150c49d80e38f",
-    "commit": "67f0d0ad3d183151ea2b8e17f30150c49d80e38f",
+    "ref": "6930ef108f93794cc0b3973371d2c4c26d2ea016",
+    "commit": "6930ef108f93794cc0b3973371d2c4c26d2ea016",
     "tree": "96a9a84265a68757e6e4f783aa23792462e2d1e5"
   },
   "diff": {
@@ -30,16 +30,25 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "fish_test.go": [
+      "TestFishCompletionPersistentFlags"
+    ]
+  },
+  "changed_fixtures": [
+    "testdata/expected-fish-full.fish",
+    "testdata/expected-help-output.txt"
+  ],
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 7.85,
+      "duration_s": 4.14,
       "counts": {
         "passed": 1617,
         "skipped": 5,
@@ -654,7 +663,7 @@
     "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestFishCompletion, github.com/urfave/cli/v3::TestFishCompletionPersistentFlags, github.com/urfave/cli/v3::TestHelpOutput"
   ],
   "proving_tests": [],
-  "duration_s": 8.03,
+  "duration_s": 4.25,
   "replay": "noproof replay bench/receipts/cli/mutants/7b834860b8af-drop-fix.json",
-  "digest": "sha256:b0a670db98b4b84b5260ce4c02aab9566e3928a43773e1c808b47e42c2a07403"
+  "digest": "sha256:b70f6cd768e5724004f48ef48337ab78622dfacf6b1ab50fef33ffcad553b2d9"
 }

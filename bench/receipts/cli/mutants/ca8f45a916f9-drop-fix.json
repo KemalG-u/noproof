@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:05:37Z",
+  "created": "2026-11-30T03:53:12Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "d854bb40d9441bd4bfba5eee6e33034d9e4f47e4"
   },
   "head": {
-    "ref": "cb12dd5cdb87495224acb40c88e4b8a485525ead",
-    "commit": "cb12dd5cdb87495224acb40c88e4b8a485525ead",
+    "ref": "27be2fc8173c87c475dbc963409d8eeba50905e1",
+    "commit": "27be2fc8173c87c475dbc963409d8eeba50905e1",
     "tree": "10841c10407baa02e4b92a00f95cac21824ccd26"
   },
   "diff": {
@@ -28,16 +28,21 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "help_test.go": [
+      "TestWrapLineCountsRunes"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 10.49,
+      "duration_s": 3.91,
       "counts": {
         "passed": 1636,
         "skipped": 5,
@@ -652,7 +657,7 @@
     "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestWrapLineCountsRunes"
   ],
   "proving_tests": [],
-  "duration_s": 10.7,
+  "duration_s": 4.02,
   "replay": "noproof replay bench/receipts/cli/mutants/ca8f45a916f9-drop-fix.json",
-  "digest": "sha256:15873df0149d9091127b7501e20e3714c4dc98ae4ccab88003781ad4c83b7373"
+  "digest": "sha256:51d6c771845c29dd756e508eb3f96eb6ef0debb1055837d9b225dc9cfa98e434"
 }

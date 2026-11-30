@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:33:59Z",
+  "created": "2026-11-30T04:00:47Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "fb2583442c4d9bccb75e6d26f1aa6e7c01950db6"
   },
   "head": {
-    "ref": "f7cb0bf0be51bcd8cba2f237b38cc5a0a6829f92",
-    "commit": "f7cb0bf0be51bcd8cba2f237b38cc5a0a6829f92",
+    "ref": "89a16311516c4bc66610ee5de0fded7ce5019beb",
+    "commit": "89a16311516c4bc66610ee5de0fded7ce5019beb",
     "tree": "c439519ae1e0b50dff9efd80ff7d69511ecb9d4d"
   },
   "diff": {
@@ -28,19 +28,25 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tree_test.go": [
+      "TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild",
+      "TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild|TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard)$ after a panic)",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.09,
+      "duration_s": 5.64,
       "counts": {
-        "passed": 439,
-        "failed": 2,
+        "passed": 452,
+        "failed": 3,
         "skipped": 1
       },
       "tests": {
@@ -89,6 +95,9 @@
         "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
           "status": "passed"
         },
+        "github.com/gin-gonic/gin::TestBindMiddleware": {
+          "status": "passed"
+        },
         "github.com/gin-gonic/gin::TestBindUri": {
           "status": "passed"
         },
@@ -99,6 +108,9 @@
           "status": "passed"
         },
         "github.com/gin-gonic/gin::TestCatchAllAfterSlash": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestChooseData": {
           "status": "passed"
         },
         "github.com/gin-gonic/gin::TestColorForLatency": {
@@ -637,22 +649,16 @@
         },
         "github.com/gin-gonic/gin::TestContextStream": {
           "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextStreamWithClientGone": {
-          "status": "passed"
-        },
-        "github.com/gin-gonic/gin::TestContextTypedError": {
-          "status": "passed"
         }
       }
     }
   },
   "verdict": "NO-PROOF",
   "reasons": [
-    "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard, github.com/gin-gonic/gin::TestUnixSocket"
+    "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild, github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard, github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [],
-  "duration_s": 2.12,
+  "duration_s": 5.71,
   "replay": "noproof replay bench/receipts/gin/mutants/472d086af2ac-drop-fix.json",
-  "digest": "sha256:2ff972bc611e6485cd402985ef122ab9f40336f0b0ba428c70a56ca444b761ec"
+  "digest": "sha256:6766a7fe9a33b1fb89c2739ef13110c7f969a74f3de04314fe2bf8d8cd4a8686"
 }

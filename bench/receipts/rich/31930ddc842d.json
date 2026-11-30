@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:26:50Z",
+  "created": "2026-11-30T05:02:04Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -41,11 +41,22 @@
     "selected": "pytest"
   },
   "steps": {
-    "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-05rxjyhe/junit-red.xml -o junit_family=xunit1 tests/test_cells.py",
+    "red_again": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/junit-red-again.xml -o junit_family=xunit1 tests/test_cells.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 0.32,
+      "duration_s": 0.24,
+      "counts": {
+        "passed": 52,
+        "failed": 4
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/junit-red.xml -o junit_family=xunit1 tests/test_cells.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 0.24,
       "counts": {
         "passed": 52,
         "failed": 4
@@ -134,7 +145,7 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-05rxjyhe/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
       "tree": "head",
       "exit_code": 0,
       "duration_s": 0.23,
@@ -221,10 +232,10 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-05rxjyhe/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 7.95,
+        "duration_s": 5.46,
         "counts": {
           "passed": 934,
           "failed": 5,
@@ -232,10 +243,10 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-05rxjyhe/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sl1vw0gy/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 10.17,
+        "duration_s": 5.2,
         "counts": {
           "passed": 939,
           "skipped": 25
@@ -253,15 +264,18 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "4 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions",
+    "3 untouched test(s) also flip from fail to pass (not counted as proof): test_cells::test_split_graphemes[\\U0001f469\\u200d\\U0001f527-expected_spans5-2], test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527-expected_spans6-3], test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527b-expected_spans7-4]"
   ],
   "proving_tests": [
-    "test_cells::test_split_graphemes[\\U0001f469\\u200d\\U0001f527-expected_spans5-2]",
-    "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527-expected_spans6-3]",
-    "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527b-expected_spans7-4]",
     "test_cells::test_zwj"
   ],
-  "duration_s": 19.69,
+  "untouched_flipping_tests": [
+    "test_cells::test_split_graphemes[\\U0001f469\\u200d\\U0001f527-expected_spans5-2]",
+    "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527-expected_spans6-3]",
+    "test_cells::test_split_graphemes[a\\U0001f469\\u200d\\U0001f527b-expected_spans7-4]"
+  ],
+  "duration_s": 11.97,
   "replay": "noproof replay bench/receipts/rich/31930ddc842d.json",
-  "digest": "sha256:ff6bc38f9a69504688c885e3a64fcffab7468293ecebdb206f6a0cd14fa50591"
+  "digest": "sha256:0d07830fd0376487dd8667548639532d948c1263fbdb1e81bf9c54a3a898f8f1"
 }

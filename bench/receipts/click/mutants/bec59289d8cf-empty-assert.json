@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:03:55Z",
+  "created": "2026-11-30T05:07:15Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,9 +13,9 @@
     "commit": "916883afad450c0c9bbc4212817900949131adbd"
   },
   "head": {
-    "ref": "8a7e710cb1c9af34df9b9ae866349380d07d6de5",
-    "commit": "8a7e710cb1c9af34df9b9ae866349380d07d6de5",
-    "tree": "96d92d3e11f5382a5eef00935d5960d0d697f025"
+    "ref": "7f06cbd6b5e9287512a6cf31fa4d257d2a0f8281",
+    "commit": "7f06cbd6b5e9287512a6cf31fa4d257d2a0f8281",
+    "tree": "11260a097782f1c51e6956e0999b2e2507ba7147"
   },
   "diff": {
     "files": {
@@ -99,10 +99,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-p9sk67hp/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 0.35,
+      "duration_s": 0.59,
       "counts": {
         "passed": 93
       },
@@ -170,10 +170,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-p9sk67hp/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.34,
+      "duration_s": 0.59,
       "counts": {
         "passed": 93
       },
@@ -245,20 +245,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-p9sk67hp/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 3.99,
+        "duration_s": 5.07,
         "counts": {
           "passed": 1658,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-p9sk67hp/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 3.95,
+        "duration_s": 4.91,
         "counts": {
           "passed": 1661,
           "skipped": 25
@@ -273,7 +273,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 8.85,
+  "duration_s": 11.46,
   "replay": "noproof replay bench/receipts/click/mutants/bec59289d8cf-empty-assert.json",
-  "digest": "sha256:1f0693cfd542abb65548bd23244854f604f5a612b35c992e7659949771f73b7a"
+  "digest": "sha256:672fbb763c2c4addc1a82cbb80ff4fd2ba8378984aee0837267b55d62f60d557"
 }

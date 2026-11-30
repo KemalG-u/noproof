@@ -94,17 +94,35 @@ class _Empty(ast.NodeTransformer):
 
 
 def empty_python(text: str, added: set[int]) -> tuple[str, int]:
+    """Neutralise the assertions in every test function the diff touched.
+
+    Only those functions are rewritten (spliced back at their own lines and
+    indentation); the rest of the file stays byte-identical, so the mutant's
+    diff touches the same test functions as the real one.
+    """
     tree = ast.parse(text)
     t = _Empty()
+    spans: list[tuple[int, int, ast.AST]] = []
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             # decorators count: a new parametrize row is a change to that test
             start = min([d.lineno for d in node.decorator_list] + [node.lineno])
-            if added & set(range(start, (node.end_lineno or node.lineno) + 1)):
+            end = node.end_lineno or node.lineno
+            if any(s <= start and end <= e for s, e, _ in spans):
+                continue  # nested in a function already rewritten
+            if added & set(range(start, end + 1)):
+                before = t.changed
                 node.body = [x for s in node.body for x in (lambda r: r if isinstance(r, list) else [r])(t.visit(s))]
+                if t.changed > before:
+                    spans.append((start, end, node))
     if not t.changed:
         return text, 0
-    return ast.unparse(ast.fix_missing_locations(tree)) + "\n", t.changed
+    lines = text.split("\n")
+    for start, end, node in sorted(spans, key=lambda x: x[0], reverse=True):
+        indent = " " * node.col_offset
+        new = [indent + ln if ln else ln for ln in ast.unparse(ast.fix_missing_locations(node)).split("\n")]
+        lines[start - 1:end] = new
+    return "\n".join(lines), t.changed
 
 
 # ---------------------------------------------------------------- go

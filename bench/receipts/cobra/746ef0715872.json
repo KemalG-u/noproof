@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:34:09Z",
+  "created": "2026-11-30T04:09:34Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -40,11 +40,22 @@
     "selected": "go"
   },
   "steps": {
-    "red": {
-      "command": "go test -json -count=1 .",
+    "red_again": {
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 1.09,
+      "duration_s": 1.46,
+      "counts": {
+        "passed": 405,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "go test -json -count=1 -timeout=840s .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.59,
       "counts": {
         "passed": 405,
         "failed": 1
@@ -53,7 +64,7 @@
         "github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestCompletionDoesNotMutateOsArgs\n    completions_test.go:4127: os.Args[2] was mutated: expected \"x\", got \"--\"\n--- FAIL: TestCompletionDoesNotMutateOsArgs (0.00s)"
+          "message": "completions_test.go:4127: os.Args[2] was mutated: expected \"x\", got \"--\"\n=== RUN   TestCompletionDoesNotMutateOsArgs\n    completions_test.go:4127: os.Args[2] was mutated: expected \"x\", got \"--\"\n--- FAIL: TestCompletionDoesNotMutateOsArgs (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -118,10 +129,10 @@
       }
     },
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.04,
+      "duration_s": 2.41,
       "counts": {
         "passed": 406
       },
@@ -196,19 +207,19 @@
         "."
       ],
       "base": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.99,
+        "duration_s": 2.44,
         "counts": {
           "passed": 405
         }
       },
       "head": {
-        "command": "go test -json -count=1 .",
+        "command": "go test -json -count=1 -timeout=840s .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.48,
+        "duration_s": 1.03,
         "counts": {
           "passed": 406
         }
@@ -219,12 +230,12 @@
   },
   "verdict": "PROVEN",
   "reasons": [
-    "1 test(s) fail before the fix and pass after it; no regressions"
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
   ],
   "proving_tests": [
     "github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs"
   ],
-  "duration_s": 3.69,
+  "duration_s": 9.1,
   "replay": "noproof replay bench/receipts/cobra/746ef0715872.json",
-  "digest": "sha256:a1e9b1a4d122623bd76fcfa2555e32174b4ce65baa7c3b9b7856d6347ee44b72"
+  "digest": "sha256:24acfa64cd8b7b707df8be4707bb57704a2fc8bc0ca5faac77aba31c713145a0"
 }

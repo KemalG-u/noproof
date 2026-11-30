@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:09:07Z",
+  "created": "2026-11-30T04:50:52Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "15d09a3bbc20372cd87e48f17f7c9381c8220a0f"
   },
   "head": {
-    "ref": "bf63e922e40c40f57188e0393fe8aa5e7bec6251",
-    "commit": "bf63e922e40c40f57188e0393fe8aa5e7bec6251",
+    "ref": "5cd67a4f4bf6140c3b255e15ce1c95577a7b1776",
+    "commit": "5cd67a4f4bf6140c3b255e15ce1c95577a7b1776",
     "tree": "566a3af49016f19337743bdbe042b2255eec21ae"
   },
   "diff": {
@@ -28,6 +28,13 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_urlparse.py": [
+      "test_param_does_not_require_encoding",
+      "test_param_requires_encoding",
+      "test_param_with_existing_escape_requires_encoding"
+    ]
+  },
   "runner": {
     "name": "pytest",
     "python": "/home/kutu/patlayan/_depolar/venvs/httpx-9ae170a936-a2076f27/bin/python",
@@ -35,10 +42,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-9ae170a936-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7o7cedkg/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-9ae170a936-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-jye24bzq/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-jye24bzq/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 1.59,
+      "duration_s": 1.04,
       "counts": {
         "passed": 31,
         "failed": 1
@@ -150,7 +157,7 @@
     "tests-only change and the tests do not pass: tests.test_urlparse::test_param_with_existing_escape_requires_encoding"
   ],
   "proving_tests": [],
-  "duration_s": 1.92,
+  "duration_s": 1.22,
   "replay": "noproof replay bench/receipts/httpx/mutants/9ae170a936df-drop-fix.json",
-  "digest": "sha256:4b035ac659de0b52cf7cb6437f3160e65f64a1e78abc43cf39fc7413db43574b"
+  "digest": "sha256:3cedbed922e59ae699de912b76971238bdd73a0dbe44813e46e1066f18d677f9"
 }

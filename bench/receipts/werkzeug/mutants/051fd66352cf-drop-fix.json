@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:39:42Z",
+  "created": "2026-11-30T04:39:12Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,8 +13,8 @@
     "commit": "795f4eaf6ef1fdc2fd1d7114c61ad384ede4322c"
   },
   "head": {
-    "ref": "b63c4965941ab1e00732da9838e37fdd4cd442ca",
-    "commit": "b63c4965941ab1e00732da9838e37fdd4cd442ca",
+    "ref": "e10acb4cbfe2205a6dc330a42f8dcfe21d4c910c",
+    "commit": "e10acb4cbfe2205a6dc330a42f8dcfe21d4c910c",
     "tree": "6b4157f06d01e23e37fb7e1307d603018bdb84eb"
   },
   "diff": {
@@ -28,6 +28,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_http.py": [
+      "test_www_authenticate_header"
+    ]
+  },
   "runner": {
     "name": "pytest",
     "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-1d1ac698/bin/python",
@@ -35,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pjvnasih/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b1bfkk9g/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b1bfkk9g/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 0.43,
+      "duration_s": 0.44,
       "counts": {
         "passed": 123,
         "failed": 1
@@ -311,7 +316,7 @@
         "tests.test_http.TestHTTPUtility::test_www_authenticate_header": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Bearer ' == 'Bearer'\n  \n  - Bearer\n  + Bearer \n  ?       +\nself = <test_http.TestHTTPUtility object at 0x7aba7db6d310>\n\n    def test_www_authenticate_header(self):\n        wa = WWWAuthenticate.from_header('Basic realm=\"WallyWorld\"')\n        assert wa.type == \"basic\"\n        assert wa.realm == \"WallyWorld\"\n        wa.realm = \"Foo Bar\"\n        assert wa.to_header() == 'Basic realm=\"Foo Bar\"'\n    \n        wa = WWWAuthenticate(\"bearer\")\n>       assert wa.to_header() == \"Beare"
+          "message": "AssertionError: assert 'Bearer ' == 'Bearer'\n  \n  - Bearer\n  + Bearer \n  ?       +\nself = <test_http.TestHTTPUtility object at 0x72204cb482c0>\n\n    def test_www_authenticate_header(self):\n        wa = WWWAuthenticate.from_header('Basic realm=\"WallyWorld\"')\n        assert wa.type == \"basic\"\n        assert wa.realm == \"WallyWorld\"\n        wa.realm = \"Foo Bar\"\n        assert wa.to_header() == 'Basic realm=\"Foo Bar\"'\n    \n        wa = WWWAuthenticate(\"bearer\")\n>       assert wa.to_header() == \"Beare"
         },
         "tests.test_http.TestHTTPUtility::test_www_authenticate_token_padding": {
           "status": "passed"
@@ -426,7 +431,7 @@
     "tests-only change and the tests do not pass: tests.test_http.TestHTTPUtility::test_www_authenticate_header"
   ],
   "proving_tests": [],
-  "duration_s": 0.58,
+  "duration_s": 0.6,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/051fd66352cf-drop-fix.json",
-  "digest": "sha256:a5ccfe77f936c628b4e778232a35a40aa3ca2abc28e1923a195ed2a7775d03fe"
+  "digest": "sha256:6c59ef975270b394a1bf6169236c546efa7769640ab1d482d16687d63ae2b9bf"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:30:19Z",
+  "created": "2026-11-30T05:04:23Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -137,10 +137,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-p093v7gs/junit-red.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fjp2vwaj/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fjp2vwaj/junit-red.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 1.05,
+      "duration_s": 0.6,
       "counts": {
         "passed": 201,
         "skipped": 5
@@ -209,10 +209,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-p093v7gs/junit-green.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fjp2vwaj/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fjp2vwaj/junit-green.xml -o junit_family=xunit1 tests/test_inspect.py tests/test_pretty.py tests/test_text.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.75,
+      "duration_s": 0.59,
       "counts": {
         "passed": 201,
         "skipped": 5
@@ -285,20 +285,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-p093v7gs/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fjp2vwaj/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fjp2vwaj/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 6.44,
+        "duration_s": 5.12,
         "counts": {
           "passed": 855,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-p093v7gs/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-655b5210cb-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fjp2vwaj/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fjp2vwaj/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 5.7,
+        "duration_s": 5.02,
         "counts": {
           "passed": 855,
           "skipped": 25
@@ -313,7 +313,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 16.13,
+  "duration_s": 11.89,
   "replay": "noproof replay bench/receipts/rich/655b5210cb14.json",
-  "digest": "sha256:8c12e67852e289a9659e3898f5d7c0eea302cd2370ca8da90eeea5acbb8101da"
+  "digest": "sha256:03a578b377dd49a6ddb7e2a5f35ec520c63c1349ca79f0a7fea2a87c6d606e26"
 }

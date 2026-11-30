@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:04:13Z",
+  "created": "2026-11-30T04:48:51Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "90538a3b4610ba49ce16c997bcfdb9101f9503be"
   },
   "head": {
-    "ref": "9718001dfd8d9552bfe665761d8c6ed7a2cf1695",
-    "commit": "9718001dfd8d9552bfe665761d8c6ed7a2cf1695",
+    "ref": "78f6c7377d0f6a178c78e5f382fbcd2c28926c06",
+    "commit": "78f6c7377d0f6a178c78e5f382fbcd2c28926c06",
     "tree": "47d34ee998449f9ea073061eb036e9f81fa29b5a"
   },
   "diff": {
@@ -28,6 +28,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_decoders.py": [
+      "test_streaming_text_decoder"
+    ]
+  },
   "runner": {
     "name": "pytest",
     "python": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python",
@@ -35,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pvj6e9j4/junit-green.xml -o junit_family=xunit1 tests/test_decoders.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8c98j2b9/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8c98j2b9/junit-green.xml -o junit_family=xunit1 tests/test_decoders.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.33,
+      "duration_s": 1.0,
       "counts": {
         "passed": 34,
         "failed": 1
@@ -159,7 +164,7 @@
     "tests-only change and the tests do not pass: tests.test_decoders::test_streaming_text_decoder[data0-expected0]"
   ],
   "proving_tests": [],
-  "duration_s": 2.57,
+  "duration_s": 1.15,
   "replay": "noproof replay bench/receipts/httpx/mutants/1e110964736a-drop-fix.json",
-  "digest": "sha256:ebb208401b80547f727fa1dfc8b0abbe7c81f5f9b861e3417badfd79cce5f566"
+  "digest": "sha256:215dd734d335114ac44d5309ac45f3dd134cb7634168bbf40b53e81fece835e6"
 }

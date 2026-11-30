@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:31:29Z",
+  "created": "2026-11-30T04:36:24Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "bb695aaecdef95832d167fc1d508921745aa824e"
   },
   "head": {
-    "ref": "b8c890aa72692327798806b605b7fec663fbb9af",
-    "commit": "b8c890aa72692327798806b605b7fec663fbb9af",
+    "ref": "08bc8db95be86f4abec0fe7d60bd5008d5d6e992",
+    "commit": "08bc8db95be86f4abec0fe7d60bd5008d5d6e992",
     "tree": "34ef8a074af65e7f035edb5c5752ffcb9264f31c"
   },
   "diff": {
@@ -28,6 +28,12 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_options.py": [
+      "test_missing_envvar_sequence",
+      "test_show_envvar_empty"
+    ]
+  },
   "runner": {
     "name": "pytest",
     "python": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python",
@@ -35,10 +41,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-e2nl57m5/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-c53d3732b9-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4mlxrles/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4mlxrles/junit-green.xml -o junit_family=xunit1 tests/test_options.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 1.47,
+      "duration_s": 1.21,
       "counts": {
         "passed": 667,
         "failed": 9
@@ -652,7 +658,7 @@
     "tests-only change and the tests do not pass: tests.test_options::test_missing_envvar_sequence[-'--units'], tests.test_options::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')], tests.test_options::test_missing_envvar_sequence[envvar4-'--units']"
   ],
   "proving_tests": [],
-  "duration_s": 1.63,
+  "duration_s": 1.39,
   "replay": "noproof replay bench/receipts/click/mutants/c53d3732b98c-drop-fix.json",
-  "digest": "sha256:7d7e4c5385764e922a9f2c9c8f5c6edaf06f37b8b3a944f8f5cc8e27bde68603"
+  "digest": "sha256:06a99a8c10c6be40d608c9667587a27cac7b4437aefce17d1dc56adc49e23a76"
 }

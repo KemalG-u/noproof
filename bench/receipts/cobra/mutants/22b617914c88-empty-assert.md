@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `dbf85f6104` -> head `8eee981c24` | runner `go` | 1.91 s
+Base `dbf85f6104` -> head `4ace39c88d` | runner `go` | 4.01 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -11,8 +11,8 @@ Base `dbf85f6104` -> head `8eee981c24` | runner `go` | 1.91 s
 Tests that fail before the fix and pass after it:
 - `github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag`
 
-> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/cobra/mutants/22b617914c88-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `e149450e2d7f` | sha256:fcac1ae45440</sub>
+<sub>noproof 0.1.0 | tree `e149450e2d7f` | sha256:229a94fd8554</sub>

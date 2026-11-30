@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T02:02:57Z",
+  "created": "2026-11-30T04:27:05Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "882c15e6462ce0630529d04c330e84942ebd059d"
   },
   "head": {
-    "ref": "69d89dd26864bbf0d0928a178c34756f3c49e7da",
-    "commit": "69d89dd26864bbf0d0928a178c34756f3c49e7da",
+    "ref": "d137ecc33ebad5544a29f198aae30b89381b6728",
+    "commit": "d137ecc33ebad5544a29f198aae30b89381b6728",
     "tree": "ed9195aedc32a0857a1bfae8f6bc5852e19a5431"
   },
   "diff": {
@@ -28,16 +28,21 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "mux_test.go": [
+      "TestMuxFind"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
   },
   "steps": {
     "green": {
-      "command": "go test -json -count=1 .",
+      "command": "go test -json -count=1 -timeout=840s .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 4.5,
+      "duration_s": 3.39,
       "counts": {
         "passed": 59,
         "failed": 1
@@ -94,7 +99,7 @@
         "github.com/go-chi/chi/v5::TestMuxFind": {
           "status": "failed",
           "kind": "assert",
-          "message": "=== RUN   TestMuxFind\n    mux_test.go:1903: expecting to find pattern /users/{id} for route: GET /users/1\n--- FAIL: TestMuxFind (0.00s)"
+          "message": "mux_test.go:1903: expecting to find pattern /users/{id} for route: GET /users/1\n=== RUN   TestMuxFind\n    mux_test.go:1903: expecting to find pattern /users/{id} for route: GET /users/1\n--- FAIL: TestMuxFind (0.00s)"
         },
         "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation": {
           "status": "passed"
@@ -233,7 +238,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestMuxFind"
   ],
   "proving_tests": [],
-  "duration_s": 4.55,
+  "duration_s": 3.47,
   "replay": "noproof replay bench/receipts/chi/mutants/6ceb498b221e-drop-fix.json",
-  "digest": "sha256:1c020d269c0648c966822bae4aafba1a3cf44a9f47f6341ef990050f1c13700d"
+  "digest": "sha256:927f18da0261ad184e77a10b158c4976ca68b0b158dcdb2b5f028f1f75cacc03"
 }

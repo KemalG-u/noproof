@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `e63925d321` -> head `df547f5fc6` | runner `go` | 2.09 s
+Base `e63925d321` -> head `df547f5fc6` | runner `go` | 5.44 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -11,8 +11,8 @@ Base `e63925d321` -> head `df547f5fc6` | runner `go` | 2.09 s
 Tests that fail before the fix and pass after it:
 - `github.com/spf13/cobra::TestPlugin`
 
-> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 changed test(s) fail before the fix and pass after it; no regressions
 
 Replay: `noproof replay bench/receipts/cobra/df547f5fc6ee.json`
 
-<sub>noproof 0.1.0 | tree `fd4019939753` | sha256:b135b8139b3a</sub>
+<sub>noproof 0.1.0 | tree `fd4019939753` | sha256:d3dfb13ac6d4</sub>
