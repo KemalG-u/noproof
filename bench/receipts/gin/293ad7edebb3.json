@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:59:41Z",
+  "created": "2026-11-30T06:19:24Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -44,9 +44,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestContextCopyCopiesErrors)$ after a panic)",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 1.89,
+      "duration_s": 1.73,
       "counts": {
         "passed": 460,
         "failed": 3,
@@ -56,9 +56,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestContextCopyCopiesErrors)$ after a panic)",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 2.63,
+      "duration_s": 2.33,
       "counts": {
         "passed": 460,
         "failed": 3,
@@ -68,17 +68,17 @@
         "github.com/gin-gonic/gin::TestContextCopyCopiesAccepted": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:718:\nDiff:\n        \t            \t--- Expected\n        \t            \t+++ Actual\n        \t            \t@@ -1,5 +1,2 @@\n        \t            \t-([]string) (len=2) {\n        \t            \t- (string) (len=16) \"application/json\",\n        \t            \t- (string) (len=9) \"text/html\"\n        \t            \t-}\n        \t            \t+([]string) <nil>\n        \t            \t \n        \tTest:       \tTestContextCopyCopiesAccepted\n--- FAIL: TestContextCopyCopiesAccepted (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\nDiff:\n        \t            \t--- Expected\n        \t            \t+++ Actual\n        \t            \t@@ -1,5 +1,2 @@\n        \t            \t-([]string) (len=2) {\n        \t            \t- (string) (len=16) \"application/json\",\n        \t            \t- (string) (len=9) \"text/html\"\n        \t            \t-}\n        \t            \t+([]string) <nil>\n        \t            \t \n        \tTest:       \tTestContextCopyCopiesAccepted\n--- FAIL: TestContextCopyCopiesAccepted (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextCopyCopiesErrors": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]\n.local/go/src/testing/testing.go:2128 +0x329\npanic({0x1bad0b0?, 0x38a15fbf5188?})\n\t/home/kutu/.local/go/src/runtime/panic.go:859 +0x125\ngithub.com/gin-gonic/gin.TestContextCopyCopiesErrors(0x38a15fc938c8)\n\t<tree>/context_test.go:702 +0x497\ntesting.tRunner(0x38a15fc938c8, 0x1bf8198)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]\nutu/.local/go/src/testing/testing.go:2128 +0x329\npanic({0x1bacf90?, 0x2bfe1d575188?})\n\t/home/kutu/.local/go/src/runtime/panic.go:859 +0x125\ngithub.com/gin-gonic/gin.TestContextCopyCopiesErrors(0x2bfe1d6138c8)\n\t<tree>/context_test.go:? +0x497\ntesting.tRunner(0x2bfe1d6138c8, 0x1bf8078)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -144,9 +144,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 1.99,
+      "duration_s": 1.8,
       "counts": {
         "passed": 462,
         "failed": 1,
@@ -162,7 +162,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -232,9 +232,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 2.03,
+        "duration_s": 1.82,
         "counts": {
           "passed": 459,
           "failed": 1,
@@ -243,9 +243,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.28,
+        "duration_s": 1.15,
         "counts": {
           "passed": 462,
           "failed": 1,
@@ -272,7 +272,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 9.96,
+  "duration_s": 8.96,
   "replay": "noproof replay bench/receipts/gin/293ad7edebb3.json",
-  "digest": "sha256:e2a8c8fa33583d706ad2600d1e1daac75af3306ec9654290965f99932108e670"
+  "digest": "sha256:db1614d3b7665884a65b0900c2fe14b9a911ea3169b0dd2cddca0f096ba8f5d6"
 }

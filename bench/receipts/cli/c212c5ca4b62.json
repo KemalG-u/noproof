@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:54:24Z",
+  "created": "2026-11-30T06:15:45Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -44,9 +44,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 0.18,
+      "duration_s": 0.16,
       "counts": {
         "error": 1
       },
@@ -54,9 +54,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 0.18,
+      "duration_s": 0.16,
       "counts": {
         "error": 1
       },
@@ -70,9 +70,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 4.0,
+      "duration_s": 3.71,
       "counts": {
         "passed": 1619,
         "skipped": 5
@@ -146,9 +146,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 4.43,
+        "duration_s": 3.75,
         "counts": {
           "passed": 1619,
           "skipped": 5
@@ -156,9 +156,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 1.01,
+        "duration_s": 0.92,
         "counts": {
           "passed": 1619,
           "skipped": 5
@@ -176,7 +176,7 @@
   "weak_red_tests": [
     "github.com/urfave/cli/v3::(build)"
   ],
-  "duration_s": 10.11,
+  "duration_s": 9.01,
   "replay": "noproof replay bench/receipts/cli/c212c5ca4b62.json",
-  "digest": "sha256:357947f9905dbac0eb733825603af137af31686a26bb4d9ffcd8248e67a44aa5"
+  "digest": "sha256:e69bdbc1b498d0398a4abcf528b2251345fb830cda8f6dbd4b491136b3476edd"
 }

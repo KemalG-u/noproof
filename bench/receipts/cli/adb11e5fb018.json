@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:56:34Z",
+  "created": "2026-11-30T06:17:41Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -45,9 +45,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 0.98,
+      "duration_s": 1.3,
       "counts": {
         "passed": 1610,
         "skipped": 5,
@@ -57,9 +57,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 4.24,
+      "duration_s": 5.24,
       "counts": {
         "passed": 1610,
         "skipped": 5,
@@ -69,7 +69,7 @@
         "github.com/urfave/cli/v3::TestExtFlagMutuallyExclusiveFlagWins": {
           "status": "failed",
           "kind": "assert",
-          "message": "flag_ext_test.go:190:\n=== RUN   TestExtFlagMutuallyExclusiveFlagWins\n    flag_ext_test.go:190: \n        \tError Trace:\t<tree>/flag_ext_test.go:190\n        \tError:      \tShould be true\n        \tTest:       \tTestExtFlagMutuallyExclusiveFlagWins\n--- FAIL: TestExtFlagMutuallyExclusiveFlagWins (0.00s)"
+          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\n=== RUN   TestExtFlagMutuallyExclusiveFlagWins\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tShould be true\n        \tTest:       \tTestExtFlagMutuallyExclusiveFlagWins\n--- FAIL: TestExtFlagMutuallyExclusiveFlagWins (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagParentFlagWins": {
           "status": "failed",
@@ -79,17 +79,17 @@
         "github.com/urfave/cli/v3::TestExtFlagParentFlagWins/--verbose": {
           "status": "failed",
           "kind": "assert",
-          "message": "flag_ext_test.go:167:\nprovided but not defined: -verbose\n\nNAME:\n   foo sub\n\nUSAGE:\n   foo sub\n\nOPTIONS:\n   --help, -h  show help\n   -v          (default: false)\n    flag_ext_test.go:167: \n        \tError Trace:\t<tree>/flag_ext_test.go:167\n        \tError:      \tReceived unexpected error:\n        \t            \tflag provided but not defined: -verbose\n        \tTest:       \tTestExtFlagParentFlagWins/--verbose\n--- FAIL: TestExtFlagParentFlagWins/--verbose (0.00s)"
+          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\nlag provided but not defined: -verbose\n\nNAME:\n   foo sub\n\nUSAGE:\n   foo sub\n\nOPTIONS:\n   --help, -h  show help\n   -v          (default: false)\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tReceived unexpected error:\n        \t            \tflag provided but not defined: -verbose\n        \tTest:       \tTestExtFlagParentFlagWins/--verbose\n--- FAIL: TestExtFlagParentFlagWins/--verbose (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagParentFlagWins/-v": {
           "status": "failed",
           "kind": "assert",
-          "message": "flag_ext_test.go:168:\n=== RUN   TestExtFlagParentFlagWins/-v\n    flag_ext_test.go:168: \n        \tError Trace:\t<tree>/flag_ext_test.go:168\n        \tError:      \tShould be true\n        \tTest:       \tTestExtFlagParentFlagWins/-v\n--- FAIL: TestExtFlagParentFlagWins/-v (0.00s)"
+          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\n=== RUN   TestExtFlagParentFlagWins/-v\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tShould be true\n        \tTest:       \tTestExtFlagParentFlagWins/-v\n--- FAIL: TestExtFlagParentFlagWins/-v (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagRootAndSubcommand": {
           "status": "failed",
           "kind": "assert",
-          "message": "flag_ext_test.go:143:\n=== RUN   TestExtFlagRootAndSubcommand\n    flag_ext_test.go:143: \n        \tError Trace:\t<tree>/flag_ext_test.go:143\n        \tError:      \tShould be true\n        \tTest:       \tTestExtFlagRootAndSubcommand\n--- FAIL: TestExtFlagRootAndSubcommand (0.00s)"
+          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\n=== RUN   TestExtFlagRootAndSubcommand\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tShould be true\n        \tTest:       \tTestExtFlagRootAndSubcommand\n--- FAIL: TestExtFlagRootAndSubcommand (0.00s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -155,9 +155,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 4.13,
+      "duration_s": 5.22,
       "counts": {
         "passed": 1615,
         "skipped": 5
@@ -246,9 +246,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 4.26,
+        "duration_s": 5.25,
         "counts": {
           "passed": 1611,
           "skipped": 5
@@ -256,9 +256,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 0.97,
+        "duration_s": 1.11,
         "counts": {
           "passed": 1615,
           "skipped": 5
@@ -279,7 +279,7 @@
     "github.com/urfave/cli/v3::TestExtFlagParentFlagWins/-v",
     "github.com/urfave/cli/v3::TestExtFlagRootAndSubcommand"
   ],
-  "duration_s": 14.95,
+  "duration_s": 18.61,
   "replay": "noproof replay bench/receipts/cli/adb11e5fb018.json",
-  "digest": "sha256:1223c93be666499eb97bfbb87d4460380239fb10374c3ea76240dc6ac01a8815"
+  "digest": "sha256:45d42e30fc6aae7515ba86f5c77ae5cda27c1a88767e71d7b375949a0b569a74"
 }

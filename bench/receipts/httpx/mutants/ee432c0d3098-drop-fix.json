@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:50:19Z",
+  "created": "2026-11-30T05:59:22Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "df5dbc05580a4c3225e70153729e2a306d67a472"
   },
   "head": {
-    "ref": "a14422c7d3f0180439b3631d06dd6a953c25198b",
-    "commit": "a14422c7d3f0180439b3631d06dd6a953c25198b",
+    "ref": "d820cb70a3072ddecc7bd178a3971082aa6815ab",
+    "commit": "d820cb70a3072ddecc7bd178a3971082aa6815ab",
     "tree": "1a3684ad5eea8614dccfb24764aee574a2527732"
   },
   "diff": {
@@ -42,10 +42,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yn0tc8tj/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-yn0tc8tj/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1r12wiln/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1r12wiln/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
+      "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 0.86,
+      "duration_s": 1.02,
       "counts": {
         "passed": 33,
         "failed": 2
@@ -168,7 +168,7 @@
     "tests-only change and the tests do not pass: tests.test_urlparse::test_path_percent_encoding, tests.test_urlparse::test_query_percent_encoding"
   ],
   "proving_tests": [],
-  "duration_s": 1.0,
+  "duration_s": 1.2,
   "replay": "noproof replay bench/receipts/httpx/mutants/ee432c0d3098-drop-fix.json",
-  "digest": "sha256:847e02e0545c28f2c509b00321a41ad9aa8ba0edbab76dc95a224e9b47160c78"
+  "digest": "sha256:b551e89636bb6e9bf08b2239fa90b90e186c24d848ae6586c22d8d2bcdefb9b1"
 }

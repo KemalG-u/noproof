@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:00:47Z",
+  "created": "2026-11-30T06:20:19Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "fb2583442c4d9bccb75e6d26f1aa6e7c01950db6"
   },
   "head": {
-    "ref": "89a16311516c4bc66610ee5de0fded7ce5019beb",
-    "commit": "89a16311516c4bc66610ee5de0fded7ce5019beb",
+    "ref": "54a2edc7f7471be6f251f029a973e1f8c6f09fc6",
+    "commit": "54a2edc7f7471be6f251f029a973e1f8c6f09fc6",
     "tree": "c439519ae1e0b50dff9efd80ff7d69511ecb9d4d"
   },
   "diff": {
@@ -41,9 +41,9 @@
   "steps": {
     "green": {
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild|TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard)$ after a panic)",
-      "tree": "head",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 5.64,
+      "duration_s": 4.09,
       "counts": {
         "passed": 452,
         "failed": 3,
@@ -658,7 +658,7 @@
     "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild, github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard, github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [],
-  "duration_s": 5.71,
+  "duration_s": 4.14,
   "replay": "noproof replay bench/receipts/gin/mutants/472d086af2ac-drop-fix.json",
-  "digest": "sha256:6766a7fe9a33b1fb89c2739ef13110c7f969a74f3de04314fe2bf8d8cd4a8686"
+  "digest": "sha256:e75fbf2d18faf5d36d40c5e5837c2716c39e17bfc02916f268e77f2052f49764"
 }

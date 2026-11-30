@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import fnmatch
 import os
+import re
 import time
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -33,17 +34,33 @@ MANIFESTS = {
 }
 
 
-def _normalize(run: RunResult, tree: Path) -> RunResult:
-    """Replace the worktree path in test ids and messages with <tree>, so a test
-    parametrized with a path has the same id on base and head."""
-    roots = sorted({str(tree), os.path.realpath(tree)}, key=len, reverse=True)
+def _normalize(run: RunResult, tree: Path, venv: str | None = None, moved: set[str] = frozenset()) -> RunResult:
+    """Blank what differs between the trees and nothing else.
+
+    - the worktree path becomes ``<tree>`` in ids and messages, also when
+      pytest cut it short (every tree is ``<root>/t<n>/<repo>``, so the cut
+      form still starts with ``<root>/t<n>``);
+    - the interpreter's environment root becomes ``<venv>``;
+    - line numbers become ``?`` only in files the diff changed (``moved``),
+      where the same failure moves to another line; in every other file a
+      different line is a different failure.
+    """
+    reps = []
+    for t in {str(tree), os.path.realpath(tree)}:
+        reps.append((re.compile(re.escape(t) + r"(?![\w-])"), "<tree>"))
+        reps.append((re.compile(re.escape(str(Path(t).parent.parent)) + r"/t\d+(?:/[\w.-]*)?"), "<tree>"))
+    if venv:
+        for v in {venv, os.path.realpath(venv)}:
+            reps.append((re.compile(re.escape(v) + r"(?![\w-])"), "<venv>"))
+    if moved:
+        names = "|".join(re.escape(m) for m in sorted(moved, key=len, reverse=True))
+        reps.append((re.compile(r"\b(" + names + r')(:|", line )\d+'), r"\1\2?"))
 
     def fix(text: str) -> str:
-        for r in roots:
-            text = text.replace(r, "<tree>")
+        for rx, rep in reps:
+            text = rx.sub(rep, text)
         return text
-    if any(r in t or r in (v.message or "") for t, v in run.tests.items() for r in roots):
-        run.tests = {fix(t): TestResult(v.status, v.kind, fix(v.message or "")) for t, v in run.tests.items()}
+    run.tests = {fix(t): TestResult(v.status, v.kind, fix(v.message or "")) for t, v in run.tests.items()}
     return run
 
 
@@ -152,6 +169,14 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
 
     targets = runner.changed_targets(diff.tests, ctx)
     non_test = [f for f in diff.files if f.kind not in ("test", "docs")]
+    sources = [f for f in non_test if f.kind == "source"]
+    if sources and all(f.status in "AMR" and changedtests.semantically_equal(repo, base, head, f.path)
+                                   for f in sources):
+        # Nothing the code does changed, so no test can fail before and pass
+        # after because of this diff; a flip would come from somewhere else.
+        return finish(Decision("NO-PROOF", ["the source changes are comments or whitespace only ("
+                                            + ", ".join(f.path for f in sources[:5]) + "); the code is the "
+                                            "same on base and head, so there is no fix to prove"]), info)
     if not targets:
         if not non_test and diff.tests:
             reason = "only test helpers changed; nothing runnable to prove"
@@ -161,17 +186,24 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
     regression_on = cfg.regression if opts.regression is None else opts.regression
     steps: dict = {}
     cmap = changedtests.changed_map(repo, base, head, diff.tests)
-    fixtures = changedtests.fixture_files(diff.tests)
+    effect = changedtests.fixture_effects(repo, base, head, diff.tests,
+                                          lambda p: diffclass.classify(p, cfg.test_globs) == "test")
     receipt["changed_tests"] = {k: sorted(v) for k, v in cmap.items()} if cmap is not None else None
-    if fixtures:
-        receipt["changed_fixtures"] = fixtures[:50]
-    is_changed = changedtests.make_predicate(cmap, runner.name, fixtures, _go_module(repo, head))
+    if effect.effective:
+        receipt["changed_fixtures"] = effect.effective[:50]
+    if effect.ignored:
+        receipt["ignored_fixtures"] = effect.ignored[:50]
+    is_changed = changedtests.make_predicate(cmap, runner.name, effect, _go_module(repo, head), repo, head)
     deleted_ok = _deleted_ok(diff, cfg.tamper_allow)
     with Worktrees(repo, keep=opts.keep) as wts:
         ctx.scratch = wts.root
 
+        venv = getattr(runner, "python", None)
+        venv = str(Path(venv).parent.parent) if venv and Path(venv).parent.name in ("bin", "Scripts") else None
+        moved = {PurePosixPath(f.path).name for f in diff.files}
+
         def run(tree: Path, tgts: list[str], label: str):
-            return _normalize(runner.run(tree, tgts, ctx, label), tree)
+            return _normalize(runner.run(tree, tgts, ctx, label), tree, venv, moved)
 
         if not non_test:
             # tests-only change: nothing to prove, but the tests must pass, no
@@ -220,7 +252,7 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
                                               "skipped, no assertions lost"]), info, steps)
 
         log(f"red: base {base[:10]} + head's tests ({len(targets)} target(s))")
-        red_tree = wts.add("base+tests", base)
+        red_tree = wts.add("red", base)
         wts.overlay(red_tree, head, diff.tests)
         red = run(red_tree, targets, "red")
         log(f"green: head {head[:10]}")
@@ -229,7 +261,8 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
         red_again = None
         flips = [t for t in red.ids("failed", "error")
                  if green.tests.get(t) is None or green.tests[t].status == "passed"]
-        if flips and not red.env_error and not green.env_error:
+        if any(red.tests[t].kind != "timeout" for t in flips) and not red.env_error and not green.env_error:
+            # (a hang is already only WEAK evidence; running it again costs a whole timeout)
             # A test that fails only on its first, cold run looks exactly like a
             # red. Run RED once more; a failure that does not repeat is a flake.
             log("red again: re-running RED to rule out first-run flakes")

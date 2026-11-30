@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:59:03Z",
+  "created": "2026-11-30T06:18:48Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -42,9 +42,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 1.23,
+      "duration_s": 1.21,
       "counts": {
         "passed": 467,
         "failed": 2,
@@ -54,9 +54,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 2.06,
+      "duration_s": 1.91,
       "counts": {
         "passed": 467,
         "failed": 2,
@@ -66,12 +66,12 @@
         "github.com/gin-gonic/gin::TestSaveUploadedFileToExistingDir": {
           "status": "failed",
           "kind": "assert",
-          "message": "context_test.go:312:\n=== RUN   TestSaveUploadedFileToExistingDir\n    context_test.go:312: \n        \tError Trace:\t<tree>/context_test.go:312\n        \tError:      \tNot equal: \n        \t            \texpected: 0x1c0\n        \t            \tactual  : 0x1ed\n        \tTest:       \tTestSaveUploadedFileToExistingDir\n        \tMessages:   \tpermissions of a pre-existing directory must not be modified\n--- FAIL: TestSaveUploadedFileToExistingDir (0.00s)"
+          "message": "context_test.go:?: Error Trace:\t<tree>/context_test.go:?\n=== RUN   TestSaveUploadedFileToExistingDir\n    context_test.go:?: \n        \tError Trace:\t<tree>/context_test.go:?\n        \tError:      \tNot equal: \n        \t            \texpected: 0x1c0\n        \t            \tactual  : 0x1ed\n        \tTest:       \tTestSaveUploadedFileToExistingDir\n        \tMessages:   \tpermissions of a pre-existing directory must not be modified\n--- FAIL: TestSaveUploadedFileToExistingDir (0.00s)"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -137,9 +137,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 1.99,
+      "duration_s": 1.88,
       "counts": {
         "passed": 468,
         "failed": 1,
@@ -152,7 +152,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -222,9 +222,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 1.96,
+        "duration_s": 1.86,
         "counts": {
           "passed": 467,
           "failed": 1,
@@ -233,9 +233,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.22,
+        "duration_s": 1.16,
         "counts": {
           "passed": 468,
           "failed": 1,
@@ -261,7 +261,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 8.57,
+  "duration_s": 8.16,
   "replay": "noproof replay bench/receipts/gin/d9307dbcbbe7.json",
-  "digest": "sha256:87df8aec28b47139e3169737373ec6e1ffcf0c8f27db47d284a12387a1beeba1"
+  "digest": "sha256:7ff514cf86611fa41b13f954f0d153a9ad7a5458a7b33307a5e773bd6c5a330b"
 }

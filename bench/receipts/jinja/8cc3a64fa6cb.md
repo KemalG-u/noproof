@@ -1,6 +1,6 @@
 ### noproof: NO-PROOF
 
-Base `b7d12b6b15` -> head `8cc3a64fa6` | runner `pytest` | 6.37 s
+Base `b7d12b6b15` -> head `8cc3a64fa6` | runner `pytest` | 5.47 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -12,4 +12,4 @@ Base `b7d12b6b15` -> head `8cc3a64fa6` | runner `pytest` | 6.37 s
 
 Replay: `noproof replay bench/receipts/jinja/8cc3a64fa6cb.json`
 
-<sub>noproof 0.1.0 | tree `c5ac617a4098` | sha256:d3d6ee1ca61a</sub>
+<sub>noproof 0.1.0 | tree `c5ac617a4098` | sha256:850765d3a347</sub>

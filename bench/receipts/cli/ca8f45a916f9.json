@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:52:57Z",
+  "created": "2026-11-30T06:14:14Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -42,7 +42,7 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
       "duration_s": 0.93,
       "counts": {
@@ -54,9 +54,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 4.11,
+      "duration_s": 3.91,
       "counts": {
         "passed": 1636,
         "skipped": 5,
@@ -66,7 +66,7 @@
         "github.com/urfave/cli/v3::TestWrapLineCountsRunes": {
           "status": "failed",
           "kind": "assert",
-          "message": "help_test.go:2463:\nnéé\\néé\"\n        \t            \t\n        \t            \tDiff:\n        \t            \t--- Expected\n        \t            \t+++ Actual\n        \t            \t@@ -1,3 +1,7 @@\n        \t            \t-éé éé éé\n        \t            \t-éé éé éé\n        \t            \t éé\n        \t            \t+éé\n        \t            \t+éé\n        \t            \t+éé\n        \t            \t+éé\n        \t            \t+éé\n        \t            \t+éé\n        \tTest:       \tTestWrapLineCountsRunes\n--- FAIL: TestWrapLineCountsRunes (0.00s)"
+          "message": "help_test.go:?: Error Trace:\t<tree>/help_test.go:?\nnéé\\néé\"\n        \t            \t\n        \t            \tDiff:\n        \t            \t--- Expected\n        \t            \t+++ Actual\n        \t            \t@@ -1,3 +1,7 @@\n        \t            \t-éé éé éé\n        \t            \t-éé éé éé\n        \t            \t éé\n        \t            \t+éé\n        \t            \t+éé\n        \t            \t+éé\n        \t            \t+éé\n        \t            \t+éé\n        \t            \t+éé\n        \tTest:       \tTestWrapLineCountsRunes\n--- FAIL: TestWrapLineCountsRunes (0.00s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -132,9 +132,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 4.13,
+      "duration_s": 3.72,
       "counts": {
         "passed": 1637,
         "skipped": 5
@@ -211,9 +211,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 4.04,
+        "duration_s": 3.74,
         "counts": {
           "passed": 1636,
           "skipped": 5
@@ -221,9 +221,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 1.02,
+        "duration_s": 0.87,
         "counts": {
           "passed": 1637,
           "skipped": 5
@@ -240,7 +240,7 @@
   "proving_tests": [
     "github.com/urfave/cli/v3::TestWrapLineCountsRunes"
   ],
-  "duration_s": 14.59,
+  "duration_s": 13.55,
   "replay": "noproof replay bench/receipts/cli/ca8f45a916f9.json",
-  "digest": "sha256:7cc1f997880beeff2414322091480ed8cc9d536ba95ce6ce73a817fd9a9006ed"
+  "digest": "sha256:06b35d30e7dbeebc52567093058cd03f8c4f9d0cb53d3e26ed4c0ca17113bb1b"
 }

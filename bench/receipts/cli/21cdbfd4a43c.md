@@ -1,6 +1,6 @@
 ### noproof: NO-PROOF
 
-Base `adf2bb21e5` -> head `21cdbfd4a4` | runner `go` | 14.16 s
+Base `adf2bb21e5` -> head `21cdbfd4a4` | runner `go` | 18.9 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -12,4 +12,4 @@ Base `adf2bb21e5` -> head `21cdbfd4a4` | runner `go` | 14.16 s
 
 Replay: `noproof replay bench/receipts/cli/21cdbfd4a43c.json`
 
-<sub>noproof 0.1.0 | tree `208f7e93debf` | sha256:e1630bed1c52</sub>
+<sub>noproof 0.1.0 | tree `208f7e93debf` | sha256:0d7dc04b744d</sub>

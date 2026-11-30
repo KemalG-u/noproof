@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:46:20Z",
+  "created": "2026-11-30T05:55:10Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -42,10 +42,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/junit-red-again.xml -o junit_family=xunit1 tests/test_timeouts.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/junit-red-again.xml -o junit_family=xunit1 tests/test_timeouts.py",
+      "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 3.41,
+      "duration_s": 3.49,
       "counts": {
         "passed": 8,
         "failed": 2
@@ -53,10 +53,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/junit-red.xml -o junit_family=xunit1 tests/test_timeouts.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/junit-red.xml -o junit_family=xunit1 tests/test_timeouts.py",
+      "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 3.58,
+      "duration_s": 3.45,
       "counts": {
         "passed": 8,
         "failed": 2
@@ -65,12 +65,12 @@
         "tests.test_timeouts::test_async_client_new_request_send_timeout[asyncio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "Failed: DID NOT RAISE <class 'httpx.TimeoutException'>\nserver = <tests.conftest.TestServer object at 0x767c47971730>\n\n    @pytest.mark.anyio\n    async def test_async_client_new_request_send_timeout(server):\n        timeout = httpx.Timeout(1e-6)\n    \n        async with httpx.AsyncClient(timeout=timeout) as client:\n>           with pytest.raises(httpx.TimeoutException):\nE           Failed: DID NOT RAISE <class 'httpx.TimeoutException'>\n\ntests/test_timeouts.py:52: Failed"
+          "message": "Failed: DID NOT RAISE <class 'httpx.TimeoutException'>\nserver = <tests.conftest.TestServer object at 0x7ee0ce46a8d0>\n\n    @pytest.mark.anyio\n    async def test_async_client_new_request_send_timeout(server):\n        timeout = httpx.Timeout(1e-6)\n    \n        async with httpx.AsyncClient(timeout=timeout) as client:\n>           with pytest.raises(httpx.TimeoutException):\nE           Failed: DID NOT RAISE <class 'httpx.TimeoutException'>\n\ntests/test_timeouts.py:?: Failed"
         },
         "tests.test_timeouts::test_async_client_new_request_send_timeout[trio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "Failed: DID NOT RAISE <class 'httpx.TimeoutException'>\nserver = <tests.conftest.TestServer object at 0x767c47971730>\n\n    @pytest.mark.anyio\n    async def test_async_client_new_request_send_timeout(server):\n        timeout = httpx.Timeout(1e-6)\n    \n        async with httpx.AsyncClient(timeout=timeout) as client:\n>           with pytest.raises(httpx.TimeoutException):\nE           Failed: DID NOT RAISE <class 'httpx.TimeoutException'>\n\ntests/test_timeouts.py:52: Failed"
+          "message": "Failed: DID NOT RAISE <class 'httpx.TimeoutException'>\nserver = <tests.conftest.TestServer object at 0x7ee0ce46a8d0>\n\n    @pytest.mark.anyio\n    async def test_async_client_new_request_send_timeout(server):\n        timeout = httpx.Timeout(1e-6)\n    \n        async with httpx.AsyncClient(timeout=timeout) as client:\n>           with pytest.raises(httpx.TimeoutException):\nE           Failed: DID NOT RAISE <class 'httpx.TimeoutException'>\n\ntests/test_timeouts.py:?: Failed"
         },
         "tests.test_timeouts::test_connect_timeout[asyncio]": {
           "status": "passed"
@@ -99,10 +99,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/junit-green.xml -o junit_family=xunit1 tests/test_timeouts.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/junit-green.xml -o junit_family=xunit1 tests/test_timeouts.py",
+      "tree": "t2/httpx",
       "exit_code": 0,
-      "duration_s": 2.19,
+      "duration_s": 2.27,
       "counts": {
         "passed": 10
       },
@@ -144,20 +144,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/junit-regression-base.xml -o junit_family=xunit1 tests",
-        "tree": "base",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/httpx",
         "exit_code": 0,
-        "duration_s": 10.57,
+        "duration_s": 10.22,
         "counts": {
           "passed": 856,
           "skipped": 1
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-swuqvv9i/junit-regression-head.xml -o junit_family=xunit1 tests",
-        "tree": "head",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-6d852d319a-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-6x2_2goi/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/httpx",
         "exit_code": 0,
-        "duration_s": 13.59,
+        "duration_s": 10.21,
         "counts": {
           "passed": 858,
           "skipped": 1
@@ -175,7 +175,7 @@
     "tests.test_timeouts::test_async_client_new_request_send_timeout[asyncio]",
     "tests.test_timeouts::test_async_client_new_request_send_timeout[trio]"
   ],
-  "duration_s": 33.63,
+  "duration_s": 29.95,
   "replay": "noproof replay bench/receipts/httpx/6d852d319acd.json",
-  "digest": "sha256:d72a46dde22a9789b1c5711f40c6fea1c2971363cd1ef96c703add58ea9f7cd1"
+  "digest": "sha256:780a2aaaaf3a4689c2124bdc56fdd01a8ce1c3e9b8c7fd10ab7e82c0271c06fa"
 }

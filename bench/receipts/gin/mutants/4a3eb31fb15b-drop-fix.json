@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:59:30Z",
+  "created": "2026-11-30T06:19:14Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "293ad7edebb3ae30369288bd6416ca0d78474727"
   },
   "head": {
-    "ref": "c3d0f6dcd977ff8064d75ad724b266515e46285e",
-    "commit": "c3d0f6dcd977ff8064d75ad724b266515e46285e",
+    "ref": "a1ec0ceba7aa29517d3bee797d3e8fc5a2550f1b",
+    "commit": "a1ec0ceba7aa29517d3bee797d3e8fc5a2550f1b",
     "tree": "69f94e5f6dbc7b0c50158c4d65f4dbfd48c124ef"
   },
   "diff": {
@@ -40,9 +40,9 @@
   "steps": {
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 2.02,
+      "duration_s": 1.79,
       "counts": {
         "passed": 462,
         "failed": 4,
@@ -657,7 +657,7 @@
     "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestPanicInHandlerRecordsError, github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/error_panic, github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/string_panic, github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [],
-  "duration_s": 2.06,
+  "duration_s": 1.83,
   "replay": "noproof replay bench/receipts/gin/mutants/4a3eb31fb15b-drop-fix.json",
-  "digest": "sha256:f56d60822fd29d984c4d9c86afc3ac8f3f29acf8e9f01953e3c0f5ba5a3dba29"
+  "digest": "sha256:15f720de099b92023ef470fd0f42fc469cb268681f3446069d6782cfed85a5db"
 }

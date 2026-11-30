@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:23:57Z",
+  "created": "2026-11-30T06:12:13Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "6eb35881c0e438ffb663ddbad3a61babaa5e5d8a"
   },
   "head": {
-    "ref": "3c06099f3b1e5d438bc135ff85cb8fca7390b0f7",
-    "commit": "3c06099f3b1e5d438bc135ff85cb8fca7390b0f7",
+    "ref": "3364ddc158da23d06b9baf22b0491817f380ddc6",
+    "commit": "3364ddc158da23d06b9baf22b0491817f380ddc6",
     "tree": "0b80d0367fb1cd8daffb02edb0b33225bfe698de"
   },
   "diff": {
@@ -43,9 +43,9 @@
   "steps": {
     "red": {
       "command": "go test -json -count=1 -timeout=840s ./middleware",
-      "tree": "base+tests",
+      "tree": "t1/chi",
       "exit_code": 0,
-      "duration_s": 27.57,
+      "duration_s": 27.05,
       "counts": {
         "passed": 92
       },
@@ -114,9 +114,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s ./middleware",
-      "tree": "head",
+      "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 26.94,
+      "duration_s": 26.8,
       "counts": {
         "passed": 92
       },
@@ -189,18 +189,18 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s ./middleware",
-        "tree": "base",
+        "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 27.07,
+        "duration_s": 26.79,
         "counts": {
           "passed": 75
         }
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s ./middleware",
-        "tree": "head",
+        "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 26.85,
+        "duration_s": 26.6,
         "counts": {
           "passed": 92
         }
@@ -214,7 +214,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 108.76,
+  "duration_s": 107.33,
   "replay": "noproof replay bench/receipts/chi/mutants/05f1ef7bb50b-empty-assert.json",
-  "digest": "sha256:2f070814988c587d7310badd5bd88e50f8f8a68d5dff7a79927d51a80e517cee"
+  "digest": "sha256:86f8971c7b5cb15754a53ff32b6e62776dd75f34cd054961e76490c06037b59a"
 }

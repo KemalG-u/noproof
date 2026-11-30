@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:59:12Z",
+  "created": "2026-11-30T06:18:57Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "da1e108614ecbbadfa5736b1b297b16121d23b9b"
   },
   "head": {
-    "ref": "fa9ff2c015d0447adeed084cf7d70609f36d0bcc",
-    "commit": "fa9ff2c015d0447adeed084cf7d70609f36d0bcc",
+    "ref": "aff109b678f586b2bbccf524fb2273da39652f90",
+    "commit": "aff109b678f586b2bbccf524fb2273da39652f90",
     "tree": "c9691e654edb95bb037fe35e24b6d02b5a36dce5"
   },
   "diff": {
@@ -40,9 +40,9 @@
   "steps": {
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 1.99,
+      "duration_s": 2.02,
       "counts": {
         "passed": 467,
         "failed": 2,
@@ -657,7 +657,7 @@
     "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestSaveUploadedFileToExistingDir, github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [],
-  "duration_s": 2.04,
+  "duration_s": 2.07,
   "replay": "noproof replay bench/receipts/gin/mutants/d9307dbcbbe7-drop-fix.json",
-  "digest": "sha256:a78e91b58c0313b99703ba3596f38e402e20da95bf900fe017f3de0b3d1095ec"
+  "digest": "sha256:0671f62c10241a55842ae658d700e62b1cba1049bfba45fd42e907e5954e1e96"
 }

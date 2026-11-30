@@ -1,164 +1,350 @@
 """Which test functions did the diff actually change?
 
 The runners execute whole changed test files (Python) or whole packages (Go),
-so they also run tests the change never touched. Those must not decide the
-GREEN step: a test that fails on both base and head and was not edited is a
-pre-existing failure (often an environment limit, e.g. a unix-socket test in a
-sandbox), not evidence that the fix is wrong.
+so they also run tests the change never touched. Only a test the diff really
+changed can prove a fix, and an untouched test that fails the same way on base
+and head is a pre-existing failure, not evidence against the fix.
 
-``changed_map`` returns, per changed test file, the names of the test
-functions whose lines (including decorators) were added or modified. When a
-change cannot be pinned to test functions (a helper, a fixture, module-level
-data, a class attribute), every function in the file counts as changed. That
-is the conservative side: it can only make GREEN stricter.
+"Changed" is decided on code, not on lines: a Python file is compared as an
+AST per function (comments, blank lines and docstrings do not count), a Go file
+as a token stream per function with comments dropped. Per changed test file:
 
-Only Python (pytest/unittest ids) and Go ids are mapped; other runners treat
-every test in the run as changed.
+- a test function that is new or whose code differs is changed;
+- a change to a non-test function (a helper or fixture) or to module-level code
+  (imports aside) makes every test in that file changed;
+- a change to class-level code (bases, decorators, attributes) makes every
+  method of that class changed.
+
+Test-side files that are not test files ("fixtures") widen this:
+
+- a Python helper or conftest.py whose AST changed makes every test of the run
+  changed; a Go non-test file in a test directory, every test of its package;
+- a data file (JSON, text, golden file, ...) counts only when it sits in a
+  ``testdata`` directory (every test of that package in Go, of the run in
+  Python) or when a test file names it (every test in that file; every test of
+  the run or package when a helper or conftest names it). A data file nothing
+  names changes nothing.
+
+A comment- or whitespace-only edit to a fixture changes nothing either.
 """
 
 from __future__ import annotations
 
 import ast
 import re
+from dataclasses import dataclass, field
 from pathlib import PurePosixPath
 
 from noproof.gitutil import git, show_file
 
-_IGNORABLE_PY = re.compile(r"^\s*($|#|import\s|from\s\S+\s+import\s|@pytest\.mark\.(?!skip|xfail))")
-_IGNORABLE_GO = re.compile(r"^\s*($|//|package\s|import\s|\)|\"[^\"]*\"$|\w+\s+\"[^\"]*\"$)")
+_RUNNABLE_PY = re.compile(r"^(test_.*|.*_test)\.py$")
 
 
-def _added_lines(repo, base: str, head: str, path: str) -> set[int]:
-    out = git(["diff", "-U0", "--no-color", base, head, "--", path], repo)
-    lines: set[int] = set()
-    for m in re.finditer(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@", out, re.M):
-        start, count = int(m.group(1)), int(m.group(2) or 1)
-        lines.update(range(start, start + count))
-    return lines
+# ---------------------------------------------------------------- python
+
+def _strip_docstring(body: list) -> list:
+    if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) \
+            and isinstance(body[0].value.value, str):
+        return body[1:]
+    return body
 
 
-def _python_changed(text: str, added: set[int]) -> set[str]:
-    lines = text.split("\n")
+def _dump(node) -> str:
+    return ast.dump(node, include_attributes=False)
+
+
+def _func_dump(node) -> str:
+    """A function's code: decorators, signature and body, its docstring aside."""
+    parts = [node.name, _dump(node.args), _dump(node.returns) if node.returns else ""]
+    parts += [_dump(d) for d in node.decorator_list]
+    parts += [_dump(s) for s in _strip_docstring(list(node.body))]
+    return "\x00".join(parts)
+
+
+def _class_header(node) -> str:
+    parts = [node.name] + [_dump(b) for b in node.bases] + [_dump(k) for k in node.keywords]
+    parts += [_dump(d) for d in node.decorator_list]
+    parts += [_dump(s) for s in _strip_docstring(list(node.body))
+              if not isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))]
+    return "\x00".join(parts)
+
+
+@dataclass
+class _PyUnits:
+    tests: dict[str, tuple[str, str]] = field(default_factory=dict)  # qualname -> (name, dump)
+    helpers: dict[str, str] = field(default_factory=dict)  # qualname -> dump
+    classes: dict[str, str] = field(default_factory=dict)  # class qualname -> header dump
+    methods: dict[str, set[str]] = field(default_factory=dict)  # class qualname -> test names
+    module: list[str] = field(default_factory=list)
+
+
+def _py_units(text: str) -> _PyUnits:
+    u = _PyUnits()
     tree = ast.parse(text)
-    funcs: list[tuple[str, int, int]] = []
-    classes: list[tuple[ast.ClassDef, int, int]] = []
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            start = min([d.lineno for d in node.decorator_list] + [node.lineno])
-            funcs.append((node.name, start, node.end_lineno or node.lineno))
-        elif isinstance(node, ast.ClassDef):
-            start = min([d.lineno for d in node.decorator_list] + [node.lineno])
-            classes.append((node, start, node.end_lineno or node.lineno))
-    every = {name for name, _, _ in funcs}
-    changed: set[str] = set()
-    for ln in sorted(added):
-        hit = [name for name, s, e in funcs if s <= ln <= e]
-        if hit:
-            # innermost def wins; a changed helper or fixture affects everything
-            name = min(((n, e - s) for n, s, e in funcs if s <= ln <= e and n in hit), key=lambda x: x[1])[0]
-            if not name.startswith("test"):
-                return every
-            changed.add(name)
-            continue
-        text_ln = lines[ln - 1] if 0 < ln <= len(lines) else ""
-        if _IGNORABLE_PY.match(text_ln):
-            continue
-        owner = [c for c, s, e in classes if s <= ln <= e]
-        if owner:  # class attribute or class header: all its methods
-            changed |= {n.name for n in ast.walk(owner[-1]) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
-            continue
+
+    def walk(body, prefix: str, cls: str | None):
+        for node in _strip_docstring(list(body)):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                q = prefix + node.name
+                if node.name.startswith("test"):
+                    u.tests[q] = (node.name, _func_dump(node))
+                    if cls:
+                        u.methods.setdefault(cls, set()).add(node.name)
+                else:
+                    u.helpers[q] = _func_dump(node)
+            elif isinstance(node, ast.ClassDef):
+                q = prefix + node.name
+                u.classes[q] = _class_header(node)
+                walk(node.body, q + ".", q)
+            elif isinstance(node, (ast.Import, ast.ImportFrom)):
+                continue
+            elif cls is None:
+                u.module.append(_dump(node))
+    walk(tree.body, "", None)
+    return u
+
+
+def _python_changed(head_text: str, base_text: str | None) -> set[str]:
+    head = _py_units(head_text)
+    every = {name for name, _ in head.tests.values()}
+    if base_text is None:
         return every
+    base = _py_units(base_text)
+    if head.module != base.module or head.helpers != base.helpers:
+        return every
+    changed: set[str] = set()
+    for q, (name, dump) in head.tests.items():
+        old = base.tests.get(q)
+        if old is None or old[1] != dump:
+            changed.add(name)
+    for q, header in head.classes.items():
+        if base.classes.get(q) != header:
+            changed |= head.methods.get(q, set())
     return changed
 
 
-_GO_FUNC = re.compile(r"^func\s+(?:\([^)]*\)\s*)?(\w+)\s*\(")
+def _py_semantic(text: str) -> str:
+    """The whole module's code. Docstrings stay: click turns them into help
+    text, so a docstring can be the fix."""
+    return _dump(ast.parse(text))
 
 
-def _go_changed(text: str, added: set[int]) -> set[str]:
+# ---------------------------------------------------------------- go
+
+_GO_TOKEN = re.compile(r"`[^`]*`|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|//[^\n]*|/\*.*?\*/|\w+|[^\s\w]", re.S)
+_GO_FUNC = re.compile(r"^func\s+(?:\([^)]*\)\s*)?(\w+)\s*[\[(]")
+
+
+def go_tokens(text: str) -> list[str]:
+    return [t for t in _GO_TOKEN.findall(text) if not t.startswith(("//", "/*"))]
+
+
+def _go_units(text: str) -> tuple[dict[str, str], str]:
+    """({func name: tokens}, tokens of everything outside functions and imports)."""
     lines = text.split("\n")
-    funcs: list[tuple[str, int, int]] = []
-    cur = None
-    for i, ln in enumerate(lines, 1):
+    funcs: dict[str, str] = {}
+    rest: list[str] = []
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
         m = _GO_FUNC.match(ln)
         if m:
-            cur = (m.group(1), i)
-            if ln.rstrip().endswith("}"):
-                funcs.append((cur[0], i, i))
-                cur = None
-        elif cur and ln.startswith("}"):
-            funcs.append((cur[0], cur[1], i))
-            cur = None
-    tests = {n for n, _, _ in funcs if n.startswith(("Test", "Example", "Fuzz", "Benchmark"))}
-    changed: set[str] = set()
-    in_import = False
-    for i, ln in enumerate(lines, 1):
+            j = i
+            if not ln.rstrip().endswith("}"):
+                j = i + 1
+                while j < len(lines) and not lines[j].startswith("}"):
+                    j += 1
+            name = m.group(1)
+            if ln.startswith("func ("):  # method: key by receiver too
+                name = ln.split(")")[0] + ")." + name
+            funcs[name] = " ".join(go_tokens("\n".join(lines[i:j + 1])))
+            i = j + 1
+            continue
         if ln.startswith("import ("):
-            in_import = True
-        if i in added:
-            hit = [n for n, s, e in funcs if s <= i <= e]
-            if hit:
-                if hit[0] not in tests:
-                    return tests  # changed helper
-                changed.add(hit[0])
-            elif not (in_import or _IGNORABLE_GO.match(ln)):
-                return tests  # var/const/type block at file level
-        if in_import and ln.startswith(")"):
-            in_import = False
-    return changed
+            while i < len(lines) and not lines[i].startswith(")"):
+                i += 1
+            i += 1
+            continue
+        if not ln.startswith(("import ", "package ")):
+            rest.append(ln)
+        i += 1
+    return funcs, " ".join(go_tokens("\n".join(rest)))
+
+
+def _is_go_test(name: str) -> bool:
+    return name.startswith(("Test", "Example", "Fuzz", "Benchmark"))
+
+
+def _go_changed(head_text: str, base_text: str | None) -> set[str]:
+    head, head_rest = _go_units(head_text)
+    every = {n for n in head if _is_go_test(n)}
+    if base_text is None:
+        return every
+    base, base_rest = _go_units(base_text)
+    helpers_h = {n: t for n, t in head.items() if not _is_go_test(n)}
+    helpers_b = {n: t for n, t in base.items() if not _is_go_test(n)}
+    if head_rest != base_rest or helpers_h != helpers_b:
+        return every
+    return {n for n in every if base.get(n) != head[n]}
+
+
+# ---------------------------------------------------------------- shared
+
+def _old_path(repo, base: str, head: str, path: str) -> str:
+    out = git(["diff", "--name-status", "-M", "--no-color", base, head, "--", path], repo, check=False) or ""
+    for line in out.splitlines():
+        cols = line.split("\t")
+        if cols and cols[0].startswith("R") and len(cols) == 3 and cols[2] == path:
+            return cols[1]
+    return path
+
+
+def _text(repo, commit: str, path: str) -> str | None:
+    raw = show_file(repo, commit, path)
+    return None if raw is None else raw.decode("utf-8", "replace")
+
+
+def semantically_equal(repo, base: str, head: str, path: str) -> bool:
+    """True when a Python or Go file has the same code on base and head
+    (comments and whitespace aside). Other files: False."""
+    if not path.endswith((".py", ".go")):
+        return False
+    a, b = _text(repo, base, _old_path(repo, base, head, path)), _text(repo, head, path)
+    if a is None or b is None:
+        return False
+    try:
+        if path.endswith(".py"):
+            return _py_semantic(a) == _py_semantic(b)
+        return go_tokens(a) == go_tokens(b)
+    except (SyntaxError, ValueError, RecursionError):
+        return False
 
 
 def changed_map(repo, base: str, head: str, test_files: list[str]) -> dict[str, set[str]] | None:
+    """Per runnable test file: the names of the test functions the diff changed."""
     out: dict[str, set[str]] = {}
     for path in test_files:
-        if not (path.endswith(".py") or path.endswith(".go")):
+        name = PurePosixPath(path).name
+        if not ((path.endswith(".py") and _RUNNABLE_PY.match(name)) or path.endswith("_test.go")):
             continue
-        raw = show_file(repo, head, path)
-        if raw is None:
+        head_text = _text(repo, head, path)
+        if head_text is None:
             continue
-        text = raw.decode("utf-8", "replace")
-        added = _added_lines(repo, base, head, path)
+        base_text = _text(repo, base, _old_path(repo, base, head, path))
         try:
-            out[path] = _go_changed(text, added) if path.endswith(".go") else _python_changed(text, added)
-        except SyntaxError:
+            out[path] = (_go_changed if path.endswith(".go") else _python_changed)(head_text, base_text)
+        except (SyntaxError, ValueError, RecursionError):
             return None  # cannot tell: everything counts
     return out
+
+
+def fixture_files(test_files: list[str]) -> list[str]:
+    """Changed test-side files that are not themselves test files."""
+    out = []
+    for p in test_files:
+        name = PurePosixPath(p).name
+        if p.endswith(".py") and _RUNNABLE_PY.match(name):
+            continue
+        if p.endswith("_test.go"):
+            continue
+        out.append(p)
+    return out
+
+
+def _go_pkg_dir(path: str) -> str:
+    parts = PurePosixPath(path).parts[:-1]
+    if "testdata" in parts:
+        parts = parts[: parts.index("testdata")]
+    return "/".join(parts) or "."
+
+
+@dataclass
+class FixtureEffect:
+    """What the changed fixtures reach."""
+    effective: list[str] = field(default_factory=list)  # fixtures that count, with why
+    ignored: list[str] = field(default_factory=list)
+    all_tests: bool = False  # every test of the run
+    py_all: bool = False  # Python runs: every test (a testdata file; Go uses go_dirs)
+    go_dirs: set[str] = field(default_factory=set)  # Go: package dirs whose tests all count
+    files: set[str] = field(default_factory=set)  # test files whose tests all count
+
+
+def _referencing(repo, head: str, needle: str) -> list[str]:
+    out = git(["grep", "-l", "-F", "-e", needle, head, "--"], repo, check=False) or ""
+    return [ln.split(":", 1)[1] for ln in out.splitlines() if ":" in ln]
+
+
+def fixture_effects(repo, base: str, head: str, test_files: list[str], is_test_path) -> FixtureEffect:
+    eff = FixtureEffect()
+    for f in fixture_files(test_files):
+        if f.endswith((".py", ".go")) and "testdata" not in PurePosixPath(f).parts:
+            if semantically_equal(repo, base, head, f):
+                eff.ignored.append(f"{f} (comments or whitespace only)")
+                continue
+            if f.endswith(".py"):
+                eff.all_tests = True
+            else:
+                eff.go_dirs.add(_go_pkg_dir(f))
+            eff.effective.append(f"{f} (code changed)")
+            continue
+        if "testdata" in PurePosixPath(f).parts:
+            eff.py_all = True
+            eff.go_dirs.add(_go_pkg_dir(f))
+            eff.effective.append(f"{f} (in testdata)")
+            continue
+        name = PurePosixPath(f).name
+        refs = [r for r in _referencing(repo, head, name) if r != f and is_test_path(r)]
+        if not refs:
+            eff.ignored.append(f"{f} (no test file names it)")
+            continue
+        for r in refs:
+            rn = PurePosixPath(r).name
+            if (r.endswith(".py") and _RUNNABLE_PY.match(rn)) or r.endswith("_test.go"):
+                eff.files.add(r)
+            elif r.endswith(".go"):
+                eff.go_dirs.add(_go_pkg_dir(r))
+            else:
+                eff.all_tests = True
+        eff.effective.append(f"{f} (named in {', '.join(sorted(refs)[:3])})")
+    return eff
 
 
 def _py_module(path: str) -> str:
     return ".".join(PurePosixPath(path).with_suffix("").parts)
 
 
-def make_predicate(cmap: dict[str, set[str]] | None, runner: str, fixtures: list[str] | None = None,
-                   go_module: str | None = None):
-    """Return is_changed(test_id) -> bool.
-
-    A changed fixture (conftest.py, a helper module, testdata, a golden file)
-    counts every test it can reach as changed: in Go every test of the package
-    that owns the fixture, in Python every test of the run.
-    """
-    fixtures = fixtures or []
+def make_predicate(cmap: dict[str, set[str]] | None, runner: str, effect: FixtureEffect | None = None,
+                   go_module: str | None = None, repo=None, head: str | None = None):
+    """Return is_changed(test_id) -> bool."""
+    effect = effect or FixtureEffect()
     if cmap is None or runner not in ("pytest", "unittest", "go"):
         return lambda tid: True
+    cmap = dict(cmap)
+    for f in effect.files:  # test files a changed data file is named in
+        text = _text(repo, head, f) if repo is not None and head else None
+        if text is None:
+            continue
+        try:
+            names = set(_go_units(text)[0]) if f.endswith(".go") else {n for n, _ in _py_units(text).tests.values()}
+        except (SyntaxError, ValueError, RecursionError):
+            return lambda tid: True
+        cmap[f] = set(cmap.get(f, set())) | {n for n in names if f.endswith(".py") or _is_go_test(n)}
     if runner == "go":
         names = set().union(*cmap.values()) if cmap else set()
         go_files = [p for p in cmap if p.endswith(".go")]
-        fixture_pkgs = set()
-        for f in fixtures:
-            d = _go_fixture_pkg(f)
-            if go_module:
-                fixture_pkgs.add(go_module if d == "." else f"{go_module}/{d}")
-            else:
-                fixture_pkgs.add("*")
+        pkgs = set()
+        for d in effect.go_dirs:
+            pkgs.add("*" if not go_module else (go_module if d == "." else f"{go_module}/{d}"))
 
         def go_pred(tid: str) -> bool:
-            if "(build)" in tid or not go_files:
+            if effect.all_tests or "(build)" in tid or (not go_files and not pkgs):
                 return True
             pkg = tid.split("::")[0]
-            if "*" in fixture_pkgs or pkg in fixture_pkgs:
+            if "*" in pkgs or pkg in pkgs:
                 return True
             return tid.split("::")[-1].split("/")[0] in names
         return go_pred
-    if fixtures:
+    if effect.all_tests or effect.py_all:
         return lambda tid: True
 
     mods = {_py_module(p): names for p, names in cmap.items() if p.endswith(".py")}
@@ -181,33 +367,38 @@ def make_predicate(cmap: dict[str, set[str]] | None, runner: str, fixtures: list
     return py_pred
 
 
-_RUNNABLE_PY = re.compile(r"^(test_.*|.*_test)\.py$")
+# ---------------------------------------------------------------- assertions
+
+_CMP_CALLS = {"assertEqual", "assertEquals", "assertIs", "assertAlmostEqual", "assertCountEqual",
+              "assertListEqual", "assertDictEqual", "assertSetEqual", "assertTupleEqual",
+              "assertSequenceEqual", "assertMultiLineEqual", "assertGreaterEqual", "assertLessEqual"}
+_TRUTH_CALLS = {"assertTrue", "assertFalse", "assertIsNone", "assertIsNotNone", "assert_", "failUnless"}
 
 
-def fixture_files(test_files: list[str]) -> list[str]:
-    """Changed test-side files that are not themselves test files: conftest.py,
-    helpers, testdata, golden files. They can change any test near them."""
-    out = []
-    for p in test_files:
-        name = PurePosixPath(p).name
-        if p.endswith(".py") and _RUNNABLE_PY.match(name):
-            continue
-        if p.endswith("_test.go"):
-            continue
-        out.append(p)
-    return out
-
-
-def _go_fixture_pkg(path: str) -> str:
-    parts = PurePosixPath(path).parts[:-1]
-    if "testdata" in parts:
-        parts = parts[: parts.index("testdata")]
-    return "/".join(parts) or "."
+def _vacuous(node) -> bool:
+    """An assertion that cannot fail: a constant, or both sides the same."""
+    if isinstance(node, ast.Assert):
+        t = node.test
+        if isinstance(t, ast.Constant):
+            return True
+        if isinstance(t, ast.Compare) and len(t.comparators) == 1 and _dump(t.left) == _dump(t.comparators[0]):
+            return True
+        return False
+    if isinstance(node, ast.Call):
+        f = node.func
+        name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
+        args = node.args
+        if name in _CMP_CALLS and len(args) >= 2 and _dump(args[0]) == _dump(args[1]):
+            return True
+        if name in _TRUTH_CALLS and args and isinstance(args[0], ast.Constant):
+            return True
+    return False
 
 
 def count_assertions(text: str, path: str) -> int | None:
-    """Assertions in a test file: assert statements and assert*/raises/warns/fail
-    calls (Python), t.Error*/t.Fatal*/t.Fail* and assert./require. calls (Go)."""
+    """Assertions in a test file that can fail: assert statements and
+    assert*/raises/warns/fail calls (Python), t.Error*/t.Fatal*/t.Fail* and
+    assert./require. calls (Go). ``assert True`` and ``x == x`` do not count."""
     if path.endswith(".py"):
         try:
             tree = ast.parse(text)
@@ -216,15 +407,16 @@ def count_assertions(text: str, path: str) -> int | None:
         n = 0
         for node in ast.walk(tree):
             if isinstance(node, ast.Assert):
-                n += 1
+                n += 0 if _vacuous(node) else 1
             elif isinstance(node, ast.Call):
                 f = node.func
                 name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
                 if name.startswith("assert") or name in ("raises", "warns", "fail", "deprecated_call"):
-                    n += 1
+                    n += 0 if _vacuous(node) else 1
         return n
     if path.endswith(".go"):
-        return len(re.findall(r"\b\w+\.(?:Error|Errorf|Fatal|Fatalf|Fail|FailNow)\(|\b(?:assert|require)\.\w+\(", text))
+        return len(re.findall(r"\b\w+\.(?:Error|Errorf|Fatal|Fatalf|Fail|FailNow)\(|\b(?:assert|require)\.\w+\(",
+                              " ".join(go_tokens(text)).replace(" . ", ".").replace(" (", "(")))
     return None
 
 
@@ -233,10 +425,10 @@ def assertion_totals(repo, base: str, head: str, test_files: list[str]) -> tuple
     b = h = 0
     for path in test_files:
         for commit, acc in ((base, "b"), (head, "h")):
-            raw = show_file(repo, commit, path)
-            if raw is None:
+            text = _text(repo, commit, path)
+            if text is None:
                 continue
-            n = count_assertions(raw.decode("utf-8", "replace"), path)
+            n = count_assertions(text, path)
             if n is None:
                 if path.endswith((".py", ".go")):
                     return None

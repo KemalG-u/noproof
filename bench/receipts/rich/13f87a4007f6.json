@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:02:29Z",
+  "created": "2026-11-30T06:10:46Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -46,10 +46,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/junit-red-again.xml -o junit_family=xunit1 tests/test_cells.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/junit-red-again.xml -o junit_family=xunit1 tests/test_cells.py",
+      "tree": "t1/rich",
       "exit_code": 1,
-      "duration_s": 0.24,
+      "duration_s": 0.36,
       "counts": {
         "passed": 54,
         "failed": 2
@@ -57,10 +57,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/junit-red.xml -o junit_family=xunit1 tests/test_cells.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/junit-red.xml -o junit_family=xunit1 tests/test_cells.py",
+      "tree": "t1/rich",
       "exit_code": 1,
-      "duration_s": 0.25,
+      "duration_s": 0.33,
       "counts": {
         "passed": 54,
         "failed": 2
@@ -69,7 +69,7 @@
         "test_cells::test_non_printable": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 1 == 0\n +  where 1 = cell_len('\\x01')\ndef test_non_printable():\n        \"\"\"Non printable characters should report a width of 0.\"\"\"\n        for ordinal in range(31):\n            character = chr(ordinal)\n>           assert cell_len(character) == 0\nE           AssertionError: assert 1 == 0\nE            +  where 1 = cell_len('\\x01')\n\ntests/test_cells.py:204: AssertionError"
+          "message": "AssertionError: assert 1 == 0\n +  where 1 = cell_len('\\x01')\ndef test_non_printable():\n        \"\"\"Non printable characters should report a width of 0.\"\"\"\n        for ordinal in range(31):\n            character = chr(ordinal)\n>           assert cell_len(character) == 0\nE           AssertionError: assert 1 == 0\nE            +  where 1 = cell_len('\\x01')\n\ntests/test_cells.py:?: AssertionError"
         },
         "test_cells::test_split_graphemes[\\U0001f469\\u200d\\U0001f527-expected_spans5-2]": {
           "status": "passed"
@@ -83,7 +83,7 @@
         "test_cells::test_zwj": {
           "status": "failed",
           "kind": "assert",
-          "message": "StopIteration\ndef test_zwj():\n        \"\"\"Test special case of zero width joiners\"\"\"\n        assert cell_len(\"\") == 0\n>       assert cell_len(\"\\u200d\") == 0\n               ^^^^^^^^^^^^^^^^^^\n\ntests/test_cells.py:195: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nrich/cells.py:106: in cell_len\n    return cached_cell_len(text, unicode_version)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nrich/cells.py:92: in cached_cell_len\n    return _cell_len(text, unicode"
+          "message": "StopIteration\ndef test_zwj():\n        \"\"\"Test special case of zero width joiners\"\"\"\n        assert cell_len(\"\") == 0\n>       assert cell_len(\"\\u200d\") == 0\n               ^^^^^^^^^^^^^^^^^^\n\ntests/test_cells.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nrich/cells.py:?: in cell_len\n    return cached_cell_len(text, unicode_version)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nrich/cells.py:?: in cached_cell_len\n    return _cell_len(text, unicode"
         },
         "test_cells::test_cell_len_long_string": {
           "status": "passed"
@@ -148,10 +148,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
+      "tree": "t2/rich",
       "exit_code": 1,
-      "duration_s": 0.24,
+      "duration_s": 0.35,
       "counts": {
         "passed": 53,
         "failed": 3
@@ -245,20 +245,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/junit-regression-base.xml -o junit_family=xunit1 tests",
-        "tree": "base",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/rich",
         "exit_code": 0,
-        "duration_s": 5.25,
+        "duration_s": 6.4,
         "counts": {
           "passed": 937,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3sufxf64/junit-regression-head.xml -o junit_family=xunit1 tests",
-        "tree": "head",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-13f87a4007-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g47ld0hg/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/rich",
         "exit_code": 1,
-        "duration_s": 5.35,
+        "duration_s": 6.54,
         "counts": {
           "passed": 934,
           "failed": 5,
@@ -281,7 +281,7 @@
     "dependency manifest changed (pyproject.toml): the tests ran with the environment already installed, not one built from this diff"
   ],
   "proving_tests": [],
-  "duration_s": 11.89,
+  "duration_s": 14.78,
   "replay": "noproof replay bench/receipts/rich/13f87a4007f6.json",
-  "digest": "sha256:827f31f5f7373ecd01e69731405bb25a8a8471b30fef3803b0751dfcfce5e27d"
+  "digest": "sha256:f78c8c5dd4703815432f8bbcb413139ed4f52d1962a129740c87a0e4f30470cf"
 }

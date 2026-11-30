@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:56:08Z",
+  "created": "2026-11-30T06:17:15Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "adb11e5fb018bb4ef919dade4dd649b5d08fa424"
   },
   "head": {
-    "ref": "96497cdc8db8a482ba0929e13d6e900556d07f27",
-    "commit": "96497cdc8db8a482ba0929e13d6e900556d07f27",
+    "ref": "f2e2bf5a75a2fad0d5f67b5462bb4d5649fbde2a",
+    "commit": "f2e2bf5a75a2fad0d5f67b5462bb4d5649fbde2a",
     "tree": "d4660d6a8a93359e2d314da0810196892e9ad106"
   },
   "diff": {
@@ -44,13 +44,13 @@
   "steps": {
     "green": {
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestExtFlagWithoutGet|TestExtFlag_SchemaType)$ after a panic)",
-      "tree": "head",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 7.2,
+      "duration_s": 6.78,
       "counts": {
-        "passed": 1614,
+        "passed": 1613,
         "skipped": 5,
-        "failed": 3
+        "failed": 4
       },
       "tests": {
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
@@ -658,10 +658,10 @@
   },
   "verdict": "NO-PROOF",
   "reasons": [
-    "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestExtFlagWithoutGet, github.com/urfave/cli/v3::TestExtFlag_SchemaType, github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get"
+    "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestCommand_ParallelRun, github.com/urfave/cli/v3::TestExtFlagWithoutGet, github.com/urfave/cli/v3::TestExtFlag_SchemaType, github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get"
   ],
   "proving_tests": [],
-  "duration_s": 7.34,
+  "duration_s": 6.92,
   "replay": "noproof replay bench/receipts/cli/mutants/bd73abc74526-drop-fix.json",
-  "digest": "sha256:e7c40068395b637c59dadb5539bfb1e24c2f2e105edb97af3dbc8c0ab0cd28d7"
+  "digest": "sha256:4e619d44106312203bc880acbba72807de45713530c27569f3b5c5299f1f8827"
 }

@@ -1,6 +1,6 @@
 """Throwaway git worktrees for the three trees noproof runs tests in.
 
-- ``base+tests``: the base commit with only the head's test files copied in.
+- ``red``: the base commit with only the head's test files copied in.
   The fix is absent, so the changed tests should fail here (RED).
 - ``head``: the head commit. The changed tests should pass here (GREEN).
 - ``base``: the untouched base commit, for the regression comparison.
@@ -22,9 +22,19 @@ class Worktrees:
         self.keep = keep
         self.root = Path(tempfile.mkdtemp(prefix="noproof-"))
         self._trees: list[Path] = []
+        self.names: dict[Path, str] = {}
 
     def add(self, name: str, commit: str) -> Path:
-        path = self.root / name
+        """Check ``commit`` out as tree ``name``.
+
+        Every tree gets the repository's own directory name under a parent of
+        the same length (``t1``, ``t2``, ...), so a test that looks at its own
+        path sees the same shape in RED, GREEN and the regression trees: the
+        trees differ in content only, not in the name of the directory.
+        """
+        path = self.root / f"t{len(self._trees) + 1}" / (self.repo.resolve().name or "repo")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.names[path] = name
         git(["worktree", "add", "--detach", "--force", str(path), commit], self.repo)
         self._trees.append(path)
         self._link_shared(path)

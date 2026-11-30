@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:38:43Z",
+  "created": "2026-11-30T05:48:07Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -48,5 +48,5 @@
   "proving_tests": [],
   "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/click/7eb57cff7cd2.json",
-  "digest": "sha256:937b4f01fc9de5d23a787e2f9c965f72ff0c288663a08d7bb2ddd4ba8f24503c"
+  "digest": "sha256:c3ed34968a6b3345b76566f8716c7371c055a0fca686f369ea99dc9359589b72"
 }

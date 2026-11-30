@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:39:17Z",
+  "created": "2026-11-30T06:21:17Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -52,33 +52,12 @@
     "tamper": []
   },
   "changed_tests": {
-    "tests/test_async.py": [
-      "test_reversed_bug"
-    ],
-    "tests/test_core_tags.py": [
-      "test_reversed_bug"
-    ],
-    "tests/test_debug.py": [
-      "assert_traceback_matches",
-      "fs_env",
-      "test",
-      "test_get_corresponding_lineno_traceback",
-      "test_include_syntax_error_source",
-      "test_local_extraction",
-      "test_pickleable_syntax_error",
-      "test_regular_syntax_error",
-      "test_runtime_error",
-      "test_syntax_error"
-    ],
-    "tests/test_ext.py": [
-      "test_autoescape_support"
-    ],
-    "tests/test_filters.py": [
-      "test_urlize"
-    ],
-    "tests/test_lexnparse.py": [
-      "test_raw1"
-    ]
+    "tests/test_async.py": [],
+    "tests/test_core_tags.py": [],
+    "tests/test_debug.py": [],
+    "tests/test_ext.py": [],
+    "tests/test_filters.py": [],
+    "tests/test_lexnparse.py": []
   },
   "runner": {
     "name": "pytest",
@@ -87,10 +66,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-a3dce7bb64-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rfqmqu97/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rfqmqu97/junit-red.xml -o junit_family=xunit1 tests/test_async.py tests/test_core_tags.py tests/test_debug.py tests/test_ext.py tests/test_filters.py tests/test_lexnparse.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-a3dce7bb64-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9qu6w7bd/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9qu6w7bd/junit-red.xml -o junit_family=xunit1 tests/test_async.py tests/test_core_tags.py tests/test_debug.py tests/test_ext.py tests/test_filters.py tests/test_lexnparse.py",
+      "tree": "t1/jinja",
       "exit_code": 0,
-      "duration_s": 1.32,
+      "duration_s": 1.34,
       "counts": {
         "passed": 479
       },
@@ -158,10 +137,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-a3dce7bb64-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rfqmqu97/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rfqmqu97/junit-green.xml -o junit_family=xunit1 tests/test_async.py tests/test_core_tags.py tests/test_debug.py tests/test_ext.py tests/test_filters.py tests/test_lexnparse.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-a3dce7bb64-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9qu6w7bd/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9qu6w7bd/junit-green.xml -o junit_family=xunit1 tests/test_async.py tests/test_core_tags.py tests/test_debug.py tests/test_ext.py tests/test_filters.py tests/test_lexnparse.py",
+      "tree": "t2/jinja",
       "exit_code": 0,
-      "duration_s": 1.28,
+      "duration_s": 1.6,
       "counts": {
         "passed": 479
       },
@@ -233,19 +212,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-a3dce7bb64-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rfqmqu97/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rfqmqu97/junit-regression-base.xml -o junit_family=xunit1 tests",
-        "tree": "base",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-a3dce7bb64-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9qu6w7bd/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9qu6w7bd/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/jinja",
         "exit_code": 0,
-        "duration_s": 2.14,
+        "duration_s": 2.7,
         "counts": {
           "passed": 911
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-a3dce7bb64-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rfqmqu97/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rfqmqu97/junit-regression-head.xml -o junit_family=xunit1 tests",
-        "tree": "head",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-a3dce7bb64-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9qu6w7bd/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9qu6w7bd/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/jinja",
         "exit_code": 0,
-        "duration_s": 2.16,
+        "duration_s": 2.25,
         "counts": {
           "passed": 911
         }
@@ -259,7 +238,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 7.18,
+  "duration_s": 8.2,
   "replay": "noproof replay bench/receipts/jinja/a3dce7bb64c9.json",
-  "digest": "sha256:76c86ff60e71b3a0e87166aa9d9250b3323d6c249ef887572a53ce67043bc0cc"
+  "digest": "sha256:d8723c96dbad91896917df62606d627757878eed7c9323595b8f5786f9e4f395"
 }

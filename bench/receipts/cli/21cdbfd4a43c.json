@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:31:37Z",
+  "created": "2026-11-30T06:18:25Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -43,8 +43,12 @@
       "TestExtFlagResetOnRerun",
       "TestExtFlagRootAndSubcommand"
     ],
-    "flag_int_test.go": [],
-    "flag_uint_test.go": []
+    "flag_int_test.go": [
+      "TestIntFlagExt"
+    ],
+    "flag_uint_test.go": [
+      "TestUintFlagExt"
+    ]
   },
   "runner": {
     "name": "go",
@@ -53,9 +57,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 0.91,
+      "duration_s": 1.25,
       "counts": {
         "passed": 1607,
         "skipped": 5,
@@ -65,9 +69,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 4.2,
+      "duration_s": 5.24,
       "counts": {
         "passed": 1607,
         "skipped": 5,
@@ -77,22 +81,22 @@
         "github.com/urfave/cli/v3::TestExtFlagDefaultNotAccepted": {
           "status": "failed",
           "kind": "assert",
-          "message": "flag_ext_test.go:51:\n=== RUN   TestExtFlagDefaultNotAccepted\n    flag_ext_test.go:51: \n        \tError Trace:\t<tree>/flag_ext_test.go:51\n        \tError:      \tReceived unexpected error:\n        \t            \tsyntax error: expect file.go:234\n        \tTest:       \tTestExtFlagDefaultNotAccepted\n--- FAIL: TestExtFlagDefaultNotAccepted (0.00s)"
+          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\n=== RUN   TestExtFlagDefaultNotAccepted\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tReceived unexpected error:\n        \t            \tsyntax error: expect file.go:234\n        \tTest:       \tTestExtFlagDefaultNotAccepted\n--- FAIL: TestExtFlagDefaultNotAccepted (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagKeepsProgramValue": {
           "status": "failed",
           "kind": "assert",
-          "message": "flag_ext_test.go:84:\n=== RUN   TestExtFlagKeepsProgramValue\n    flag_ext_test.go:84: \n        \tError Trace:\t<tree>/flag_ext_test.go:84\n        \tError:      \tNot equal: \n        \t            \texpected: 7\n        \t            \tactual  : 2\n        \tTest:       \tTestExtFlagKeepsProgramValue\n--- FAIL: TestExtFlagKeepsProgramValue (0.00s)"
+          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\n=== RUN   TestExtFlagKeepsProgramValue\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tNot equal: \n        \t            \texpected: 7\n        \t            \tactual  : 2\n        \tTest:       \tTestExtFlagKeepsProgramValue\n--- FAIL: TestExtFlagKeepsProgramValue (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagResetOnRerun": {
           "status": "failed",
           "kind": "assert",
-          "message": "flag_ext_test.go:70:\n=== RUN   TestExtFlagResetOnRerun\n    flag_ext_test.go:70: \n        \tError Trace:\t<tree>/flag_ext_test.go:70\n        \tError:      \tShould be empty, but was bob\n        \tTest:       \tTestExtFlagResetOnRerun\n--- FAIL: TestExtFlagResetOnRerun (0.00s)"
+          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\n=== RUN   TestExtFlagResetOnRerun\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tShould be empty, but was bob\n        \tTest:       \tTestExtFlagResetOnRerun\n--- FAIL: TestExtFlagResetOnRerun (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagRootAndSubcommand": {
           "status": "failed",
           "kind": "assert",
-          "message": "flag_ext_test.go:140:\n=== RUN   TestExtFlagRootAndSubcommand\n    flag_ext_test.go:140: \n        \tError Trace:\t<tree>/flag_ext_test.go:140\n        \tError:      \tNot equal: \n        \t            \texpected: 5\n        \t            \tactual  : 2\n        \tTest:       \tTestExtFlagRootAndSubcommand\n--- FAIL: TestExtFlagRootAndSubcommand (0.00s)"
+          "message": "flag_ext_test.go:?: Error Trace:\t<tree>/flag_ext_test.go:?\n=== RUN   TestExtFlagRootAndSubcommand\n    flag_ext_test.go:?: \n        \tError Trace:\t<tree>/flag_ext_test.go:?\n        \tError:      \tNot equal: \n        \t            \texpected: 5\n        \t            \tactual  : 2\n        \tTest:       \tTestExtFlagRootAndSubcommand\n--- FAIL: TestExtFlagRootAndSubcommand (0.00s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -158,9 +162,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 4.01,
+      "duration_s": 6.1,
       "counts": {
         "passed": 1611,
         "skipped": 5
@@ -246,9 +250,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 3.81,
+        "duration_s": 4.88,
         "counts": {
           "passed": 1610,
           "skipped": 6
@@ -256,9 +260,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 0.88,
+        "duration_s": 0.98,
         "counts": {
           "passed": 1611,
           "skipped": 5
@@ -276,7 +280,7 @@
   "disappeared_tests": [
     "github.com/urfave/cli/v3::TestUintFlagExt/valid_hex_default"
   ],
-  "duration_s": 14.16,
+  "duration_s": 18.9,
   "replay": "noproof replay bench/receipts/cli/21cdbfd4a43c.json",
-  "digest": "sha256:e1630bed1c52a527e7f33e585a6cdcd064ac5ef19f95cef235c96ac435fe44c2"
+  "digest": "sha256:0d7dc04b744d0aab0921980b1862c37f77c235a1e03b1e7639f1444390afdaeb"
 }

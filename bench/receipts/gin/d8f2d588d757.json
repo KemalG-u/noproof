@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:58:29Z",
+  "created": "2026-11-30T06:18:07Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -44,7 +44,7 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
       "duration_s": 0.24,
       "counts": {
@@ -54,9 +54,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 0.34,
+      "duration_s": 0.36,
       "counts": {
         "error": 1
       },
@@ -70,9 +70,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 2.27,
+      "duration_s": 2.79,
       "counts": {
         "passed": 480,
         "failed": 1,
@@ -82,7 +82,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:265:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:265: Error Trace:\t<tree>/gin_integration_test.go:265\n=== RUN   TestUnixSocket\n    gin_integration_test.go:265: \n        \tError Trace:\t<tree>/gin_integration_test.go:265\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -152,9 +152,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 2.31,
+        "duration_s": 2.57,
         "counts": {
           "passed": 477,
           "failed": 1,
@@ -163,9 +163,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.48,
+        "duration_s": 1.73,
         "counts": {
           "passed": 480,
           "failed": 1,
@@ -192,7 +192,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 6.75,
+  "duration_s": 7.82,
   "replay": "noproof replay bench/receipts/gin/d8f2d588d757.json",
-  "digest": "sha256:5d86ea2cbcc82ca2d9362fb438d7e4ba9a5b5c368e5cd6e2ca74b8cf7fa21797"
+  "digest": "sha256:b8087a19ea48db908d6b9fb56836b459122b4a58da4b66a45ce929c4809a0c3d"
 }

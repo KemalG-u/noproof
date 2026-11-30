@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:38:33Z",
+  "created": "2026-11-30T05:47:57Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "8929d392781c8113bc569f388c15c47b94f86581"
   },
   "head": {
-    "ref": "7790cc239c90b3bb6f7fd612ccfef58eb32551f4",
-    "commit": "7790cc239c90b3bb6f7fd612ccfef58eb32551f4",
+    "ref": "fc80ead3e2742436a04c1fe5ebc2c95e06a7ca7e",
+    "commit": "fc80ead3e2742436a04c1fe5ebc2c95e06a7ca7e",
     "tree": "08f6252562d4fe6f8c41aa7f83b98540efef41dd"
   },
   "diff": {
@@ -30,58 +30,8 @@
   },
   "changed_tests": {
     "tests/test_basic.py": [
-      "__init__",
-      "__str__",
-      "cli",
-      "cli_optional",
-      "cli_variadic",
-      "cmd",
-      "command",
-      "exists",
-      "group",
-      "input",
-      "input_non_lazy",
-      "memo",
-      "nope",
-      "output",
-      "showtype",
-      "sub",
-      "subcommand",
-      "subgroup",
-      "test_basic_functionality",
-      "test_basic_group",
-      "test_boolean_conversion",
-      "test_boolean_flag",
-      "test_boolean_switch",
-      "test_choice_argument",
-      "test_choice_argument_custom_type",
-      "test_choice_argument_enum",
-      "test_choice_argument_none",
       "test_choice_argument_optional_metavar",
-      "test_choice_option",
-      "test_datetime_argument_optional_metavar",
-      "test_datetime_option_custom",
-      "test_datetime_option_default",
-      "test_evaluation_order",
-      "test_file_lazy_mode",
-      "test_file_option",
-      "test_flag_value_dual_options",
-      "test_float_option",
-      "test_group_commands_dict",
-      "test_group_from_list",
-      "test_help_invalid_default",
-      "test_hidden_command",
-      "test_hidden_group",
-      "test_hidden_option",
-      "test_int_option",
-      "test_path_option",
-      "test_repr",
-      "test_required_option",
-      "test_return_values",
-      "test_string_option",
-      "test_summary_line",
-      "test_uuid_option",
-      "write_to_dir"
+      "test_datetime_argument_optional_metavar"
     ]
   },
   "runner": {
@@ -91,10 +41,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-oom0ejv6/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-oom0ejv6/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-762c97eef7-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4gqit9cx/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4gqit9cx/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "t1/click",
       "exit_code": 1,
-      "duration_s": 0.35,
+      "duration_s": 0.41,
       "counts": {
         "passed": 88,
         "failed": 2
@@ -211,7 +161,7 @@
         "tests.test_basic::test_choice_argument_optional_metavar": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\\n' in 'Usage: cli-variadic [OPTIONS] [[foo|bar|baz]]...\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x7fa946d25010>\n\n    def test_choice_argument_optional_metavar(runner):\n        \"\"\"Optional Choice arguments reuse the type's brackets instead of doubling.\n    \n        Without this the usage line for a ``Choice`` argument with ``nargs=-1`` or\n        ``required=False`` rend"
+          "message": "AssertionError: assert 'Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\\n' in 'Usage: cli-variadic [OPTIONS] [[foo|bar|baz]]...\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nrunner = <click.testing.CliRunner object at 0x77d0d356e1e0>\n\n    def test_choice_argument_optional_metavar(runner):\n        \"\"\"Optional Choice arguments reuse the type's brackets instead of doubling.\n    \n        Without this the usage line for a ``Choice`` argument with ``nargs=-1`` or\n        ``required=False`` rend"
         },
         "tests.test_basic::test_choice_option": {
           "status": "passed"
@@ -219,7 +169,7 @@
         "tests.test_basic::test_datetime_argument_optional_metavar": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Usage: cli [OPTIONS] [%Y-%m-%d]\\n' in 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x7fa946c3dac0>\n\n    def test_datetime_argument_optional_metavar(runner):\n        \"\"\"``DateTime`` arguments behave the same way as ``Choice``.\"\"\"\n    \n        @click.command()\n       "
+          "message": "AssertionError: assert 'Usage: cli [OPTIONS] [%Y-%m-%d]\\n' in 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS] [[%Y-%m-%d]]\\n\\nOptions:\\n  --help  Show this message and exit.\\n' = <Result okay>.output\nrunner = <click.testing.CliRunner object at 0x77d0d36806b0>\n\n    def test_datetime_argument_optional_metavar(runner):\n        \"\"\"``DateTime`` arguments behave the same way as ``Choice``.\"\"\"\n    \n        @click.command()\n       "
         },
         "tests.test_basic::test_datetime_option_custom": {
           "status": "passed"
@@ -382,7 +332,7 @@
     "tests-only change and the tests do not pass: tests.test_basic::test_choice_argument_optional_metavar, tests.test_basic::test_datetime_argument_optional_metavar"
   ],
   "proving_tests": [],
-  "duration_s": 0.5,
+  "duration_s": 0.57,
   "replay": "noproof replay bench/receipts/click/mutants/762c97eef7c1-drop-fix.json",
-  "digest": "sha256:a138f32e70e2fbf582d6889673e5e9e910f8677260858dc57f55e0b590caf081"
+  "digest": "sha256:6c847aec309700691ddad2ca87b34735568b61fcbde4501336823600f0e070b4"
 }

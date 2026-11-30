@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:11:09Z",
+  "created": "2026-11-30T06:14:09Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -45,9 +45,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.47,
+      "duration_s": 0.21,
       "counts": {
         "passed": 163,
         "skipped": 1,
@@ -57,9 +57,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.55,
+      "duration_s": 0.44,
       "counts": {
         "passed": 163,
         "skipped": 1,
@@ -69,7 +69,7 @@
         "github.com/spf13/cobra::TestFlagCompletionWorksRootCommandAddedAfterFlags": {
           "status": "failed",
           "kind": "assert",
-          "message": "completions_test.go:2005: expected: \"myval\\n:0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\", got: \":0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\"\n=== RUN   TestFlagCompletionWorksRootCommandAddedAfterFlags\n    completions_test.go:2005: expected: \"myval\\n:0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\", got: \":0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\"\n--- FAIL: TestFlagCompletionWorksRootCommandAddedAfterFlags (0.00s)"
+          "message": "completions_test.go:?: expected: \"myval\\n:0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\", got: \":0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\"\n=== RUN   TestFlagCompletionWorksRootCommandAddedAfterFlags\n    completions_test.go:?: expected: \"myval\\n:0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\", got: \":0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\"\n--- FAIL: TestFlagCompletionWorksRootCommandAddedAfterFlags (0.00s)"
         },
         "github.com/spf13/cobra::TestAddTemplateFunctions": {
           "status": "passed"
@@ -135,9 +135,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 0.64,
+      "duration_s": 0.44,
       "counts": {
         "passed": 164,
         "skipped": 1
@@ -214,9 +214,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 1.2,
+        "duration_s": 0.43,
         "counts": {
           "passed": 163,
           "skipped": 1
@@ -224,9 +224,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.75,
+        "duration_s": 0.21,
         "counts": {
           "passed": 164,
           "skipped": 1
@@ -243,7 +243,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestFlagCompletionWorksRootCommandAddedAfterFlags"
   ],
-  "duration_s": 3.71,
+  "duration_s": 1.82,
   "replay": "noproof replay bench/receipts/cobra/de187e874d1c.json",
-  "digest": "sha256:b461fab22a2d84c38f10bd4f04ba42a285fb927d74af5b268ab9ae22fb99dac5"
+  "digest": "sha256:179e8cea5132e1c8187f9bd6f1b17e2486739f5bb26cad8ebdf59b73b3bb1c97"
 }

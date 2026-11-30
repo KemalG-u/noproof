@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:58:12Z",
+  "created": "2026-11-30T06:22:54Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c"
   },
   "head": {
-    "ref": "3d5b6b6cda35ebdc2d9201655c60873063dcc450",
-    "commit": "3d5b6b6cda35ebdc2d9201655c60873063dcc450",
+    "ref": "c5d0344c8cbe926e371906a03ed8bd6e49bdb947",
+    "commit": "c5d0344c8cbe926e371906a03ed8bd6e49bdb947",
     "tree": "c9aa8ce394e5da2f0b95517e76551f952c7771c5"
   },
   "diff": {
@@ -42,9 +42,9 @@
   "steps": {
     "green": {
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestIssue4818_skippedNodesOverflow_Panic)$ after a panic)",
-      "tree": "head",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 3.86,
+      "duration_s": 3.22,
       "counts": {
         "passed": 482,
         "failed": 2,
@@ -659,7 +659,7 @@
     "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestIssue4818_skippedNodesOverflow_Panic, github.com/gin-gonic/gin::TestUnixSocket"
   ],
   "proving_tests": [],
-  "duration_s": 3.92,
+  "duration_s": 3.26,
   "replay": "noproof replay bench/receipts/gin/mutants/3b08cd7235bd-drop-fix.json",
-  "digest": "sha256:57fb0127b013a611a8ea21a4aa373e4279a295fb8b2010b6e22552555c1b195b"
+  "digest": "sha256:e9b36b0ebf12f2bd7bd41dda2b597919e4c538452341bfb51a834df27434ccc5"
 }

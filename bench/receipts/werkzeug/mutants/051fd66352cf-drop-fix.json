@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:39:12Z",
+  "created": "2026-11-30T05:48:35Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,8 +13,8 @@
     "commit": "795f4eaf6ef1fdc2fd1d7114c61ad384ede4322c"
   },
   "head": {
-    "ref": "e10acb4cbfe2205a6dc330a42f8dcfe21d4c910c",
-    "commit": "e10acb4cbfe2205a6dc330a42f8dcfe21d4c910c",
+    "ref": "7ca0949bab39e0cc3e504794e3f5647fc1fb5580",
+    "commit": "7ca0949bab39e0cc3e504794e3f5647fc1fb5580",
     "tree": "6b4157f06d01e23e37fb7e1307d603018bdb84eb"
   },
   "diff": {
@@ -40,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b1bfkk9g/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-b1bfkk9g/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lbtyq0xy/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lbtyq0xy/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
+      "tree": "t1/werkzeug",
       "exit_code": 1,
-      "duration_s": 0.44,
+      "duration_s": 0.43,
       "counts": {
         "passed": 123,
         "failed": 1
@@ -316,7 +316,7 @@
         "tests.test_http.TestHTTPUtility::test_www_authenticate_header": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Bearer ' == 'Bearer'\n  \n  - Bearer\n  + Bearer \n  ?       +\nself = <test_http.TestHTTPUtility object at 0x72204cb482c0>\n\n    def test_www_authenticate_header(self):\n        wa = WWWAuthenticate.from_header('Basic realm=\"WallyWorld\"')\n        assert wa.type == \"basic\"\n        assert wa.realm == \"WallyWorld\"\n        wa.realm = \"Foo Bar\"\n        assert wa.to_header() == 'Basic realm=\"Foo Bar\"'\n    \n        wa = WWWAuthenticate(\"bearer\")\n>       assert wa.to_header() == \"Beare"
+          "message": "AssertionError: assert 'Bearer ' == 'Bearer'\n  \n  - Bearer\n  + Bearer \n  ?       +\nself = <test_http.TestHTTPUtility object at 0x77c81bc06090>\n\n    def test_www_authenticate_header(self):\n        wa = WWWAuthenticate.from_header('Basic realm=\"WallyWorld\"')\n        assert wa.type == \"basic\"\n        assert wa.realm == \"WallyWorld\"\n        wa.realm = \"Foo Bar\"\n        assert wa.to_header() == 'Basic realm=\"Foo Bar\"'\n    \n        wa = WWWAuthenticate(\"bearer\")\n>       assert wa.to_header() == \"Beare"
         },
         "tests.test_http.TestHTTPUtility::test_www_authenticate_token_padding": {
           "status": "passed"
@@ -431,7 +431,7 @@
     "tests-only change and the tests do not pass: tests.test_http.TestHTTPUtility::test_www_authenticate_header"
   ],
   "proving_tests": [],
-  "duration_s": 0.6,
+  "duration_s": 0.61,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/051fd66352cf-drop-fix.json",
-  "digest": "sha256:6c59ef975270b394a1bf6169236c546efa7769640ab1d482d16687d63ae2b9bf"
+  "digest": "sha256:8651f380758df9b8d08a3af62bded465b445178f501a730124ad335f0cd8508e"
 }

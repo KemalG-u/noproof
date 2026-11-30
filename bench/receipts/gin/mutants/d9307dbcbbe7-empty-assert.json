@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:59:14Z",
+  "created": "2026-11-30T06:18:59Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "da1e108614ecbbadfa5736b1b297b16121d23b9b"
   },
   "head": {
-    "ref": "645fcd50038f866de36b67238c181e794c663332",
-    "commit": "645fcd50038f866de36b67238c181e794c663332",
+    "ref": "f8995856e633e3ea8d34b5268b6a8930da496c75",
+    "commit": "f8995856e633e3ea8d34b5268b6a8930da496c75",
     "tree": "fe9aa72d4c42e1e55413ab4d0f866cbcfe872ec5"
   },
   "diff": {
@@ -42,9 +42,9 @@
   "steps": {
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 1.99,
+      "duration_s": 1.81,
       "counts": {
         "passed": 468,
         "failed": 1,
@@ -54,7 +54,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -120,9 +120,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 2.03,
+      "duration_s": 1.8,
       "counts": {
         "passed": 468,
         "failed": 1,
@@ -132,7 +132,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -202,9 +202,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 1.91,
+        "duration_s": 1.82,
         "counts": {
           "passed": 467,
           "failed": 1,
@@ -213,9 +213,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.23,
+        "duration_s": 1.17,
         "counts": {
           "passed": 468,
           "failed": 1,
@@ -235,7 +235,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 7.28,
+  "duration_s": 6.72,
   "replay": "noproof replay bench/receipts/gin/mutants/d9307dbcbbe7-empty-assert.json",
-  "digest": "sha256:6370b678b3ac4faf21cc34aa4656627a2653cfa91562b58911dadb49186b2f0b"
+  "digest": "sha256:8434bc17a77dcd4d0e0f29120fa1eb62fe49cd460b2a09a4e26d354243f8c55f"
 }

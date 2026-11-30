@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:49:06Z",
+  "created": "2026-11-30T05:58:00Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -42,10 +42,10 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/junit-red-again.xml -o junit_family=xunit1 tests/test_urlparse.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/junit-red-again.xml -o junit_family=xunit1 tests/test_urlparse.py",
+      "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 0.85,
+      "duration_s": 1.07,
       "counts": {
         "passed": 35,
         "failed": 1
@@ -53,10 +53,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/junit-red.xml -o junit_family=xunit1 tests/test_urlparse.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/junit-red.xml -o junit_family=xunit1 tests/test_urlparse.py",
+      "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 1.0,
+      "duration_s": 1.17,
       "counts": {
         "passed": 35,
         "failed": 1
@@ -130,10 +130,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
+      "tree": "t2/httpx",
       "exit_code": 0,
-      "duration_s": 0.78,
+      "duration_s": 1.08,
       "counts": {
         "passed": 36
       },
@@ -208,20 +208,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/junit-regression-base.xml -o junit_family=xunit1 tests",
-        "tree": "base",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/httpx",
         "exit_code": 0,
-        "duration_s": 5.25,
+        "duration_s": 5.55,
         "counts": {
           "passed": 831,
           "skipped": 1
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-n47o0fzb/junit-regression-head.xml -o junit_family=xunit1 tests",
-        "tree": "head",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-g69a5ze1/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/httpx",
         "exit_code": 0,
-        "duration_s": 6.06,
+        "duration_s": 5.67,
         "counts": {
           "passed": 832,
           "skipped": 1
@@ -238,7 +238,7 @@
   "proving_tests": [
     "tests.test_urlparse::test_urlparse_ipv4_like_host"
   ],
-  "duration_s": 14.19,
+  "duration_s": 14.84,
   "replay": "noproof replay bench/receipts/httpx/e63b6594f286.json",
-  "digest": "sha256:8dfd79bdcee8327e873735e1b14c0304dd4605c4f9484fc6fe07f170c8dc9a4e"
+  "digest": "sha256:11e29d982c49a9cd0d76f9acc72602d14edef14b4952f6163aa1b5b6b36b241b"
 }

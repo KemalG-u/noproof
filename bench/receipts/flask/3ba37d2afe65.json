@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:37:44Z",
+  "created": "2026-11-30T05:47:09Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -33,7 +33,11 @@
     "tamper": []
   },
   "changed_tests": {
-    "tests/test_instance_config.py": []
+    "tests/test_instance_config.py": [
+      "test_main_module_paths",
+      "test_uninstalled_module_paths",
+      "test_uninstalled_package_paths"
+    ]
   },
   "runner": {
     "name": "pytest",
@@ -42,10 +46,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hvqp7sx9/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hvqp7sx9/junit-red.xml -o junit_family=xunit1 tests/test_instance_config.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-tz2yy557/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-tz2yy557/junit-red.xml -o junit_family=xunit1 tests/test_instance_config.py",
+      "tree": "t1/flask",
       "exit_code": 1,
-      "duration_s": 0.57,
+      "duration_s": 0.47,
       "counts": {
         "passed": 10,
         "failed": 2
@@ -54,12 +58,12 @@
         "tests.test_instance_config::test_egg_installed_paths": {
           "status": "failed",
           "kind": "assert",
-          "message": "subprocess.CalledProcessError: Command '['/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python', 'setup.py', 'bdist_egg']' returned non-zero exit status 1.\ninstall_egg = <function install_egg.<locals>.inner at 0x74f587442e80>\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-801/test_egg_installed_paths0/modules_tmpdir')\nmodules_tmpdir_prefix = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-801/test_egg_installed_paths0"
+          "message": "subprocess.CalledProcessError: Command '['<venv>/bin/python', 'setup.py', 'bdist_egg']' returned non-zero exit status 1.\ninstall_egg = <function install_egg.<locals>.inner at 0x7b4045b96f20>\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1081/test_egg_installed_paths0/modules_tmpdir')\nmodules_tmpdir_prefix = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1081/test_egg_installed_path"
         },
         "tests.test_instance_config::test_main_module_paths": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '/home/kutu/p...in__-instance' == '/home/kutu/p...ests/instance'\n  - <tree>/instance\n  + /home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/var/__main__-instance\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-801/test_main_module_paths0/modules_tmpdir')\npurge_module = <function purge_module.<locals>.inner at 0x74f587448b80>\n\n    def test_main_module_paths(modules_t"
+          "message": "AssertionError: assert '/home/kutu/p...in__-instance' == '/home/kutu/p...lask/instance'\n  - <tree>/instance\n  + <venv>/var/__main__-instance\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1081/test_main_module_paths0/modules_tmpdir')\npurge_module = <function purge_module.<locals>.inner at 0x7b4045c44d60>\n\n    def test_main_module_paths(modules_tm"
         },
         "tests.test_instance_config::test_explicit_instance_paths": {
           "status": "passed"
@@ -94,10 +98,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hvqp7sx9/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hvqp7sx9/junit-green.xml -o junit_family=xunit1 tests/test_instance_config.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-tz2yy557/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-tz2yy557/junit-green.xml -o junit_family=xunit1 tests/test_instance_config.py",
+      "tree": "t2/flask",
       "exit_code": 1,
-      "duration_s": 0.51,
+      "duration_s": 0.44,
       "counts": {
         "passed": 10,
         "failed": 2
@@ -106,12 +110,12 @@
         "tests.test_instance_config::test_egg_installed_paths": {
           "status": "failed",
           "kind": "assert",
-          "message": "subprocess.CalledProcessError: Command '['/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python', 'setup.py', 'bdist_egg']' returned non-zero exit status 1.\ninstall_egg = <function install_egg.<locals>.inner at 0x7d8a5e533420>\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-802/test_egg_installed_paths0/modules_tmpdir')\nmodules_tmpdir_prefix = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-802/test_egg_installed_paths0"
+          "message": "subprocess.CalledProcessError: Command '['<venv>/bin/python', 'setup.py', 'bdist_egg']' returned non-zero exit status 1.\ninstall_egg = <function install_egg.<locals>.inner at 0x7dfa26e9efc0>\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1082/test_egg_installed_paths0/modules_tmpdir')\nmodules_tmpdir_prefix = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1082/test_egg_installed_path"
         },
         "tests.test_instance_config::test_main_module_paths": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '/home/kutu/p...in__-instance' == '/home/kutu/p...head/instance'\n  - <tree>/instance\n  + /home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/var/__main__-instance\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-802/test_main_module_paths0/modules_tmpdir')\npurge_module = <function purge_module.<locals>.inner at 0x7d8a5e5391c0>\n\n    def test_main_module_paths(modules_tmpdir,"
+          "message": "AssertionError: assert '/home/kutu/p...in__-instance' == '/home/kutu/p...lask/instance'\n  - <tree>/instance\n  + <venv>/var/__main__-instance\nmodules_tmpdir = local('/home/kutu/patlayan/_gecici/noproof/tmp/pytest-of-kutu/pytest-1082/test_main_module_paths0/modules_tmpdir')\npurge_module = <function purge_module.<locals>.inner at 0x7dfa26f3ce00>\n\n    def test_main_module_paths(modules_tm"
         },
         "tests.test_instance_config::test_explicit_instance_paths": {
           "status": "passed"
@@ -150,10 +154,10 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hvqp7sx9/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hvqp7sx9/junit-regression-base.xml -o junit_family=xunit1 tests",
-        "tree": "base",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-tz2yy557/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-tz2yy557/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/flask",
         "exit_code": 1,
-        "duration_s": 2.22,
+        "duration_s": 2.02,
         "counts": {
           "passed": 469,
           "skipped": 11,
@@ -161,10 +165,10 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hvqp7sx9/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hvqp7sx9/junit-regression-head.xml -o junit_family=xunit1 tests",
-        "tree": "head",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-3ba37d2afe-2cf343bf/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-tz2yy557/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-tz2yy557/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/flask",
         "exit_code": 1,
-        "duration_s": 2.43,
+        "duration_s": 2.01,
         "counts": {
           "passed": 469,
           "failed": 2,
@@ -182,10 +186,10 @@
   },
   "verdict": "NO-PROOF",
   "reasons": [
-    "changed tests already pass without the fix: the test never shows the bug"
+    "changed tests fail on head (the fix does not make them pass): tests.test_instance_config::test_main_module_paths"
   ],
   "proving_tests": [],
-  "duration_s": 5.96,
+  "duration_s": 5.22,
   "replay": "noproof replay bench/receipts/flask/3ba37d2afe65.json",
-  "digest": "sha256:f83432b86f7548b1961fc00b1707c147cddbcdccb142a78b3244e172fc36c0a5"
+  "digest": "sha256:2d0f54d0cfada99ccd2e86490e78510d339703601a257314681b7e1dca9dbb43"
 }

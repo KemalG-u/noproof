@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:07:15Z",
+  "created": "2026-11-30T05:47:37Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "916883afad450c0c9bbc4212817900949131adbd"
   },
   "head": {
-    "ref": "7f06cbd6b5e9287512a6cf31fa4d257d2a0f8281",
-    "commit": "7f06cbd6b5e9287512a6cf31fa4d257d2a0f8281",
+    "ref": "27c35c83d7437d392bf3d1b2c14e19b9cec9a1a1",
+    "commit": "27c35c83d7437d392bf3d1b2c14e19b9cec9a1a1",
     "tree": "11260a097782f1c51e6956e0999b2e2507ba7147"
   },
   "diff": {
@@ -34,62 +34,9 @@
   },
   "changed_tests": {
     "tests/test_basic.py": [
-      "__init__",
-      "__str__",
-      "cli",
-      "cli_optional",
-      "cli_variadic",
-      "cmd",
-      "command",
-      "exists",
-      "fake_version",
-      "group",
-      "input",
-      "input_non_lazy",
-      "memo",
-      "nope",
-      "output",
-      "showtype",
-      "sub",
-      "subcommand",
-      "subgroup",
-      "test_basic_functionality",
-      "test_basic_group",
-      "test_boolean_conversion",
-      "test_boolean_flag",
-      "test_boolean_switch",
-      "test_choice_argument",
-      "test_choice_argument_custom_type",
-      "test_choice_argument_enum",
-      "test_choice_argument_none",
-      "test_choice_argument_optional_metavar",
-      "test_choice_option",
-      "test_datetime_argument_optional_metavar",
-      "test_datetime_option_custom",
-      "test_datetime_option_default",
-      "test_evaluation_order",
-      "test_file_lazy_mode",
-      "test_file_option",
-      "test_flag_value_dual_options",
-      "test_float_option",
-      "test_group_commands_dict",
-      "test_group_from_list",
-      "test_help_invalid_default",
-      "test_hidden_command",
-      "test_hidden_group",
-      "test_hidden_option",
-      "test_int_option",
-      "test_path_option",
-      "test_repr",
-      "test_required_option",
-      "test_return_values",
-      "test_string_option",
-      "test_summary_line",
-      "test_uuid_option",
       "test_version_option_ambiguous_import_name_errors",
       "test_version_option_resolves_import_name_to_distribution",
-      "test_version_option_unknown_package_errors",
-      "write_to_dir"
+      "test_version_option_unknown_package_errors"
     ]
   },
   "runner": {
@@ -99,10 +46,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-044ya6we/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-044ya6we/junit-red.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "t1/click",
       "exit_code": 0,
-      "duration_s": 0.59,
+      "duration_s": 0.37,
       "counts": {
         "passed": 93
       },
@@ -170,10 +117,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-044ya6we/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-044ya6we/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "t2/click",
       "exit_code": 0,
-      "duration_s": 0.59,
+      "duration_s": 0.38,
       "counts": {
         "passed": 93
       },
@@ -245,20 +192,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/junit-regression-base.xml -o junit_family=xunit1 tests",
-        "tree": "base",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-044ya6we/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-044ya6we/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/click",
         "exit_code": 0,
-        "duration_s": 5.07,
+        "duration_s": 4.13,
         "counts": {
           "passed": 1658,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-xg6kmxz3/junit-regression-head.xml -o junit_family=xunit1 tests",
-        "tree": "head",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-044ya6we/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-044ya6we/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/click",
         "exit_code": 0,
-        "duration_s": 4.91,
+        "duration_s": 4.17,
         "counts": {
           "passed": 1661,
           "skipped": 25
@@ -273,7 +220,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 11.46,
+  "duration_s": 9.29,
   "replay": "noproof replay bench/receipts/click/mutants/bec59289d8cf-empty-assert.json",
-  "digest": "sha256:672fbb763c2c4addc1a82cbb80ff4fd2ba8378984aee0837267b55d62f60d557"
+  "digest": "sha256:e826db2091d476df2ed0b3b912f06b67a1d349fd041ca40ebab29c9be0244ef2"
 }

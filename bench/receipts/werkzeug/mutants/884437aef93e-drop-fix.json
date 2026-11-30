@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:38:19Z",
+  "created": "2026-11-30T05:47:42Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,8 +13,8 @@
     "commit": "1b00618e787f40dfb21eba29caf8f8be7c8e1d93"
   },
   "head": {
-    "ref": "a991b1534fca03343967dd0072670b96c3e06ed7",
-    "commit": "a991b1534fca03343967dd0072670b96c3e06ed7",
+    "ref": "fa1201f56cefae1ef879b389d7792238c74fd22d",
+    "commit": "fa1201f56cefae1ef879b389d7792238c74fd22d",
     "tree": "aad0c252f704d44b930600d5171d1e1938fdc258"
   },
   "diff": {
@@ -41,10 +41,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-24cpvube/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-24cpvube/junit-green.xml -o junit_family=xunit1 tests/test_routing.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hzz400q8/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hzz400q8/junit-green.xml -o junit_family=xunit1 tests/test_routing.py",
+      "tree": "t1/werkzeug",
       "exit_code": 1,
-      "duration_s": 2.07,
+      "duration_s": 1.9,
       "counts": {
         "passed": 149,
         "failed": 1
@@ -98,7 +98,7 @@
         "tests.test_routing.TestNoDomainMatching::test_build_relative": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'http://app.test/' == '/'\n  \n  - /\n  + http://app.test/\nself = <test_routing.TestNoDomainMatching object at 0x72d3a3edbe60>\n\n    def test_build_relative(self) -> None:\n>       assert self._build(\"index\") == \"/\"\nE       AssertionError: assert 'http://app.test/' == '/'\nE         \nE         - /\nE         + http://app.test/\n\ntests/test_routing.py:1437: AssertionError"
+          "message": "AssertionError: assert 'http://app.test/' == '/'\n  \n  - /\n  + http://app.test/\nself = <test_routing.TestNoDomainMatching object at 0x753ded4f4260>\n\n    def test_build_relative(self) -> None:\n>       assert self._build(\"index\") == \"/\"\nE       AssertionError: assert 'http://app.test/' == '/'\nE         \nE         - /\nE         + http://app.test/\n\ntests/test_routing.py:?: AssertionError"
         },
         "tests.test_routing.TestNoDomainMatching::test_match_ignore_subdomain": {
           "status": "passed"
@@ -510,7 +510,7 @@
     "tests-only change and the tests do not pass: tests.test_routing.TestNoDomainMatching::test_build_relative"
   ],
   "proving_tests": [],
-  "duration_s": 2.25,
+  "duration_s": 2.1,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/884437aef93e-drop-fix.json",
-  "digest": "sha256:6a617a5d3a08760201880b5da01d407efa285d057a24a797b982c12298c3fe39"
+  "digest": "sha256:462756f2f350cf3c3f1054c3f554848c2835e24198af3f9345917de1e62951a6"
 }

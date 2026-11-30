@@ -1,6 +1,6 @@
 ### noproof: NO-PROOF
 
-Base `05ff970926` -> head `033968aac7` | runner `pytest` | 12.18 s
+Base `05ff970926` -> head `ca36abe69b` | runner `pytest` | 13.29 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -12,4 +12,4 @@ Base `05ff970926` -> head `033968aac7` | runner `pytest` | 12.18 s
 
 Replay: `noproof replay bench/receipts/rich/mutants/39ee57dfe706-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `6988f996d711` | sha256:a27b3f2e3e8f</sub>
+<sub>noproof 0.1.0 | tree `6988f996d711` | sha256:2b7355983206</sub>

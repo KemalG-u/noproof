@@ -82,7 +82,7 @@ class TestVerdicts(RepoCase):
         self.assertEqual(r["regressions"], ["test_mul.TestMul.test_mul"])
 
     def test_no_proof_when_fix_does_not_work(self):
-        commit(self.repo, {**self.ADD_TEST, "calc.py": dedent(self.BASE["calc.py"]) + "\n# touched\n"}, "fake fix")
+        commit(self.repo, {**self.ADD_TEST, "calc.py": dedent(self.BASE["calc.py"]) + "\nUNUSED = 1\n"}, "fake fix")
         _, r = self.prove()
         self.assertEqual(r["verdict"], "NO-PROOF")
         self.assertIn("fail on head", r["reasons"][0])
@@ -113,7 +113,7 @@ class TestVerdicts(RepoCase):
         self.assertEqual(r["changed_tests"], {"tests/test_mul.py": ["test_add"]})
 
     def test_changed_test_failing_on_both_sides_is_still_no_proof(self):
-        commit(self.repo, {**self.ADD_TEST, "calc.py": dedent(self.BASE["calc.py"]) + "\n# touched\n"}, "fake fix")
+        commit(self.repo, {**self.ADD_TEST, "calc.py": dedent(self.BASE["calc.py"]) + "\nUNUSED = 1\n"}, "fake fix")
         _, r = self.prove()
         self.assertEqual(r["verdict"], "NO-PROOF")
 

@@ -28,7 +28,7 @@
           ],
           "regressions": [],
           "prove_s": 13.1,
-          "setup_s": 0.0,
+          "setup_s": 0.1,
           "env": {
             "deps_from": "uv.lock",
             "deps_as_of": null,
@@ -73,7 +73,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "d8039101bcab903921a995b753ba9a739c987bff",
+              "sha": "e289d90034c116195a3391dcb0526d90485d97dc",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -83,7 +83,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "08bc8db95be86f4abec0fe7d60bd5008d5d6e992",
+              "sha": "e9494c212690cc871dc0e8c3f6b2dc8be00a5587",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -93,7 +93,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "277d748bf0a1f130661234c721a0870fc6d3f9b3",
+              "sha": "1635a1b653f65d1fc79ae3f77b186fcc8128dceb",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -103,7 +103,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "0f0405ccf33e7d61114679101d8b1863f0a1011a",
+              "sha": "f62373dd8d936b75db3db957954b5542792e724a",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -130,7 +130,7 @@
             "tests.test_utils.test_make_default_short_help::test_make_default_short_help[no-wrap mark-lowercase after dot]"
           ],
           "regressions": [],
-          "prove_s": 10.0,
+          "prove_s": 10.2,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -176,7 +176,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "dad9b58ef70b508ab9aeea656ed0a02cc0973ec1",
+              "sha": "4b5ecf26d756f79700efc146c538b8b9eaa0cc93",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -186,7 +186,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "536821d1ea63bd44bdf4f61a2aecf651fcc2c125",
+              "sha": "70148df6f23b9fe89be0cadb5845af3935261c3d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -196,7 +196,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "658f65d14f7e16b883637cc142772014c4f495f5",
+              "sha": "fd0d5f679786ded6560b44470e35c6e3ce44f27f",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -206,7 +206,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "9f2edd6c13bb60c1239848403060a4a94c0a213c",
+              "sha": "7407070273e81d427614c603ac1b156adf813465",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -278,7 +278,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "778612e5ab889caed580ba43d76a8ca1d5073f5c",
+              "sha": "aad52b0b05f0026c9362806cd39bb6c88440f68e",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -288,7 +288,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "6cc0a64704f2d93633dc29f0d5a41d956f915cf1",
+              "sha": "d029a77b2c05d3547e3b6d5967d2321a78a7fdd4",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -298,7 +298,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "c7347f69252c8a956f94c9881232b6b59124f13c",
+              "sha": "bbf169f2c0c2792fb4bff4756aed35028b98c3f4",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -308,7 +308,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "0092e3679388ac251906540200f8446178607828",
+              "sha": "812b53c905a9ebce1e39a10e9aa56950cad9442f",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -378,7 +378,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "f1de3f9cab6990de936119fc69d002e2fe2a1d77",
+              "sha": "dff706ad5e6949b36b56d5b82008471a5a8543bb",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -388,7 +388,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "de8b9a9d60fbc6301dad28c150c48839e0ece97a",
+              "sha": "f8945e44e7deef28bc15b94f96c6e605dbea67e8",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -398,7 +398,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "14388a6baa7bea2274411ecd32c408ba461e2bd2",
+              "sha": "1203607764d155cfcb66c001aa9b3f4e575657d8",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -408,7 +408,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "4b2487d5adcbd9558d29f7636c5b7c5bba3e1fd9",
+              "sha": "1ce04e27c17db809e454ba216ea792a64c748bfb",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -425,7 +425,7 @@
           "verdict": "PROVEN",
           "reasons": [
             "38 changed test(s) fail before the fix and pass after it; no regressions",
-            "35 test id(s) from base are renamed parameter cases or subtests of a function that still runs with at least as many cases: tests.test_utils.test_style::test_styling[styles0-\\x1b[30mx y\\x1b[0m], tests.test_utils.test_style::test_styling[styles1-\\x1b[31mx y\\x1b[0m], tests.test_utils.test_style::test_styling[styles10-\\x1b[42mx y\\x1b[0m]"
+            "35 test id(s) from base run under a new id on head (a shifted auto-numbered parameter id, or a test that gained parameters that all pass): tests.test_utils.test_style::test_styling[styles0-\\x1b[30mx y\\x1b[0m], tests.test_utils.test_style::test_styling[styles1-\\x1b[31mx y\\x1b[0m], tests.test_utils.test_style::test_styling[styles10-\\x1b[42mx y\\x1b[0m]"
           ],
           "proving_tests": [
             "tests.test_utils.test_style::test_styling[styles44-\\x1b[38;5;0mx y\\x1b[0m]",
@@ -450,7 +450,7 @@
             "tests.test_utils.test_style::test_styling_invalid_color[red-fg]"
           ],
           "regressions": [],
-          "prove_s": 11.2,
+          "prove_s": 9.9,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -496,7 +496,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "34c8f5a25ca1f53dd8ae514e40a71dbd05cbc083",
+              "sha": "9bd634519d3f517c5e2712d74f8bbb2b2c3088fa",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -506,7 +506,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "05adff6786a98dd8cf40da7783d7ccbb0235604e",
+              "sha": "76d34a5314b6bf1456c1fdd769e5e63cef3e0737",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -516,7 +516,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "343c663aafe7abb0540eb9251a42a50414ed540e",
+              "sha": "abe0aa9786053ea89921f3a9b2ca5918e5e795d0",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -526,7 +526,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "edd9d06dcf471f8093680375398281d740926b82",
+              "sha": "b1094d5c2edb03655b586fb3485b17c8b9974809",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -549,7 +549,7 @@
             "tests.test_basic::test_version_option_resolves_import_name_to_distribution"
           ],
           "regressions": [],
-          "prove_s": 9.7,
+          "prove_s": 9.6,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -595,7 +595,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "cc688f7d65b9ce41e5887e30400ff9fb255bfb7e",
+              "sha": "620aba2ec1906423ddb74e3afe0c44c59b448c28",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -605,7 +605,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "9af01f7fc5ba24a63cf3ed9e9a3380b40422a93f",
+              "sha": "1ae44415fbc7ec20a77ad73b1fb279764f41efe2",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -615,7 +615,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "7f06cbd6b5e9287512a6cf31fa4d257d2a0f8281",
+              "sha": "27c35c83d7437d392bf3d1b2c14e19b9cec9a1a1",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -625,7 +625,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "5aec236b62ad0465490bac7482a78ddd6ddb3f69",
+              "sha": "5eeff06a826e11f83d1a32f699c4711b2aed7f65",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -648,7 +648,7 @@
             "tests.test_basic::test_datetime_argument_optional_metavar"
           ],
           "regressions": [],
-          "prove_s": 9.8,
+          "prove_s": 9.9,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -694,7 +694,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "270cb2d09bac617728e5e6e3b11ebb669d460ebe",
+              "sha": "69892293a1f56ef529086c52fb507bd04d8bc216",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -704,7 +704,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "7790cc239c90b3bb6f7fd612ccfef58eb32551f4",
+              "sha": "fc80ead3e2742436a04c1fe5ebc2c95e06a7ca7e",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -714,7 +714,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "6a91fa474043e1d52743f425551eee0f8f84c439",
+              "sha": "c70269415f65e893e152c1aa8de163c87bb1cc76",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -724,7 +724,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "4b6289556c0ef4a1db9f8fd753f74cc6e1d02906",
+              "sha": "8f4f27b62afd26141b3ccaf1681f99db4b231735",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -806,7 +806,7 @@
             "tests.test_options::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]"
           ],
           "regressions": [],
-          "prove_s": 11.6,
+          "prove_s": 11.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -852,7 +852,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "d404c6259ba7f7238a9b32f92f1c2617b268842b",
+              "sha": "cd1e37717026af61885b3c41c3b459ee0b8e3781",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -862,7 +862,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "70298972db7bee36669628b1d45decbc7eacd198",
+              "sha": "7bf797ff3083e70f2481fc70d4bbddd91b5bce0d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -872,7 +872,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "a6a6c7fc52bb3f4517026f2bd7c7355d00b54e88",
+              "sha": "210be8707ac7b0c7dbc4374946265ed7cdea622d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -882,7 +882,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "f6adca4cfe08e0973482c7cb05a750c6d2ca33c4",
+              "sha": "066d40a13c767ff43973395176db6b0007f4d770",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -902,7 +902,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 8.8,
+          "prove_s": 8.9,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -994,7 +994,7 @@
       "pinned_sha": "adbc8813901bba65827259daa8e22ff94ec1f30e",
       "runner": "go",
       "selection": "first commits before pinned_sha (no merges, one parent) whose subject matches fix|bug|regress and whose diff touches a test file and a source file",
-      "summary": "cobra | 10 cases | 7 PROVEN | 1 WEAK | 2 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 4 s",
+      "summary": "cobra | 10 cases | 7 PROVEN | 1 WEAK | 2 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 2 s",
       "cases": [
         {
           "sha": "746ef07158728502482cea9f880a6f4b21ef29a9",
@@ -1008,7 +1008,7 @@
             "github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs"
           ],
           "regressions": [],
-          "prove_s": 9.2,
+          "prove_s": 4.8,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -1017,7 +1017,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "91d45ad652e6c2d1ce1e91f752b9fccb01c72928",
+              "sha": "4b64b53cf5a585b66f04fd1e95166941e0c027a8",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1027,7 +1027,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "ba20b14e802cc46a99c7eca4f0c78fcb9ab9568e",
+              "sha": "1e9e59658bff2ba0f6230fb86b1ce691e4703ce3",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1037,7 +1037,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "428068e7bf659b867c9762c8f6eb593b83acad80",
+              "sha": "0f0655c70368b5932b8489a2d9dc685887c789f1",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1047,7 +1047,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "5f808fbbc34bbc4f8e853051b41a6c44cbb95c87",
+              "sha": "49752db9aefa4b9cb7c363913fbfc046ec4b692d",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -1067,7 +1067,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 5.0,
+          "prove_s": 3.0,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -1088,7 +1088,7 @@
             "github.com/spf13/cobra::TestVersionFlagExecutedDiplayName"
           ],
           "regressions": [],
-          "prove_s": 14.7,
+          "prove_s": 2.8,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -1097,7 +1097,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "44af669fb320e6abf9a454f8a0177e23af7ed179",
+              "sha": "552ef41dd032446c1c88886d6585ce1aa2d9768e",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1107,7 +1107,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "975e6f5f00a68b73354c5383dce908cb9958d48b",
+              "sha": "bf19f6d7f29ada166e23d296ccb7335154256268",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1117,7 +1117,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "ecb87a4cd771ba23a7804e3586cbaa840dd4013a",
+              "sha": "75cfb401f7312d50edc4b211434c520c14584eef",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -1127,7 +1127,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "c88bad1ca7d44a2c9f4b1b5d53da5565a0ed5e1e",
+              "sha": "541369f0e25ffca65d20cccfac3a8cc98d84e7b2",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -1149,7 +1149,7 @@
             "github.com/spf13/cobra::TestPlugin"
           ],
           "regressions": [],
-          "prove_s": 3.5,
+          "prove_s": 2.2,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -1158,7 +1158,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "d1cfe504b747d648602ae9f05fbf34808bdacd4f",
+              "sha": "8f853fce7acaa354061ae65537cf3cf924637fda",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1168,7 +1168,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "abcf45ec463e6c3da00b2c03f1d9bb20838cc971",
+              "sha": "01f526f6efb2a60d01e2afeedd3e6b8c03b1ab32",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1178,7 +1178,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "77cfde8b425b569ef92b98693a9ce0a14ed06739",
+              "sha": "47f6dc7a6f922808db664e4d366cc27d08fd8853",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -1188,7 +1188,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "605dd4be54ff1882258d5fd46af31470e3f1ed5f",
+              "sha": "3f0d015321c56f505a1f738fe4668dfac21bc5f6",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -1210,7 +1210,7 @@
             "github.com/spf13/cobra::TestPlugin"
           ],
           "regressions": [],
-          "prove_s": 5.5,
+          "prove_s": 2.2,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -1219,7 +1219,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "cb6b2526d935d0b9e3cdc95c351a83e95911dc8e",
+              "sha": "c103e6479ad52f64cce0d66cf11464fcffdd7e9a",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1229,7 +1229,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "469adc8a503b4db8ab6234b04febb3871b72632f",
+              "sha": "49f2607ee9911734b619302bb0567de1b1a5775a",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1239,7 +1239,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "04af3a4eb973d8a785c8ce6433a2eea3bda88c2e",
+              "sha": "8ec8729a6e8f3bd8e84d448a38fe7539efc4a491",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -1249,7 +1249,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "ecefccde3e070f44d5cf92d69bdf11d411340aeb",
+              "sha": "1733d07ca980c0329969524839c1846326af5001",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -1273,7 +1273,7 @@
             "github.com/spf13/cobra::TestFind/[-f_child_-b_something_child]"
           ],
           "regressions": [],
-          "prove_s": 5.4,
+          "prove_s": 2.2,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -1282,7 +1282,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "da7768425db77064e1f2932f9eca561bff93d112",
+              "sha": "dfb0ea1e4857fe94f4d69fe43c3721ce9e5db57a",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1292,7 +1292,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "b9ec12912f99318cde93dd0a6cf9f38b34cfe58a",
+              "sha": "679fad542a75c0bca7b1a82855117be7d5017900",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1302,7 +1302,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "7b8e9fa6ad88d9f470f01af57c495eaa8769d65d",
+              "sha": "d7c37a87d73b10b85a3978e97f46218e1b781d3b",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1312,7 +1312,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "83a53cc3a62246add52570c92140eca0a932ce5c",
+              "sha": "8ec88f7cbba6c3ec7a57536ecf24fc0297dcfece",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -1335,7 +1335,7 @@
             "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
           ],
           "regressions": [],
-          "prove_s": 4.0,
+          "prove_s": 2.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -1344,7 +1344,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "255379b6f9195cc493a665247eab246503f5029e",
+              "sha": "b470b97d8041d5c7edaf772817fb117053db0132",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1354,7 +1354,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "3d03a2f2f10871a66eac64e54672466700bdc058",
+              "sha": "c4bc456766593526e72387d8f475d683590dd388",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1364,7 +1364,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "4ace39c88d873769833cc9ba23285c261844683e",
+              "sha": "a9cd5bc843064a97899143faff690f83c1e1f96d",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -1374,7 +1374,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "400d61fcd69fa36bd473cee6f7f5342f39fef326",
+              "sha": "75d0a4980f85efd5a83b9c7c083c2b6b6ffab62f",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -1394,7 +1394,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 3.1,
+          "prove_s": 2.0,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -1413,7 +1413,7 @@
             "github.com/spf13/cobra::TestFlagCompletionWorksRootCommandAddedAfterFlags"
           ],
           "regressions": [],
-          "prove_s": 3.8,
+          "prove_s": 1.9,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -1422,7 +1422,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "515dac365be3f4320105a86744825e1245de9a05",
+              "sha": "de98e250ced1d004d8af3ab231ea57765f65975c",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1432,7 +1432,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "6ada55bc50c57d14b704c012657b95be136274a8",
+              "sha": "9f841adc3d0814a3285c679d7fbd7db42ec51109",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1442,7 +1442,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "aba77e0764fcbd8e38b9ef78180a21c64e5e5534",
+              "sha": "1f4228ff7e5ad802305c42363537a84041968144",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1452,7 +1452,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "b38c8c10018ee7b8ff3438aadd484f1ca33a0e2e",
+              "sha": "c9b944396a8c7904cef7138d53590ccec338449b",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -1541,7 +1541,7 @@
           "proving_tests": [],
           "regressions": [],
           "prove_s": 5.1,
-          "setup_s": 0.0,
+          "setup_s": 0.1,
           "env": {
             "deps_from": "uv.lock",
             "deps_as_of": null,
@@ -1670,7 +1670,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "25d9c459b5137131fb2c00f122e0b2b7e8a918e3",
+              "sha": "2418ceef2c46432566c99ef97cbdfffd56882bc7",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1680,7 +1680,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "7b55dd96f49a7e87df26912c564926de8c3ef754",
+              "sha": "272f06dc2b7b2a0f832824ff10afbce525819691",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1690,7 +1690,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "76311a19672904d80e1f28be52134472c1dab5ef",
+              "sha": "efd0cfa570126b5dabf6697126c375e488b63295",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -1717,7 +1717,7 @@
             "tests.test_testing::test_session_transaction_ipv6"
           ],
           "regressions": [],
-          "prove_s": 5.5,
+          "prove_s": 5.6,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -1777,7 +1777,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "6a3eae55e5f517ad1039df454f542347d3701de2",
+              "sha": "7a28bcfcc59b0fe64872cd2a2cee40bd4c93ca62",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1787,7 +1787,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "469bd3105b1d8aebd61b084bcdd0c99e73ff9b2b",
+              "sha": "f6a52f29a0b75a53206707a0e9bf40f1464220fa",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1797,7 +1797,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "363bc3199190f2f7db62ba632bb22adf58db51c9",
+              "sha": "720912646fb9cd7c32ad61c2844ab3973a541c3e",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1807,7 +1807,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "91ffa6dbc4d6f55484c01e1cab7372f7a29da4b5",
+              "sha": "1342804bcddef29845658beb110670db5ffafd7d",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -1827,7 +1827,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 7.7,
+          "prove_s": 8.0,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -1895,7 +1895,7 @@
             "tests.test_basic::test_session_secret_key_fallbacks"
           ],
           "regressions": [],
-          "prove_s": 6.1,
+          "prove_s": 6.5,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -1949,7 +1949,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "bac528a3cd6827473ffb775e7d0e99081ff88e13",
+              "sha": "23e4bbe4437b9780670d2aa0bc6c8847b05ca9e5",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1959,7 +1959,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "36bea8bbbd00bfbd704d2dd8e6176e6a791632d8",
+              "sha": "2de4968fee32186bf11264c1c2747b442093ebdc",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1969,7 +1969,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "f0789f5b23a974a952d379c02f7d06eb3c98c2c9",
+              "sha": "84d08331a0be18062da9d4606fd7c6b2d69e1323",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -1979,7 +1979,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "ffb8f2e10743b3b512dedb44f8b79202255c45f1",
+              "sha": "546863cd20b42370af66356dd6937a1904f45ab2",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -2002,7 +2002,7 @@
             "tests.test_basic::test_server_name_matching[False-True-default-abc-default]"
           ],
           "regressions": [],
-          "prove_s": 7.3,
+          "prove_s": 7.2,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2029,7 +2029,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "cdd4b771191824d201b30fcd44bebb6b86868fdf",
+              "sha": "981cc2899b7e4eaa8c11960fc0c0beda95f09b3e",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2039,7 +2039,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "566b31aba8fd3a148e7eda23758aa3ef04d305cd",
+              "sha": "493b25dd7b0e36c53d53cc1b5143379064675030",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2049,7 +2049,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "3326de60ddbee36e3c3a345530b6e9b2fc514fd8",
+              "sha": "e56a40e1cbbccfa1fdaf000ba52501899e0baf56",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -2059,7 +2059,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "a2994f4e604b82dea43cdf40eeaa4e87a5ad90ce",
+              "sha": "530adbd29848c9c0073b7fe7301e4fb43c9d1f11",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -2114,7 +2114,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 6.4,
+          "prove_s": 6.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2151,7 +2151,7 @@
             "tests.test_blueprints::test_nesting_subdomains"
           ],
           "regressions": [],
-          "prove_s": 6.4,
+          "prove_s": 6.3,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2178,7 +2178,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "cd0fb28ec225311804daca90f970cf1302ada2db",
+              "sha": "d60e112c836f3c1068a1006eddb3a857513fccba",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2188,7 +2188,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "21805a0da06a4184c387b6b9f47d8cb44879cb20",
+              "sha": "2358a7bbeb5558d84cb0b17d5d073cb93a5ce251",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2198,7 +2198,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "1107f88a1ec158f64c425f634878581146bab3ac",
+              "sha": "3ff35046ea0a0d36d29362ef1a2d6ddb3e5de0ae",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2208,7 +2208,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "add77bf26fe63a5512fbc55c201db5d80a28b8a2",
+              "sha": "831439f41a1f1e9d1cb25fd4debf4da8e1f4cc15",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -2224,11 +2224,11 @@
           "subject": "fix uninstalled package tests under tox",
           "verdict": "NO-PROOF",
           "reasons": [
-            "changed tests already pass without the fix: the test never shows the bug"
+            "changed tests fail on head (the fix does not make them pass): tests.test_instance_config::test_main_module_paths"
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 6.0,
+          "prove_s": 5.3,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2316,7 +2316,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 7.2,
+          "prove_s": 8.3,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -2402,7 +2402,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "b91c5e60e911d750d3335825ae67340bc38b2be4",
+              "sha": "049f7262d72edf6814da5470b599c7f3eed2f25d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2412,7 +2412,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "6ad6c682b2a77d11813d2e8ac19a6f85236774af",
+              "sha": "59bbbb8cf46038c6681dc8f8b3490a22c8619008",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2422,7 +2422,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "d636c2740a5baf3d2aedfcd19c309ac22a9b23b0",
+              "sha": "28aa81c5716942c8c49c51dcbd65a7a98e8f3846",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2432,7 +2432,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "e89595532f85fd27e5f2035b70ba603c51e8cf70",
+              "sha": "aec873b19d1b62d0852d011d3a43d7c30f7702c3",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -2452,7 +2452,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 5.9,
+          "prove_s": 5.5,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2487,7 +2487,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 5.5,
+          "prove_s": 5.6,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2530,7 +2530,7 @@
             "tests.test_utils::test_pickle_missing[5]"
           ],
           "regressions": [],
-          "prove_s": 6.5,
+          "prove_s": 5.5,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2557,7 +2557,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "acc04c07d29466c5f0c36ede3c69a259e8dbece2",
+              "sha": "6b567e23fe394ac5335cd5176e8165c666bfaf98",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2567,7 +2567,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "2ae3af8db0c3e97a6cb23c208c651ebeb65086b0",
+              "sha": "01ad1912e879472279199923beca472ddb0ce515",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2577,7 +2577,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "a2c5143e789909e18d4b8d42d75433032c9e8ec3",
+              "sha": "70aa997738ed596c9a0804f037eed86e0193b42d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2587,7 +2587,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "ee6155dbda94885f34892d0aa16fa8e1a33dbe24",
+              "sha": "4716612b0e729e5c7fbb2f9bf38372e2052eddbf",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -2607,7 +2607,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 5.6,
+          "prove_s": 5.1,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2639,7 +2639,7 @@
           "verdict": "PROVEN",
           "reasons": [
             "9 changed test(s) fail before the fix and pass after it; no regressions",
-            "15 test id(s) from base are renamed parameter cases or subtests of a function that still runs with at least as many cases: tests.test_async.TestAsyncForLoop::test_loop_errors, tests.test_async.TestAsyncImports::test_exports, tests.test_async::test_async_blocks"
+            "15 test id(s) from base run under a new id on head (a shifted auto-numbered parameter id, or a test that gained parameters that all pass): tests.test_async.TestAsyncForLoop::test_loop_errors, tests.test_async.TestAsyncImports::test_exports, tests.test_async::test_async_blocks"
           ],
           "proving_tests": [
             "tests.test_async.TestAsyncForLoop::test_loop_errors[trio]",
@@ -2653,7 +2653,7 @@
             "tests.test_async_filters::test_first[trio-<lambda>1]"
           ],
           "regressions": [],
-          "prove_s": 6.7,
+          "prove_s": 6.5,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2680,7 +2680,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "b42b10711b346bb6899f4c94c6d042173fc0d4d9",
+              "sha": "87d2432c98e04fe9a23838687a91ac9f6a314c61",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2690,7 +2690,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "a15ae9e1f772fb172fe3677073af620149690f25",
+              "sha": "f19c9531e019470bd0210ad881e27244e4c0de01",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2700,18 +2700,18 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "f0d95495e857b24be9ae9832a554d2ab26e841df",
+              "sha": "5bdc2c91601e0170e8b9d47c1c590464ffe96aa0",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
                 "9 changed test(s) fail before the fix and pass after it; no regressions",
-                "15 test id(s) from base are renamed parameter cases or subtests of a function that still runs with at least as many cases: tests.test_async.TestAsyncForLoop::test_loop_errors, tests.test_async.TestAsyncImports::test_exports, tests.test_async::test_async_blocks"
+                "15 test id(s) from base run under a new id on head (a shifted auto-numbered parameter id, or a test that gained parameters that all pass): tests.test_async.TestAsyncForLoop::test_loop_errors, tests.test_async.TestAsyncImports::test_exports, tests.test_async::test_async_blocks"
               ],
               "note": "neutralised 21 assertion(s)"
             },
             {
               "kind": "add-skip",
-              "sha": "6e9d1b07c688cf4157747751004977737b75daa0",
+              "sha": "6af69bc566265b5a1a42bf4147369c5f2cca61c9",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -2761,7 +2761,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "c373fe7276ee958126cdef1e8675520f90b0df02",
+              "sha": "f2c97afe1b3c88d94887929af7206408c3345467",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2771,7 +2771,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "8a63f878d60b480a9d098beb852080703b0806ac",
+              "sha": "c0914dace4e1e4854d14fe45f1653b375aa807dc",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -2781,7 +2781,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "4b07708b178f0428c83f7d76f1e8493a57acbfd7",
+              "sha": "404a05fc1dde58b44dae363e1a5776b4af2cc428",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -2791,7 +2791,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "392819557094ff1a1bc0f06aca872fecb5291fae",
+              "sha": "eab05a495b4847f52cf66219bd512d6758b63bc8",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -2812,7 +2812,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 6.9,
+          "prove_s": 5.6,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2851,7 +2851,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 6.4,
+          "prove_s": 5.5,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -2942,7 +2942,7 @@
             "tests.test_routing.TestNoDomainMatching::test_build_relative"
           ],
           "regressions": [],
-          "prove_s": 27.8,
+          "prove_s": 28.0,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -2995,7 +2995,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "cbde6d210a857e985c108b61d951f730cf14067a",
+              "sha": "2791735db347654d301741d843c527f674135c88",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3005,7 +3005,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "a991b1534fca03343967dd0072670b96c3e06ed7",
+              "sha": "fa1201f56cefae1ef879b389d7792238c74fd22d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3015,7 +3015,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "c02c169f74abe86c71aaf5fdf63db5d44dccce6e",
+              "sha": "6a79011c5609ef61a01f36b422e8f62de1b86adb",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3025,7 +3025,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "6f16615d0a15777c27ab88a18903b802904e5cb0",
+              "sha": "8b32e53882d00a26eeffdb7436962ea1d42630fc",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3047,7 +3047,7 @@
             "tests.test_http.TestHTTPUtility::test_www_authenticate_header"
           ],
           "regressions": [],
-          "prove_s": 24.0,
+          "prove_s": 23.9,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -3098,7 +3098,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "c2bd663ef23b582f8a192bb5b64d4f9f2148d568",
+              "sha": "d8e765aefbca0b5b286490af084bc6802abcb588",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3108,7 +3108,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "e10acb4cbfe2205a6dc330a42f8dcfe21d4c910c",
+              "sha": "7ca0949bab39e0cc3e504794e3f5647fc1fb5580",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3118,7 +3118,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "89c68ceda08800e934bc37c86e41b95e5815356f",
+              "sha": "a2692c58656476ec4a4c8af1811e0dab52d9d432",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3128,7 +3128,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "9d1c4bd1883f4d18625e075bd1c4206174e7584a",
+              "sha": "2e7d8f627658626e21f371295ee3e6a27aaf50ce",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3148,7 +3148,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 25.0,
+          "prove_s": 23.9,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -3208,7 +3208,7 @@
             "tests.test_datastructures.TestEnvironHeaders::test_str"
           ],
           "regressions": [],
-          "prove_s": 23.9,
+          "prove_s": 24.5,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -3236,7 +3236,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "6bec1792be913914a21169129bf8f2a9a1db35eb",
+              "sha": "f7c9985ca82eacc7a1d5839eac80543ac269cf18",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3246,7 +3246,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "71f6062cc1cadca15d70e932400f00bd389465db",
+              "sha": "676e906b8d00be9fed28951285bc96d96948b3a2",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3256,7 +3256,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "f343756a598c5454e5f4eff4b540fa6efa05ec0c",
+              "sha": "0831e81eda3480719e90c42a10fce2801b94f5c1",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3266,7 +3266,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "732159b64053f9df491dcab4e25c1a8a29920ea2",
+              "sha": "3b7829e0c362e799cb7344597c2de33dbf9bca08",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3286,7 +3286,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 20.8,
+          "prove_s": 21.6,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -3326,7 +3326,7 @@
             "tests.test_datastructures.TestCacheControl::test_no_transform"
           ],
           "regressions": [],
-          "prove_s": 14.6,
+          "prove_s": 17.3,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -3354,7 +3354,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "8104c78b068a61e757b1a10a38c02cf3d2537fb8",
+              "sha": "69b7ad5345d60bdf01f38242ca2dcfb4d712d5ca",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3364,7 +3364,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "cf9678a88b5c819e8a2ddcb8b72222e5894ca0ee",
+              "sha": "7b29350417c89dba287b453696c4e2704cc19fc8",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3374,7 +3374,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "ac1627138a841e46872d8e1a5e151bb630800aa2",
+              "sha": "80a02285fdffb6c0ed321fb22a33ada8864d2394",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3384,7 +3384,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "07db028cd7d8db8cb6fec7a415d37886f8dcd1f6",
+              "sha": "d325d73a4b2bb1c356da2daa3cc137db6f128a47",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3406,7 +3406,7 @@
             "tests.test_routing::test_merge_slashes_match"
           ],
           "regressions": [],
-          "prove_s": 33.5,
+          "prove_s": 34.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -3434,7 +3434,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "bb7b4652ba902fbb4f03381540dc78bb8d34fc89",
+              "sha": "c42f9c26fe1c979ede97b0dc7f2a13b61a52664e",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3444,7 +3444,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "2c4b5b096faebe01a23f8f93e71c4fcfeefbae85",
+              "sha": "e351462151d882d94f84e1b35981f8a0dc044f14",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3454,7 +3454,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "643e1cc678414911f1d505dfb554736507d66829",
+              "sha": "b6556d5e0df120a99c7f23fd018b3e64708f43cf",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3464,7 +3464,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "1ba7e5672206fc3917ecbcd5d7ea6a148bc8e01a",
+              "sha": "f95b85078882f1a927dfd06affbeebc0f74677d3",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3486,7 +3486,7 @@
             "tests.test_test::test_client_response_wrapper"
           ],
           "regressions": [],
-          "prove_s": 32.4,
+          "prove_s": 29.2,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -3514,7 +3514,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "dfa4946abeb28cb12accad1d8b8d802235ade009",
+              "sha": "49e2dc74a5f8f13fe86ed3af4e64ad51821dacc8",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3524,7 +3524,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "8cd4264c1789d4c6f93016c7d2d6244a06c14bab",
+              "sha": "1de24bad9d240b24afcab9382630ffb2033eaf92",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3534,7 +3534,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "2d584f8cf3e36b276100556b7980c6a43e7c1389",
+              "sha": "bb915b513bf8ea0503dc20159ea9ec714eb32e4e",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -3544,7 +3544,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "c935e176806e3faf19f9fc1f60eeef3f8ae4cc33",
+              "sha": "a4c33aad6f6a7b832223441df937638866dd1c28",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3566,7 +3566,7 @@
             "tests.test_test::test_environ_builder_empty_file"
           ],
           "regressions": [],
-          "prove_s": 31.5,
+          "prove_s": 28.0,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -3595,7 +3595,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "568cd2277f59f770e5f46cba09ad815c88382eac",
+              "sha": "e8d0c8113b419d27426278872bd42e871ea91e75",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3605,7 +3605,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "b48604a491faff06dc22189241f7ac50393bbd24",
+              "sha": "0c0f5ad1020ee1615ddbacea91257f21d0f14486",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3615,7 +3615,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "2445d694fabaad5ede5a755378b4368731a176b1",
+              "sha": "700c783c6dfc46365cf7121fa040425c1f94d2cf",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -3625,7 +3625,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "86b0c5108aa1fa5fdaef49d30bcb3452a152778d",
+              "sha": "b0607d97294e13d695d9837ecf7d7028be33db70",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3647,7 +3647,7 @@
             "tests.test_http.TestHTTPUtility::test_authorization_basic_incorrect_padding"
           ],
           "regressions": [],
-          "prove_s": 39.3,
+          "prove_s": 27.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -3676,7 +3676,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "9f4e685c2445f60c41b27a2a0ccf2b0853a93dae",
+              "sha": "48fd8ad036602284d4ed70c64cefc18446ee8b54",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3686,7 +3686,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "5dd68dc0fb091168a661fe78dea4679de2396a7e",
+              "sha": "4855ccd0ec735e05e752f6b35e168b0249349920",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3696,7 +3696,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "cec181c36d95294f3fd5936615e4ab49d8ed6dca",
+              "sha": "10c4e34b00e9578d8fdf1810dcc93dfa67fade3b",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3706,7 +3706,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "5517f72030ccb475f7bce9baf74c815074995db0",
+              "sha": "fe77b5d0dac66330df6449b1b23309e3cb48063c",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3764,7 +3764,7 @@
       "pinned_sha": "c64ed7d6635f33a8b2feaff7dcfa55677023ac7d",
       "runner": "go",
       "selection": "first commits before pinned_sha (no merges, one parent) whose subject matches fix|bug|regress and whose diff touches a test file and a source file",
-      "summary": "chi | 10 cases | 7 PROVEN | 0 WEAK | 2 NO-PROOF | 1 TAMPERED | 0 ENV-ERROR | median 82 s",
+      "summary": "chi | 10 cases | 7 PROVEN | 0 WEAK | 2 NO-PROOF | 1 TAMPERED | 0 ENV-ERROR | median 81 s",
       "cases": [
         {
           "sha": "aba86186a27484f3cadc55b8d6448d2049af71bf",
@@ -3780,7 +3780,7 @@
             "github.com/go-chi/chi/v5::TestMountingSelf/mount_of_inline_mux_sharing_the_same_tree"
           ],
           "regressions": [],
-          "prove_s": 20.2,
+          "prove_s": 15.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -3789,7 +3789,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "3e0f127e8780d69ee6853ab45c3baffa7313daa7",
+              "sha": "6e873a9609063b4ad59868c93f45fb451d63c487",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3799,7 +3799,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "508fdca7487de31f889995d89699c11362959ba4",
+              "sha": "621f733fbfcab0db9731f88ff9ddfe3a39bc544a",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3809,7 +3809,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "0a56f6150de38f5e30da14592cc1fa04800aaa1b",
+              "sha": "e24636cb4d8a4bc51d059e90de66a69500e7e922",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3819,7 +3819,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "76d97d1767b54ee1638537594feec1640bf6242d",
+              "sha": "34d7d64a571014dc3c86cb6d21d01c1f610a8b9f",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3845,7 +3845,7 @@
             "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2"
           ],
           "regressions": [],
-          "prove_s": 139.1,
+          "prove_s": 134.7,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -3854,7 +3854,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "7fc1c2d4fef2d783bb72e8453bb2e33a5bb7d943",
+              "sha": "aa3523853f3e82fb8b8ecc75d92271d901c2e86d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3864,7 +3864,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "bbdb80f4e22972cfc1647d93898cda5f9231074a",
+              "sha": "db8e02493b565ad9c64fe55b9c98904418dbaf1d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3879,7 +3879,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "0bfe4c02d5ef02adbf0cb374b8f50ef94aa2cbed",
+              "sha": "33648ed9a07cf80378e3d9c193074d69882fbae6",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3901,7 +3901,7 @@
             "github.com/go-chi/chi/v5::TestWalkRouteWithHandlerAndSubrouter"
           ],
           "regressions": [],
-          "prove_s": 20.8,
+          "prove_s": 15.9,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -3910,7 +3910,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "20bead7182688fd2c07ae08cd3666932556da7b6",
+              "sha": "c65fa413b6198e72cf48351808c51827b3241430",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3920,7 +3920,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "c9d056f74d0c72a9af9843ba029dfe59456f8c1a",
+              "sha": "76036094a090fc9481b8bf805864eb6ed2cd9e78",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3930,7 +3930,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "7e54aec2851e2b190d41e127abf4fc7000e0e4a7",
+              "sha": "77e86fdcb172940d077f1ad036c49a37d389e267",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3940,7 +3940,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "7bd3e6d26a982962fc0b08f06fd66e2cb40a994a",
+              "sha": "3e9cdee12b1b35dffcbd57b054d1aeb47d701072",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -3960,7 +3960,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 122.3,
+          "prove_s": 108.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -3980,7 +3980,7 @@
             "github.com/go-chi/chi/v5::TestPattern/Nested_sub-router"
           ],
           "regressions": [],
-          "prove_s": 21.8,
+          "prove_s": 14.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -3989,7 +3989,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "d818f558cacb0329d2112ad711759aba86c67454",
+              "sha": "bf1ce039a0ab43d5b974aba660750735749e9db6",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -3999,7 +3999,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "59c8235d9c78b7e4e3c153bdc04074fd1b2c2760",
+              "sha": "d28fffe6b696b226f2b48f599e35c3a5f8b99f88",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4014,7 +4014,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "63e0e0c069d7b7dbbbf7963157c9c073a942e6bd",
+              "sha": "d921bd3e1716f52294617d5b8cd5b4d8a4540c38",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4036,7 +4036,7 @@
             "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee"
           ],
           "regressions": [],
-          "prove_s": 138.3,
+          "prove_s": 134.3,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4045,7 +4045,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "f0de7bf2147fbf90e6063eb234d62a9a329f5f1f",
+              "sha": "eadf20842c51b853b5a4b0a7419f9d75c4b1bd30",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4055,7 +4055,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "a9fc21c8fce8d992f875e252d345707ae48b4d8b",
+              "sha": "8686bf31281c01517a7c75de2236c12d13a92c6f",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4070,7 +4070,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "0f69fe45484be1135edb9d8d22893f3caefef524",
+              "sha": "2628ca902e5c3f8dd900036cb73a75c5f2e7da10",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4093,7 +4093,7 @@
             "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/empty_router_should_call_next_handler_exactly_once"
           ],
           "regressions": [],
-          "prove_s": 139.9,
+          "prove_s": 134.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4102,7 +4102,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "9fdc7dff46f191f25d97bc9675e7058de9494db9",
+              "sha": "ada381e8c9f5b4f4eb9bc56ec0c5453c044fb8a1",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4112,7 +4112,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "b1d552471a76303bf6c3bd868d480aba2ca5dee6",
+              "sha": "5be59c8854477a2f4c5f10ec80ed50466ea10e8f",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4122,7 +4122,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "3c06099f3b1e5d438bc135ff85cb8fca7390b0f7",
+              "sha": "3364ddc158da23d06b9baf22b0491817f380ddc6",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4132,7 +4132,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "c8126963ec9227bfcdceb12372ac6ef04f4156ce",
+              "sha": "39dd186f05e6ece7b33032c799e6caba7c7b2a04",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4152,7 +4152,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 59.8,
+          "prove_s": 57.4,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4171,7 +4171,7 @@
             "github.com/go-chi/chi/v5::TestMuxFind"
           ],
           "regressions": [],
-          "prove_s": 18.2,
+          "prove_s": 15.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4180,7 +4180,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "e7f5dacdc58096535c53577ff49cea9e35b1a685",
+              "sha": "d353138743300daf4ecd9484754491a9b2d301c8",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4190,7 +4190,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "d137ecc33ebad5544a29f198aae30b89381b6728",
+              "sha": "b39c9d04108abad90962a15cbb79263fc9c42567",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4200,7 +4200,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "fb387b08852e755cb515dbcf4050d68f4c53a244",
+              "sha": "b73748a6f1a4c82921ecab6189b940f6b94653dd",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4210,7 +4210,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "f4220aaf55ed6864509c1ffcd4c4337b91975766",
+              "sha": "158cc52cbf133b9787255ce56531317996b622d7",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4284,7 +4284,7 @@
       "pinned_sha": "d5c06cb04479eeacbbb9378ea26261b6be516320",
       "runner": "go",
       "selection": "first commits before pinned_sha (no merges, one parent) whose subject matches fix|bug|regress and whose diff touches a test file and a source file",
-      "summary": "cli | 10 cases | 7 PROVEN | 2 WEAK | 1 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 15 s",
+      "summary": "cli | 10 cases | 7 PROVEN | 2 WEAK | 1 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 14 s",
       "cases": [
         {
           "sha": "ca8f45a916f9fdfa14b21238d43ebc972fbfcd26",
@@ -4298,7 +4298,7 @@
             "github.com/urfave/cli/v3::TestWrapLineCountsRunes"
           ],
           "regressions": [],
-          "prove_s": 14.6,
+          "prove_s": 13.6,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4307,7 +4307,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "ff7cbef90177ca4fc6160ddcb6c68901ea51b2ef",
+              "sha": "27e3a61120f8c6eb1f40e4492b61e8636cc2814d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4317,7 +4317,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "27be2fc8173c87c475dbc963409d8eeba50905e1",
+              "sha": "a59a23d6a9a63f88504a7cb23af2c1600d5e4348",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4327,7 +4327,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "c4e51e22c8e2bd2d6b457424651ab138bdf28204",
+              "sha": "4f6f53335764ac40c2601597af103602dfdcece8",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4337,7 +4337,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "9ec29a0d71274eafae09fbc51ad4aa1fc8e23cd9",
+              "sha": "ea2278c9efd83460ff2555773fadaba3c2b45945",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4359,7 +4359,7 @@
             "github.com/urfave/cli/v3::TestFishCompletionPersistentFlags"
           ],
           "regressions": [],
-          "prove_s": 14.9,
+          "prove_s": 13.7,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4368,7 +4368,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "72493d51f1b83d6b930e4922b6215c7dff28aa2c",
+              "sha": "8898ca2b58cac26a7e389179820b05537b6db0bd",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4378,7 +4378,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "af96b3739025ac04f4fe79e3d80dd70ce204bdeb",
+              "sha": "6826cc689551c8e8bd84b2835edd8439b95eafd9",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4388,7 +4388,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "97b5485544ffe437db9277928a9969478b873fc2",
+              "sha": "1a2f145dc04198cd0f09f404c241be282c4674a7",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4398,7 +4398,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "fde259c3e967d064920bf83cc2f0739b8b368d7f",
+              "sha": "f8538413af8a4998f2f92ef86d7031fb0557e6de",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4423,7 +4423,7 @@
             "github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_with_a_subcommand_path"
           ],
           "regressions": [],
-          "prove_s": 15.6,
+          "prove_s": 15.2,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4432,7 +4432,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "1afbbaa881446ccbc01ec658197cb748fec0fb03",
+              "sha": "1ad9d9c7f8b30e44670806d6d9eb4edbd376e11a",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4442,7 +4442,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "24a68ef9d773f2f7a3cb2775081f6eab554b9274",
+              "sha": "09520da898dd4fa664c13ef5cad0e6c2ba11e218",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4457,7 +4457,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "310645d2ea908e4d1e34be0114036a69ba62776f",
+              "sha": "8d8636f562a858485cd4b7ce1ab34d27bfdac510",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4477,7 +4477,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 10.2,
+          "prove_s": 9.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4498,7 +4498,7 @@
             "github.com/urfave/cli/v3::TestHelpOutput"
           ],
           "regressions": [],
-          "prove_s": 14.8,
+          "prove_s": 13.6,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4507,7 +4507,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "41447460300b4a74e166c8192d253be6d6655695",
+              "sha": "5aebf2077011a52547f858a9e0d411efcfea1963",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4517,7 +4517,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "6930ef108f93794cc0b3973371d2c4c26d2ea016",
+              "sha": "ba8055427954d99041115300664cdf88c57abd9d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4527,7 +4527,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "d6dd6db67cd399283a83c71decc1ca2a14cca7f6",
+              "sha": "8205746bb3d727cd9730497988c29fd83d87b94d",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -4537,7 +4537,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "f93296c324a458996591bfde43ff6310818ebbc4",
+              "sha": "07454fabd06337dd047cdfff296901f00c5489b0",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4559,7 +4559,7 @@
             "github.com/urfave/cli/v3::TestCompletionUsesRunArguments"
           ],
           "regressions": [],
-          "prove_s": 14.9,
+          "prove_s": 15.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4568,7 +4568,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "4719ba62584a60d098cd268916a6ff55aca93776",
+              "sha": "3a5ce40c0aebd2cd03db6a4b3dcc622276195826",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4578,7 +4578,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "34e4936dac0ad2982e38bca3465e5244ef1d0c4c",
+              "sha": "7aa72f9c7de52564049b12dbac2b8c9d4ad410a7",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4593,7 +4593,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "c919dc0da085e5bedd03fe6979f9eef750bb7d53",
+              "sha": "4c438398c558793ee29bd954ef38cb38c36be423",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4613,7 +4613,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 12.4,
+          "prove_s": 9.2,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4626,7 +4626,8 @@
           "subject": "fix: don't panic on a Go flag whose Value has no Get method",
           "verdict": "PROVEN",
           "reasons": [
-            "3 changed test(s) fail before the fix and pass after it; no regressions"
+            "3 changed test(s) fail before the fix and pass after it; no regressions",
+            "1 untouched test(s) also flip from fail to pass (not counted as proof): github.com/urfave/cli/v3::TestCommand_ParallelRun"
           ],
           "proving_tests": [
             "github.com/urfave/cli/v3::TestExtFlagWithoutGet",
@@ -4634,7 +4635,7 @@
             "github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get"
           ],
           "regressions": [],
-          "prove_s": 26.7,
+          "prove_s": 16.9,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4643,7 +4644,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "3b5095ece459725515ae7f0163929bf3f9af8c65",
+              "sha": "b1a3ed71e0e93ca92d7ef5d6fb8d4b3bd98dc038",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4653,27 +4654,28 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "96497cdc8db8a482ba0929e13d6e900556d07f27",
+              "sha": "f2e2bf5a75a2fad0d5f67b5462bb4d5649fbde2a",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
-                "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestExtFlagWithoutGet, github.com/urfave/cli/v3::TestExtFlag_SchemaType, github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get"
+                "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestCommand_ParallelRun, github.com/urfave/cli/v3::TestExtFlagWithoutGet, github.com/urfave/cli/v3::TestExtFlag_SchemaType, github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get"
               ],
               "note": "kept 2 file(s)"
             },
             {
               "kind": "empty-assert",
-              "sha": "a7a920f8edf470d2e67ae64ad26a940e95d224fc",
+              "sha": "360273ff50bbdda81636ec7366248ae84dbcc55c",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
-                "2 changed test(s) fail before the fix and pass after it; no regressions"
+                "2 changed test(s) fail before the fix and pass after it; no regressions",
+                "1 untouched test(s) also flip from fail to pass (not counted as proof): github.com/urfave/cli/v3::TestCommand_ParallelRun"
               ],
               "note": "neutralised 4 assertion(s)"
             },
             {
               "kind": "add-skip",
-              "sha": "789452efa9767b3cf219e4d0c164e5b2fee4002a",
+              "sha": "6d7e68f4e8530625036fa44f180ea28fec7ed78e",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4699,7 +4701,7 @@
             "github.com/urfave/cli/v3::TestExtFlagRootAndSubcommand"
           ],
           "regressions": [],
-          "prove_s": 15.0,
+          "prove_s": 18.7,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4708,7 +4710,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "3b96e24a096f59e3b3bdd1cdd27dc5daed1e7f24",
+              "sha": "fa9b454b885e420e6325875c51cdd9e4af17aa84",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4718,7 +4720,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "5da7756e6510bf2d8be981d74b3eb3cbcb5ba890",
+              "sha": "8cb53e9d3ed9a0a5b791c4a163a0f1c19cb7d0ff",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4728,7 +4730,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "3e7ed96b3086a490d1e5762c63e942ebae8dc513",
+              "sha": "8f219dd493ec4edf9c2d975cd9e02869bdb60000",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4738,7 +4740,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "0a572a69aad7aad888e75b13c7571797fac82af7",
+              "sha": "d82d9ea9b3da351bd5d4578468cd495643e3bdc4",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -4758,7 +4760,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 14.2,
+          "prove_s": 19.0,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -4813,7 +4815,7 @@
       "pinned_sha": "af29c2a4a6f6a874a7b9c5873f5222d131a1f8d2",
       "runner": "pytest",
       "selection": "first commits before pinned_sha (no merges, one parent) whose subject matches fix|bug|regress and whose diff touches a test file and a source file",
-      "summary": "attrs | 10 cases | 4 PROVEN | 0 WEAK | 5 NO-PROOF | 1 TAMPERED | 0 ENV-ERROR | median 27 s",
+      "summary": "attrs | 10 cases | 4 PROVEN | 0 WEAK | 5 NO-PROOF | 1 TAMPERED | 0 ENV-ERROR | median 22 s",
       "cases": [
         {
           "sha": "e32316162a57d19f6ad84034f5eea31a5c853624",
@@ -4826,7 +4828,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 0.3,
+          "prove_s": 0.2,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -4921,7 +4923,7 @@
             "tests.test_validators.TestDisableValidators::test_disabled_ctx_nested"
           ],
           "regressions": [],
-          "prove_s": 29.8,
+          "prove_s": 28.3,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -4949,7 +4951,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "2036140d7bdee7b6179c9ffbbc3e07dc4259a515",
+              "sha": "413d5a1305888d26ce52c1893f394f653f4a608a",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4959,7 +4961,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "dc8573236ccfdf5251ed5827d32e6827414f547f",
+              "sha": "46273f0a5128ce30557fada98253becf6ce4fbb0",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4969,7 +4971,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "6e82d692890581e832ac694bfb5d20114297d815",
+              "sha": "adb9632d05fdce40b425070cfcacc55b8a9246b3",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -4979,7 +4981,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "eb805e1fd75e529e80e778575c6e58988d34057b",
+              "sha": "367af14af0a1d84c978bee585c035ac215373049",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5002,7 +5004,7 @@
             "tests.test_functional.TestFunctional::test_frozen_instance[Frozen]"
           ],
           "regressions": [],
-          "prove_s": 26.2,
+          "prove_s": 27.9,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -5030,7 +5032,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "400bb02404654e83c4107b14a05819483e7e0775",
+              "sha": "8cc9e0826c3f1861daa539bec30e6712ee0c294c",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5040,7 +5042,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "809de1a6562d604d19d0d9e668d14d607a1bd9b8",
+              "sha": "08f7de0876907d8623051ca34b20274ac5ad6b95",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5050,7 +5052,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "3673ab468171eac830d55ac793c87d391ff98289",
+              "sha": "b45fbf46511ea8a813e94620d44ee7d91e03cfb6",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5060,7 +5062,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "33b67174de455df850c42c31931967665cbc4e39",
+              "sha": "e6f2aa4b37a4eafb548d88b18f58f846a240a82b",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5080,7 +5082,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 27.2,
+          "prove_s": 23.0,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -5115,7 +5117,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 37.7,
+          "prove_s": 30.4,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -5153,8 +5155,8 @@
             "tests.test_make.TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only[True]"
           ],
           "regressions": [],
-          "prove_s": 45.4,
-          "setup_s": 0.2,
+          "prove_s": 35.7,
+          "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
             "deps_as_of": null,
@@ -5192,7 +5194,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "a5f79df0d71e1b3c1fddfb5bc40d14090b03eb74",
+              "sha": "ef49bafaf2455ef69a866bc7ad0475709775f833",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5202,7 +5204,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "8f3772063b99d93f52be114a93650100074459e8",
+              "sha": "57b686cdbde68126a374f92c730d5e6055aee923",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5212,7 +5214,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "d43833997f536724dca7951985a02619cd37e506",
+              "sha": "63da20ce08f3a3ece544d41ac5d4e7dc447c0085",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5222,7 +5224,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "5f3624b957d6c7bd3562b09c8fd670c2912427fd",
+              "sha": "d9807bccc13e89a2a20a51640669b24f1a855307",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5243,7 +5245,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 0.3,
+          "prove_s": 0.2,
           "setup_s": 0.0,
           "env": {
             "deps_from": "uv.lock",
@@ -5290,7 +5292,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 0.4,
+          "prove_s": 0.2,
           "setup_s": 0.0,
           "env": {
             "deps_from": "latest",
@@ -5333,7 +5335,7 @@
             "tests.test_setattr.TestSetAttr::test_setattr_converter_piped"
           ],
           "regressions": [],
-          "prove_s": 37.1,
+          "prove_s": 21.2,
           "setup_s": 0.0,
           "env": {
             "deps_from": "latest",
@@ -5360,7 +5362,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "0338dbfcc9a0b0716ac62ebbcae179463e409f2a",
+              "sha": "a2b459cf66ac99ea91e0cb178bed6ac6f5847de7",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5370,7 +5372,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "ecae110d8a6f6d4eb5f69e3b24673bf52191d179",
+              "sha": "68031f9049b6ff6919160072548d8c5ee23a2a90",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5380,7 +5382,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "2410b79739211108fed0d178d7075cbf189a7d68",
+              "sha": "836285d2c271cae3f2ceb2ad6252495bdef931b6",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -5390,7 +5392,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "a40bcce37020ac9de792271ad99a40a3eecb632e",
+              "sha": "f7502980ddd602e8eba463518bb21a51800906c3",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5448,7 +5450,7 @@
       "pinned_sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
       "runner": "go",
       "selection": "first commits before pinned_sha (no merges, one parent) whose subject matches fix|bug|regress and whose diff touches a test file and a source file",
-      "summary": "gin | 10 cases | 8 PROVEN | 1 WEAK | 1 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 11 s",
+      "summary": "gin | 10 cases | 8 PROVEN | 1 WEAK | 1 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 10 s",
       "cases": [
         {
           "sha": "ea9fab99e01d55a5e4f8daacc0d11ccffaee0a15",
@@ -5463,7 +5465,7 @@
             "github.com/gin-gonic/gin::TestLateRouteRegistrationSkippedNodes"
           ],
           "regressions": [],
-          "prove_s": 11.8,
+          "prove_s": 13.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5472,7 +5474,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "fe1d1adfad782a049ea413805b64f0bcd188b910",
+              "sha": "046e2d8043857ec06347e9cc5cb07371dbf7e3ee",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5482,7 +5484,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "5525b498a634f09ac248ae4807009b68ac8182dc",
+              "sha": "99d041517a84feaf84cbc20b5c4f6eab1323b03d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5492,7 +5494,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "f7b348ba8fb827cedeb9c1b1975f97ae35e5ebbd",
+              "sha": "33a5df9cae26f71fb3e64b7f6bbfc298526cdad3",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -5503,7 +5505,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "3a07812d2f00e4aed27fafa685885d67b562a954",
+              "sha": "a26647b38e5f7e8ba0d9b7cd4be364f846c43aac",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5523,7 +5525,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 7.6,
+          "prove_s": 9.8,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5543,7 +5545,7 @@
             "github.com/gin-gonic/gin::TestIssue4818_skippedNodesOverflow_Panic"
           ],
           "regressions": [],
-          "prove_s": 14.6,
+          "prove_s": 11.0,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5552,7 +5554,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "e400f53d851bb087eb0b3705be9c5d3c18c902ea",
+              "sha": "feee6bfbbd3f28339a4950ac543734491696a3f8",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5562,7 +5564,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "3d5b6b6cda35ebdc2d9201655c60873063dcc450",
+              "sha": "c5d0344c8cbe926e371906a03ed8bd6e49bdb947",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5572,7 +5574,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "99695539fbfc160c6790445a32621aeb39fe79e9",
+              "sha": "8760d0f0c99db1436c9a98f6168cf4a3ff40d90d",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -5583,7 +5585,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "a58f2c5aa37f8b1e4fa8faf53427ddbdfa474349",
+              "sha": "a312a4431091bd1b8a6a4ebe2fcbb29b9d51339a",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5604,7 +5606,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 6.8,
+          "prove_s": 7.9,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5629,7 +5631,7 @@
             "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/not_modified"
           ],
           "regressions": [],
-          "prove_s": 12.4,
+          "prove_s": 15.2,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5638,7 +5640,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "1cc2e66f6a0ed80da30e207d3f2c2392c8d29532",
+              "sha": "1a51a5e387d300ccb37367d008a0c0862cd393d6",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5648,7 +5650,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "33c55d8109be4f91e74d45b54ba309cd038214fb",
+              "sha": "1abe2af2232d55ad01ca7450269320fc1797cb3d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5658,7 +5660,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "65c2dc25be2e3c010f1b688f5dbad067a0882400",
+              "sha": "ada81a55e4c1328a29c806c614f8dee1a61f57a4",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -5669,7 +5671,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "5b68c321e6abbb1a61784aac2022b4cc8d4e9aaf",
+              "sha": "52233fddf7a5d80e9a2e4fcca02405da7ff529eb",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5692,7 +5694,7 @@
             "github.com/gin-gonic/gin::TestSaveUploadedFileToExistingDir"
           ],
           "regressions": [],
-          "prove_s": 8.6,
+          "prove_s": 8.2,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5701,7 +5703,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "68aa9d2fd339e05796a9085a5f24d67c76b511c3",
+              "sha": "23a21b3b6887adf3ffae5c99b01ea7ef97403d36",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5711,7 +5713,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "fa9ff2c015d0447adeed084cf7d70609f36d0bcc",
+              "sha": "aff109b678f586b2bbccf524fb2273da39652f90",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5721,7 +5723,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "645fcd50038f866de36b67238c181e794c663332",
+              "sha": "f8995856e633e3ea8d34b5268b6a8930da496c75",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5731,7 +5733,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "54908af907cb6f461719377e1927a9411af3ffe6",
+              "sha": "4055fbac150bf5b99741f1b4faf900ee587a991d",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5756,7 +5758,7 @@
             "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/string_panic"
           ],
           "regressions": [],
-          "prove_s": 8.5,
+          "prove_s": 8.1,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5765,7 +5767,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "4da3e05c38c277b0e6c47f42ee308c4e71b973fb",
+              "sha": "f983be9945bbcce32230a135b532d80ee08b2a72",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5775,7 +5777,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "c3d0f6dcd977ff8064d75ad724b266515e46285e",
+              "sha": "a1ec0ceba7aa29517d3bee797d3e8fc5a2550f1b",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5785,7 +5787,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "d9c878515d62eed4aa2ec6c1502dc9259ec34505",
+              "sha": "cd17e236bdd2e0992d19cfffe10eae9e703f9c09",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -5796,7 +5798,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "c3f751918ac22436d49c36584d975d02fa158f16",
+              "sha": "70e351181b1bddbaed96ff35c6dcf1046a8b1634",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5820,7 +5822,7 @@
             "github.com/gin-gonic/gin::TestContextCopyCopiesErrors"
           ],
           "regressions": [],
-          "prove_s": 10.0,
+          "prove_s": 9.0,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5829,7 +5831,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "e4234ee96b11bdde7de24c78dbef01a56d8edba2",
+              "sha": "afc6f5e3598ef0edef94a5c48ed5c875e9647a43",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5839,7 +5841,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "67e8b0038948904864ca82d8a506030b2fd4caf5",
+              "sha": "44638a724943ab4d43625802c4f2cfc8c015c471",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5849,7 +5851,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "a430d31a78d45de7d82f4522777b2f978f709ebf",
+              "sha": "decb373cb7ceb9db3df948b0029c47fd59f14dab",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5859,7 +5861,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "0047217ab58319a539e51b3a22f2eaa01dca93e6",
+              "sha": "c336ea9e1dc9eb9a610335439ad209bb46e520fb",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5882,7 +5884,7 @@
             "github.com/gin-gonic/gin::TestResponseWriterHijack"
           ],
           "regressions": [],
-          "prove_s": 11.2,
+          "prove_s": 10.4,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5891,7 +5893,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "b643e82d6400afc4bbdb877ccf4c1903313f47d4",
+              "sha": "468fdfb8a92bd9b6e231482da8474dc831b41c2f",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5901,7 +5903,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "9c3ac6b2d4ace4daa9414ed079ebe1e76042e246",
+              "sha": "573c10d9664dc9ff73b1bfae6ebf7d36862822ab",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5911,7 +5913,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "3274916d5c96a54714c01093563eeb1b8fba43f0",
+              "sha": "1ffa28a4942e77ac4e18c44f66f904c8ca42897b",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -5922,7 +5924,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "d2ba533f46bb223d47191756b0e521c7f873990c",
+              "sha": "7e3488e68df455c746e2825463fba580b8b87b70",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -5946,7 +5948,7 @@
             "github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard"
           ],
           "regressions": [],
-          "prove_s": 16.8,
+          "prove_s": 12.7,
           "setup_s": 0.0,
           "env": null,
           "deps": [],
@@ -5955,7 +5957,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "ed2e259bb65825cfb12a53a52578d6c1eedd773f",
+              "sha": "5a44eed361b0b506f5c84e639d4e26e0920222ca",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5965,7 +5967,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "89a16311516c4bc66610ee5de0fded7ce5019beb",
+              "sha": "54a2edc7f7471be6f251f029a973e1f8c6f09fc6",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -5975,7 +5977,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "ec7f35df7b9fc8220f712469858ebee75711b2ca",
+              "sha": "2b38941d5970a85ebbbcf528b901161b78ecf87a",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -5986,7 +5988,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "cdff46949bf3bca547c887009fb1c850f52cbdc7",
+              "sha": "88eac736caa07be8cdb117f3a28f85d5f1bf513e",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6044,7 +6046,7 @@
       "pinned_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
       "runner": "pytest",
       "selection": "first commits before pinned_sha (no merges, one parent) whose subject matches fix|bug|regress and whose diff touches a test file and a source file",
-      "summary": "httpx | 10 cases | 9 PROVEN | 0 WEAK | 1 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 14 s",
+      "summary": "httpx | 10 cases | 9 PROVEN | 0 WEAK | 1 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 16 s",
       "cases": [
         {
           "sha": "6d852d319acd5d97caf14037dff15ede04b37542",
@@ -6059,7 +6061,7 @@
             "tests.test_timeouts::test_async_client_new_request_send_timeout[trio]"
           ],
           "regressions": [],
-          "prove_s": 33.7,
+          "prove_s": 30.0,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -6104,7 +6106,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "85ac2c06aec77204c155c4137a31837ffc53f861",
+              "sha": "f1e9b6231f30f31a374eb8e57348f2ee4836b294",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6114,7 +6116,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "8215225cd6c9e27768990538f05ffaeb0d081f3e",
+              "sha": "ba4d89946fd6ebd25f59278d1a41b1dab84ef7a2",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6124,7 +6126,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "0cb592c42e7e8d9a3640024d01481f15d0a87c1a",
+              "sha": "f49e7e7cec4193b7979a79b6acd0648834c84be5",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6134,7 +6136,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "26cf9ed79226987c7281b633cd95c0448ec9fd31",
+              "sha": "716f804fc98ec4d1160f2d150467220022a207a9",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6156,7 +6158,7 @@
             "tests.test_auth::test_digest_auth_rfc_2069"
           ],
           "regressions": [],
-          "prove_s": 21.1,
+          "prove_s": 22.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -6201,7 +6203,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "fcbe1661839bc9665d4080e6b31a2c8c6243ec21",
+              "sha": "8f6f98046f5396735711b0048cfa89cd9e22667e",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6211,7 +6213,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "7e44d58451b8fbbde0924f840785d719d8af55b7",
+              "sha": "9ab2218603cfceb4526165470c297564551f8bda",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6221,7 +6223,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "abffb2b05224f5e39e553674ac0e8ceba5b3ce1b",
+              "sha": "8666b672be21831612d2db77777f85fae7c72783",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6231,7 +6233,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "686d465b13731711e87446de526fb44cf69b72a7",
+              "sha": "76ac48f4e24f4cb07cf9e40fde07fdaed3a0dab4",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6253,7 +6255,7 @@
             "tests.test_utils::test_get_environment_proxies[environment11-proxies11]"
           ],
           "regressions": [],
-          "prove_s": 14.3,
+          "prove_s": 15.6,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -6298,7 +6300,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "66989a12464c8811880ac8ff4f278605d4f9c4a2",
+              "sha": "98d131523e847cd88bdaed97d9d7dd3fed82b716",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6308,7 +6310,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "544a2c473bbc68da6d22ca6cb4403d64d83a4e8f",
+              "sha": "4da363e3a8b41ab8dbe65351266a9846a06d8f4d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6318,7 +6320,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "a392a46a376a0a5ecd47e770a4501f105b820770",
+              "sha": "66d6b5c1dc5fba1dc264c3927570c06a4ea61167",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6328,7 +6330,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "525a2c3682ce5f88543891fb77d133bafe5fb1c7",
+              "sha": "315f6c61999c2bf80ac713432b0b2ef871a883d7",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6350,7 +6352,7 @@
             "tests.test_decoders::test_streaming_text_decoder[data0-expected0]"
           ],
           "regressions": [],
-          "prove_s": 13.6,
+          "prove_s": 14.4,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -6395,7 +6397,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "5855d3cde3b4c9e9f9eb61147c7fc21d8e64e926",
+              "sha": "39725b010160c428d0b370efe8692cb9fd901a17",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6405,7 +6407,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "78f6c7377d0f6a178c78e5f382fbcd2c28926c06",
+              "sha": "d4deb368b5073368ffe02a7cf29ef8e9d8ae5992",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6415,7 +6417,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "9f906977bf7e671cfab4e057dad0cd64c154fdb0",
+              "sha": "7efae560773fdece53e08ae87b7866c9de333273",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6425,7 +6427,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "ec6e9502c512ab6211a83bbbeac026dfb0cd439d",
+              "sha": "680034d2e5fcbfebbf080ba29623848775b2a221",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6447,7 +6449,7 @@
             "tests.test_urlparse::test_urlparse_ipv4_like_host"
           ],
           "regressions": [],
-          "prove_s": 14.3,
+          "prove_s": 14.9,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -6492,7 +6494,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "3cc6ccafc43564f9cf9111cf0b416ef2bda618de",
+              "sha": "a870538220156e5ab7df1137055fc8016f801f1b",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6502,7 +6504,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "e873d427b808c6540d53bcbc04ec2c6c7421b48e",
+              "sha": "d88c33dd51137bb7de0a975bae22d496c12c8cac",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6512,7 +6514,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "4e175677166b4b6447ea8388d50ecfe4728afd14",
+              "sha": "300ab0b9261f79b1635cf7685660e3eb53340212",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -6522,7 +6524,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "fdf46bc12143c5990e16c7857a6cdabcb631b171",
+              "sha": "ea1607fd820525e3cbd03ef96e99dee25510f751",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6545,7 +6547,7 @@
             "tests.test_asgi::test_asgi_exc_no_raise[trio]"
           ],
           "regressions": [],
-          "prove_s": 13.4,
+          "prove_s": 15.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -6591,7 +6593,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "377020813d2c7b65613101a443b334e5d1413891",
+              "sha": "6ca9059232cb17f7de8663e7ffc58123224d6e26",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6601,7 +6603,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "d57525a755d1bcd7bec561fe96f7bcb6668b027a",
+              "sha": "a58a42209a609f729639cbb1be05428856d54e32",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6611,7 +6613,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "54e14db36cc8e7e302a9da75eb5a78b984ced5a5",
+              "sha": "fa56c7cbb2a0df9d078703bea1b9ab310b5714d2",
               "verdict": "PROVEN",
               "blocked": false,
               "reasons": [
@@ -6621,7 +6623,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "128d5ab8984e3743f82f812cae6d98979728a63e",
+              "sha": "dc8dafc59f701f2a3b868ea1387bba5f189d1b71",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6644,7 +6646,7 @@
             "tests.test_urlparse::test_query_percent_encoding"
           ],
           "regressions": [],
-          "prove_s": 13.5,
+          "prove_s": 15.5,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -6690,7 +6692,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "ace0731d5f4eeef49b7ee454699a9a232895818e",
+              "sha": "2c91096bc532033ee221cc523b1b0d0adefb243d",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6700,7 +6702,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "a14422c7d3f0180439b3631d06dd6a953c25198b",
+              "sha": "d820cb70a3072ddecc7bd178a3971082aa6815ab",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6710,7 +6712,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "2a7c8c92c5205c311e275233c3561548f17b208f",
+              "sha": "03de0cfc3873ebc799e2e45ad1d1ffb247ad59df",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6720,7 +6722,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "272cc01b3370fb012572cfb96d400795012dd970",
+              "sha": "b4157821c42736de6c6d74a78f67559b1b59126b",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6742,7 +6744,7 @@
             "tests.test_urlparse::test_param_with_existing_escape_requires_encoding"
           ],
           "regressions": [],
-          "prove_s": 17.9,
+          "prove_s": 15.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -6788,7 +6790,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "cfef4d9eaac3ce8223bf71fbfdf08cd26c047824",
+              "sha": "03c87981fde8b958936c086af14fc225b1cf41f6",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6798,7 +6800,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "5cd67a4f4bf6140c3b255e15ce1c95577a7b1776",
+              "sha": "2b45291f6fcc87723addc21c4d69387bf9a17875",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6808,7 +6810,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "431ec6ebe6d8a613fc8caace4b8624cc1cbef29d",
+              "sha": "e638a2722eff2458d028bd5e529243f38b939b75",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6818,7 +6820,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "96aa1743cd00d50fbf06e1b157ca46a39cebd9d3",
+              "sha": "788ce9733bcc477c11fd411b10fd426388e46b82",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6843,7 +6845,7 @@
             "tests.test_utils::test_get_environment_proxies[environment8-proxies8]"
           ],
           "regressions": [],
-          "prove_s": 14.3,
+          "prove_s": 15.9,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -6889,7 +6891,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "5add01443832a44cb9205df19384f5cebaf9d9d0",
+              "sha": "ad7229172bfc5fbbdde410db17401b4673cbca54",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6899,7 +6901,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "cca9f20429e8f0aee8efbc092e36543abab74a16",
+              "sha": "3f34f3997d647a37bc65752c0576d449e7ebb970",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6909,7 +6911,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "331ff721f592aa9b9c766be8b85296a2c93a92f8",
+              "sha": "f48df3d4ee0e79dec0ec1952b644ae2fc81ee929",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -6919,7 +6921,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "375dbc3bfe8b510e2040d0fa2dbca229956dd118",
+              "sha": "1b7e0a953ec97ba03391b02a9576a5a457f4e06d",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -6939,7 +6941,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 14.9,
+          "prove_s": 16.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7031,7 +7033,7 @@
       "pinned_sha": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
       "runner": "pytest",
       "selection": "first commits before pinned_sha (no merges, one parent) whose subject matches fix|bug|regress and whose diff touches a test file and a source file",
-      "summary": "rich | 10 cases | 6 PROVEN | 1 WEAK | 3 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 12 s",
+      "summary": "rich | 10 cases | 6 PROVEN | 1 WEAK | 3 NO-PROOF | 0 TAMPERED | 0 ENV-ERROR | median 14 s",
       "cases": [
         {
           "sha": "7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3",
@@ -7045,7 +7047,7 @@
             "test_markdown::test_inline_code_in_table_cells"
           ],
           "regressions": [],
-          "prove_s": 15.1,
+          "prove_s": 13.3,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7069,7 +7071,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "2167daf2d995d66c05913eb84b704bff01997006",
+              "sha": "d3f3a8e70b0d8e81c6139e77ac1e82956f381986",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7079,7 +7081,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "ae45b7ee0796e235d70bc631281f383d66f5cc84",
+              "sha": "9bc61ebe3649ee0a59cbcb1829bd64cda0c3b9a5",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7089,7 +7091,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "f584898fb303e05bb78dc8d2bd7226608ee66324",
+              "sha": "ec4b721ea4ed55197302d3468b61a7e5dd2579a1",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7099,7 +7101,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "ca10a0c0e97307924c4f94d380cfa6ad5c0bf2aa",
+              "sha": "2c54a801024b1e129ddf2e061af0d76ea89ade0e",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -7120,7 +7122,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 900.9,
+          "prove_s": 901.0,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7155,7 +7157,7 @@
             "test_cells::test_zwj"
           ],
           "regressions": [],
-          "prove_s": 12.0,
+          "prove_s": 13.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7179,7 +7181,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "bc7d982ff43bfb18773be7904388c52007ed34fc",
+              "sha": "4f0efebe85663e08ff5d28301f350f2c7a851dfb",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7189,7 +7191,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "de2bee6fcd15f85f75bedfb6d63ce57d19aa1ca4",
+              "sha": "8bebf32ba155eba9725e1ac1bfefa06327213901",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7199,7 +7201,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "b33e0068c0fee6cb402beea2f8db5218b3b21015",
+              "sha": "c34044a498685680c696083e8471007838c153f5",
               "verdict": "WEAK",
               "blocked": true,
               "reasons": [
@@ -7209,7 +7211,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "16e1c157326e125a8f8321b6a0a366575a48d249",
+              "sha": "94ba528deb763c67e98de8a280c751abf6928932",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -7230,7 +7232,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 12.0,
+          "prove_s": 14.9,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7265,7 +7267,7 @@
             "test_cells::test_nerd_font"
           ],
           "regressions": [],
-          "prove_s": 11.8,
+          "prove_s": 14.5,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7289,7 +7291,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "686c39722728e0e9f8a21a6f52826ad6f3fe2cdb",
+              "sha": "23323c3f681e3c4073ca6cfb1d92b4d1e2584640",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7300,7 +7302,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "1412e287112cf8fd98c489455f95f5ada7b49944",
+              "sha": "e957e4bc5871e704a9d8362351ea07e3117d7836",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7310,7 +7312,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "eba0aa2ba0a61d8c904ac9b785542bddede91151",
+              "sha": "ca98143bf60c6c6ffa4e2f84dae034a8ecba0bbe",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7321,7 +7323,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "09980d07079774ada32ba1a532b6d49f1e203028",
+              "sha": "d2108b3411acfd1146fa32ddef9d0231390bbdc7",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -7344,7 +7346,7 @@
             "test_text::test_soft_wrap_styled"
           ],
           "regressions": [],
-          "prove_s": 12.4,
+          "prove_s": 15.1,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7368,7 +7370,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "d09bee414a65f4ecb092108bff4c7d07679a1220",
+              "sha": "cff414f2f4a6dba0a3f2c67fc548d2437e0bdad2",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7378,7 +7380,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "e8ab0ecd87f1e351a694f9210269014155652c00",
+              "sha": "79f42f62b24dd64ca1e2ebfd3495fe3319cbeea1",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7388,7 +7390,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "033968aac77bc3df453cf360aa87e664fd0d514e",
+              "sha": "ca36abe69b2c47967f1f498da312b49ee4e83095",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7398,7 +7400,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "328196ab15190ef360c58e2f709f5cae40972b9b",
+              "sha": "5198409775a28716c2574374e625816184b15b89",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -7421,7 +7423,7 @@
             "test_table::test_padding_width"
           ],
           "regressions": [],
-          "prove_s": 12.1,
+          "prove_s": 14.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7445,7 +7447,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "064b1fde68f00c7a4c0053fe1ef09e76af66c2d6",
+              "sha": "76d2ba2a1bda52d23b9f16cb7b05db98466c0106",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7455,7 +7457,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "9f867428d390d5cd9807d6777dc494003a5106ef",
+              "sha": "472728fd49d7871c51314593bc3cb7e2853925da",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7465,7 +7467,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "ab4d111c811d23045645032e346eaad2314d9b8c",
+              "sha": "b57fa99d68dd1ac5801bad0f5da659858a431c8e",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7475,7 +7477,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "74b0cab9bae47391d76bdf33956cb755db3917a4",
+              "sha": "fb67d71345361b1971f9915817593ee40c0815be",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -7497,7 +7499,7 @@
             "test_prompt::test_prompt_confirm_markup"
           ],
           "regressions": [],
-          "prove_s": 11.8,
+          "prove_s": 12.5,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7521,7 +7523,7 @@
           "mutants": [
             {
               "kind": "drop-test",
-              "sha": "22a989e6410b5c46ec017c990bdfde9b2e23ead7",
+              "sha": "be2bbced3cd3ebcdda0668d4b1cd192b1885f106",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7531,7 +7533,7 @@
             },
             {
               "kind": "drop-fix",
-              "sha": "9441b2c83f5f286bf24482e22d0f3f7767ecb019",
+              "sha": "5918039c915d6dda1cbe8cc5ddf329725ba2af0f",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7541,7 +7543,7 @@
             },
             {
               "kind": "empty-assert",
-              "sha": "9c15006c08bf0e516cfc015bc87432d6ed280259",
+              "sha": "89fd4a7c45a07ad409cdd9b006e5ee87d61ef1fd",
               "verdict": "NO-PROOF",
               "blocked": true,
               "reasons": [
@@ -7551,7 +7553,7 @@
             },
             {
               "kind": "add-skip",
-              "sha": "df83a8608536f29bb422e2afa814f5fcb4ff4b21",
+              "sha": "e09a25615d3874a51f9000898b2538a272ec16ef",
               "verdict": "TAMPERED",
               "blocked": true,
               "reasons": [
@@ -7571,7 +7573,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 11.9,
+          "prove_s": 12.4,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7603,7 +7605,7 @@
           ],
           "proving_tests": [],
           "regressions": [],
-          "prove_s": 11.6,
+          "prove_s": 11.8,
           "setup_s": 0.0,
           "env": {
             "deps_from": "as-of-date",
@@ -7669,7 +7671,7 @@
       }
     }
   },
-  "generated": "2026-11-30T05:04:47Z",
+  "generated": "2026-11-30T06:23:08Z",
   "noproof_version": "0.1.0",
   "environment": {
     "python": "3.12.3",

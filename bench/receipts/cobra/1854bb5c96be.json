@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:11:06Z",
+  "created": "2026-11-30T06:14:07Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -31,9 +31,7 @@
     "tamper": []
   },
   "changed_tests": {
-    "command_test.go": [
-      "TestPersistentHooks"
-    ]
+    "command_test.go": []
   },
   "runner": {
     "name": "go",
@@ -42,9 +40,9 @@
   "steps": {
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cobra",
       "exit_code": 0,
-      "duration_s": 1.0,
+      "duration_s": 0.63,
       "counts": {
         "passed": 169,
         "skipped": 1
@@ -114,9 +112,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 0.92,
+      "duration_s": 0.5,
       "counts": {
         "passed": 169,
         "skipped": 1
@@ -190,9 +188,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 0.69,
+        "duration_s": 0.44,
         "counts": {
           "passed": 169,
           "skipped": 1
@@ -200,9 +198,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.25,
+        "duration_s": 0.21,
         "counts": {
           "passed": 169,
           "skipped": 1
@@ -217,7 +215,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 2.99,
+  "duration_s": 1.9,
   "replay": "noproof replay bench/receipts/cobra/1854bb5c96be.json",
-  "digest": "sha256:cf74eee2ab61678bfb1db2586b5db71a5bd57f9bf95178ef36ab32abf07ed2be"
+  "digest": "sha256:b49b79c0707a18bf9c9c8d08ff0141d4886bd47801d9bf1299babd42d8e6b2d4"
 }

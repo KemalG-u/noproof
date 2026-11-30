@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:59:21Z",
+  "created": "2026-11-30T06:19:06Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -42,9 +42,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 1.2,
+      "duration_s": 1.18,
       "counts": {
         "passed": 462,
         "failed": 4,
@@ -54,9 +54,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 1.96,
+      "duration_s": 1.81,
       "counts": {
         "passed": 462,
         "failed": 4,
@@ -71,17 +71,17 @@
         "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/error_panic": {
           "status": "failed",
           "kind": "assert",
-          "message": "recovery_test.go:191:\n=== RUN   TestPanicInHandlerRecordsError/error_panic\n    recovery_test.go:191: \n        \tError Trace:\t<tree>/recovery_test.go:191\n        \tError:      \t\"\" should have 1 item(s), but has 0\n        \tTest:       \tTestPanicInHandlerRecordsError/error_panic\n--- FAIL: TestPanicInHandlerRecordsError/error_panic (0.00s)"
+          "message": "recovery_test.go:?: Error Trace:\t<tree>/recovery_test.go:?\n=== RUN   TestPanicInHandlerRecordsError/error_panic\n    recovery_test.go:?: \n        \tError Trace:\t<tree>/recovery_test.go:?\n        \tError:      \t\"\" should have 1 item(s), but has 0\n        \tTest:       \tTestPanicInHandlerRecordsError/error_panic\n--- FAIL: TestPanicInHandlerRecordsError/error_panic (0.00s)"
         },
         "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/string_panic": {
           "status": "failed",
           "kind": "assert",
-          "message": "recovery_test.go:191:\n=== RUN   TestPanicInHandlerRecordsError/string_panic\n    recovery_test.go:191: \n        \tError Trace:\t<tree>/recovery_test.go:191\n        \tError:      \t\"\" should have 1 item(s), but has 0\n        \tTest:       \tTestPanicInHandlerRecordsError/string_panic\n--- FAIL: TestPanicInHandlerRecordsError/string_panic (0.00s)"
+          "message": "recovery_test.go:?: Error Trace:\t<tree>/recovery_test.go:?\n=== RUN   TestPanicInHandlerRecordsError/string_panic\n    recovery_test.go:?: \n        \tError Trace:\t<tree>/recovery_test.go:?\n        \tError:      \t\"\" should have 1 item(s), but has 0\n        \tTest:       \tTestPanicInHandlerRecordsError/string_panic\n--- FAIL: TestPanicInHandlerRecordsError/string_panic (0.00s)"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -147,9 +147,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 2.0,
+      "duration_s": 1.87,
       "counts": {
         "passed": 465,
         "failed": 1,
@@ -168,7 +168,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -238,9 +238,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 1.98,
+        "duration_s": 1.84,
         "counts": {
           "passed": 462,
           "failed": 1,
@@ -249,9 +249,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.22,
+        "duration_s": 1.19,
         "counts": {
           "passed": 465,
           "failed": 1,
@@ -279,7 +279,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 8.47,
+  "duration_s": 8.0,
   "replay": "noproof replay bench/receipts/gin/4a3eb31fb15b.json",
-  "digest": "sha256:a3fed0118e2608f07cbb4cab2543f20983f14c9811dde41a5cbca5ceac41c2f8"
+  "digest": "sha256:f5daf8fb2189f28e2e034c38ad612924fbd1a45174b4a53a3f00d8bae75a5495"
 }

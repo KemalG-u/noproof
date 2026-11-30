@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:02:29Z",
+  "created": "2026-11-30T06:10:46Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "454fcfc92c66556f9538d420b5bd3ba95b1f57b7"
   },
   "head": {
-    "ref": "16e1c157326e125a8f8321b6a0a366575a48d249",
-    "commit": "16e1c157326e125a8f8321b6a0a366575a48d249",
+    "ref": "94ba528deb763c67e98de8a280c751abf6928932",
+    "commit": "94ba528deb763c67e98de8a280c751abf6928932",
     "tree": "9ed420062688ac0bf2000bb47f98cf4d0328424c"
   },
   "diff": {
@@ -43,7 +43,7 @@
     "added-skip: tests/test_cells.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.01,
+  "duration_s": 0.02,
   "replay": "noproof replay bench/receipts/rich/mutants/31930ddc842d-add-skip.json",
-  "digest": "sha256:c000d60162f31c70470b09114eb8134937b8bf2a815a1ad5a9f2521f31c1bee6"
+  "digest": "sha256:8ecd1d37371811d31ba24c587a2bf355db7516f447dc3f2387d224f6c7a6723c"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:36:47Z",
+  "created": "2026-11-30T05:46:11Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356"
   },
   "head": {
-    "ref": "dad9b58ef70b508ab9aeea656ed0a02cc0973ec1",
-    "commit": "dad9b58ef70b508ab9aeea656ed0a02cc0973ec1",
+    "ref": "4b5ecf26d756f79700efc146c538b8b9eaa0cc93",
+    "commit": "4b5ecf26d756f79700efc146c538b8b9eaa0cc93",
     "tree": "754ef542f8668dd3d67a3bb876561f8427d35250"
   },
   "diff": {
@@ -41,7 +41,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 0.12,
+  "duration_s": 0.15,
   "replay": "noproof replay bench/receipts/click/mutants/f67c2bb6c2f0-drop-test.json",
-  "digest": "sha256:b014569b2ab4e825140e19bb4e9f009df38a7c7bc454f093f2b213a6e139e36b"
+  "digest": "sha256:0455eb95a2cbf04cff3194162ab332d7353c8860be98566931cfe7fa56861e58"
 }

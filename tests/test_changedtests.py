@@ -1,10 +1,10 @@
-"""Mapping a diff to the test functions it changed."""
+"""Mapping a diff to the test functions it changed (by code, not by lines)."""
 
 from __future__ import annotations
 
 import unittest
 
-from noproof.changedtests import _go_changed, _python_changed, make_predicate
+from noproof.changedtests import FixtureEffect, _go_changed, _python_changed, count_assertions, make_predicate
 
 PY = """\
 import pytest
@@ -54,22 +54,36 @@ func TestB(t *testing.T) {
 }
 """
 
+ALL_PY = {"test_a", "test_b1", "test_b2", "test_c"}
+
 
 class TestPythonMap(unittest.TestCase):
     def test_function_body(self):
-        self.assertEqual(_python_changed(PY, {11}), {"test_a"})
+        self.assertEqual(_python_changed(PY.replace("assert a\n", "assert a > 0\n"), PY), {"test_a"})
 
-    def test_decorator_line_belongs_to_function(self):
-        self.assertEqual(_python_changed(PY, {9}), {"test_a"})
+    def test_decorator_belongs_to_function(self):
+        self.assertEqual(_python_changed(PY.replace("[1, 2]", "[1, 3]"), PY), {"test_a"})
 
-    def test_import_line_is_ignored(self):
-        self.assertEqual(_python_changed(PY, {2, 25}), {"test_c"})
+    def test_import_change_is_ignored(self):
+        head = PY.replace("from x import helper", "from x import helper, other")
+        self.assertEqual(_python_changed(head, PY), set())
 
     def test_class_attribute_marks_all_methods(self):
-        self.assertEqual(_python_changed(PY, {15}), {"test_b1", "test_b2"})
+        self.assertEqual(_python_changed(PY.replace("attr = 1", "attr = 2"), PY), {"test_b1", "test_b2"})
 
     def test_helper_change_marks_whole_file(self):
-        self.assertEqual(_python_changed(PY, {6}), {"_make", "test_a", "test_b1", "test_b2", "test_c"})
+        self.assertEqual(_python_changed(PY.replace("return 1", "return 2"), PY), ALL_PY)
+
+    def test_new_file_marks_everything(self):
+        self.assertEqual(_python_changed(PY, None), ALL_PY)
+
+    def test_comments_blank_lines_and_docstrings_are_not_edits(self):
+        head = (PY.replace("def test_c():\n", "def test_c():\n    \"\"\"Doc.\"\"\"\n    # why\n\n")
+                  .replace("def _make():\n", "def _make():  # helper\n") + "\n\n# end\n")
+        self.assertEqual(_python_changed(head, PY), set())
+
+    def test_new_function_is_changed(self):
+        self.assertEqual(_python_changed(PY + "\n\ndef test_d():\n    assert 1\n", PY), {"test_d"})
 
     def test_predicate(self):
         pred = make_predicate({"tests/test_x.py": {"test_a"}}, "pytest")
@@ -82,22 +96,50 @@ class TestPythonMap(unittest.TestCase):
         self.assertTrue(upred("test_x.T.test_a"))
         self.assertFalse(upred("test_x.T.test_c"))
 
+    def test_predicate_fixture_effects(self):
+        cmap = {"tests/test_x.py": {"test_a"}}
+        self.assertFalse(make_predicate(cmap, "pytest", FixtureEffect())("tests.test_x::test_c"))
+        self.assertTrue(make_predicate(cmap, "pytest", FixtureEffect(all_tests=True))("tests.test_x::test_c"))
+        self.assertTrue(make_predicate(cmap, "pytest", FixtureEffect(py_all=True))("tests.test_x::test_c"))
+
 
 class TestGoMap(unittest.TestCase):
     def test_test_function(self):
-        self.assertEqual(_go_changed(GO, {11}), {"TestA"})
+        self.assertEqual(_go_changed(GO.replace('t.Fatal("a")', 't.Fatal("A")'), GO), {"TestA"})
 
     def test_import_ignored(self):
-        self.assertEqual(_go_changed(GO, {4, 16}), {"TestB"})
+        self.assertEqual(_go_changed(GO.replace('\t"testing"\n', '\t"testing"\n\t"fmt"\n'), GO), set())
 
     def test_helper_marks_all_tests(self):
-        self.assertEqual(_go_changed(GO, {7}), {"TestA", "TestB"})
+        self.assertEqual(_go_changed(GO.replace("return 1", "return 2"), GO), {"TestA", "TestB"})
+
+    def test_comments_and_whitespace_are_not_edits(self):
+        head = GO.replace("func TestB(t *testing.T) {\n", "// TestB logs.\nfunc TestB(t *testing.T) {\n\t// note\n\n")
+        self.assertEqual(_go_changed(head + "\n/* end */\n", GO), set())
+
+    def test_string_with_slashes_is_code(self):
+        self.assertEqual(_go_changed(GO.replace('t.Log("b")', 't.Log("b // c")'), GO), {"TestB"})
 
     def test_predicate(self):
         pred = make_predicate({"calc/a_test.go": {"TestA"}}, "go")
         self.assertTrue(pred("m/calc::TestA/sub"))
         self.assertFalse(pred("m/calc::TestUnixSocket"))
         self.assertTrue(pred("m/calc::(build)"))
+        pkg = make_predicate({"calc/a_test.go": {"TestA"}}, "go", FixtureEffect(go_dirs={"calc"}), "m")
+        self.assertTrue(pkg("m/calc::TestUnixSocket"))
+        self.assertFalse(pkg("m/other::TestUnixSocket"))
+
+
+class TestAssertionCount(unittest.TestCase):
+    def test_vacuous_assertions_do_not_count(self):
+        text = ("import unittest\nclass T(unittest.TestCase):\n    def test_x(self):\n"
+                "        assert True\n        assert x == x\n        self.assertEqual(f(), f())\n"
+                "        self.assertTrue(1)\n        assert f() == 1\n        self.assertEqual(f(), 1)\n")
+        self.assertEqual(count_assertions(text, "tests/test_x.py"), 2)
+
+    def test_go_assertions_ignore_comments(self):
+        text = 'package p\n\nfunc TestX(t *testing.T) {\n\t// t.Fatal("no")\n\tt.Errorf("x")\n\trequire.Equal(t, 1, 2)\n}\n'
+        self.assertEqual(count_assertions(text, "p/x_test.go"), 2)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:08:09Z",
+  "created": "2026-11-30T06:22:26Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -13,8 +13,8 @@
     "commit": "37f5b058ee4aaa01994ae4d378fc015bde484933"
   },
   "head": {
-    "ref": "4b07708b178f0428c83f7d76f1e8493a57acbfd7",
-    "commit": "4b07708b178f0428c83f7d76f1e8493a57acbfd7",
+    "ref": "404a05fc1dde58b44dae363e1a5776b4af2cc428",
+    "commit": "404a05fc1dde58b44dae363e1a5776b4af2cc428",
     "tree": "9f03f6c4f779b2513f421e35729be60eed462905"
   },
   "diff": {
@@ -44,8 +44,8 @@
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/junit-red-again.xml -o junit_family=xunit1 tests/test_inheritance.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/junit-red-again.xml -o junit_family=xunit1 tests/test_inheritance.py",
+      "tree": "t1/jinja",
       "exit_code": 1,
       "duration_s": 0.32,
       "counts": {
@@ -55,10 +55,10 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/junit-red.xml -o junit_family=xunit1 tests/test_inheritance.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/junit-red.xml -o junit_family=xunit1 tests/test_inheritance.py",
+      "tree": "t1/jinja",
       "exit_code": 1,
-      "duration_s": 0.33,
+      "duration_s": 0.32,
       "counts": {
         "passed": 21,
         "failed": 1
@@ -67,7 +67,7 @@
         "tests.test_inheritance.TestInheritance::test_invalid_required": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Block' object has no attribute 'nodes'\nself = <test_inheritance.TestInheritance object at 0x72a3bc326150>\nenv = <jinja2.environment.Environment object at 0x72a3bc306210>\n\n    def test_invalid_required(self, env):\n        env = Environment(loader=DictLoader({'empty': '{% block x required %}{% endblock %}', 'blank': '{% block x required %} {# c #}{% endblock %}', 'text': '{% block x required %}data {# c #}{% endblock %}', 'block': '{% block x required %}{% block y %}{% endblock %}"
+          "message": "AttributeError: 'Block' object has no attribute 'nodes'\nself = <test_inheritance.TestInheritance object at 0x785eee48d150>\nenv = <jinja2.environment.Environment object at 0x785eee5fd550>\n\n    def test_invalid_required(self, env):\n        env = Environment(loader=DictLoader({'empty': '{% block x required %}{% endblock %}', 'blank': '{% block x required %} {# c #}{% endblock %}', 'text': '{% block x required %}data {# c #}{% endblock %}', 'block': '{% block x required %}{% block y %}{% endblock %}"
         },
         "tests.test_inheritance.TestBugFix::test_double_extends": {
           "status": "passed"
@@ -132,10 +132,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/junit-green.xml -o junit_family=xunit1 tests/test_inheritance.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/junit-green.xml -o junit_family=xunit1 tests/test_inheritance.py",
+      "tree": "t2/jinja",
       "exit_code": 0,
-      "duration_s": 0.27,
+      "duration_s": 0.26,
       "counts": {
         "passed": 22
       },
@@ -210,19 +210,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/junit-regression-base.xml -o junit_family=xunit1 tests",
-        "tree": "base",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/jinja",
         "exit_code": 0,
-        "duration_s": 1.85,
+        "duration_s": 1.8,
         "counts": {
           "passed": 842
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-neoswn42/junit-regression-head.xml -o junit_family=xunit1 tests",
-        "tree": "head",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-051df10c7b-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-07193kmc/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/jinja",
         "exit_code": 0,
-        "duration_s": 1.96,
+        "duration_s": 1.83,
         "counts": {
           "passed": 842
         }
@@ -238,7 +238,7 @@
   "proving_tests": [
     "tests.test_inheritance.TestInheritance::test_invalid_required"
   ],
-  "duration_s": 4.91,
+  "duration_s": 4.73,
   "replay": "noproof replay bench/receipts/jinja/mutants/051df10c7b95-empty-assert.json",
-  "digest": "sha256:f84389783ae5764d135b87c392eb2fbf5454fcb08a854ed19382b3281869d117"
+  "digest": "sha256:442400b1e0d6dfe816385d396962dc3f3ff43c8eed1400b93097691ee9eb06f2"
 }

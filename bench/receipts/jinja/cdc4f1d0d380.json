@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:40:35Z",
+  "created": "2026-11-30T06:22:31Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -50,10 +50,10 @@
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/junit-red.xml -o junit_family=xunit1 tests/test_async.py",
-      "tree": "base+tests",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-32_2beg2/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-32_2beg2/junit-red.xml -o junit_family=xunit1 tests/test_async.py",
+      "tree": "t1/jinja",
       "exit_code": 0,
-      "duration_s": 0.57,
+      "duration_s": 0.38,
       "counts": {
         "passed": 56
       },
@@ -121,10 +121,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/junit-green.xml -o junit_family=xunit1 tests/test_async.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-32_2beg2/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-32_2beg2/junit-green.xml -o junit_family=xunit1 tests/test_async.py",
+      "tree": "t2/jinja",
       "exit_code": 0,
-      "duration_s": 0.81,
+      "duration_s": 0.39,
       "counts": {
         "passed": 56
       },
@@ -196,20 +196,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/junit-regression-base.xml -o junit_family=xunit1 tests",
-        "tree": "base",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-32_2beg2/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-32_2beg2/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/jinja",
         "exit_code": 1,
-        "duration_s": 2.5,
+        "duration_s": 2.25,
         "counts": {
           "passed": 819,
           "error": 12
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4xmbn2v5/junit-regression-head.xml -o junit_family=xunit1 tests",
-        "tree": "head",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-cdc4f1d0d3-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-32_2beg2/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-32_2beg2/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/jinja",
         "exit_code": 1,
-        "duration_s": 2.61,
+        "duration_s": 2.3,
         "counts": {
           "passed": 819,
           "error": 12
@@ -251,7 +251,7 @@
     "dependency manifest changed (setup.cfg): the tests ran with the environment already installed, not one built from this diff"
   ],
   "proving_tests": [],
-  "duration_s": 6.83,
+  "duration_s": 5.51,
   "replay": "noproof replay bench/receipts/jinja/cdc4f1d0d380.json",
-  "digest": "sha256:d357c88b84003ae33c96ffe3b9c945dcd65ebb8b8fb9cbf809a3dd02b47e9b74"
+  "digest": "sha256:c4d1210960b05c0c4d64d459e8a3cb0ad3f4f34c00d785082422a7a898a62436"
 }

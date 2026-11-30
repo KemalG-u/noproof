@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:00:53Z",
+  "created": "2026-11-30T06:20:23Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "fb2583442c4d9bccb75e6d26f1aa6e7c01950db6"
   },
   "head": {
-    "ref": "ec7f35df7b9fc8220f712469858ebee75711b2ca",
-    "commit": "ec7f35df7b9fc8220f712469858ebee75711b2ca",
+    "ref": "2b38941d5970a85ebbbcf528b901161b78ecf87a",
+    "commit": "2b38941d5970a85ebbbcf528b901161b78ecf87a",
     "tree": "29c326835a7ec9930b9f053ca913b5a78da8eff8"
   },
   "diff": {
@@ -43,9 +43,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild|TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard)$ after a panic)",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 4.72,
+      "duration_s": 3.41,
       "counts": {
         "passed": 452,
         "failed": 3,
@@ -55,9 +55,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s . (+ re-run with -skip=^(TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild|TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard)$ after a panic)",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 5.94,
+      "duration_s": 4.17,
       "counts": {
         "passed": 452,
         "failed": 3,
@@ -67,17 +67,17 @@
         "github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: invalid node type [recovered, repanicked]\n10505da, 0xd}, 0x1)\n\t<tree>/tree.go:676 +0x74\ngithub.com/gin-gonic/gin.TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild(0x3eec048dd208?)\n\t<tree>/tree_test.go:1085 +0xfc\ntesting.tRunner(0x3eec048dd208, 0x1c58e28)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: invalid node type [recovered, repanicked]\neb8, {0x10505da, 0xd}, 0x1)\n\t<tree>/tree.go:? +0x74\ngithub.com/gin-gonic/gin.TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild(0x1a5dc7b20248?)\n\t<tree>/tree_test.go:? +0xfc\ntesting.tRunner(0x1a5dc7b20248, 0x1c58d08)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: invalid node type [recovered, repanicked]\n602, 0x3}, 0x1)\n\t<tree>/tree.go:676 +0x74\ngithub.com/gin-gonic/gin.TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard(0x222eecca1d48?)\n\t<tree>/tree_test.go:1047 +0xfc\ntesting.tRunner(0x222eecca1d48, 0x1c58e30)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: invalid node type [recovered, repanicked]\n8, {0x103e602, 0x3}, 0x1)\n\t<tree>/tree.go:? +0x74\ngithub.com/gin-gonic/gin.TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard(0x98b06f95688?)\n\t<tree>/tree_test.go:? +0xfc\ntesting.tRunner(0x98b06f95688, 0x1c58d10)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -143,9 +143,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 3.03,
+      "duration_s": 1.84,
       "counts": {
         "passed": 454,
         "failed": 1,
@@ -161,7 +161,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -231,9 +231,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 2.18,
+        "duration_s": 1.81,
         "counts": {
           "passed": 452,
           "failed": 1,
@@ -242,9 +242,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.66,
+        "duration_s": 1.17,
         "counts": {
           "passed": 454,
           "failed": 1,
@@ -271,7 +271,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 17.71,
+  "duration_s": 12.53,
   "replay": "noproof replay bench/receipts/gin/mutants/472d086af2ac-empty-assert.json",
-  "digest": "sha256:4674ad16c393d8923ca5731faf2789ed1d8ab50b4c2c36721905ac306a9be268"
+  "digest": "sha256:02d88f1fdfaf36ea3f4e41e0126db3d7ac8ca178a39ea4b912faf3b82eec62f7"
 }

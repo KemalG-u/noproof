@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:53:30Z",
+  "created": "2026-11-30T06:14:46Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -42,9 +42,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 0.95,
+      "duration_s": 0.89,
       "counts": {
         "passed": 1619,
         "skipped": 5,
@@ -54,9 +54,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 4.02,
+      "duration_s": 3.68,
       "counts": {
         "passed": 1619,
         "skipped": 5,
@@ -66,7 +66,7 @@
         "github.com/urfave/cli/v3::TestFishCompletionPersistentFlags": {
           "status": "failed",
           "kind": "assert",
-          "message": "fish_test.go:164:\nfish_seen_subcommand_from help h' -a 'help' -d 'Shows a list of commands or help for one command'\\ncomplete -c greet -n '__fish_seen_subcommand_from exec; and __fish_seen_subcommand_from help h' -f -l verbose\\ncomplete -c greet -n '__fish_seen_subcommand_from exec; and __fish_seen_subcommand_from help h' -f -l name -r\\n\" should not contain \"__fish_seen_subcommand_from exec' -f -l verbose\"\n        \tTest:       \tTestFishCompletionPersistentFlags\n--- FAIL: TestFishCompletionPersistentFlags (0.00s)"
+          "message": "fish_test.go:?: Error Trace:\t<tree>/fish_test.go:?\nfish_seen_subcommand_from help h' -a 'help' -d 'Shows a list of commands or help for one command'\\ncomplete -c greet -n '__fish_seen_subcommand_from exec; and __fish_seen_subcommand_from help h' -f -l verbose\\ncomplete -c greet -n '__fish_seen_subcommand_from exec; and __fish_seen_subcommand_from help h' -f -l name -r\\n\" should not contain \"__fish_seen_subcommand_from exec' -f -l verbose\"\n        \tTest:       \tTestFishCompletionPersistentFlags\n--- FAIL: TestFishCompletionPersistentFlags (0.00s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -132,9 +132,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 4.06,
+      "duration_s": 3.79,
       "counts": {
         "passed": 1620,
         "skipped": 5
@@ -211,9 +211,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 4.42,
+        "duration_s": 3.84,
         "counts": {
           "passed": 1620,
           "skipped": 5
@@ -221,9 +221,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 1.0,
+        "duration_s": 1.09,
         "counts": {
           "passed": 1620,
           "skipped": 5
@@ -240,7 +240,7 @@
   "proving_tests": [
     "github.com/urfave/cli/v3::TestFishCompletionPersistentFlags"
   ],
-  "duration_s": 14.8,
+  "duration_s": 13.67,
   "replay": "noproof replay bench/receipts/cli/ce39339c4736.json",
-  "digest": "sha256:f3308b202a657ab9b6e31def5ef5b382027a25c85ca62b73a5ab2417acefcb13"
+  "digest": "sha256:f54d747ad4f2028a3a578f5a19fb80439168b7d46d275c79d0105112534b0e62"
 }

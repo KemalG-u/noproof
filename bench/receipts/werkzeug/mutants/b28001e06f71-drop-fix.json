@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:41:28Z",
+  "created": "2026-11-30T05:50:52Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,8 +13,8 @@
     "commit": "855665483334f8ae45d0b847351083617f81c4f8"
   },
   "head": {
-    "ref": "cf9678a88b5c819e8a2ddcb8b72222e5894ca0ee",
-    "commit": "cf9678a88b5c819e8a2ddcb8b72222e5894ca0ee",
+    "ref": "7b29350417c89dba287b453696c4e2704cc19fc8",
+    "commit": "7b29350417c89dba287b453696c4e2704cc19fc8",
     "tree": "cb4a19ba53a1baac66d60159b708271f1073576d"
   },
   "diff": {
@@ -42,10 +42,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ldmcl5o4/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ldmcl5o4/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-luczid0p/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-luczid0p/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "tree": "t1/werkzeug",
       "exit_code": 1,
-      "duration_s": 0.49,
+      "duration_s": 0.56,
       "counts": {
         "passed": 98,
         "failed": 3
@@ -69,17 +69,17 @@
         "tests.test_datastructures.TestCacheControl::test_min_fresh": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert '*' is None\n +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\nself = <test_datastructures.TestCacheControl object at 0x7ce18dfd68a0>\n\n    def test_min_fresh(self):\n        cc = ds.RequestCacheControl([(\"min-fresh\", \"0\")])\n        assert cc.min_fresh == 0\n        cc = ds.RequestCacheControl([(\"min-fresh\", None)])\n>       assert cc.min_fresh is None\nE       AssertionError: assert '*' is None\nE        +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\n"
+          "message": "AssertionError: assert '*' is None\n +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\nself = <test_datastructures.TestCacheControl object at 0x76a0a29caae0>\n\n    def test_min_fresh(self):\n        cc = ds.RequestCacheControl([(\"min-fresh\", \"0\")])\n        assert cc.min_fresh == 0\n        cc = ds.RequestCacheControl([(\"min-fresh\", None)])\n>       assert cc.min_fresh is None\nE       AssertionError: assert '*' is None\nE        +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\n"
         },
         "tests.test_datastructures.TestCacheControl::test_must_understand": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\nself = <test_datastructures.TestCacheControl object at 0x7ce18dfd6ae0>\n\n    def test_must_understand(self):\n        cc = ds.ResponseCacheControl([(\"must-understand\", None)])\n>       assert cc.must_understand is True\nE       AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\n\ntests/test_datastructures.py:972: AttributeError"
+          "message": "AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\nself = <test_datastructures.TestCacheControl object at 0x76a0a29cad20>\n\n    def test_must_understand(self):\n        cc = ds.ResponseCacheControl([(\"must-understand\", None)])\n>       assert cc.must_understand is True\nE       AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\n\ntests/test_datastructures.py:?: AttributeError"
         },
         "tests.test_datastructures.TestCacheControl::test_no_transform": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert None is True\n +  where None = <RequestCacheControl no-transform=None>.no_transform\nself = <test_datastructures.TestCacheControl object at 0x7ce18dfd6840>\n\n    def test_no_transform(self):\n        cc = ds.RequestCacheControl([(\"no-transform\", None)])\n>       assert cc.no_transform is True\nE       assert None is True\nE        +  where None = <RequestCacheControl no-transform=None>.no_transform\n\ntests/test_datastructures.py:958: AssertionError"
+          "message": "assert None is True\n +  where None = <RequestCacheControl no-transform=None>.no_transform\nself = <test_datastructures.TestCacheControl object at 0x76a0a29ca780>\n\n    def test_no_transform(self):\n        cc = ds.RequestCacheControl([(\"no-transform\", None)])\n>       assert cc.no_transform is True\nE       assert None is True\nE        +  where None = <RequestCacheControl no-transform=None>.no_transform\n\ntests/test_datastructures.py:?: AssertionError"
         },
         "tests.test_datastructures.TestCacheControl::test_repr": {
           "status": "passed"
@@ -368,7 +368,7 @@
     "tests-only change and the tests do not pass: tests.test_datastructures.TestCacheControl::test_min_fresh, tests.test_datastructures.TestCacheControl::test_must_understand, tests.test_datastructures.TestCacheControl::test_no_transform"
   ],
   "proving_tests": [],
-  "duration_s": 0.65,
+  "duration_s": 0.78,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/b28001e06f71-drop-fix.json",
-  "digest": "sha256:8e85044536e3af9584a3dda934f9ed8304a9e56ade0d3153fda0d6d4f5be7a76"
+  "digest": "sha256:64ffe5af89ce8b0a69cce106d35bf59e50e98bca804cebe572d6c632f134062a"
 }

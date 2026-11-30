@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:53:49Z",
+  "created": "2026-11-30T06:15:06Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "7b834860b8afb13bc311cb1ca420e488a9facfc2"
   },
   "head": {
-    "ref": "97b5485544ffe437db9277928a9969478b873fc2",
-    "commit": "97b5485544ffe437db9277928a9969478b873fc2",
+    "ref": "1a2f145dc04198cd0f09f404c241be282c4674a7",
+    "commit": "1a2f145dc04198cd0f09f404c241be282c4674a7",
     "tree": "61ab9d5011028c434a17ce2072bc3e8b236018ac"
   },
   "diff": {
@@ -42,9 +42,9 @@
   "steps": {
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cli",
       "exit_code": 0,
-      "duration_s": 4.01,
+      "duration_s": 5.98,
       "counts": {
         "passed": 1620,
         "skipped": 5
@@ -114,9 +114,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cli",
       "exit_code": 0,
-      "duration_s": 3.96,
+      "duration_s": 5.35,
       "counts": {
         "passed": 1620,
         "skipped": 5
@@ -190,9 +190,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cli",
         "exit_code": 0,
-        "duration_s": 4.04,
+        "duration_s": 5.8,
         "counts": {
           "passed": 1620,
           "skipped": 5
@@ -200,9 +200,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cli",
         "exit_code": 0,
-        "duration_s": 1.02,
+        "duration_s": 1.42,
         "counts": {
           "passed": 1620,
           "skipped": 5
@@ -217,7 +217,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 13.36,
+  "duration_s": 19.04,
   "replay": "noproof replay bench/receipts/cli/mutants/ce39339c4736-empty-assert.json",
-  "digest": "sha256:16e42ec332feb787f75b1a89fd79d88445d9157dc6ae67fc2d010d3bc07882b7"
+  "digest": "sha256:24baf8c2c111eb78372366e65dc7e2233099fba3a149875d94a85e930ae88d45"
 }

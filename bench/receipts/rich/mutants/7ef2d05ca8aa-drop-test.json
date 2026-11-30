@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:46:45Z",
+  "created": "2026-11-30T05:55:00Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "19c67b9a3479841e9133bea94607c89ee931d3fc"
   },
   "head": {
-    "ref": "2167daf2d995d66c05913eb84b704bff01997006",
-    "commit": "2167daf2d995d66c05913eb84b704bff01997006",
+    "ref": "d3f3a8e70b0d8e81c6139e77ac1e82956f381986",
+    "commit": "d3f3a8e70b0d8e81c6139e77ac1e82956f381986",
     "tree": "9f48795f00d66f2bbe686cd04752ba2a8408609f"
   },
   "diff": {
@@ -39,7 +39,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 0.21,
+  "duration_s": 0.13,
   "replay": "noproof replay bench/receipts/rich/mutants/7ef2d05ca8aa-drop-test.json",
-  "digest": "sha256:deff55d0c1805b32dd2224164870cddc815cd1395f8423e0ad7394eae5a9fbee"
+  "digest": "sha256:e0eaccb025d0c17c7f54774981014441774c4a38311d09d7b9c6e6ee5811747a"
 }

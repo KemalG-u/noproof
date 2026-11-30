@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `37f5b058ee` -> head `4b07708b17` | runner `pytest` | 4.91 s
+Base `37f5b058ee` -> head `404a05fc1d` | runner `pytest` | 4.73 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -15,4 +15,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/jinja/mutants/051df10c7b95-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `9f03f6c4f779` | sha256:f84389783ae5</sub>
+<sub>noproof 0.1.0 | tree `9f03f6c4f779` | sha256:442400b1e0d6</sub>

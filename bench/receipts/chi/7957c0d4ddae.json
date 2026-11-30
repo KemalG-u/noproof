@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:29:54Z",
+  "created": "2026-11-30T06:15:29Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -32,7 +32,8 @@
   },
   "changed_tests": {
     "middleware/compress_test.go": [
-      "TestCompressor"
+      "TestCompressor",
+      "TestCompressorWildcards"
     ]
   },
   "runner": {
@@ -42,9 +43,9 @@
   "steps": {
     "red": {
       "command": "go test -json -count=1 -timeout=840s ./middleware",
-      "tree": "base+tests",
+      "tree": "t1/chi",
       "exit_code": 0,
-      "duration_s": 26.07,
+      "duration_s": 25.97,
       "counts": {
         "passed": 65
       },
@@ -113,9 +114,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s ./middleware",
-      "tree": "head",
+      "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 26.12,
+      "duration_s": 26.02,
       "counts": {
         "passed": 65
       },
@@ -188,18 +189,18 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s ./middleware",
-        "tree": "base",
+        "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 25.84,
+        "duration_s": 26.04,
         "counts": {
           "passed": 66
         }
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s ./middleware",
-        "tree": "head",
+        "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 25.53,
+        "duration_s": 25.61,
         "counts": {
           "passed": 65
         }
@@ -216,7 +217,7 @@
   "disappeared_tests": [
     "github.com/go-chi/chi/v5/middleware::TestCompressor/test_is_used_and_side_effect_is_cleared_after_close"
   ],
-  "duration_s": 103.69,
+  "duration_s": 103.75,
   "replay": "noproof replay bench/receipts/chi/7957c0d4ddae.json",
-  "digest": "sha256:a96bc09d300d8f6b9a3165364ed9f82dab4a89f15254ed7e5c27762dedf91bb8"
+  "digest": "sha256:a9e0c6bb2627def22fc53c10bf5b0b478e06a90edf1e09808a4ab9c0aedf235c"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:50:52Z",
+  "created": "2026-11-30T05:59:54Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "15d09a3bbc20372cd87e48f17f7c9381c8220a0f"
   },
   "head": {
-    "ref": "5cd67a4f4bf6140c3b255e15ce1c95577a7b1776",
-    "commit": "5cd67a4f4bf6140c3b255e15ce1c95577a7b1776",
+    "ref": "2b45291f6fcc87723addc21c4d69387bf9a17875",
+    "commit": "2b45291f6fcc87723addc21c4d69387bf9a17875",
     "tree": "566a3af49016f19337743bdbe042b2255eec21ae"
   },
   "diff": {
@@ -42,10 +42,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-9ae170a936-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-jye24bzq/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-jye24bzq/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-9ae170a936-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bc25s591/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bc25s591/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
+      "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 1.04,
+      "duration_s": 1.01,
       "counts": {
         "passed": 31,
         "failed": 1
@@ -157,7 +157,7 @@
     "tests-only change and the tests do not pass: tests.test_urlparse::test_param_with_existing_escape_requires_encoding"
   ],
   "proving_tests": [],
-  "duration_s": 1.22,
+  "duration_s": 1.18,
   "replay": "noproof replay bench/receipts/httpx/mutants/9ae170a936df-drop-fix.json",
-  "digest": "sha256:3cedbed922e59ae699de912b76971238bdd73a0dbe44813e46e1066f18d677f9"
+  "digest": "sha256:4c8653f5cda1badb3c29dc897f248437c5e65f9c46bd2bf54856af33c752d497"
 }

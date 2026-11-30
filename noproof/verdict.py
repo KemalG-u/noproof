@@ -47,32 +47,31 @@ class Decision:
 
 
 _HEX = re.compile(r"0x[0-9a-fA-F]+")
-_GO_POS = re.compile(r"(\w+\.go):\d+(:\d+)?")
-_PY_LINE = re.compile(r"\bline \d+")
-_PATH = re.compile(r"(?<![\w.])(?:[A-Za-z]:)?/[^\s'\"(),:]*")
-_TMP = re.compile(r"/(?:tmp|var/folders|private/var)/\S*")
+_GO_POS = re.compile(r"\w+_test\.go:")
+_TMP = re.compile(r"(?<![\w.<>])/(?:tmp|var/folders|private/var)/[^\s'\"(),:]*")
 _DUR = re.compile(r"\b\d+(\.\d+)?(ns|µs|us|ms|s)\b")
 
 
 def _norm_line(line: str) -> str:
-    # Paths differ between worktrees, venvs and temp dirs, and pytest truncates
-    # long ones ('/home/u/p...head/instance'), so any absolute path is blanked.
-    line = _PATH.sub("<path>", line)
-    line = _HEX.sub("0x?", line)
-    line = _GO_POS.sub(r"\1", line)
-    line = _PY_LINE.sub("line ?", line)
+    # Only roots that differ between runs are blanked: the worktree, venv and
+    # temp prefixes (prove._normalize turns the first two into <tree>/<venv>),
+    # temp paths, addresses and durations. Other paths and line numbers stay,
+    # so "/a" vs "/admin/delete" or other_test.go:7 vs :10 stay different;
+    # prove._normalize blanks line numbers only in files the diff changed.
     line = _TMP.sub("<tmp>", line)
+    line = _HEX.sub("0x?", line)
     line = _DUR.sub("<dur>", line)
-    return " ".join(line.split())[:200]
+    return " ".join(line.split())[:300]
 
 
 def failure_signature(r: TestResult) -> tuple[str, str]:
-    """(kind, first message line), with addresses, line numbers, temp paths and
-    durations blanked: two failures with the same signature are the same failure."""
+    """(kind, first message line), with addresses, temp paths and durations
+    blanked: two failures with the same signature are the same failure. For Go
+    the line is the first failing position plus the message line after it."""
     lines = [ln.strip() for ln in (r.message or "").splitlines() if ln.strip()]
     first = next((ln for ln in lines if ln.startswith("panic:")), None)
     if first is None:
-        first = next((ln for ln in lines if _GO_POS.search(ln) and "_test.go" in ln), None)
+        first = next((ln for ln in lines if _GO_POS.search(ln)), None)
     if first is None:
         first = lines[0] if lines else ""
     return r.kind, _norm_line(first)
@@ -156,9 +155,22 @@ class Comparison:
     regressions: list[str] = field(default_factory=list)
     disappeared: list[str] = field(default_factory=list)  # gone, nothing replaced them: TAMPERED
     replaced: list[str] = field(default_factory=list)  # gone, new tests appeared next to them: NO-PROOF
-    reparametrized: list[str] = field(default_factory=list)  # same function, ids changed, no fewer cases
+    reparametrized: list[str] = field(default_factory=list)  # same case under a shifted auto-id, or gained params
     skipped: list[str] = field(default_factory=list)
     allowed: list[str] = field(default_factory=list)
+
+
+_AUTO_ID = re.compile(r"^([A-Za-z_][A-Za-z_]*?)\d+$")
+
+
+def _norm_id(tid: str) -> str:
+    """A test id with pytest's positional auto-ids (``x0``, ``args12``) and Go's
+    duplicate-name suffixes (``#01``) blanked: these numbers shift when a case
+    is inserted before them, without the case itself changing."""
+    if "[" in tid and tid.endswith("]"):
+        head, _, params = tid[:-1].partition("[")
+        tid = head + "[" + "-".join(_AUTO_ID.sub(r"\1#", p) for p in params.split("-")) + "]"
+    return re.sub(r"#\d+(?=/|$)", "#", tid)
 
 
 def compare_regression(base: RunResult, head: RunResult, deleted_ok=lambda t: False) -> Comparison:
@@ -168,42 +180,42 @@ def compare_regression(base: RunResult, head: RunResult, deleted_ok=lambda t: Fa
       differently on head;
     - skipped: passed on base and are skipped on head;
     - a test that passed on base and is missing on head is
-      - reparametrized when its function still runs on head with at least as
-        many cases, one of them passing (parameter ids or Go subtest names
-        changed);
-      - replaced when new test functions appeared in the same file, class or
-        package (a rename cannot be told from a deletion plus a new test);
+      - reparametrized when a new passing id on head is the same id once
+        positional auto-ids are blanked (``f[x0]`` -> ``f[x1]``), or when the
+        same case now runs with one more parameter and every instance passes
+        (``f`` -> ``f[asyncio]``, ``f[trio]``; ``f[a]`` -> ``f[asyncio-a]``);
+      - replaced when new test ids appeared in the same function, file, class
+        or package: a renamed or edited case cannot be told from a deleted one
+        (``f[2]`` swapped for ``f[3]``), so it does not count as kept;
       - allowed when its file was deleted under ``[tamper] allow``;
       - otherwise disappeared.
     """
     c = Comparison()
-    base_funcs: dict[str, int] = {}
-    head_funcs: dict[str, int] = {}
-    head_passing: set[str] = set()
-    for t in base.tests:
-        base_funcs[_func_key(t)] = base_funcs.get(_func_key(t), 0) + 1
-    for t, h in head.tests.items():
-        k = _func_key(t)
-        head_funcs[k] = head_funcs.get(k, 0) + 1
-        if h.status == "passed":
-            head_passing.add(k)
     pseudo = [t for t in head.tests if any(m in t for m in LOAD_FAILURE)]
     # a whole file skipped at import time (importorskip, a module-level skip)
     skipped_groups = {_group_key(t) for t in pseudo if head.tests[t].status == "skipped"}
-    new_groups = {_group_key(k) for k in head_funcs
-                  if k not in base_funcs and not any(m in k for m in LOAD_FAILURE)}
-    for t, b in base.tests.items():
-        h = head.tests.get(t)
+    base_funcs = {_func_key(t) for t in base.tests}
+    new_ids = [t for t in head.tests if t not in base.tests and not any(m in t for m in LOAD_FAILURE)]
+    new_func_keys = {_func_key(t) for t in new_ids}
+    new_groups = {_group_key(k) for k in new_func_keys if k not in base_funcs}
+    spare: dict[str, int] = {}
+    for t in new_ids:
+        if head.tests[t].status == "passed":
+            spare[_norm_id(t)] = spare.get(_norm_id(t), 0) + 1
+    for t in sorted(base.tests):
+        b, h = base.tests[t], head.tests.get(t)
         if b.status == "passed":
             if h is None:
-                k = _func_key(t)
                 if deleted_ok(t):
                     c.allowed.append(t)
                 elif _group_key(t) in skipped_groups:
                     c.skipped.append(t)
-                elif k in head_passing and head_funcs.get(k, 0) >= base_funcs.get(k, 0):
+                elif spare.get(_norm_id(t), 0) > 0:
+                    spare[_norm_id(t)] -= 1
                     c.reparametrized.append(t)
-                elif _group_key(t) in new_groups:
+                elif _gained_params(t, head, base):
+                    c.reparametrized.append(t)
+                elif _func_key(t) in new_func_keys or _group_key(t) in new_groups:
                     c.replaced.append(t)
                 else:
                     c.disappeared.append(t)
@@ -216,6 +228,24 @@ def compare_regression(base: RunResult, head: RunResult, deleted_ok=lambda t: Fa
     for name in ("regressions", "disappeared", "replaced", "reparametrized", "skipped", "allowed"):
         setattr(c, name, sorted(getattr(c, name)))
     return c
+
+
+def _gained_params(tid: str, head: RunResult, base: RunResult) -> bool:
+    """The base case runs on head with one more parameter, every instance
+    passing: ``f`` -> ``f[asyncio]``, ``f[trio]``; ``f[a]`` -> ``f[asyncio-a]``."""
+    if "[" in tid and tid.endswith("]"):
+        name, _, params = tid[:-1].partition("[")
+        pieces = params.split("-")
+    else:
+        name, pieces = tid, []
+    cases = []
+    for h, r in head.tests.items():
+        if h in base.tests or not h.startswith(name + "[") or not h.endswith("]"):
+            continue
+        hp = h[len(name) + 1:-1].split("-")
+        if len(hp) > len(pieces) and any(hp[i:i + len(pieces)] == pieces for i in range(len(hp) - len(pieces) + 1)):
+            cases.append(r)
+    return bool(cases) and all(r.status == "passed" for r in cases)
 
 
 def _load_failures(run: RunResult) -> list[str]:
@@ -339,8 +369,9 @@ def decide_runs(
                          + ", ".join(untouched[:3]))
     if cmp.reparametrized:
         d.reparametrized = cmp.reparametrized
-        d.reasons.append(f"{len(cmp.reparametrized)} test id(s) from base are renamed parameter cases or subtests of "
-                         "a function that still runs with at least as many cases: " + ", ".join(cmp.reparametrized[:3]))
+        d.reasons.append(f"{len(cmp.reparametrized)} test id(s) from base run under a new id on head (a shifted "
+                         "auto-numbered parameter id, or a test that gained parameters that all pass): "
+                         + ", ".join(cmp.reparametrized[:3]))
     if flaky:
         d.reasons.append(f"{len(flaky)} red failure(s) did not repeat on a second RED run (flaky, ignored): "
                          + ", ".join(flaky[:3]))

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:58:52Z",
+  "created": "2026-11-30T06:18:35Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -13,8 +13,8 @@
     "commit": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4"
   },
   "head": {
-    "ref": "65c2dc25be2e3c010f1b688f5dbad067a0882400",
-    "commit": "65c2dc25be2e3c010f1b688f5dbad067a0882400",
+    "ref": "ada81a55e4c1328a29c806c614f8dee1a61f57a4",
+    "commit": "ada81a55e4c1328a29c806c614f8dee1a61f57a4",
     "tree": "da4ad0890aa15aca6628d269fd4fd52b242e09da"
   },
   "diff": {
@@ -48,9 +48,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s . ./render (+ re-run with -skip=^(TestRenderHTMLWithoutTemplate)$ after a panic)",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 2.55,
+      "duration_s": 2.7,
       "counts": {
         "passed": 524,
         "failed": 2,
@@ -60,9 +60,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s . ./render (+ re-run with -skip=^(TestRenderHTMLWithoutTemplate)$ after a panic)",
-      "tree": "base+tests",
+      "tree": "t1/gin",
       "exit_code": 1,
-      "duration_s": 3.33,
+      "duration_s": 4.5,
       "counts": {
         "passed": 524,
         "failed": 2,
@@ -72,12 +72,12 @@
         "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]\n0x1791e20, 0x331fe3e88300})\n\t<tree>/render/html.go:93 +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x331fe3eb2d88)\n\t<tree>/render/render_test.go:636 +0xab\ntesting.tRunner(0x331fe3eb2d88, 0x1799810)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]\n0x0}}, {0x1791de0, 0x1b831ed261c0})\n\t<tree>/render/html.go:? +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x1b831ed0ad88)\n\t<tree>/render/render_test.go:? +0xab\ntesting.tRunner(0x1b831ed0ad88, 0x17997d0)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
           "status": "passed"
@@ -143,9 +143,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s . ./render",
-      "tree": "head",
+      "tree": "t2/gin",
       "exit_code": 1,
-      "duration_s": 2.01,
+      "duration_s": 2.45,
       "counts": {
         "passed": 525,
         "failed": 1,
@@ -158,7 +158,7 @@
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
           "kind": "assert",
-          "message": "gin_integration_test.go:264:\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+          "message": "gin_integration_test.go:264: Error Trace:\t<tree>/gin_integration_test.go:264\n=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t<tree>/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
           "status": "passed"
@@ -229,9 +229,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s . ./render",
-        "tree": "base",
+        "tree": "t3/gin",
         "exit_code": 1,
-        "duration_s": 2.03,
+        "duration_s": 2.01,
         "counts": {
           "passed": 519,
           "failed": 1,
@@ -240,9 +240,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s . ./render",
-        "tree": "head",
+        "tree": "t2/gin",
         "exit_code": 1,
-        "duration_s": 1.24,
+        "duration_s": 1.19,
         "counts": {
           "passed": 525,
           "failed": 1,
@@ -268,7 +268,7 @@
   "preexisting_failures": [
     "github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "duration_s": 11.3,
+  "duration_s": 13.16,
   "replay": "noproof replay bench/receipts/gin/mutants/5c6a15f8f956-empty-assert.json",
-  "digest": "sha256:a54095d9609e583b9aee46cb94898553451efbcebac8c364b3f958f5879e600d"
+  "digest": "sha256:33b94d5adda94fb9c0699124fe82b0fcbaa797b95697975b2a73eabee161603b"
 }

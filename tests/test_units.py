@@ -98,6 +98,28 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(t["m/b::(build)"].kind, "compile")
         self.assertNotIn("m/a::(build)", t)
 
+    def test_go_hang_records_the_unfinished_test(self):
+        out = "\n".join(json.dumps(e) for e in [
+            {"Action": "run", "Package": "m/a", "Test": "TestOk"},
+            {"Action": "pass", "Package": "m/a", "Test": "TestOk"},
+            {"Action": "run", "Package": "m/a", "Test": "TestHang"},
+            {"Action": "output", "Package": "m/a", "Output": "panic: test timed out after 30s\n"},
+            {"Action": "fail", "Package": "m/a"},
+        ])
+        t = parse_go_json(out)
+        self.assertEqual((t["m/a::TestHang"].status, t["m/a::TestHang"].kind), ("failed", "timeout"))
+        self.assertNotIn("m/a::(build)", t)
+
+    def test_go_message_line_joins_the_position(self):
+        out = "\n".join(json.dumps(e) for e in [
+            {"Action": "run", "Package": "m/a", "Test": "TestBad"},
+            {"Action": "output", "Package": "m/a", "Test": "TestBad", "Output": "    x_test.go:9: \n"},
+            {"Action": "output", "Package": "m/a", "Test": "TestBad", "Output": "        want 2 got 1\n"},
+            {"Action": "output", "Package": "m/a", "Test": "TestBad", "Output": "--- FAIL: TestBad (0.00s)\n"},
+            {"Action": "fail", "Package": "m/a", "Test": "TestBad"},
+        ])
+        self.assertEqual(parse_go_json(out)["m/a::TestBad"].message.splitlines()[0], "x_test.go:9: want 2 got 1")
+
     def test_cargo(self):
         t = parse_cargo(CARGO_OUT)
         self.assertEqual(t["tests/add.rs::add_works"].status, "passed")
@@ -171,20 +193,40 @@ class TestDecide(unittest.TestCase):
         # renamed: a new function appeared in the same file
         d = decide_runs(red, green, run({"m::old": ("passed",)}), run({"m::new": ("passed",)}), True, None)
         self.assertEqual((d.verdict, d.disappeared), ("NO-PROOF", ["m::old"]))
-        # re-parametrized with at least as many cases: not a disappearance
-        d = decide_runs(red, green, run({"m::f[a]": ("passed",), "m::f[b]": ("passed",)}),
-                        run({"m::f[x]": ("passed",), "m::f[y]": ("passed",)}), True, None)
-        self.assertEqual((d.verdict, d.reparametrized), ("PROVEN", ["m::f[a]", "m::f[b]"]))
+        # shifted auto-ids (a case inserted before them): the same cases
+        d = decide_runs(red, green, run({"m::f[x0]": ("passed",), "m::f[x1]": ("passed",)}),
+                        run({"m::f[x0]": ("passed",), "m::f[x1]": ("passed",), "m::f[x2]": ("passed",)}),
+                        True, None)
+        self.assertEqual((d.verdict, d.reparametrized), ("PROVEN", []))
+        d = decide_runs(red, green, run({"m::f[args0-a]": ("passed",), "m::f[args1-b]": ("passed",)}),
+                        run({"m::f[args1-a]": ("passed",), "m::f[args2-b]": ("passed",), "m::f[args0-z]": ("passed",)}),
+                        True, None)
+        self.assertEqual((d.verdict, d.reparametrized), ("PROVEN", ["m::f[args0-a]", "m::f[args1-b]"]))
+        # a test that gained parameters, all passing
         d = decide_runs(red, green, run({"m::f": ("passed",)}), run({"m::f[asyncio]": ("passed",),
                                                                       "m::f[trio]": ("passed",)}), True, None)
-        self.assertEqual(d.verdict, "PROVEN")
+        self.assertEqual((d.verdict, d.reparametrized), ("PROVEN", ["m::f"]))
+        d = decide_runs(red, green, run({"m::f[a]": ("passed",)}),
+                        run({"m::f[asyncio-a]": ("passed",), "m::f[trio-a]": ("passed",)}), True, None)
+        self.assertEqual((d.verdict, d.reparametrized), ("PROVEN", ["m::f[a]"]))
+        d = decide_runs(red, green, run({"m::f[a]": ("passed",)}),
+                        run({"m::f[asyncio-a]": ("passed",), "m::f[trio-a]": ("failed", "assert")}), True, None)
+        self.assertNotEqual(d.verdict, "PROVEN")
+        # renamed or edited cases, same count: a swap could hide a broken case
+        d = decide_runs(red, green, run({"m::f[1]": ("passed",), "m::f[2]": ("passed",)}),
+                        run({"m::f[1]": ("passed",), "m::f[3]": ("passed",)}), True, None)
+        self.assertEqual((d.verdict, d.disappeared), ("NO-PROOF", ["m::f[2]"]))
         # fewer cases than before: a dropped case, not a rename
         d = decide_runs(red, green, run({"m::f[a]": ("passed",), "m::f[b]": ("passed",)}),
                         run({"m::f[a]": ("passed",)}), True, None)
         self.assertEqual((d.verdict, d.disappeared), ("TAMPERED", ["m::f[b]"]))
-        # Go subtest renamed
+        # Go subtest renamed: replaced, not kept
         d = decide_runs(red, green, run({"p::TestX": ("passed",), "p::TestX/old": ("passed",)}),
                         run({"p::TestX": ("passed",), "p::TestX/new": ("passed",)}), True, None)
+        self.assertEqual((d.verdict, d.disappeared), ("NO-PROOF", ["p::TestX/old"]))
+        # Go duplicate-name suffix shifted
+        d = decide_runs(red, green, run({"p::TestX/a#01": ("passed",)}),
+                        run({"p::TestX/a#02": ("passed",)}), True, None)
         self.assertEqual(d.verdict, "PROVEN")
 
     def test_disappeared_because_head_cannot_load_is_no_proof(self):
@@ -222,6 +264,30 @@ class TestDecide(unittest.TestCase):
         green.tests["u"] = TestResult("error", "error", "ZeroDivisionError: integer division or modulo by zero")
         d = decide_runs(red, green, None, None, True, None, lambda tid: tid == "c")
         self.assertEqual(d.verdict, "NO-PROOF")
+
+
+    def test_signature_keeps_paths_and_lines(self):
+        from noproof.verdict import same_failure
+        a = TestResult("failed", "assert", "AssertionError: '/a' != '/b'")
+        b = TestResult("failed", "assert", "AssertionError: '/admin/delete' != '/b'")
+        self.assertFalse(same_failure(a, b))
+        a = TestResult("failed", "assert", "other_test.go:9: want 2 got 1")
+        b = TestResult("failed", "assert", "other_test.go:12: K broken: 7")
+        self.assertFalse(same_failure(a, b))
+        a = TestResult("failed", "assert", "E at /tmp/pytest-of-u/pytest-3/x0 took 1.2s")
+        b = TestResult("failed", "assert", "E at /tmp/pytest-of-u/pytest-9/x0 took 0.4s")
+        self.assertTrue(same_failure(a, b))
+
+    def test_normalize_blanks_tree_venv_and_moved_lines_only(self):
+        from noproof.prove import _normalize
+        tree = Path("/r/noproof-x/t2/repo")
+        r = RunResult([], "")
+        r.tests = {"m::t[/r/noproof-x/t2/repo/tests]": TestResult(
+            "failed", "assert", "/r/noproof-x/t2/re...sts /v/lib/x.py:3 a_test.go:7 b_test.go:9 tests/m.py\", line 4")}
+        _normalize(r, tree, "/v", {"a_test.go", "m.py"})
+        (tid, res), = r.tests.items()
+        self.assertEqual(tid, "m::t[<tree>/tests]")
+        self.assertEqual(res.message, "<tree> <venv>/lib/x.py:3 a_test.go:? b_test.go:9 tests/m.py\", line ?")
 
 
 if __name__ == "__main__":

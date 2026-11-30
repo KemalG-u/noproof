@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:10:37Z",
+  "created": "2026-11-30T06:13:51Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "e63925d3216142ba2c8d7641d729c6c15f4433e7"
   },
   "head": {
-    "ref": "04af3a4eb973d8a785c8ce6433a2eea3bda88c2e",
-    "commit": "04af3a4eb973d8a785c8ce6433a2eea3bda88c2e",
+    "ref": "8ec8729a6e8f3bd8e84d448a38fe7539efc4a491",
+    "commit": "8ec8729a6e8f3bd8e84d448a38fe7539efc4a491",
     "tree": "b1b45f47fc834ed00ff7d9d94cd87cdeadbf87e7"
   },
   "diff": {
@@ -42,9 +42,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.34,
+      "duration_s": 0.28,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -53,9 +53,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 1.23,
+      "duration_s": 0.6,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -64,7 +64,7 @@
         "github.com/spf13/cobra::TestPlugin": {
           "status": "failed",
           "kind": "assert",
-          "message": "command_test.go:76: Expected to contain:\ne \"kubectl plugin [command] --help\" for more information about a command.\n        \n    command_test.go:76: Expected to contain: \n         kubectl plugin help [path to command]\n        Got:\n         Help provides help for any command in the application.\n        Simply type kubectl-plugin help [path to command] for full details.\n        \n        Usage:\n          kubectl plugin help [command] [flags]\n        \n        Flags:\n          -h, --help   help for help\n        \n--- FAIL: TestPlugin (0.00s)"
+          "message": "command_test.go:?: Expected to contain: help for kubectl plugin\ne \"kubectl plugin [command] --help\" for more information about a command.\n        \n    command_test.go:?: Expected to contain: \n         kubectl plugin help [path to command]\n        Got:\n         Help provides help for any command in the application.\n        Simply type kubectl-plugin help [path to command] for full details.\n        \n        Usage:\n          kubectl plugin help [command] [flags]\n        \n        Flags:\n          -h, --help   help for help\n        \n--- FAIL: TestPlugin (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -130,9 +130,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 1.09,
+      "duration_s": 0.64,
       "counts": {
         "passed": 355
       },
@@ -208,18 +208,18 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 0.85,
+        "duration_s": 0.59,
         "counts": {
           "passed": 355
         }
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.36,
+        "duration_s": 0.25,
         "counts": {
           "passed": 355
         }
@@ -235,7 +235,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestPlugin"
   ],
-  "duration_s": 4.16,
+  "duration_s": 2.47,
   "replay": "noproof replay bench/receipts/cobra/mutants/df547f5fc6ee-empty-assert.json",
-  "digest": "sha256:4306bf4fb76e1e882a0e3b202c4007627879b445c2e1185e17577c9e9aeb36bf"
+  "digest": "sha256:b92470abadb70bc9c55bdbb3ee49cd2de4803112e68f698ff17f23292a8c0d23"
 }

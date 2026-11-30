@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:56:08Z",
+  "created": "2026-11-30T06:17:15Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "adb11e5fb018bb4ef919dade4dd649b5d08fa424"
   },
   "head": {
-    "ref": "3b5095ece459725515ae7f0163929bf3f9af8c65",
-    "commit": "3b5095ece459725515ae7f0163929bf3f9af8c65",
+    "ref": "b1a3ed71e0e93ca92d7ef5d6fb8d4b3bd98dc038",
+    "commit": "b1a3ed71e0e93ca92d7ef5d6fb8d4b3bd98dc038",
     "tree": "233e48201a4ee06367c1e044ff21bb58ca192e21"
   },
   "diff": {
@@ -38,7 +38,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 0.01,
+  "duration_s": 0.02,
   "replay": "noproof replay bench/receipts/cli/mutants/bd73abc74526-drop-test.json",
-  "digest": "sha256:c50b4007d979736d02c704678f241a7b6110b5ae79a7c5e5ba4d5a8b551f307a"
+  "digest": "sha256:e29fb8030c6cd029b004d18e6fbb06aeb4b114470219d17c3fb41006e2372c08"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:11:15Z",
+  "created": "2026-11-30T06:14:12Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "07861c800d0779867f821501b892e635660847d2"
   },
   "head": {
-    "ref": "aba77e0764fcbd8e38b9ef78180a21c64e5e5534",
-    "commit": "aba77e0764fcbd8e38b9ef78180a21c64e5e5534",
+    "ref": "1f4228ff7e5ad802305c42363537a84041968144",
+    "commit": "1f4228ff7e5ad802305c42363537a84041968144",
     "tree": "d84ae883910cc7f0e0ce234b8b9de2de71a9eca8"
   },
   "diff": {
@@ -45,9 +45,9 @@
   "steps": {
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cobra",
       "exit_code": 0,
-      "duration_s": 1.11,
+      "duration_s": 0.47,
       "counts": {
         "passed": 164,
         "skipped": 1
@@ -117,9 +117,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 1.16,
+      "duration_s": 0.47,
       "counts": {
         "passed": 164,
         "skipped": 1
@@ -193,9 +193,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 1.09,
+        "duration_s": 0.43,
         "counts": {
           "passed": 163,
           "skipped": 1
@@ -203,9 +203,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.53,
+        "duration_s": 0.21,
         "counts": {
           "passed": 164,
           "skipped": 1
@@ -220,7 +220,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 4.01,
+  "duration_s": 1.67,
   "replay": "noproof replay bench/receipts/cobra/mutants/de187e874d1c-empty-assert.json",
-  "digest": "sha256:9a68e722b6050a50a33eb1b90d7aeeb1c78832ce7d863f58d8be54a78e88462a"
+  "digest": "sha256:c0e37210ced57e109a129709c1dce47d2a32cc2d097519442d48ed33e4ba8481"
 }

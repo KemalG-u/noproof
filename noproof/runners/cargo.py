@@ -38,7 +38,7 @@ class CargoRunner(Runner):
         if ctx.scratch:
             # One target dir per tree: cargo decides freshness by mtime, so a
             # shared dir lets an older tree silently reuse a newer tree's binary.
-            env["CARGO_TARGET_DIR"] = str(ctx.scratch / f"cargo-target-{Path(tree).name}")
+            env["CARGO_TARGET_DIR"] = str(ctx.scratch / f"cargo-target-{Path(tree).parent.name}")
         code, out, dur, err = run_process(cmd, tree, ctx, env)
         res = RunResult(command=cmd, cwd=str(tree), exit_code=code, duration_s=dur, log_tail=out[-4000:])
         if err:

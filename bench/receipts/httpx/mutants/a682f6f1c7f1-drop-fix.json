@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:49:50Z",
+  "created": "2026-11-30T05:58:48Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "f9abbbbb4898cac96420e5c5b9d34036a94d46bf"
   },
   "head": {
-    "ref": "d57525a755d1bcd7bec561fe96f7bcb6668b027a",
-    "commit": "d57525a755d1bcd7bec561fe96f7bcb6668b027a",
+    "ref": "a58a42209a609f729639cbb1be05428856d54e32",
+    "commit": "a58a42209a609f729639cbb1be05428856d54e32",
     "tree": "88b66efdee5a64fcbd7ed3f6310d4da9fd068b86"
   },
   "diff": {
@@ -40,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2j5fsyut/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2j5fsyut/junit-green.xml -o junit_family=xunit1 tests/test_asgi.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7wivhenk/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7wivhenk/junit-green.xml -o junit_family=xunit1 tests/test_asgi.py",
+      "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 0.92,
+      "duration_s": 1.19,
       "counts": {
         "passed": 20,
         "failed": 2
@@ -76,12 +76,12 @@
         "tests.test_asgi::test_asgi_exc_no_raise[asyncio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get(\"http://www.example.org/\")\n\ntests/test_asgi.py:201: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return await self.request(\nhttpx/_client.py:1530: in request\n    return aw"
+          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get(\"http://www.example.org/\")\n\ntests/test_asgi.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return await self.request(\nhttpx/_client.py:1530: in request\n    return aw"
         },
         "tests.test_asgi::test_asgi_exc_no_raise[trio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get(\"http://www.example.org/\")\n\ntests/test_asgi.py:201: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return await self.request(\nhttpx/_client.py:1530: in request\n    return aw"
+          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get(\"http://www.example.org/\")\n\ntests/test_asgi.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return await self.request(\nhttpx/_client.py:1530: in request\n    return aw"
         },
         "tests.test_asgi::test_asgi_headers[asyncio]": {
           "status": "passed"
@@ -127,7 +127,7 @@
     "tests-only change and the tests do not pass: tests.test_asgi::test_asgi_exc_no_raise[asyncio], tests.test_asgi::test_asgi_exc_no_raise[trio]"
   ],
   "proving_tests": [],
-  "duration_s": 1.05,
+  "duration_s": 1.37,
   "replay": "noproof replay bench/receipts/httpx/mutants/a682f6f1c7f1-drop-fix.json",
-  "digest": "sha256:59303ecec6723ffbc09fd9219d2f7ffd103e058b5ac537ccb3c60e95081bb6db"
+  "digest": "sha256:5a11c8bc86c3d46fa0df5db1aebd69aa72fb588e44e40c4aee0fb11b5da26ec2"
 }

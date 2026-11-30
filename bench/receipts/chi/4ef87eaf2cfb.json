@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:18:02Z",
+  "created": "2026-11-30T06:06:50Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -42,9 +42,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s ./middleware",
-      "tree": "base+tests",
+      "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 26.71,
+      "duration_s": 26.57,
       "counts": {
         "passed": 92,
         "failed": 1
@@ -53,9 +53,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s ./middleware",
-      "tree": "base+tests",
+      "tree": "t1/chi",
       "exit_code": 1,
-      "duration_s": 27.72,
+      "duration_s": 26.97,
       "counts": {
         "passed": 92,
         "failed": 1
@@ -64,7 +64,7 @@
         "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee": {
           "status": "failed",
           "kind": "assert",
-          "message": "wrap_writer_test.go:109: expecting values to be equal but got: '11' and '22'\n=== RUN   TestHttpFancyWriterReadFromByteCountWithTee\n    wrap_writer_test.go:109: expecting values to be equal but got: '11' and '22'\n--- FAIL: TestHttpFancyWriterReadFromByteCountWithTee (0.00s)"
+          "message": "wrap_writer_test.go:?: expecting values to be equal but got: '11' and '22'\n=== RUN   TestHttpFancyWriterReadFromByteCountWithTee\n    wrap_writer_test.go:?: expecting values to be equal but got: '11' and '22'\n--- FAIL: TestHttpFancyWriterReadFromByteCountWithTee (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter": {
           "status": "passed"
@@ -130,9 +130,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s ./middleware",
-      "tree": "head",
+      "tree": "t2/chi",
       "exit_code": 0,
-      "duration_s": 27.39,
+      "duration_s": 27.03,
       "counts": {
         "passed": 93
       },
@@ -208,18 +208,18 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s ./middleware",
-        "tree": "base",
+        "tree": "t3/chi",
         "exit_code": 0,
-        "duration_s": 28.04,
+        "duration_s": 26.94,
         "counts": {
           "passed": 92
         }
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s ./middleware",
-        "tree": "head",
+        "tree": "t2/chi",
         "exit_code": 0,
-        "duration_s": 27.41,
+        "duration_s": 26.61,
         "counts": {
           "passed": 93
         }
@@ -235,7 +235,7 @@
   "proving_tests": [
     "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee"
   ],
-  "duration_s": 137.86,
+  "duration_s": 134.23,
   "replay": "noproof replay bench/receipts/chi/4ef87eaf2cfb.json",
-  "digest": "sha256:86a335880257ac1ee381951505ee709e27d5e75dbe345979d636a6f452a29e42"
+  "digest": "sha256:68aac940fcadfa036234c4e7c0ff4d6f88697eb964c40869e707d50d0d6696f8"
 }

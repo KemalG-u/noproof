@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:09:46Z",
+  "created": "2026-11-30T06:13:30Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "f2878bab8c96afd6e36968af96343b35dbb82a82"
   },
   "head": {
-    "ref": "428068e7bf659b867c9762c8f6eb593b83acad80",
-    "commit": "428068e7bf659b867c9762c8f6eb593b83acad80",
+    "ref": "0f0655c70368b5932b8489a2d9dc685887c789f1",
+    "commit": "0f0655c70368b5932b8489a2d9dc685887c789f1",
     "tree": "16f9295405360fd60cccb3f6aeba0359b7a71618"
   },
   "diff": {
@@ -42,9 +42,9 @@
   "steps": {
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cobra",
       "exit_code": 0,
-      "duration_s": 2.33,
+      "duration_s": 1.02,
       "counts": {
         "passed": 406
       },
@@ -113,9 +113,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 2.84,
+      "duration_s": 0.95,
       "counts": {
         "passed": 406
       },
@@ -188,18 +188,18 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 1.52,
+        "duration_s": 0.94,
         "counts": {
           "passed": 405
         }
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 1.34,
+        "duration_s": 0.43,
         "counts": {
           "passed": 406
         }
@@ -213,7 +213,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 8.2,
+  "duration_s": 3.45,
   "replay": "noproof replay bench/receipts/cobra/mutants/746ef0715872-empty-assert.json",
-  "digest": "sha256:d2653e63bb18445e1edfed731117e7475211e047660f5de89f79d6f7953f61a9"
+  "digest": "sha256:a81808648c85a02942b87f6e967547ccabeadf2ed2f2236d7d945046138fe311"
 }

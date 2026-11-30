@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `da1e108614` -> head `d9307dbcbb` | runner `go` | 8.57 s
+Base `da1e108614` -> head `d9307dbcbb` | runner `go` | 8.16 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -16,4 +16,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/gin/d9307dbcbbe7.json`
 
-<sub>noproof 0.1.0 | tree `164fff679aed` | sha256:87df8aec28b4</sub>
+<sub>noproof 0.1.0 | tree `164fff679aed` | sha256:7ff514cf8661</sub>

@@ -1,9 +1,9 @@
 ### noproof: TAMPERED
 
-Base `9b6ddcddb9` -> head `0bfe4c02d5` | runner `-` | 0.02 s
+Base `9b6ddcddb9` -> head `33648ed9a0` | runner `-` | 0.02 s
 
 > added-skip: middleware/compress_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip("noproof mutant")'
 
 Replay: `noproof replay bench/receipts/chi/mutants/38939062c5df-add-skip.json`
 
-<sub>noproof 0.1.0 | tree `a8a46063665d` | sha256:8fd6220d19b8</sub>
+<sub>noproof 0.1.0 | tree `a8a46063665d` | sha256:41095d96fca8</sub>

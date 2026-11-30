@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:10:57Z",
+  "created": "2026-11-30T06:14:02Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "dbf85f6104904d539cabceebec234e817fa0df0c"
   },
   "head": {
-    "ref": "4ace39c88d873769833cc9ba23285c261844683e",
-    "commit": "4ace39c88d873769833cc9ba23285c261844683e",
+    "ref": "a9cd5bc843064a97899143faff690f83c1e1f96d",
+    "commit": "a9cd5bc843064a97899143faff690f83c1e1f96d",
     "tree": "e149450e2d7f68c96a2ee8faa37a2577a996bb74"
   },
   "diff": {
@@ -43,9 +43,9 @@
   "steps": {
     "red_again": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.43,
+      "duration_s": 0.21,
       "counts": {
         "passed": 219,
         "failed": 1
@@ -54,9 +54,9 @@
     },
     "red": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "base+tests",
+      "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.88,
+      "duration_s": 0.64,
       "counts": {
         "passed": 219,
         "failed": 1
@@ -65,7 +65,7 @@
         "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag": {
           "status": "failed",
           "kind": "assert",
-          "message": "command_test.go:735: LocalFlags expected to contain \"intf\", got \"nil\"\n=== RUN   TestChildFlagShadowsParentPersistentFlag\n    command_test.go:735: LocalFlags expected to contain \"intf\", got \"nil\"\n--- FAIL: TestChildFlagShadowsParentPersistentFlag (0.00s)"
+          "message": "command_test.go:?: LocalFlags expected to contain \"intf\", got \"nil\"\n=== RUN   TestChildFlagShadowsParentPersistentFlag\n    command_test.go:?: LocalFlags expected to contain \"intf\", got \"nil\"\n--- FAIL: TestChildFlagShadowsParentPersistentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -131,9 +131,9 @@
     },
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t2/cobra",
       "exit_code": 0,
-      "duration_s": 0.89,
+      "duration_s": 0.55,
       "counts": {
         "passed": 220
       },
@@ -209,9 +209,9 @@
       ],
       "base": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "base",
+        "tree": "t3/cobra",
         "exit_code": 0,
-        "duration_s": 1.27,
+        "duration_s": 0.65,
         "counts": {
           "passed": 218,
           "skipped": 1
@@ -219,9 +219,9 @@
       },
       "head": {
         "command": "go test -json -count=1 -timeout=840s .",
-        "tree": "head",
+        "tree": "t2/cobra",
         "exit_code": 0,
-        "duration_s": 0.4,
+        "duration_s": 0.31,
         "counts": {
           "passed": 220
         }
@@ -237,7 +237,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag"
   ],
-  "duration_s": 4.01,
+  "duration_s": 2.48,
   "replay": "noproof replay bench/receipts/cobra/mutants/22b617914c88-empty-assert.json",
-  "digest": "sha256:229a94fd8554961a12ab4512cde0fca99b38d6c61e6b5ce411a3ed8d4dbb06af"
+  "digest": "sha256:e5d5f7b5d3b9ae9d4c4eff76f21a0df022010e96034bfca59fe3571aa104da65"
 }

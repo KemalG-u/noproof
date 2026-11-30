@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:46:04Z",
+  "created": "2026-11-30T05:54:24Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -13,8 +13,8 @@
     "commit": "53e632c5218b729da6ac37a35b4b68379dc18999"
   },
   "head": {
-    "ref": "ecae110d8a6f6d4eb5f69e3b24673bf52191d179",
-    "commit": "ecae110d8a6f6d4eb5f69e3b24673bf52191d179",
+    "ref": "68031f9049b6ff6919160072548d8c5ee23a2a90",
+    "commit": "68031f9049b6ff6919160072548d8c5ee23a2a90",
     "tree": "5781e6d5eaa50eebe1e867ddc0eb14aafc85d0f6"
   },
   "diff": {
@@ -31,52 +31,12 @@
   },
   "changed_tests": {
     "tests/test_converters.py": [
-      "save_args",
-      "test_empty",
-      "test_factory_takes_self",
-      "test_fail",
-      "test_falsy",
-      "test_fmt_converter_call",
-      "test_missing_default",
-      "test_none_factory",
-      "test_none_value",
-      "test_not_none",
       "test_pickle",
-      "test_success",
-      "test_success_with_none",
-      "test_success_with_type",
-      "test_sugar",
-      "test_too_many_defaults",
-      "test_truthy",
-      "test_unhashable",
       "test_works_as_adapter"
     ],
     "tests/test_setattr.py": [
-      "__setattr__",
-      "boom",
-      "hook",
-      "takes_all",
-      "test_change",
-      "test_docstring",
-      "test_frozen_attribute",
-      "test_frozen_on_setattr_attribute_is_caught",
-      "test_frozen_on_setattr_class_is_caught",
-      "test_make_class",
-      "test_no_validator_no_converter",
-      "test_pickling_retains_attrs_own",
       "test_pipe",
-      "test_setattr_auto_detect_frozen",
-      "test_setattr_auto_detect_if_no_custom_setattr",
-      "test_setattr_auto_detect_on_setattr",
-      "test_setattr_converter_piped",
-      "test_setattr_inherited_do_not_reset",
-      "test_setattr_inherited_do_not_reset_intermediate",
-      "test_setattr_reset_if_no_custom_setattr",
-      "test_setattr_restore_respects_auto_detect",
-      "test_slotted_class_can_have_custom_setattr",
-      "test_slotted_confused",
-      "test_validate_respects_run_validators_config",
-      "test_validator"
+      "test_setattr_converter_piped"
     ]
   },
   "runner": {
@@ -86,10 +46,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dpcmron2/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dpcmron2/junit-green.xml -o junit_family=xunit1 tests/test_converters.py tests/test_setattr.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rf5_1xe_/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-rf5_1xe_/junit-green.xml -o junit_family=xunit1 tests/test_converters.py tests/test_setattr.py",
+      "tree": "t1/attrs",
       "exit_code": 1,
-      "duration_s": 1.59,
+      "duration_s": 0.89,
       "counts": {
         "failed": 7,
         "passed": 60,
@@ -111,27 +71,27 @@
         "tests.test_converters.TestConverter::test_pickle[False-False]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7f5e567688f0>\ntakes_self = False, takes_field = False\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field="
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7da48ac5cd70>\ntakes_self = False, takes_field = False\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field="
         },
         "tests.test_converters.TestConverter::test_pickle[False-True]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7f5e56768bc0>\ntakes_self = True, takes_field = False\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field=t"
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7da48bc2bf20>\ntakes_self = True, takes_field = False\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field=t"
         },
         "tests.test_converters.TestConverter::test_pickle[True-False]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7f5e56768980>\ntakes_self = False, takes_field = True\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field=t"
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7da48ac5cce0>\ntakes_self = False, takes_field = True\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field=t"
         },
         "tests.test_converters.TestConverter::test_pickle[True-True]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7f5e572779b0>\ntakes_self = True, takes_field = True\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field=ta"
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'. Did you mean: '__class__'?\nself = <tests.test_converters.TestConverter object at 0x7da48ac5cb00>\ntakes_self = True, takes_field = True\n\n    @pytest.mark.parametrize(\"takes_self\", [True, False])\n    @pytest.mark.parametrize(\"takes_field\", [True, False])\n    def test_pickle(self, takes_self, takes_field):\n        \"\"\"\n        Wrapped converters can be pickled.\n        \"\"\"\n        c = Converter(int, takes_self=takes_self, takes_field=ta"
         },
         "tests.test_converters.TestConverter::test_works_as_adapter": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_converters.TestConverter object at 0x7f5e56769250>\n\n    def test_works_as_adapter(self):\n        \"\"\"\n        Converter instances work as adapters and pass the correct arguments to\n        the wrapped converter callable.\n        \"\"\"\n        taken = None\n        instance = object()\n        field = object()\n    \n        def save_args(*args):\n            nonlocal taken\n            taken = args\n            return args[0"
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_converters.TestConverter object at 0x7da48ac5d3d0>\n\n    def test_works_as_adapter(self):\n        \"\"\"\n        Converter instances work as adapters and pass the correct arguments to\n        the wrapped converter callable.\n        \"\"\"\n        taken = None\n        instance = object()\n        field = object()\n    \n        def save_args(*args):\n            nonlocal taken\n            taken = args\n            return args[0"
         },
         "tests.test_converters.TestDefaultIfNone::test_factory_takes_self": {
           "status": "passed"
@@ -229,7 +189,7 @@
         "tests.test_setattr.TestSetAttr::test_pipe": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x7f5e567694c0>\n\n    def test_pipe(self):\n        \"\"\"\n        Multiple hooks are possible, in that case the last return value is\n        used. They can be supplied using the pipe functions or by passing a\n        list to on_setattr.\n        \"\"\"\n        taken = None\n    \n        def takes_all(val, instance, attrib):\n            nonlocal taken\n            taken = val, instance, attrib\n  "
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x7da48ac5d880>\n\n    def test_pipe(self):\n        \"\"\"\n        Multiple hooks are possible, in that case the last return value is\n        used. They can be supplied using the pipe functions or by passing a\n        list to on_setattr.\n        \"\"\"\n        taken = None\n    \n        def takes_all(val, instance, attrib):\n            nonlocal taken\n            taken = val, instance, attrib\n  "
         },
         "tests.test_setattr.TestSetAttr::test_setattr_auto_detect_frozen[False]": {
           "status": "passed"
@@ -252,7 +212,7 @@
         "tests.test_setattr.TestSetAttr::test_setattr_converter_piped": {
           "status": "failed",
           "kind": "assert",
-          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x7f5e56728a70>\n\n    def test_setattr_converter_piped(self):\n        \"\"\"\n        If a converter is used, it is piped through the on_setattr hooks.\n    \n        Regression test for https://github.com/python-attrs/attrs/issues/1327\n        \"\"\"\n    \n        @attr.define  # converter on setattr is implied in NG\n        class C:\n            x = attr.field(converter=[int])\n    \n        c = C"
+          "message": "AttributeError: 'Converter' object has no attribute '__call__'\nself = <tests.test_setattr.TestSetAttr object at 0x7da48ac90c20>\n\n    def test_setattr_converter_piped(self):\n        \"\"\"\n        If a converter is used, it is piped through the on_setattr hooks.\n    \n        Regression test for https://github.com/python-attrs/attrs/issues/1327\n        \"\"\"\n    \n        @attr.define  # converter on setattr is implied in NG\n        class C:\n            x = attr.field(converter=[int])\n    \n        c = C"
         },
         "tests.test_setattr.TestSetAttr::test_setattr_inherited_do_not_reset[False]": {
           "status": "passed"
@@ -322,7 +282,7 @@
     "tests-only change and the tests do not pass: tests.test_converters.TestConverter::test_pickle[False-False], tests.test_converters.TestConverter::test_pickle[False-True], tests.test_converters.TestConverter::test_pickle[True-False], tests.test_converters.TestConverter::test_pickle[True-True], tests.test_converters.TestConverter::test_works_as_adapter"
   ],
   "proving_tests": [],
-  "duration_s": 1.88,
+  "duration_s": 1.07,
   "replay": "noproof replay bench/receipts/attrs/mutants/6fda0a4e086b-drop-fix.json",
-  "digest": "sha256:177815563051859624584a575dc258cbd5868503e950c400d28eb8034a545a20"
+  "digest": "sha256:1b68e7af6f7f1d6a3b5b61d88a128a88613801fb2d8842fe851ece778a5847c4"
 }

@@ -75,12 +75,32 @@ class GoRunner(Runner):
 _GO_FAIL_LINE = re.compile(r"^\s+\w+_test\.go:\d+:")
 
 
+def _fail_head(lines: list[str]) -> str:
+    """The first panic line, else the first ``x_test.go:N:`` line joined with
+    the message line under it (t.Errorf("\\nwant ...") puts the message there)."""
+    head = next((ln.strip() for ln in lines if ln.startswith("panic:")), None)
+    if head is not None:
+        return head
+    for i, ln in enumerate(lines):
+        if _GO_FAIL_LINE.match(ln):
+            indent = len(ln) - len(ln.lstrip())
+            for nxt in lines[i + 1:]:
+                if not nxt.strip():
+                    continue
+                if len(nxt) - len(nxt.lstrip()) > indent and not nxt.lstrip().startswith(("--- ", "=== ")):
+                    return ln.strip() + " " + nxt.strip()
+                break
+            return ln.strip()
+    return ""
+
+
 def parse_go_json(out: str) -> dict[str, TestResult]:
     tests: dict[str, TestResult] = {}
     pkg_status: dict[str, str] = {}
     pkg_output: dict[str, list[str]] = {}
     build_failed: set[str] = set()
     test_output: dict[str, list[str]] = {}
+    started: dict[str, str] = {}  # test id -> package, for tests that never finished
     for line in out.splitlines():
         line = line.strip()
         if not line.startswith("{"):
@@ -95,6 +115,8 @@ def parse_go_json(out: str) -> dict[str, TestResult]:
         if action == "build-fail":
             build_failed.add(pkg.split(" ")[0])
             continue
+        if action == "run" and test:
+            started[f"{pkg}::{test}"] = pkg
         if action == "output" and not test:
             pkg_output.setdefault(pkg, []).append(ev.get("Output", ""))
         elif action == "output":
@@ -107,9 +129,7 @@ def parse_go_json(out: str) -> dict[str, TestResult]:
                 if st == "failed":
                     lines = test_output.get(tid, [])
                     text = "".join(lines)
-                    head = next((ln.strip() for ln in lines if ln.startswith("panic:")), None)
-                    if head is None:
-                        head = next((ln.strip() for ln in lines if _GO_FAIL_LINE.match(ln)), "")
+                    head = _fail_head(lines)
                     kind = "assert"
                     if head.startswith("panic: test timed out"):
                         kind = "timeout"
@@ -119,6 +139,21 @@ def parse_go_json(out: str) -> dict[str, TestResult]:
                 tests[tid] = TestResult(st, kind, msg)
             else:
                 pkg_status[pkg] = action
+    # A test that started but never reported pass/fail/skip was cut off: on
+    # -timeout, test2json only reports the package as failed. It counts as a
+    # failure of that test, a hang (kind "timeout") when the binary said so.
+    for tid, pkg in started.items():
+        if tid in tests or pkg_status.get(pkg) == "pass":
+            continue
+        text = "".join(pkg_output.get(pkg, [])) + "".join(test_output.get(tid, []))
+        if "panic: test timed out" in text:
+            kind, head = "timeout", "panic: test timed out"
+        elif "panic:" in text:
+            kind = "panic"
+            head = next((ln.strip() for ln in text.splitlines() if ln.startswith("panic:")), "panic:")
+        else:
+            kind, head = "error", "test did not finish"
+        tests[tid] = TestResult("failed", kind, (head + "\n" + text[-500:].strip()).strip())
     for pkg, st in pkg_status.items():
         text = "".join(pkg_output.get(pkg, []))
         has_tests = any(t.startswith(pkg + "::") for t in tests)

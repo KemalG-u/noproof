@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `f9abbbbb48` -> head `54e14db36c` | runner `pytest` | 12.62 s
+Base `f9abbbbb48` -> head `fa56c7cbb2` | runner `pytest` | 16.5 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -16,4 +16,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/httpx/mutants/a682f6f1c7f1-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `7578d288fdbb` | sha256:871907ff4815</sub>
+<sub>noproof 0.1.0 | tree `7578d288fdbb` | sha256:79771815f883</sub>

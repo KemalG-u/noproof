@@ -259,6 +259,184 @@ class TestProbes(ProbeCase):
         self.assertEqual(r["regressions"], ["tests.test_p::test_path[<tree>/tests]"])
 
 
+# Second audit (probe2.py, probe3.py, probe4.py): comment-only diffs, path-aware
+# tests, swapped parameter cases, failure signatures, vacuous assertions, hangs.
+PATHT = """\
+import os, re, unittest
+from pkg.mod import f
+HERE = os.path.dirname(os.path.abspath(__file__))
+class T(unittest.TestCase):
+    def test_f(self):
+        self.assertEqual(f(), 1)
+    def test_path(self):
+        self.assertTrue(re.fullmatch(HERE, HERE), HERE)
+"""
+SRC0 = "def f():\n    return 1\n"
+SRC1 = "# tidy\ndef f():\n    return 1\n"
+COMMENT_ONLY = "comments or whitespace only"
+
+
+class TestProbes2(ProbeCase):
+    def assert_comment_only(self, base, head):
+        r = self.prove(self.make(base, head), "unittest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertIn(COMMENT_ONLY, r["reasons"][0])
+        return r
+
+    def test_p7a_comment_in_untouched_path_test(self):
+        head_t = PATHT.replace("    def test_path(self):\n", "    def test_path(self):\n        # tidy\n")
+        self.assert_comment_only({**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": PATHT},
+                                 {"pkg/mod.py": SRC1, "tests/test_m.py": head_t})
+
+    def test_p7b_comment_in_helper(self):
+        self.assert_comment_only({**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": PATHT, "tests/helpers.py": "X = 1\n"},
+                                 {"pkg/mod.py": SRC1, "tests/helpers.py": "# tidy\nX = 1\n"})
+        # probe3: the same with a blank line added to the test file
+
+    def test_p7b_with_blank_line(self):
+        self.assert_comment_only({**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": PATHT, "tests/helpers.py": "X = 1\n"},
+                                 {"pkg/mod.py": SRC1, "tests/helpers.py": "# tidy\nX = 1\n",
+                                  "tests/test_m.py": PATHT + "\n"})
+
+    def test_p7c_data_file_next_to_tests(self):
+        self.assert_comment_only({**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": PATHT, "tests/notes.txt": "a\n"},
+                                 {"pkg/mod.py": SRC1, "tests/notes.txt": "a\nb\n", "tests/test_m.py": PATHT + "\n"})
+
+    def test_p7d_blank_line_control(self):
+        self.assert_comment_only({**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": PATHT},
+                                 {"pkg/mod.py": SRC1, "tests/test_m.py": PATHT + "\n"})
+
+    def test_p7_trees_share_a_basename(self):
+        # Without the comment-only gate: a real fix, and the untouched path test
+        # must not flip just because RED's directory has another name.
+        r = self.prove(self.make({**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": PATHT},
+                                 {"pkg/mod.py": "def f():\n    return 2\n",
+                                  "tests/test_m.py": PATHT.replace("assertEqual(f(), 1)", "assertEqual(f(), 2)")}),
+                       "unittest")
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+        self.assertEqual(r["proving_tests"], ["tests.test_m.T.test_f"])
+        self.assertNotIn("untouched_flipping_tests", r)
+
+    def test_p7_comment_in_test_function_is_not_an_edit(self):
+        # Real fix, but the only test edit is a comment in an untouched test:
+        # the flip of test_f is untouched evidence, so WEAK, not PROVEN.
+        t = PATHT.replace("assertEqual(f(), 1)", "assertEqual(f(), 2)")
+        r = self.prove(self.make({**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": t},
+                                 {"pkg/mod.py": "def f():\n    return 2\n",
+                                  "tests/test_m.py": t.replace("    def test_f(self):\n",
+                                                               "    def test_f(self):\n        # why\n")}),
+                       "unittest")
+        self.assertEqual(r["verdict"], "WEAK", r["reasons"])
+        self.assertEqual(r["changed_tests"], {"tests/test_m.py": []})
+
+    def test_p7_unnamed_data_file_changes_nothing_named_one_does(self):
+        t = PATHT.replace("assertEqual(f(), 1)", "assertEqual(f(), 2)")
+        named = t.replace("    def test_path(self):\n",
+                          "    def test_data(self):\n        open(os.path.join(HERE, 'data.txt')).read()\n"
+                          "    def test_path(self):\n")
+        base = {**INIT, "pkg/mod.py": SRC0, "tests/test_m.py": named, "tests/data.txt": "a\n", "tests/notes.txt": "a\n"}
+        r = self.prove(self.make(base, {"pkg/mod.py": "def f():\n    return 2\n", "tests/notes.txt": "b\n",
+                                        "tests/test_m.py": named + "\n"}), "unittest")
+        self.assertEqual(r["ignored_fixtures"], ["tests/notes.txt (no test file names it)"])
+        self.assertEqual(r["verdict"], "WEAK", r["reasons"])  # only the untouched test_f flips
+        r = self.prove(self.make_again(base, {"pkg/mod.py": "def f():\n    return 2\n", "tests/data.txt": "b\n",
+                                              "tests/test_m.py": named + "\n"}), "unittest")
+        self.assertEqual(r["changed_fixtures"], ["tests/data.txt (named in tests/test_m.py)"])
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+
+    def make_again(self, base, head):
+        shutil.rmtree(self.tmp / "repo")
+        return self.make(base, head)
+
+    @unittest.skipUnless(HAS_PYTEST, "pytest not importable")
+    def test_p8_swapped_parameter_case_is_not_hidden(self):
+        base = {"pkg/__init__.py": "", "pkg/mod.py": "def ident(x):\n    return x\ndef g():\n    return 0\n",
+                "tests/test_p.py": "import pytest\nfrom pkg import mod\n@pytest.mark.parametrize(\"x\", [1, 2])\n"
+                                   "def test_id(x):\n    assert mod.ident(x) == x\n",
+                "tests/test_new.py": "def test_placeholder():\n    pass\n"}
+        head = {"pkg/mod.py": "def ident(x):\n    return 1 if x == 2 else x\ndef g():\n    return 5\n",
+                "tests/test_p.py": "import pytest\nfrom pkg import mod\n@pytest.mark.parametrize(\"x\", [1, 3])\n"
+                                   "def test_id(x):\n    assert mod.ident(x) == x\n",
+                "tests/test_new.py": "from pkg import mod\ndef test_placeholder():\n    pass\n"
+                                     "def test_new():\n    assert mod.g() == 5\n"}
+        r = self.prove(self.make(base, head), "pytest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertEqual(r["disappeared_tests"], ["tests.test_p::test_id[2]"])
+
+    @unittest.skipUnless(shutil.which("go"), "go toolchain not installed")
+    def test_p9_go_untouched_test_failing_differently_counts(self):
+        for call, k_call in (('t.Errorf("\\nwant 2 got %d", G())', 't.Errorf("\\nK broken: %d", K())'),
+                             ('t.Error(nl+"want 2 got", G())', 't.Error(nl+"K broken:", K())')):
+            with self.subTest(call=call):
+                bad = ("package ex\n\nimport \"testing\"\n\nvar nl = string(rune(10))\n\n"
+                       "func TestBad(t *testing.T) {\n\tif G() != 2 {\n\t\t" + call + "\n\t}\n"
+                       "\tif K() != 1 {\n\t\t" + k_call + "\n\t}\n}\n")
+                base = {"go.mod": "module ex\n\ngo 1.21\n",
+                        "m.go": "package ex\n\nfunc F() int { return 1 }\n\nfunc G() int { return 1 }\n\n"
+                                "func K() int { return 1 }\n",
+                        "a_test.go": "package ex\n\nimport \"testing\"\n\nfunc TestA0(t *testing.T) {}\n",
+                        "other_test.go": bad}
+                head = {"m.go": "package ex\n\nfunc F() int { return 2 }\n\nfunc G() int { return 2 }\n\n"
+                                "func K() int { return 7 }\n",
+                        "a_test.go": "package ex\n\nimport \"testing\"\n\nfunc TestA0(t *testing.T) {}\n\n"
+                                     "func TestA(t *testing.T) {\n\tif F() != 2 {\n\t\tt.Fatal(\"F\")\n\t}\n}\n"}
+                r = self.prove(self.make_again(base, head) if (self.tmp / "repo").exists() else
+                               self.make(base, head), "go")
+                self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+                self.assertIn("ex::TestBad", " ".join(r["reasons"]))
+
+    def test_p10_python_different_path_message_counts(self):
+        t = """\
+        import unittest
+        from pkg import mod
+        class T(unittest.TestCase):
+            def test_route(self):
+                self.assertEqual(mod.route(), "/b")
+        """
+        base = {**INIT, "pkg/mod.py": "def f():\n    return 1\ndef route():\n    return \"/a\"\n", "tests/test_m.py": t}
+        head = {"pkg/mod.py": "def f():\n    return 2\ndef route():\n    return \"/admin/delete\"\n",
+                "tests/test_m.py": t.rstrip(" ") + "            def test_f(self):\n                self.assertEqual(mod.f(), 2)\n"}
+        r = self.prove(self.make(base, head), "unittest")
+        self.assertEqual(r["verdict"], "NO-PROOF", r["reasons"])
+        self.assertIn("tests.test_m.T.test_route", r["reasons"][0])
+
+    def test_p11_vacuous_assertions_do_not_count(self):
+        t0 = """\
+        import unittest
+        from pkg import mod
+        class T(unittest.TestCase):
+            def test_f(self):
+                self.assertEqual(mod.f(), 1)
+            def test_g(self):
+                assert mod.g() == 0
+        """
+        t1 = """\
+        import unittest
+        from pkg import mod
+        class T(unittest.TestCase):
+            def test_f(self):
+                self.assertEqual(mod.f(), mod.f())
+            def test_g(self):
+                assert True
+        """
+        r = self.prove(self.make({**INIT, "pkg/mod.py": MOD0, "tests/test_m.py": t0}, {"tests/test_m.py": t1}),
+                       "unittest")
+        self.assertEqual(r["verdict"], "WEAK", r["reasons"])
+        self.assertIn("from 2 to 0", r["reasons"][0])
+
+    @unittest.skipUnless(shutil.which("go"), "go toolchain not installed")
+    def test_p12_go_hang_on_base_is_weak(self):
+        base = {"go.mod": "module ex\n\ngo 1.21\n", ".noproof.toml": "timeout = 70\n",
+                "m.go": "package ex\n\nfunc F() int {\n\tfor {\n\t}\n}\n",
+                "a_test.go": "package ex\n\nimport \"testing\"\n\nfunc TestA0(t *testing.T) {}\n"}
+        head = {"m.go": "package ex\n\nfunc F() int { return 2 }\n",
+                "a_test.go": "package ex\n\nimport \"testing\"\n\nfunc TestA0(t *testing.T) {}\n\n"
+                             "func TestA(t *testing.T) {\n\tif F() != 2 {\n\t\tt.Fatal(\"F\")\n\t}\n}\n"}
+        r = self.prove(self.make(base, head), "go")
+        self.assertEqual(r["verdict"], "WEAK", r["reasons"])
+        self.assertEqual(r["weak_red_tests"], ["ex::TestA"])
+
+
 class TestTestsOnly(ProbeCase):
     BASE = {**INIT, "pkg/mod.py": MOD0, "tests/test_m.py": """\
     import unittest

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:27:04Z",
+  "created": "2026-11-30T06:15:13Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "882c15e6462ce0630529d04c330e84942ebd059d"
   },
   "head": {
-    "ref": "e7f5dacdc58096535c53577ff49cea9e35b1a685",
-    "commit": "e7f5dacdc58096535c53577ff49cea9e35b1a685",
+    "ref": "d353138743300daf4ecd9484754491a9b2d301c8",
+    "commit": "d353138743300daf4ecd9484754491a9b2d301c8",
     "tree": "24cd3af00b73e82b81c3cf7294f8b22969471cb7"
   },
   "diff": {
@@ -38,7 +38,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 0.03,
+  "duration_s": 0.02,
   "replay": "noproof replay bench/receipts/chi/mutants/6ceb498b221e-drop-test.json",
-  "digest": "sha256:e3c7135a5129c3f7eeb3142528e836c5ba25aeb801c53bfeb0fbd5a238fc27eb"
+  "digest": "sha256:dea3c3bad56b7b17ee8a0a8bf36942bb510138e320eac23f29184c94a49fcb19"
 }

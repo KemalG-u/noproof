@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:10:47Z",
+  "created": "2026-11-30T06:13:56Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "cc7e235fc26cfd0b5ae36c960f399eea4badaa3e"
   },
   "head": {
-    "ref": "b9ec12912f99318cde93dd0a6cf9f38b34cfe58a",
-    "commit": "b9ec12912f99318cde93dd0a6cf9f38b34cfe58a",
+    "ref": "679fad542a75c0bca7b1a82855117be7d5017900",
+    "commit": "679fad542a75c0bca7b1a82855117be7d5017900",
     "tree": "3f8f2fa04126dbb854ce87f25a53285a4683a916"
   },
   "diff": {
@@ -40,9 +40,9 @@
   "steps": {
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.85,
+      "duration_s": 0.55,
       "counts": {
         "passed": 296,
         "failed": 3
@@ -389,7 +389,7 @@
         "github.com/spf13/cobra::TestFind/[--foo_child_--bar_something_child]": {
           "status": "failed",
           "kind": "assert",
-          "message": "command_test.go:2690: Wrong args\n=== RUN   TestFind/[--foo_child_--bar_something_child]\n    command_test.go:2690: Wrong args\n        Expected: [--foo child --bar something]\n        Got: [--foo --bar something child]\n--- FAIL: TestFind/[--foo_child_--bar_something_child] (0.00s)"
+          "message": "command_test.go:?: Wrong args Expected: [--foo child --bar something]\n=== RUN   TestFind/[--foo_child_--bar_something_child]\n    command_test.go:?: Wrong args\n        Expected: [--foo child --bar something]\n        Got: [--foo --bar something child]\n--- FAIL: TestFind/[--foo_child_--bar_something_child] (0.00s)"
         },
         "github.com/spf13/cobra::TestFind/[-b_-f_child_child]": {
           "status": "passed"
@@ -403,7 +403,7 @@
         "github.com/spf13/cobra::TestFind/[-f_child_-b_something_child]": {
           "status": "failed",
           "kind": "assert",
-          "message": "command_test.go:2690: Wrong args\n=== RUN   TestFind/[-f_child_-b_something_child]\n    command_test.go:2690: Wrong args\n        Expected: [-f child -b something]\n        Got: [-f -b something child]\n--- FAIL: TestFind/[-f_child_-b_something_child] (0.00s)"
+          "message": "command_test.go:?: Wrong args Expected: [-f child -b something]\n=== RUN   TestFind/[-f_child_-b_something_child]\n    command_test.go:?: Wrong args\n        Expected: [-f child -b something]\n        Got: [-f -b something child]\n--- FAIL: TestFind/[-f_child_-b_something_child] (0.00s)"
         },
         "github.com/spf13/cobra::TestFind/[-f_child_child]": {
           "status": "passed"
@@ -662,7 +662,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestFind, github.com/spf13/cobra::TestFind/[--foo_child_--bar_something_child], github.com/spf13/cobra::TestFind/[-f_child_-b_something_child]"
   ],
   "proving_tests": [],
-  "duration_s": 0.91,
+  "duration_s": 0.59,
   "replay": "noproof replay bench/receipts/cobra/mutants/6b0bd3076cfa-drop-fix.json",
-  "digest": "sha256:303b6822866716375a89cbfbcc9c956a059dd1481c8580f8b8f2348da1757516"
+  "digest": "sha256:77b20e53cd78b681169d237ca7d457abe17c7f34bcf529465f3a0c365991d251"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:11:13Z",
+  "created": "2026-11-30T06:14:11Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "07861c800d0779867f821501b892e635660847d2"
   },
   "head": {
-    "ref": "6ada55bc50c57d14b704c012657b95be136274a8",
-    "commit": "6ada55bc50c57d14b704c012657b95be136274a8",
+    "ref": "9f841adc3d0814a3285c679d7fbd7db42ec51109",
+    "commit": "9f841adc3d0814a3285c679d7fbd7db42ec51109",
     "tree": "8e535a550a94c8d1d3aedb1319bb78536d0d595a"
   },
   "diff": {
@@ -40,9 +40,9 @@
   "steps": {
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 1.33,
+      "duration_s": 0.46,
       "counts": {
         "passed": 163,
         "skipped": 1,
@@ -241,7 +241,7 @@
         "github.com/spf13/cobra::TestFlagCompletionWorksRootCommandAddedAfterFlags": {
           "status": "failed",
           "kind": "assert",
-          "message": "completions_test.go:2005: expected: \"myval\\n:0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\", got: \":0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\"\n=== RUN   TestFlagCompletionWorksRootCommandAddedAfterFlags\n    completions_test.go:2005: expected: \"myval\\n:0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\", got: \":0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\"\n--- FAIL: TestFlagCompletionWorksRootCommandAddedAfterFlags (0.00s)"
+          "message": "completions_test.go:?: expected: \"myval\\n:0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\", got: \":0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\"\n=== RUN   TestFlagCompletionWorksRootCommandAddedAfterFlags\n    completions_test.go:?: expected: \"myval\\n:0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\", got: \":0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\"\n--- FAIL: TestFlagCompletionWorksRootCommandAddedAfterFlags (0.00s)"
         },
         "github.com/spf13/cobra::TestFlagDirFilterCompletionInGo": {
           "status": "passed"
@@ -554,7 +554,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestFlagCompletionWorksRootCommandAddedAfterFlags"
   ],
   "proving_tests": [],
-  "duration_s": 1.48,
+  "duration_s": 0.5,
   "replay": "noproof replay bench/receipts/cobra/mutants/de187e874d1c-drop-fix.json",
-  "digest": "sha256:633a5c3b775b3d7693d443360cd402a95811a3a2784f2dce241a0d43287f79d5"
+  "digest": "sha256:527eb2b5c19ae29d89799495cf603f211cf95c7c838fc2b367a57c54f61d97e2"
 }

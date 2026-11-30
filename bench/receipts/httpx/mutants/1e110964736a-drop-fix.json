@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:48:51Z",
+  "created": "2026-11-30T05:57:45Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "90538a3b4610ba49ce16c997bcfdb9101f9503be"
   },
   "head": {
-    "ref": "78f6c7377d0f6a178c78e5f382fbcd2c28926c06",
-    "commit": "78f6c7377d0f6a178c78e5f382fbcd2c28926c06",
+    "ref": "d4deb368b5073368ffe02a7cf29ef8e9d8ae5992",
+    "commit": "d4deb368b5073368ffe02a7cf29ef8e9d8ae5992",
     "tree": "47d34ee998449f9ea073061eb036e9f81fa29b5a"
   },
   "diff": {
@@ -40,10 +40,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8c98j2b9/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8c98j2b9/junit-green.xml -o junit_family=xunit1 tests/test_decoders.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qeigr4fb/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-qeigr4fb/junit-green.xml -o junit_family=xunit1 tests/test_decoders.py",
+      "tree": "t1/httpx",
       "exit_code": 1,
-      "duration_s": 1.0,
+      "duration_s": 1.11,
       "counts": {
         "passed": 34,
         "failed": 1
@@ -164,7 +164,7 @@
     "tests-only change and the tests do not pass: tests.test_decoders::test_streaming_text_decoder[data0-expected0]"
   ],
   "proving_tests": [],
-  "duration_s": 1.15,
+  "duration_s": 1.27,
   "replay": "noproof replay bench/receipts/httpx/mutants/1e110964736a-drop-fix.json",
-  "digest": "sha256:215dd734d335114ac44d5309ac45f3dd134cb7634168bbf40b53e81fece835e6"
+  "digest": "sha256:db0ac47c31df6d947cf395dd4e8b687378fc640d1b8974bd4148de34ce03eba8"
 }

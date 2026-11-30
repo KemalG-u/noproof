@@ -50,7 +50,7 @@ class RunResult:
     def summary(self, detail_ids: list[str] | None = None) -> dict:
         out = {
             "command": " ".join(self.command),
-            "tree": Path(self.cwd).name,
+            "tree": "/".join(Path(self.cwd).parts[-2:]),
             "exit_code": self.exit_code,
             "duration_s": round(self.duration_s, 2),
             "counts": self.counts(),

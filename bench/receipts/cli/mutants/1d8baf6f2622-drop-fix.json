@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T03:54:19Z",
+  "created": "2026-11-30T06:15:41Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "293b0229b99c460fa66283418569773681df010d"
   },
   "head": {
-    "ref": "24a68ef9d773f2f7a3cb2775081f6eab554b9274",
-    "commit": "24a68ef9d773f2f7a3cb2775081f6eab554b9274",
+    "ref": "09520da898dd4fa664c13ef5cad0e6c2ba11e218",
+    "commit": "09520da898dd4fa664c13ef5cad0e6c2ba11e218",
     "tree": "41b8fb2c32b4450b842b41ca4965d317699d65b7"
   },
   "diff": {
@@ -40,9 +40,9 @@
   "steps": {
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t1/cli",
       "exit_code": 1,
-      "duration_s": 4.02,
+      "duration_s": 3.84,
       "counts": {
         "passed": 1619,
         "skipped": 5,
@@ -657,7 +657,7 @@
     "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestHelpCommand_NestedPath, github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_flag_with_a_subcommand_path, github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_with_a_subcommand_alias_in_the_path, github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_with_a_subcommand_path"
   ],
   "proving_tests": [],
-  "duration_s": 4.12,
+  "duration_s": 3.94,
   "replay": "noproof replay bench/receipts/cli/mutants/1d8baf6f2622-drop-fix.json",
-  "digest": "sha256:5fb01d647e79fd5236475fff36ab177747bcfcba1e8d05c447950117a885b3ec"
+  "digest": "sha256:db884cfb4bc7dfdcda97fd6b69b2ee49d06a331935710887bc8fe0dc9610e22d"
 }

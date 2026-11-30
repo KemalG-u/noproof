@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:10:14Z",
+  "created": "2026-11-30T06:13:40Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "ff7c561cf741ac36ab319f528d93e738ae284835"
   },
   "head": {
-    "ref": "975e6f5f00a68b73354c5383dce908cb9958d48b",
-    "commit": "975e6f5f00a68b73354c5383dce908cb9958d48b",
+    "ref": "bf19f6d7f29ada166e23d296ccb7335154256268",
+    "commit": "bf19f6d7f29ada166e23d296ccb7335154256268",
     "tree": "856bd178cbb593582140e32bae79cfe1e01d0c4b"
   },
   "diff": {
@@ -42,9 +42,9 @@
   "steps": {
     "green": {
       "command": "go test -json -count=1 -timeout=840s .",
-      "tree": "head",
+      "tree": "t1/cobra",
       "exit_code": 1,
-      "duration_s": 0.74,
+      "duration_s": 0.56,
       "counts": {
         "passed": 375,
         "failed": 3
@@ -658,7 +658,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestPlugin, github.com/spf13/cobra::TestPluginWithSubCommands, github.com/spf13/cobra::TestVersionFlagExecutedDiplayName"
   ],
   "proving_tests": [],
-  "duration_s": 0.78,
+  "duration_s": 0.6,
   "replay": "noproof replay bench/receipts/cobra/mutants/5bef9d8d87ad-drop-fix.json",
-  "digest": "sha256:c617e6586524de3af7030f3e05c89108d879a40f48416c2f9148f205e0d6a32b"
+  "digest": "sha256:454959752b809241f7c4178bfb717bf3a19372d67d40f76fd132cafe0cf8389c"
 }

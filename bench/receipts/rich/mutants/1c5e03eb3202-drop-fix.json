@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T05:03:46Z",
+  "created": "2026-11-30T06:12:18Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "fe55a131c2780fa856464ad04d7d6dc8a1079b72"
   },
   "head": {
-    "ref": "9f867428d390d5cd9807d6777dc494003a5106ef",
-    "commit": "9f867428d390d5cd9807d6777dc494003a5106ef",
+    "ref": "472728fd49d7871c51314593bc3cb7e2853925da",
+    "commit": "472728fd49d7871c51314593bc3cb7e2853925da",
     "tree": "b55cb37a05dbf47f68f8ba46924e7c2aa8882a0a"
   },
   "diff": {
@@ -31,7 +31,6 @@
   },
   "changed_tests": {
     "tests/test_columns.py": [
-      "render",
       "test_render"
     ],
     "tests/test_table.py": [
@@ -45,10 +44,10 @@
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lga10415/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lga10415/junit-green.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
-      "tree": "head",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8kblvn6y/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8kblvn6y/junit-green.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
+      "tree": "t1/rich",
       "exit_code": 1,
-      "duration_s": 0.39,
+      "duration_s": 0.53,
       "counts": {
         "failed": 2,
         "passed": 20
@@ -132,7 +131,7 @@
     "tests-only change and the tests do not pass: test_columns::test_render, test_table::test_padding_width"
   ],
   "proving_tests": [],
-  "duration_s": 0.62,
+  "duration_s": 0.83,
   "replay": "noproof replay bench/receipts/rich/mutants/1c5e03eb3202-drop-fix.json",
-  "digest": "sha256:0b5c36f1287892fe13bddadfef9d258e75c76552b1bd511b44687d0633c452d9"
+  "digest": "sha256:ae85b147b0f754ee42ba7058210389f075000af99481c87f6baf0b3ddb8660ae"
 }

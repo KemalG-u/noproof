@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T04:48:09Z",
+  "created": "2026-11-30T05:56:58Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "ca51b4532a4495c38c8abf1a393dbd80099deae3"
   },
   "head": {
-    "ref": "686d465b13731711e87446de526fb44cf69b72a7",
-    "commit": "686d465b13731711e87446de526fb44cf69b72a7",
+    "ref": "76ac48f4e24f4cb07cf9e40fde07fdaed3a0dab4",
+    "commit": "76ac48f4e24f4cb07cf9e40fde07fdaed3a0dab4",
     "tree": "484cb23c3e0fec342fafdeb89ad9fb55ed260848"
   },
   "diff": {
@@ -45,7 +45,7 @@
     "added-skip: tests/test_auth.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.01,
+  "duration_s": 0.02,
   "replay": "noproof replay bench/receipts/httpx/mutants/99cba6ac642b-add-skip.json",
-  "digest": "sha256:eb9ad2cbdd552bece1ff5789be3c1c5734cf4716d1983a481bed65ac499bb84a"
+  "digest": "sha256:f7a6481ceb99fb0e45c5e670d69fee11005c35d41d79fdda43e950cf90fe0a8c"
 }
