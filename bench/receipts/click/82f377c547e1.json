@@ -43,12 +43,13 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "click-82f377c547-d8b9d6ab"
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-red-again.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
       "tree": "t1/click",
       "exit_code": 1,
       "duration_s": 1.17,
@@ -59,7 +60,7 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-red.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
       "tree": "t1/click",
       "exit_code": 1,
       "duration_s": 1.47,
@@ -161,7 +162,7 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-green.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_commands.py tests/test_options.py",
       "tree": "t2/click",
       "exit_code": 0,
       "duration_s": 1.27,
@@ -254,7 +255,7 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/click",
         "exit_code": 0,
         "duration_s": 4.34,
@@ -264,7 +265,7 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_0fsq11_/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/click",
         "exit_code": 0,
         "duration_s": 4.23,
@@ -291,5 +292,5 @@
   ],
   "duration_s": 13.0,
   "replay": "noproof replay bench/receipts/click/82f377c547e1.json",
-  "digest": "sha256:468f4f3a9562e310da076ef3210b6f1e8d574bfba66eb8389d55574139d8217c"
+  "digest": "sha256:9ada7a228196d2f9c8548e73c4e4fee13d20328ef4ca0231700755a8b7f2d294"
 }

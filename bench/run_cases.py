@@ -28,6 +28,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 
 from noproof import __version__  # noqa: E402
+from noproof.receipt import portable  # noqa: E402
 
 
 def _load_mutants():
@@ -217,7 +218,7 @@ def prove(clone: Path, base: str, head: str, spec, python: str | None, receipt: 
 
 def run_case(case, clone: Path, spec, work: Path, with_mutants: bool) -> dict:
     out = {"sha": case["sha"], "parent": case["parent"], "subject": case["subject"]}
-    python, freeze, setup_s, env_how = None, [], 0.0, None
+    python, freeze, setup_s, env_how, venv = None, [], 0.0, None, None
     if spec["runner"] in ("pytest", "unittest"):
         recipe = json.dumps(["v2-as-of", spec.get("python"), spec["deps"], spec.get("install_self"),
                              spec.get("self_extras")] + ([spec["lock_group"]] if spec.get("lock_group") else []),
@@ -227,8 +228,9 @@ def run_case(case, clone: Path, spec, work: Path, with_mutants: bool) -> dict:
         try:
             python, freeze, env_how = make_venv(venv, spec, clone, case["sha"])
         except SetupError as e:
-            return {**out, "verdict": "ENV-ERROR", "reasons": [f"bench could not build the test environment: {e}"[:600]],
-                    "proving_tests": [], "prove_s": 0.0, "setup_s": round(time.monotonic() - t0, 1)}
+            return portable({**out, "verdict": "ENV-ERROR",
+                             "reasons": [f"bench could not build the test environment: {e}"[:600]],
+                             "proving_tests": [], "prove_s": 0.0, "setup_s": round(time.monotonic() - t0, 1)}, str(venv))
         setup_s = time.monotonic() - t0
     receipt = HERE / "receipts" / case["repo"] / f"{case['sha'][:12]}.json"
     r, prove_s = prove(clone, case["parent"], case["sha"], spec, python, receipt)
@@ -247,7 +249,8 @@ def run_case(case, clone: Path, spec, work: Path, with_mutants: bool) -> dict:
     if with_mutants and r["verdict"] == "PROVEN":
         out["mutants"] = mutants_mod.run_all(clone, case, r, lambda b, h, rc: prove(clone, b, h, spec, python, rc)[0],
                                              HERE / "receipts" / case["repo"] / "mutants")
-    return out
+    # results.json is committed: no venv path or home dir of the machine that ran it.
+    return portable(out, str(venv) if venv else None)
 
 
 def summary_line(name: str, cases: list[dict]) -> str:

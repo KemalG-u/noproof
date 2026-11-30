@@ -41,12 +41,13 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "httpx-f0fd91925b-a2076f27"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ypvhldx/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ypvhldx/junit-red.xml -o junit_family=xunit1 tests/client/test_async_client.py tests/client/test_auth.py tests/client/test_redirects.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/client/test_async_client.py tests/client/test_auth.py tests/client/test_redirects.py",
       "tree": "t1/httpx",
       "exit_code": 0,
       "duration_s": 1.97,
@@ -118,7 +119,7 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ypvhldx/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ypvhldx/junit-green.xml -o junit_family=xunit1 tests/client/test_async_client.py tests/client/test_auth.py tests/client/test_redirects.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/client/test_async_client.py tests/client/test_auth.py tests/client/test_redirects.py",
       "tree": "t2/httpx",
       "exit_code": 0,
       "duration_s": 2.07,
@@ -194,7 +195,7 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ypvhldx/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ypvhldx/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/httpx",
         "exit_code": 0,
         "duration_s": 5.99,
@@ -204,7 +205,7 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ypvhldx/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ypvhldx/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/httpx",
         "exit_code": 0,
         "duration_s": 6.34,
@@ -224,5 +225,5 @@
   "proving_tests": [],
   "duration_s": 16.75,
   "replay": "noproof replay bench/receipts/httpx/f0fd91925bc8.json",
-  "digest": "sha256:11ea2930704cd82b396adfd928b2dd67b2b016c497b67455683096dec13b232a"
+  "digest": "sha256:237f7a7eb3c02263dd0a613b476a6b6c16322ab690a99b564dc6443c5cc80bdb"
 }

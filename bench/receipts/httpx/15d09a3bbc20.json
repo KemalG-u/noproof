@@ -37,12 +37,13 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-15d09a3bbc-a2076f27/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "httpx-15d09a3bbc-a2076f27"
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-15d09a3bbc-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/junit-red-again.xml -o junit_family=xunit1 tests/test_utils.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 tests/test_utils.py",
       "tree": "t1/httpx",
       "exit_code": 1,
       "duration_s": 1.47,
@@ -53,7 +54,7 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-15d09a3bbc-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/junit-red.xml -o junit_family=xunit1 tests/test_utils.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_utils.py",
       "tree": "t1/httpx",
       "exit_code": 1,
       "duration_s": 1.58,
@@ -145,7 +146,7 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-15d09a3bbc-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/junit-green.xml -o junit_family=xunit1 tests/test_utils.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_utils.py",
       "tree": "t2/httpx",
       "exit_code": 0,
       "duration_s": 1.47,
@@ -232,7 +233,7 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-15d09a3bbc-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/httpx",
         "exit_code": 0,
         "duration_s": 7.49,
@@ -242,7 +243,7 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-15d09a3bbc-a2076f27/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-_aajz9fk/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/httpx",
         "exit_code": 0,
         "duration_s": 7.29,
@@ -267,5 +268,5 @@
   ],
   "duration_s": 19.76,
   "replay": "noproof replay bench/receipts/httpx/15d09a3bbc20.json",
-  "digest": "sha256:b0a72b245f7c86a0d59d0dca453365f7260078304067b8e4e66a86338db7bb95"
+  "digest": "sha256:4393da30ef3713fcb298da57e3d19505b16250f1349052735d3a5b3c9fc7422f"
 }

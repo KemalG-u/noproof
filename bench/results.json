@@ -1949,7 +1949,7 @@
           "subject": "fix f-string syntax error in code generation",
           "verdict": "WEAK",
           "reasons": [
-            "red is only a import failure, not a failing assertion"
+            "red is only an import failure, not a failing assertion"
           ],
           "proving_tests": [],
           "regressions": [],
@@ -2877,7 +2877,7 @@
             "deps_from": "latest",
             "deps_as_of": "latest",
             "python": "3.12",
-            "fallback_reason": "command failed: /home/kutu/.local/bin/uv pip install -q -p /home/kutu/patlayan/_depolar/venvs/attrs-6c89173db8-4325db2d/bin/python --exclude-newer 2024-11-28 pytest>9 hypothesis pympler cloudpickle pytest-xdist[psutil]\nerror: No solution found when resolving dependencies\n  cause: Because only pytest"
+            "fallback_reason": "command failed: ~/.local/bin/uv pip install -q -p <venv>/bin/python --exclude-newer 2024-11-28 pytest>9 hypothesis pympler cloudpickle pytest-xdist[psutil]\nerror: No solution found when resolving dependencies\n  cause: Because only pytest"
           },
           "deps": [
             "cloudpickle==3.1.3",
@@ -2920,7 +2920,7 @@
             "deps_from": "latest",
             "deps_as_of": "latest",
             "python": "3.12",
-            "fallback_reason": "command failed: /home/kutu/.local/bin/uv pip install -q -p /home/kutu/patlayan/_depolar/venvs/attrs-6fda0a4e08-4325db2d/bin/python --exclude-newer 2024-08-07 pytest>9 hypothesis pympler cloudpickle pytest-xdist[psutil]\nerror: No solution found when resolving dependencies\n  cause: Because only pytest"
+            "fallback_reason": "command failed: ~/.local/bin/uv pip install -q -p <venv>/bin/python --exclude-newer 2024-08-07 pytest>9 hypothesis pympler cloudpickle pytest-xdist[psutil]\nerror: No solution found when resolving dependencies\n  cause: Because only pytest"
           },
           "deps": [
             "cloudpickle==3.1.3",

@@ -129,12 +129,13 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "jinja-1655128cfc-e643fc21"
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/junit-red-again.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
       "tree": "t1/jinja",
       "exit_code": 1,
       "duration_s": 0.82,
@@ -145,7 +146,7 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/junit-red.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
       "tree": "t1/jinja",
       "exit_code": 1,
       "duration_s": 0.87,
@@ -262,7 +263,7 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/junit-green.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_async.py tests/test_async_filters.py",
       "tree": "t2/jinja",
       "exit_code": 0,
       "duration_s": 0.67,
@@ -364,7 +365,7 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/jinja",
         "exit_code": 0,
         "duration_s": 1.87,
@@ -373,7 +374,7 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-94lglzba/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/jinja",
         "exit_code": 0,
         "duration_s": 2.17,
@@ -420,5 +421,5 @@
   ],
   "duration_s": 6.7,
   "replay": "noproof replay bench/receipts/jinja/1655128cfc0e.json",
-  "digest": "sha256:1d7de786d5fa73a29ea060949f0b45a5b4ae018a3e6f4ee9eb999bf114bbba6f"
+  "digest": "sha256:237a1acbd056de73311a6a4e7917a5e46b030fb57a11ad6752886b6811ad5894"
 }

@@ -32,8 +32,9 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-afc4ea7b5e-1d1ac698/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "werkzeug-afc4ea7b5e-1d1ac698"
   },
   "steps": {},
   "verdict": "NO-PROOF",
@@ -43,5 +44,5 @@
   "proving_tests": [],
   "duration_s": 0.12,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/afc4ea7b5e96-drop-test.json",
-  "digest": "sha256:bb1147d7213dab4576fdcf023f6a0cfe161d8db84d49758610d7f87f056fed60"
+  "digest": "sha256:86086a73428c10540aa3bcadf8aff0b7af138464994d001ef84bff7503844295"
 }

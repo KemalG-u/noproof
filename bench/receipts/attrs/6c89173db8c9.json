@@ -35,8 +35,9 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-6c89173db8-4325db2d/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "attrs-6c89173db8-4325db2d"
   },
   "steps": {},
   "verdict": "NO-PROOF",
@@ -46,5 +47,5 @@
   "proving_tests": [],
   "duration_s": 0.18,
   "replay": "noproof replay bench/receipts/attrs/6c89173db8c9.json",
-  "digest": "sha256:29785a96395ee41d72d6dc98fbbea19a498e12551c6f922e2e4c788d42341099"
+  "digest": "sha256:dfa80708692c22f3ea0df4a506656d84cb2815a02ca5e844baa82fc426007252"
 }

@@ -18,7 +18,20 @@ python3 bench/report.py      # prints the README tables from bench/results.json
 
 One repo: `bash bench/run.sh --repo click --limit 10 --mutants`.
 One case: `bash bench/run.sh --repo click --case <sha-prefix> --mutants`.
-Re-check a receipt: `python3 -m noproof replay bench/receipts/click/<sha>.json -C bench/work/click`.
+Re-check a receipt (from the repository root, after the run that wrote it or
+`bash bench/run.sh --repo click --case 07c909f23f` has built the case's venv):
+
+```bash
+python3 -m noproof replay bench/receipts/click/07c909f23f0f.json -C bench/work/click
+# with NOPROOF_BENCH_DIR set, the clone is there instead:
+python3 -m noproof replay bench/receipts/click/07c909f23f0f.json -C "$NOPROOF_BENCH_DIR/click"
+```
+
+Receipts carry no machine paths: the venv is `<venv>`, noproof's scratch dir
+`<tmp>` and the home dir `~`. `replay` finds the venv by the name in
+`runner.venv` in `$NOPROOF_VENVS`, `$NOPROOF_BENCH_DIR/venvs`,
+`bench/work/venvs` or next to the clone; if it is not there it stops with
+"Pass --python ..." instead of replaying with another interpreter.
 
 ## What happens
 

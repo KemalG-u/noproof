@@ -15,4 +15,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/werkzeug/mutants/7ab3823fb620-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `58af92538b2f` | sha256:f1ed56c1d6d2</sub>
+<sub>noproof 0.1.0 | tree `58af92538b2f` | sha256:f21d47384fca</sub>

@@ -37,12 +37,13 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "rich-31930ddc84-32f9c47e"
   },
   "steps": {
     "red_again": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/pytest-cache-red-again --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/junit-red-again.xml -o junit_family=xunit1 tests/test_cells.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 tests/test_cells.py",
       "tree": "t1/rich",
       "exit_code": 1,
       "duration_s": 0.27,
@@ -53,7 +54,7 @@
       "passed_now": []
     },
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/pytest-cache-red --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/junit-red.xml -o junit_family=xunit1 tests/test_cells.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_cells.py",
       "tree": "t1/rich",
       "exit_code": 1,
       "duration_s": 0.27,
@@ -140,7 +141,7 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
       "tree": "t2/rich",
       "exit_code": 0,
       "duration_s": 0.27,
@@ -224,7 +225,7 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/pytest-cache-regression-base --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "t3/rich",
         "exit_code": 1,
         "duration_s": 5.19,
@@ -235,7 +236,7 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/pytest-cache-regression-head --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8ikd93e6/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "t2/rich",
         "exit_code": 0,
         "duration_s": 5.19,
@@ -266,5 +267,5 @@
   ],
   "duration_s": 11.77,
   "replay": "noproof replay bench/receipts/rich/mutants/31930ddc842d-empty-assert.json",
-  "digest": "sha256:604ce0514a8949d6f474c5e1f360083e4544f55843eeeb672217601f59588c2c"
+  "digest": "sha256:20ccde4f817eb83487667f0b29706bbb981311c32cb41bd96c92857c8ee6a520"
 }

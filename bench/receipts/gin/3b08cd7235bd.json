@@ -68,7 +68,7 @@
         "github.com/gin-gonic/gin::TestIssue4818_skippedNodesOverflow_Panic": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: runtime error: slice bounds out of range [:7] with capacity 6 [recovered, repanicked]\n0x4f11a3138c0}, 0x4f11b1168c0)\n\t<tree>/gin.go:701 +0x1dc\ngithub.com/gin-gonic/gin.TestIssue4818_skippedNodesOverflow_Panic(0x4f11b104488)\n\t<tree>/routes_test.go:? +0x4bd\ntesting.tRunner(0x4f11b104488, 0x1c0bb10)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: runtime error: slice bounds out of range [:7] with capacity 6 [recovered, repanicked]\n0x4f11a3138c0}, 0x4f11b1168c0)\n\t<tree>/gin.go:701 +0x1dc\ngithub.com/gin-gonic/gin.TestIssue4818_skippedNodesOverflow_Panic(0x4f11b104488)\n\t<tree>/routes_test.go:? +0x4bd\ntesting.tRunner(0x4f11b104488, 0x1c0bb10)\n\t~/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t~/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
@@ -265,5 +265,5 @@
   ],
   "duration_s": 16.45,
   "replay": "noproof replay bench/receipts/gin/3b08cd7235bd.json",
-  "digest": "sha256:345872c84854d8c7095fb27cf2d119eb20b8e711a7aa898865cd113acd9a5bb0"
+  "digest": "sha256:72c6b44a2c05548b3b632976b58a5e41309a98e725ff491437a32c7edee45250"
 }

@@ -6,4 +6,4 @@ Base `05ff970926` -> head `e89d3ff775` | runner `pytest` | 0.18 s
 
 Replay: `noproof replay bench/receipts/rich/mutants/39ee57dfe706-drop-test.json`
 
-<sub>noproof 0.1.0 | tree `ddb397a932f7` | sha256:9df99e60b13d</sub>
+<sub>noproof 0.1.0 | tree `ddb397a932f7` | sha256:1e83af1eba49</sub>

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -59,14 +60,57 @@ def cmd_prove(a) -> int:
     return _exit_for(r["verdict"], cfg.gate_allow)
 
 
+def _venv_dirs(receipt_path: Path, repo: Path) -> list[Path]:
+    """Where a recorded ``<venv>`` may live on this machine, in the order tried."""
+    dirs = [Path(d) for d in os.environ.get("NOPROOF_VENVS", "").split(os.pathsep) if d]
+    if os.environ.get("NOPROOF_BENCH_DIR"):
+        dirs.append(Path(os.environ["NOPROOF_BENCH_DIR"]) / "venvs")
+    parts = receipt_path.resolve().parts
+    if "receipts" in parts:  # bench/receipts/<repo>/... -> bench/work/venvs
+        dirs.append(Path(*parts[:len(parts) - parts[::-1].index("receipts") - 1]) / "work" / "venvs")
+    dirs += [repo, repo.parent / "venvs"]  # a repo-local .venv; a bench clone next to its venvs
+    return dirs
+
+
+def recorded_python(info: dict, receipt_path: Path, repo: Path) -> tuple[str | None, str | None]:
+    """The receipt's interpreter on this machine: (path, None), (None, None) if none was recorded,
+    or (None, error) if it cannot be found."""
+    py = info.get("python")
+    if not py:
+        return None, None
+    if py.startswith("<venv>"):
+        name = info.get("venv")
+        tried = [d / name for d in _venv_dirs(receipt_path, repo)] if name else []
+        for d in tried:
+            cand = d / py[len("<venv>/"):]
+            if cand.exists():
+                return str(cand), None
+        where = ", ".join(str(d) for d in tried) or "nowhere (the receipt does not name its venv)"
+        return None, (f"the receipt ran with {py} from the venv {name!r}, which is not on this machine "
+                      f"(looked in {where}). Pass --python <path to the interpreter of a matching venv>, "
+                      f"or set NOPROOF_VENVS to the directory that holds {name!r}.")
+    path = Path(os.path.expanduser(py))
+    if path.exists():
+        return str(path), None
+    return None, (f"the receipt ran with {py}, which is not on this machine. "
+                  f"Pass --python <path to a matching interpreter>.")
+
+
 def cmd_replay(a) -> int:
     old = rc.load(Path(a.receipt))
     repo = Path(a.repo).resolve()
     cfg = config.load(gitutil.toplevel(repo))
     info = old.get("runner") or {}
-    recorded_py = info.get("python") if info.get("python") and Path(info["python"]).exists() else None
+    python = a.python or cfg.python
+    if not python:
+        python, err = recorded_python(info, Path(a.receipt), repo)
+        if err:
+            # Falling back to another interpreter would replay something else and
+            # end as a DIFFERENT or ENV-ERROR that says nothing about the receipt.
+            print(f"noproof replay: {err}", file=sys.stderr)
+            return EXIT_ENV
     opts = ProveOptions(base=old["base"]["commit"], head=old["head"]["commit"], runner=a.runner or info.get("selected"),
-                        python=a.python or cfg.python or recorded_py, cmd=info.get("cmd") or cfg.cmd)
+                        python=python, cmd=info.get("cmd") or cfg.cmd)
     log = (lambda m: print(f"noproof: {m}", file=sys.stderr)) if not a.quiet else (lambda m: None)
     new = prove(repo, cfg, opts, log)
     new["digest"] = rc.digest(new)
@@ -132,7 +176,8 @@ def build_parser() -> argparse.ArgumentParser:
     rp = sub.add_parser("replay", help="re-run a receipt and check the verdict is the same")
     rp.add_argument("receipt")
     rp.add_argument("--runner", choices=RUNNER_NAMES)
-    rp.add_argument("--python")
+    rp.add_argument("--python", help="interpreter to replay with (default: the receipt's own venv, looked up by "
+                    "name in $NOPROOF_VENVS, $NOPROOF_BENCH_DIR/venvs, bench/work/venvs, the repo and ../venvs)")
     rp.add_argument("--json", action="store_true")
     rp.add_argument("-q", "--quiet", action="store_true")
     rp.add_argument("-C", "--repo", default=".")

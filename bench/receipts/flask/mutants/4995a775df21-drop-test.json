@@ -33,8 +33,9 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/flask-4995a775df-2cf343bf/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "flask-4995a775df-2cf343bf"
   },
   "steps": {},
   "verdict": "NO-PROOF",
@@ -44,5 +45,5 @@
   "proving_tests": [],
   "duration_s": 0.13,
   "replay": "noproof replay bench/receipts/flask/mutants/4995a775df21-drop-test.json",
-  "digest": "sha256:b072b30944c2d250b46bd8730ac3adfa1990fa86c6202d929aedfa9247b3d683"
+  "digest": "sha256:ba188af32a213e47d6cc954acec5c62804e61262867130da319891baaeb3c23b"
 }

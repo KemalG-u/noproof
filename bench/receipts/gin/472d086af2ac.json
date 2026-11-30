@@ -67,12 +67,12 @@
         "github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: invalid node type [recovered, repanicked]\n0xd}, 0x1)\n\t<tree>/tree.go:? +0x74\ngithub.com/gin-gonic/gin.TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild(0x2377d2877d48)\n\t<tree>/tree_test.go:? +0x1ae\ntesting.tRunner(0x2377d2877d48, 0x1c59248)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: invalid node type [recovered, repanicked]\n0xd}, 0x1)\n\t<tree>/tree.go:? +0x74\ngithub.com/gin-gonic/gin.TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild(0x2377d2877d48)\n\t<tree>/tree_test.go:? +0x1ae\ntesting.tRunner(0x2377d2877d48, 0x1c59248)\n\t~/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t~/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: invalid node type [recovered, repanicked]\n}, 0x1)\n\t<tree>/tree.go:? +0x74\ngithub.com/gin-gonic/gin.TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard(0x3bf2bc58cd88)\n\t<tree>/tree_test.go:? +0x1ae\ntesting.tRunner(0x3bf2bc58cd88, 0x1c59250)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: invalid node type [recovered, repanicked]\n}, 0x1)\n\t<tree>/tree.go:? +0x74\ngithub.com/gin-gonic/gin.TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard(0x3bf2bc58cd88)\n\t<tree>/tree_test.go:? +0x1ae\ntesting.tRunner(0x3bf2bc58cd88, 0x1c59250)\n\t~/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t~/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
@@ -273,5 +273,5 @@
   ],
   "duration_s": 16.84,
   "replay": "noproof replay bench/receipts/gin/472d086af2ac.json",
-  "digest": "sha256:c272300b32d33530e55a69fe5c38329b789fce3d15de026d32a040f8d310bdcd"
+  "digest": "sha256:292a82bf385f06e35e2ba74d5380e19343de5260ec5e38f7dc18ae2ac263b4a2"
 }

@@ -12,4 +12,4 @@ Base `f516c4005c` -> head `2f3b314f25` | runner `pytest` | 30.09 s
 
 Replay: `noproof replay bench/receipts/werkzeug/mutants/0b472374af1a-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `b368c7b20f58` | sha256:d1e96f263101</sub>
+<sub>noproof 0.1.0 | tree `b368c7b20f58` | sha256:af6fd17e75a2</sub>

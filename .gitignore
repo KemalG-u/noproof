@@ -5,3 +5,4 @@ dist/
 .noproof/
 .venv/
 bench/work/
+bench/.bench.lock

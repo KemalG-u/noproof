@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import re
 from pathlib import Path
 
 from noproof.gitutil import git
@@ -16,6 +18,45 @@ def digest(receipt: dict) -> str:
     body = {k: v for k, v in receipt.items() if k != "digest"}
     raw = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     return "sha256:" + hashlib.sha256(raw).hexdigest()
+
+
+def _roots(path: str | os.PathLike | None) -> list[str]:
+    if not path:
+        return []
+    out = {str(path).rstrip("/"), os.path.realpath(path).rstrip("/")}
+    return sorted((p for p in out if len(p) > 1), key=len, reverse=True)
+
+
+def portable(obj, venv: str | None = None, scratch: str | None = None, home: str | None = None):
+    """Return ``obj`` with this machine's paths replaced, so a receipt reads the same anywhere.
+
+    The interpreter's environment root becomes ``<venv>``, noproof's scratch
+    root (the worktrees and per-run temp dirs) becomes ``<tmp>`` and the home
+    directory becomes ``~``, in every string and every dict key. The longest
+    root is replaced first, so a venv inside the home dir is ``<venv>``.
+    """
+    home = home if home is not None else os.path.expanduser("~")
+    reps = []
+    for root, rep in ((venv, "<venv>"), (scratch, "<tmp>"), (home, "~")):
+        for r in _roots(root):
+            reps.append((len(r), re.compile(re.escape(r) + r"(?![\w.-])"), rep))
+    reps.sort(key=lambda x: -x[0])
+
+    def fix(s: str) -> str:
+        for _, rx, rep in reps:
+            s = rx.sub(rep, s)
+        return s
+
+    def walk(o):
+        if isinstance(o, str):
+            return fix(o)
+        if isinstance(o, dict):
+            return {fix(k) if isinstance(k, str) else k: walk(v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [walk(v) for v in o]
+        return o
+
+    return walk(obj) if reps else obj
 
 
 def default_path(repo: Path) -> Path:

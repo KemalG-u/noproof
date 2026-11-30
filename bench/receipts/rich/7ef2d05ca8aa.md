@@ -15,4 +15,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/rich/7ef2d05ca8aa.json`
 
-<sub>noproof 0.1.0 | tree `4981729a4430` | sha256:d4a95a8ebc2b</sub>
+<sub>noproof 0.1.0 | tree `4981729a4430` | sha256:2986a7d2aaa0</sub>

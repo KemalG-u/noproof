@@ -203,7 +203,7 @@
         "github.com/gin-gonic/gin::TestContextCopyCopiesErrors": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]\nlocal/go/src/testing/testing.go:2128 +0x329\npanic({0x1bad1d0?, 0xd02aa96d1e8?})\n\t/home/kutu/.local/go/src/runtime/panic.go:859 +0x125\ngithub.com/gin-gonic/gin.TestContextCopyCopiesErrors(0xd02aaa098c8)\n\t<tree>/context_test.go:? +0x497\ntesting.tRunner(0xd02aaa098c8, 0x1bf82b8)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]\nlocal/go/src/testing/testing.go:2128 +0x329\npanic({0x1bad1d0?, 0xd02aa96d1e8?})\n\t~/.local/go/src/runtime/panic.go:859 +0x125\ngithub.com/gin-gonic/gin.TestContextCopyCopiesErrors(0xd02aaa098c8)\n\t<tree>/context_test.go:? +0x497\ntesting.tRunner(0xd02aaa098c8, 0x1bf82b8)\n\t~/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t~/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestContextCopyNilErrorsAndAccepted": {
           "status": "passed"
@@ -665,5 +665,5 @@
   "proving_tests": [],
   "duration_s": 3.22,
   "replay": "noproof replay bench/receipts/gin/mutants/293ad7edebb3-drop-fix.json",
-  "digest": "sha256:9939179239dee4ea718f757a5c9cec28fff8a5d64a4b7961aef45f492cbd4a0c"
+  "digest": "sha256:ee5a22e86a57133046262e3168ead97bdb0e184657179a87d68e164582dd3f3b"
 }

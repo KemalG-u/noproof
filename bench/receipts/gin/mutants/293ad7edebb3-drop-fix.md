@@ -10,4 +10,4 @@ Base `2e4d4f3896` -> head `ba3af9058f` | runner `go` | 3.22 s
 
 Replay: `noproof replay bench/receipts/gin/mutants/293ad7edebb3-drop-fix.json`
 
-<sub>noproof 0.1.0 | tree `d412ae32b454` | sha256:9939179239de</sub>
+<sub>noproof 0.1.0 | tree `d412ae32b454` | sha256:ee5a22e86a57</sub>

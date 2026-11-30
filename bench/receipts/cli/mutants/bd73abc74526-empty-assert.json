@@ -75,7 +75,7 @@
         "github.com/urfave/cli/v3::TestExtFlag_SchemaType": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: interface conversion: flag.funcValue is not flag.Getter: missing method Get [recovered, repanicked]\n).SchemaType(0x2b?)\n\t<tree>/flag_ext.go:? +0x68\ngithub.com/urfave/cli/v3.TestExtFlag_SchemaType.func8(0x316cc623eb48)\n\t<tree>/flag_schema_type_test.go:? +0x2a\ntesting.tRunner(0x316cc623eb48, 0x316cc623aa20)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1058\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: interface conversion: flag.funcValue is not flag.Getter: missing method Get [recovered, repanicked]\n).SchemaType(0x2b?)\n\t<tree>/flag_ext.go:? +0x68\ngithub.com/urfave/cli/v3.TestExtFlag_SchemaType.func8(0x316cc623eb48)\n\t<tree>/flag_schema_type_test.go:? +0x2a\ntesting.tRunner(0x316cc623eb48, 0x316cc623aa20)\n\t~/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1058\n\t~/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/urfave/cli/v3::TestExtFlag_SchemaType/without_Get": {
           "status": "failed",
@@ -267,5 +267,5 @@
   ],
   "duration_s": 21.41,
   "replay": "noproof replay bench/receipts/cli/mutants/bd73abc74526-empty-assert.json",
-  "digest": "sha256:66ec295db61fe97a87fca4bb1f3fc2b92879f95617c09eda7f90f62aefa5b412"
+  "digest": "sha256:0712ffac326beffb875c7efb06b2245a5a5d78be153cd38d59087247c58dccc0"
 }

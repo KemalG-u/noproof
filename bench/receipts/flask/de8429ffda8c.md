@@ -15,4 +15,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/flask/de8429ffda8c.json`
 
-<sub>noproof 0.1.0 | tree `e6badf485959` | sha256:54a72dc9af1a</sub>
+<sub>noproof 0.1.0 | tree `e6badf485959` | sha256:8ad0270a52d3</sub>

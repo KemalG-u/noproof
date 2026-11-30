@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 from noproof import changedtests, diffclass, gitutil
+from noproof import receipt as rc
 from noproof.config import Config
 from noproof.runners import Context, RUNNER_NAMES, RunResult, TestResult, detect, get_runner
 from noproof.verdict import Decision, compare_regression, decide_runs
@@ -119,6 +120,8 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
     diff = diffclass.analyze(repo, base, head, cfg.test_globs, cfg.tamper_allow)
     receipt["diff"] = diff.to_dict()
 
+    where: dict = {}
+
     def finish(decision: Decision, runner_info: dict | None = None, steps: dict | None = None) -> dict:
         receipt["runner"] = runner_info
         receipt["steps"] = steps or {}
@@ -149,7 +152,10 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
         receipt["duration_s"] = round(time.monotonic() - t0, 2)
         replay = ["noproof", "replay", ".noproof/receipt.json"]
         receipt["replay"] = " ".join(replay)
-        return receipt
+        # This machine's venv, scratch and home paths would make the receipt
+        # unreadable elsewhere and leak the user name; replay finds the venv
+        # again by its name (runner.venv).
+        return rc.portable(receipt, where.get("venv"), where.get("scratch"))
 
     if not diff.files:
         return finish(Decision("NO-PROOF", ["empty diff between base and head"]))
@@ -167,6 +173,10 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
     runner = get_runner(runner_name)
     err = runner.available(ctx)
     info = {**runner.describe(ctx), "selected": runner_name}
+    py = getattr(runner, "python", None)
+    if py and Path(py).parent.name in ("bin", "Scripts") and (Path(py).parent.parent / "pyvenv.cfg").exists():
+        where["venv"] = str(Path(py).parent.parent)
+        info["venv"] = Path(py).parent.parent.name
     if err:
         return finish(Decision("ENV-ERROR", [err]), info)
 
@@ -201,6 +211,7 @@ def prove(repo: Path, cfg: Config, opts: ProveOptions, log=lambda m: None) -> di
     argnames = changedtests.argnames_lookup(repo, head)
     with Worktrees(repo, keep=opts.keep) as wts:
         ctx.scratch = wts.root
+        where["scratch"] = str(wts.root)
 
         venv = getattr(runner, "python", None)
         venv = str(Path(venv).parent.parent) if venv and Path(venv).parent.name in ("bin", "Scripts") else None

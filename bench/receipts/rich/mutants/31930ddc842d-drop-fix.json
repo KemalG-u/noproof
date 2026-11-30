@@ -35,12 +35,13 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "rich-31930ddc84-32f9c47e"
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-r61j1doy/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-r61j1doy/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_cells.py",
       "tree": "t1/rich",
       "exit_code": 1,
       "duration_s": 0.27,
@@ -235,5 +236,5 @@
   "proving_tests": [],
   "duration_s": 0.5,
   "replay": "noproof replay bench/receipts/rich/mutants/31930ddc842d-drop-fix.json",
-  "digest": "sha256:8d79aa4390d44a1fa49da63e90aa9ae7513ff6f26becf50f672bdb7952510757"
+  "digest": "sha256:26a908a280445b612328eefe591edbc2d80092067975ffd3fbc796f6eb9f1358"
 }

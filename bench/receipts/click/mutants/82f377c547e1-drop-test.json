@@ -32,8 +32,9 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/click-82f377c547-d8b9d6ab/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "click-82f377c547-d8b9d6ab"
   },
   "steps": {},
   "verdict": "NO-PROOF",
@@ -43,5 +44,5 @@
   "proving_tests": [],
   "duration_s": 0.17,
   "replay": "noproof replay bench/receipts/click/mutants/82f377c547e1-drop-test.json",
-  "digest": "sha256:af54cebe3c444836ebce177317de2c8449963c1bdb03892cdb343170b0238f4e"
+  "digest": "sha256:96ce2f9f347e334208ed33407350687c0fb75bfe9a60286ce4b7b4170149a5dc"
 }

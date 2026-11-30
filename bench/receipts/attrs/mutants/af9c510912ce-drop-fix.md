@@ -10,4 +10,4 @@ Base `ab7f8b2f4c` -> head `f23b3bb227` | runner `pytest` | 1.13 s
 
 Replay: `noproof replay bench/receipts/attrs/mutants/af9c510912ce-drop-fix.json`
 
-<sub>noproof 0.1.0 | tree `e9f3e003eac0` | sha256:41152922a797</sub>
+<sub>noproof 0.1.0 | tree `e9f3e003eac0` | sha256:75a384551e84</sub>

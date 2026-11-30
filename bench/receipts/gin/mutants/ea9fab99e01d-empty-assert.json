@@ -66,7 +66,7 @@
         "github.com/gin-gonic/gin::TestLateRouteRegistrationSkippedNodes": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: runtime error: slice bounds out of range [:2] with capacity 1 [recovered, repanicked]\n, 0x66067569140}, 0x66067fc88c0)\n\t<tree>/gin.go:701 +0x1dc\ngithub.com/gin-gonic/gin.TestLateRouteRegistrationSkippedNodes(0x66067f866c8?)\n\t<tree>/routes_test.go:? +0x2b8\ntesting.tRunner(0x66067f866c8, 0x1c0d880)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: runtime error: slice bounds out of range [:2] with capacity 1 [recovered, repanicked]\n, 0x66067569140}, 0x66067fc88c0)\n\t<tree>/gin.go:701 +0x1dc\ngithub.com/gin-gonic/gin.TestLateRouteRegistrationSkippedNodes(0x66067f866c8?)\n\t<tree>/routes_test.go:? +0x2b8\ntesting.tRunner(0x66067f866c8, 0x1c0d880)\n\t~/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t~/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
@@ -263,5 +263,5 @@
   ],
   "duration_s": 17.26,
   "replay": "noproof replay bench/receipts/gin/mutants/ea9fab99e01d-empty-assert.json",
-  "digest": "sha256:53838165c62808e3fffafaa33bb99ef5019101b24df38cb3b07dfcd872cd2a97"
+  "digest": "sha256:98a6b97775d72aab29ecb22172b88f79c4ee8d2a8146dab7f3e2474a993f5ca0"
 }

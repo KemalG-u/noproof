@@ -37,8 +37,9 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-1655128cfc-e643fc21/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "jinja-1655128cfc-e643fc21"
   },
   "steps": {},
   "verdict": "NO-PROOF",
@@ -48,5 +49,5 @@
   "proving_tests": [],
   "duration_s": 0.12,
   "replay": "noproof replay bench/receipts/jinja/mutants/1655128cfc0e-drop-test.json",
-  "digest": "sha256:adeabd22f28c05959d2cf1e39ca798f20b2c6fc21c4b43e9e62573c28b780aeb"
+  "digest": "sha256:05171524a543a5d800e0d75d4b916e76275de602bf0bb61bb662fc6dcee0a9f2"
 }

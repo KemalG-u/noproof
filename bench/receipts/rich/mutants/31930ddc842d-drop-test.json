@@ -30,8 +30,9 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/rich-31930ddc84-32f9c47e/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "rich-31930ddc84-32f9c47e"
   },
   "steps": {},
   "verdict": "NO-PROOF",
@@ -41,5 +42,5 @@
   "proving_tests": [],
   "duration_s": 0.13,
   "replay": "noproof replay bench/receipts/rich/mutants/31930ddc842d-drop-test.json",
-  "digest": "sha256:3b0fc70b7b717dc2c726285303f581ce27b35e6cac38dbb51849be5a8444bca8"
+  "digest": "sha256:cb0606d70c0a8c3b2f33fa41cbf447f3a0cf9e3046ac2d46b7203b3d78a38949"
 }

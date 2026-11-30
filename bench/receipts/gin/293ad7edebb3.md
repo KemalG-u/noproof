@@ -17,4 +17,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/gin/293ad7edebb3.json`
 
-<sub>noproof 0.1.0 | tree `3eb2c6509c6e` | sha256:7f83f5f99761</sub>
+<sub>noproof 0.1.0 | tree `3eb2c6509c6e` | sha256:abe13965df70</sub>

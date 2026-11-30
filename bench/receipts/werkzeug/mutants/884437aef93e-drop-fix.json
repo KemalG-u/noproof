@@ -36,12 +36,13 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python",
-    "selected": "pytest"
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "werkzeug-884437aef9-1d1ac698"
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-884437aef9-1d1ac698/bin/python -m pytest -q -o cache_dir=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8bxqhw95/pytest-cache-green --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp-19f6b60/noproof-8bxqhw95/junit-green.xml -o junit_family=xunit1 tests/test_routing.py",
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_routing.py",
       "tree": "t1/werkzeug",
       "exit_code": 1,
       "duration_s": 2.42,
@@ -512,5 +513,5 @@
   "proving_tests": [],
   "duration_s": 2.67,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/884437aef93e-drop-fix.json",
-  "digest": "sha256:f131c204ce268d39e11b57f3db1657c7033b645a2e8b6a2858046b7eb0fa0801"
+  "digest": "sha256:933b209045f388bf97762d4360b16e2313b73415d7228356423937613783ed50"
 }

@@ -12,4 +12,4 @@ Base `51dbd8977e` -> head `a3dce7bb64` | runner `pytest` | 9.04 s
 
 Replay: `noproof replay bench/receipts/jinja/a3dce7bb64c9.json`
 
-<sub>noproof 0.1.0 | tree `cca2db88624b` | sha256:e5ced7d74066</sub>
+<sub>noproof 0.1.0 | tree `cca2db88624b` | sha256:72ff40b1f6be</sub>

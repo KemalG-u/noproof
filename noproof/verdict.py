@@ -376,7 +376,9 @@ def decide_runs(
         d.verdict = "WEAK"
         if knows_kind:
             kinds = sorted({red.tests[t].kind for t in changed_weak})
-            d.reasons.append(f"red is only a {'/'.join(kinds)} failure, not a failing assertion")
+            what = "/".join(kinds)
+            article = "an" if what and what[0] in "aeiou" else "a"
+            d.reasons.append(f"red is only {article} {what} failure, not a failing assertion")
         else:
             d.reasons.append("runner reports exit codes only; an assertion failure cannot be told from a build error")
     if regression_note:

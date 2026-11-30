@@ -66,7 +66,7 @@
         "github.com/gin-gonic/gin::TestResponseWriterHijack": {
           "status": "failed",
           "kind": "panic",
-          "message": "panic: interface conversion: *httptest.ResponseRecorder is not http.Hijacker: missing method Hijack [recovered, repanicked]\nonseWriter).Hijack(0x38?)\n\t<tree>/response_writer.go:? +0x8c\ngithub.com/gin-gonic/gin.TestResponseWriterHijack(0x335ef82278c8)\n\t<tree>/response_writer_test.go:? +0xd6\ntesting.tRunner(0x335ef82278c8, 0x1bf5058)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+          "message": "panic: interface conversion: *httptest.ResponseRecorder is not http.Hijacker: missing method Hijack [recovered, repanicked]\nonseWriter).Hijack(0x38?)\n\t<tree>/response_writer.go:? +0x8c\ngithub.com/gin-gonic/gin.TestResponseWriterHijack(0x335ef82278c8)\n\t<tree>/response_writer_test.go:? +0xd6\ntesting.tRunner(0x335ef82278c8, 0x1bf5058)\n\t~/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t~/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
@@ -263,5 +263,5 @@
   ],
   "duration_s": 13.5,
   "replay": "noproof replay bench/receipts/gin/d75fcd4c9ab2.json",
-  "digest": "sha256:fc0ebc40838d36217325e07bd39e05013b2e547408eef8e7c7380248afbfd7d2"
+  "digest": "sha256:e0bc0d0993bc7de3f601718b67ac7183b8d7425bb75f6ed3a9867dc074a90cfa"
 }
