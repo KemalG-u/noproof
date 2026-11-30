@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:08:07Z",
+  "created": "2026-11-30T02:02:25Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "ca51b4532a4495c38c8abf1a393dbd80099deae3"
   },
   "head": {
-    "ref": "0f6de2d64b485ccd968112d3d5a041364d19b5a2",
-    "commit": "0f6de2d64b485ccd968112d3d5a041364d19b5a2",
+    "ref": "9c7f8f812cff80b0968a12969f48c5f87c1c8ba6",
+    "commit": "9c7f8f812cff80b0968a12969f48c5f87c1c8ba6",
     "tree": "2ba02d27e15c3457da6262682eac9e7da8f0319f"
   },
   "diff": {
@@ -30,15 +30,15 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-99cba6ac64-8fba2303/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-99cba6ac64-a2076f27/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-99cba6ac64-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1l3wgf83/junit-green.xml -o junit_family=xunit1 tests/test_auth.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-99cba6ac64-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-th7wt0yu/junit-green.xml -o junit_family=xunit1 tests/test_auth.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 16.67,
+      "duration_s": 1.6,
       "counts": {
         "passed": 7,
         "failed": 1
@@ -78,7 +78,7 @@
     "tests-only change and the tests do not pass: tests.test_auth::test_digest_auth_rfc_2069"
   ],
   "proving_tests": [],
-  "duration_s": 18.62,
+  "duration_s": 1.76,
   "replay": "noproof replay bench/receipts/httpx/mutants/99cba6ac642b-drop-fix.json",
-  "digest": "sha256:6aec8369b37b3a2908ef1684bc513b0869b7662cb767a1f94d42bf33510067b2"
+  "digest": "sha256:b237409e0a25957174bd20ba6371f7b115454234b4f1f35371c6882bc53b4a3d"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T01:17:09Z",
+  "created": "2026-11-30T02:36:29Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -60,15 +60,15 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-ee6018b0/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-2cf343bf/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-ee6018b0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ra0n9_6w/junit-red.xml -o junit_family=xunit1 tests/test_appctx.py tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ud09j6yk/junit-red.xml -o junit_family=xunit1 tests/test_appctx.py tests/test_basic.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 7.61,
+      "duration_s": 1.03,
       "counts": {
         "passed": 146
       },
@@ -136,10 +136,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-ee6018b0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ra0n9_6w/junit-green.xml -o junit_family=xunit1 tests/test_appctx.py tests/test_basic.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ud09j6yk/junit-green.xml -o junit_family=xunit1 tests/test_appctx.py tests/test_basic.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 10.09,
+      "duration_s": 0.97,
       "counts": {
         "passed": 146
       },
@@ -211,10 +211,10 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-ee6018b0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ra0n9_6w/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ud09j6yk/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 25.05,
+        "duration_s": 2.06,
         "counts": {
           "passed": 474,
           "failed": 1,
@@ -222,10 +222,10 @@
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-ee6018b0/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ra0n9_6w/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-261e4a6cf2-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ud09j6yk/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 23.07,
+        "duration_s": 2.31,
         "counts": {
           "passed": 474,
           "failed": 1,
@@ -245,7 +245,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 69.41,
+  "duration_s": 6.76,
   "replay": "noproof replay bench/receipts/flask/261e4a6cf287.json",
-  "digest": "sha256:c05fb370c364acf33b3ece80bfbac055e7caf5c8123aa10e40685e868744b3dd"
+  "digest": "sha256:1ba1adf24b79036274fe518e697b6d61ac640b300bc1ffb5b5cb7d8ded654ef0"
 }

@@ -1,0 +1,543 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T03:04:35Z",
+  "repo": {
+    "origin": "https://github.com/pallets/flask"
+  },
+  "base": {
+    "ref": "07c7d5730a2685ef2281cc635e289685e5c3d478",
+    "commit": "07c7d5730a2685ef2281cc635e289685e5c3d478"
+  },
+  "head": {
+    "ref": "efd9d767511ea0dfe040e7b7fb6bc7aa985c6069",
+    "commit": "efd9d767511ea0dfe040e7b7fb6bc7aa985c6069",
+    "tree": "e600d5ce9550663944f4b787a9f8a8c1a8110545"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/flask/app.py"
+      ],
+      "test": [
+        "M tests/test_basic.py",
+        "M tests/test_blueprints.py"
+      ],
+      "docs": [
+        "M CHANGES.rst",
+        "M docs/config.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_basic.py": [
+      "__call__",
+      "__init__",
+      "about",
+      "add_language_code",
+      "after1",
+      "after2",
+      "after_request",
+      "allow_abort",
+      "attach_something",
+      "bar",
+      "before1",
+      "before2",
+      "before_request",
+      "before_request1",
+      "before_request2",
+      "before_request3",
+      "bp_defaults",
+      "broken_func",
+      "bump",
+      "catch_all",
+      "clear",
+      "dump_session_contents",
+      "error",
+      "error2",
+      "expect",
+      "expect_exception",
+      "fail",
+      "fails",
+      "finish1",
+      "finish2",
+      "foo",
+      "for_bar",
+      "for_bar_foo",
+      "forbidden",
+      "from_bad_type",
+      "from_bad_wsgi",
+      "from_bytes",
+      "from_dict",
+      "from_full_tuple",
+      "from_large_tuple",
+      "from_list",
+      "from_none",
+      "from_response_headers",
+      "from_response_status",
+      "from_small_tuple",
+      "from_text",
+      "from_text_headers",
+      "from_text_status",
+      "from_wsgi",
+      "get",
+      "get_session",
+      "getitem",
+      "handle_403",
+      "handle_e2",
+      "handle_exception",
+      "handle_forbidden_subclass",
+      "handle_my_exception",
+      "handler",
+      "handler_raises_build_error",
+      "hello",
+      "ignored",
+      "index",
+      "index1",
+      "index2",
+      "index3",
+      "index_put",
+      "internal_server_error",
+      "login",
+      "modify_session",
+      "more",
+      "no_vary_header",
+      "normal_index",
+      "not_found",
+      "options",
+      "pull_lang_code",
+      "raise_e1",
+      "raise_e3",
+      "read",
+      "return_something",
+      "root",
+      "run_simple_mock",
+      "run_test",
+      "set",
+      "set_session",
+      "setdefault",
+      "something_else",
+      "subdomain",
+      "teardown_request",
+      "teardown_request1",
+      "teardown_request2",
+      "test",
+      "test_after_request_processing",
+      "test_app_freed_on_zero_refcount",
+      "test_baseexception_error_handling",
+      "test_before_after_request_order",
+      "test_before_request_and_routing_errors",
+      "test_build_error_handler",
+      "test_build_error_handler_reraise",
+      "test_disallow_string_for_allowed_methods",
+      "test_enctype_debug_helper",
+      "test_endpoint_decorator",
+      "test_error_handler_after_processor_error",
+      "test_error_handling",
+      "test_error_handling_processing",
+      "test_errorhandler_precedence",
+      "test_exception_propagation",
+      "test_extended_flashing",
+      "test_filter",
+      "test_filters",
+      "test_filters2",
+      "test_flashes",
+      "test_g_iteration_protocol",
+      "test_get_method_on_g",
+      "test_http_error_subclass_handling",
+      "test_index",
+      "test_inject_blueprint_url_defaults",
+      "test_json_dump_dataclass",
+      "test_jsonify_args_and_kwargs_check",
+      "test_jsonify_mimetype",
+      "test_jsonify_no_prettyprint",
+      "test_make_response",
+      "test_make_response_with_response_instance",
+      "test_max_cookie_size",
+      "test_method_route",
+      "test_method_route_no_methods",
+      "test_missing_session",
+      "test_multi_route_class_views",
+      "test_multi_route_rules",
+      "test_no_setup_after_first_request",
+      "test_nonascii_pathinfo",
+      "test_options_on_multiple_rules",
+      "test_options_work",
+      "test_provide_automatic_options_attr",
+      "test_provide_automatic_options_kwarg",
+      "test_request_dispatching",
+      "test_request_locals",
+      "test_request_preprocessing_early_return",
+      "test_request_processing",
+      "test_response_type_errors",
+      "test_response_types",
+      "test_route_decorator_custom_endpoint",
+      "test_routing_redirect_debugging",
+      "test_run_defaults",
+      "test_run_from_config",
+      "test_run_server_port",
+      "test_server_name_matching",
+      "test_server_name_subdomain",
+      "test_session",
+      "test_session_cookie_setting",
+      "test_session_expiration",
+      "test_session_path",
+      "test_session_refresh_vary",
+      "test_session_secret_key_fallbacks",
+      "test_session_special_types",
+      "test_session_stored_last",
+      "test_session_using_application_root",
+      "test_session_using_samesite_attribute",
+      "test_session_using_session_settings",
+      "test_session_vary_cookie",
+      "test_static_files",
+      "test_static_folder_with_ending_slash",
+      "test_static_folder_with_pathlib_path",
+      "test_static_route_with_host_matching",
+      "test_static_url_empty_path",
+      "test_static_url_empty_path_default",
+      "test_static_url_path",
+      "test_static_url_path_with_ending_slash",
+      "test_subdomain_basic_support",
+      "test_subdomain_matching",
+      "test_subdomain_matching_other_name",
+      "test_subdomain_matching_with_ports",
+      "test_teardown_request_handler",
+      "test_teardown_request_handler_debug_mode",
+      "test_teardown_request_handler_error",
+      "test_trap_bad_request_key_error",
+      "test_trapping_of_all_http_exceptions",
+      "test_url_for_passes_special_values_to_build_error_handler",
+      "test_url_generation",
+      "test_url_mapping",
+      "test_url_processors",
+      "test_user_error_handling",
+      "test_werkzeug_passthrough_errors",
+      "test_werkzeug_routing",
+      "test_with_categories",
+      "user",
+      "vary_cookie_header_set",
+      "vary_header_set",
+      "view"
+    ],
+    "tests/test_blueprints.py": [
+      "a",
+      "about",
+      "add_language_code",
+      "after_app",
+      "after_bp",
+      "answer_context_processor",
+      "app_before1",
+      "app_before2",
+      "app_ctx",
+      "app_forbidden",
+      "app_index",
+      "app_page",
+      "app_teardown1",
+      "app_teardown2",
+      "b",
+      "backend_forbidden",
+      "backend_no",
+      "bar",
+      "bar_foo",
+      "before_app",
+      "before_bp",
+      "blue_deco_test",
+      "blue_func_test",
+      "boolean",
+      "bp_endpoint",
+      "bp_forbidden",
+      "bp_page",
+      "child_before1",
+      "child_before2",
+      "child_ctx",
+      "child_index",
+      "child_no",
+      "child_teardown1",
+      "child_teardown2",
+      "error",
+      "foo",
+      "foo_bar",
+      "foo_bar_foo",
+      "foobar",
+      "forbidden",
+      "forbidden_handler",
+      "frontend_forbidden",
+      "frontend_no",
+      "get_answer",
+      "get_send_file_max_age",
+      "grandchild_forbidden",
+      "grandchild_index",
+      "grandchild_no",
+      "index",
+      "index2",
+      "is_boolean",
+      "my_decorator_exception_handler",
+      "my_function_exception_handler",
+      "my_reverse",
+      "not_answer_context_processor",
+      "parent_before1",
+      "parent_before2",
+      "parent_ctx",
+      "parent_index",
+      "parent_no",
+      "parent_teardown1",
+      "parent_teardown2",
+      "pull_lang_code",
+      "sideend_no",
+      "something",
+      "super_reverse",
+      "teardown_app",
+      "teardown_bp",
+      "template_string",
+      "test_add_template_filter",
+      "test_add_template_filter_with_name",
+      "test_add_template_filter_with_name_and_template",
+      "test_add_template_filter_with_template",
+      "test_add_template_test",
+      "test_add_template_test_with_name",
+      "test_add_template_test_with_name_and_template",
+      "test_add_template_test_with_template",
+      "test_app_request_processing",
+      "test_app_url_processors",
+      "test_blueprint_app_error_handling",
+      "test_blueprint_prefix_slash",
+      "test_blueprint_renaming",
+      "test_blueprint_specific_error_handling",
+      "test_blueprint_specific_user_error_handling",
+      "test_blueprint_url_defaults",
+      "test_blueprint_url_processors",
+      "test_child_and_parent_subdomain",
+      "test_context_processing",
+      "test_default_static_max_age",
+      "test_dotted_name_not_allowed",
+      "test_dotted_names_from_app",
+      "test_empty_name_not_allowed",
+      "test_empty_url_defaults",
+      "test_endpoint_decorator",
+      "test_nested_blueprint",
+      "test_nested_callback_order",
+      "test_nesting_subdomains",
+      "test_nesting_url_prefixes",
+      "test_request_processing",
+      "test_route_decorator_custom_endpoint",
+      "test_route_decorator_custom_endpoint_with_dots",
+      "test_self_registration",
+      "test_template_filter",
+      "test_template_filter_after_route_with_template",
+      "test_template_filter_with_name",
+      "test_template_filter_with_name_and_template",
+      "test_template_filter_with_template",
+      "test_template_global",
+      "test_template_test",
+      "test_template_test_after_route_with_template",
+      "test_template_test_with_name",
+      "test_template_test_with_name_and_template",
+      "test_template_test_with_template",
+      "test_templates_and_static",
+      "test_templates_list",
+      "test_unique_blueprint_names",
+      "view"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-4995a775df-2cf343bf/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-4995a775df-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-nucqav0k/junit-red.xml -o junit_family=xunit1 tests/test_basic.py tests/test_blueprints.py",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 1.0,
+      "counts": {
+        "passed": 189,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_basic::test_server_name_matching[False-False-default-default-default]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "UserWarning: Current server name 'xyz.other.test' doesn't match configured server name 'example.test'\nsubdomain_matching = False, host_matching = False, expect_base = 'default'\nexpect_abc = 'default', expect_xyz = 'default'\n\n    @pytest.mark.parametrize(('subdomain_matching', 'host_matching', 'expect_base', 'expect_abc', 'expect_xyz'), [(False, False, 'default', 'default', 'default'), (True, False, 'default', 'abc', '<invalid>'), (False, True, 'default', 'abc', 'default')])\n    def test_server_n"
+        },
+        "tests.test_basic::test_after_request_processing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_app_freed_on_zero_refcount": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_baseexception_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_before_after_request_order": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_before_request_and_routing_errors": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_build_error_handler": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_build_error_handler_reraise": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_disallow_string_for_allowed_methods": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_enctype_debug_helper": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_endpoint_decorator": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handler_after_processor_error": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handling_processing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_errorhandler_precedence": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[DEBUG]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[None]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[PROPAGATE_EXCEPTIONS]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[TESTING]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_extended_flashing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flashes": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-4995a775df-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-nucqav0k/junit-green.xml -o junit_family=xunit1 tests/test_basic.py tests/test_blueprints.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.92,
+      "counts": {
+        "passed": 190
+      },
+      "tests": {
+        "tests.test_basic::test_server_name_matching[False-False-default-default-default]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_after_request_processing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_app_freed_on_zero_refcount": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_baseexception_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_before_after_request_order": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_before_request_and_routing_errors": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_build_error_handler": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_build_error_handler_reraise": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_disallow_string_for_allowed_methods": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_enctype_debug_helper": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_endpoint_decorator": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handler_after_processor_error": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_error_handling_processing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_errorhandler_precedence": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[DEBUG]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[None]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[PROPAGATE_EXCEPTIONS]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_exception_propagation[TESTING]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_extended_flashing": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flashes": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-4995a775df-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-nucqav0k/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 1.66,
+        "counts": {
+          "passed": 486,
+          "skipped": 2
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-4995a775df-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-nucqav0k/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 1.72,
+        "counts": {
+          "passed": 489,
+          "skipped": 2
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "1 test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_basic::test_server_name_matching[False-False-default-default-default]"
+  ],
+  "duration_s": 5.55,
+  "replay": "noproof replay bench/receipts/flask/mutants/4995a775df21-empty-assert.json",
+  "digest": "sha256:b792c8d27fed0971605a6d1d2dbd9eb9fae8a2d0673e6eb4ddf5fe2c9afce309"
+}

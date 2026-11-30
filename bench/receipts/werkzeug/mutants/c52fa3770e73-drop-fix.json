@@ -1,0 +1,369 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:43:07Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "d5b454ac13cce6a531b8f94ce843e1d5230cab44",
+    "commit": "d5b454ac13cce6a531b8f94ce843e1d5230cab44"
+  },
+  "head": {
+    "ref": "7c1916f596917504952cf90e616a0593ef797e4b",
+    "commit": "7c1916f596917504952cf90e616a0593ef797e4b",
+    "tree": "911ad0fbc8d78677743366b292a2844a27a8db7d"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_http.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-1d1ac698/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-17civohz/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 0.42,
+      "counts": {
+        "passed": 102,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_http.TestHTTPUtility::test_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_matches": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_mime_specificity": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_parameter_with_space": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_basic_incorrect_padding": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "binascii.Error: Incorrect padding\nself = <test_http.TestHTTPUtility object at 0x76d119f32c10>\n\n    def test_authorization_basic_incorrect_padding(self):\n>       assert Authorization.from_header(\"Basic foo\") is None\n\ntests/test_http.py:220: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/werkzeug/datastructures/auth.py:109: in from_header\n    username, _, password = base64.b64decode(rest).decode().partition(\":\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_eq": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_token_padding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_authorization_header_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_cookies": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cache_control_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_charset_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_resolving": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_maxsize": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_quoting": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[None-foo=bar]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[lax-foo=bar; SameSite=Lax]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[none-foo=bar; SameSite=None]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[strict-foo=bar; SameSite=Strict]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_invalid": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_unicode_dumping": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_unicode_keys": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_unicode_parsing": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_csp_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_dict_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_dump_cookie": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_dump_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_dump_options_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_empty_keys_are_ignored": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_etags": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_etags_nonzero": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_is_resource_modified": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_is_resource_modified_for_range_requests": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_language_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_list_header[\"a\\\\\"b\", c-expect3]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_list_header[a b, \"c, d\"-expect2]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_list_header[a b, c-expect1]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_list_header[a b-expect0]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_mime_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_cookie": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;  ; a=b ; -expect1]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;=b-expect4]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*0*=UTF-8''b;a*1=c;a*2*=%C2%B5-expect24]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*0*=b-expect23]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*0=b;a*1=c;d=e-expect22]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*=ASCII'en'b-expect15]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*=BAD''%62-expect19]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*=US-ASCII''%62-expect16]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*=US-ASCII''%C2%B5-expect18]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*=UTF-8''%C2%B5-expect17]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*=UTF-8'''%F0%9F%90%8D'.txt-expect20]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a*=b-expect14]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a-expect2]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"';'\";b=\"\\xb5\";-expect7]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"\\U0001f40d.txt\"-expect21]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"b c\"-expect8]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"b\"-expect5]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"b%22c\"-expect13]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"b\\\\\"c\";d=e-expect9]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"b\\\\\\\\\\\\\"c\"-expect12]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"c:\\\\\"-expect11]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"c:\\\\\\\\\"-expect10]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=-expect3]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\\xb5-expect6]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=b;c=d;-expect0]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header_broken_values": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header_case_insensitive": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header_empty[-]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header_empty[;a=b-]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header_empty[None-]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header_empty[v-v]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header_empty[v;-v]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_parse_set_cookie_directive": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_remove_entity_headers": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_remove_hop_by_hop_headers": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_set_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_www_authenticate_eq": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_www_authenticate_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_www_authenticate_token_padding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestRange::test_content_range_parsing": {
+          "status": "passed"
+        },
+        "tests.test_http.TestRange::test_if_range_parsing": {
+          "status": "passed"
+        },
+        "tests.test_http.TestRange::test_range_parsing": {
+          "status": "passed"
+        },
+        "tests.test_http.TestRegression::test_best_match_works": {
+          "status": "passed"
+        },
+        "tests.test_http::test_authorization_to_header[Basic V2Vya3pldWc6V2VrcnpldWc=]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_authorization_to_header[Digest username=Mufasa, realm=\"testrealm@host.invalid\", nonce=dcd98b7102dd2f0e8b11d0f600bfb0c093, uri=\"/dir/index.html\", qop=auth, nc=00000001, cnonce=0a4f113b, response=6629fae49393a05397450978507c4ef1, opaque=5ccc069c403ebaf9f0171e9517f40e41]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[0-Thu, 01 Jan 1970 00:00:00 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[value0-Sun, 06 Nov 1994 08:49:37 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[value1-Sun, 06 Nov 1994 16:49:37 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[value2-Sun, 06 Nov 1994 08:49:37 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[value4-Thu, 01 Jan 1970 00:00:00 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[value5-Mon, 01 Jan 0001 00:00:00 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[value6-Tue, 01 Jan 0999 00:00:00 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[value7-Wed, 01 Jan 1000 00:00:00 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[value8-Wed, 01 Jan 2020 00:00:00 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_http_date[value9-Wed, 01 Jan 2020 00:00:00 GMT]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_parse_date[ Sun 02 Feb 1343 08:49:37 GMT-expect4]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_parse_date[ Sun Nov  6 08:49:37 1994-expect2]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_parse_date[Sun, 06 Nov 1994 08:49:37 GMT    -expect0]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_parse_date[Sunday, 06-Nov-94 08:49:37 GMT-expect1]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_parse_date[Thu, 01 Jan 1970 00:00:00 GMT-expect5]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_parse_date[Thu, 33 Jan 1970 00:00:00 GMT-None]": {
+          "status": "passed"
+        },
+        "tests.test_http::test_parse_date[foo-None]": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_http.TestHTTPUtility::test_authorization_basic_incorrect_padding"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.56,
+  "replay": "noproof replay bench/receipts/werkzeug/mutants/c52fa3770e73-drop-fix.json",
+  "digest": "sha256:eecd9dd31e050e8723036cbc4c11f57426d478ac4fd68837ced75530b6f14136"
+}

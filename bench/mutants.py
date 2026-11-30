@@ -98,7 +98,9 @@ def empty_python(text: str, added: set[int]) -> tuple[str, int]:
     t = _Empty()
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            if added & set(range(node.lineno, (node.end_lineno or node.lineno) + 1)):
+            # decorators count: a new parametrize row is a change to that test
+            start = min([d.lineno for d in node.decorator_list] + [node.lineno])
+            if added & set(range(start, (node.end_lineno or node.lineno) + 1)):
                 node.body = [x for s in node.body for x in (lambda r: r if isinstance(r, list) else [r])(t.visit(s))]
     if not t.changed:
         return text, 0
@@ -242,9 +244,9 @@ def build(kind: str, clone: Path, base: str, head: str, receipt: dict) -> tuple[
         shutil.rmtree(tmp, ignore_errors=True)  # our own temp dir
 
 
-def run_all(clone: Path, case: dict, receipt: dict, prove_fn, outdir: Path) -> list[dict]:
+def run_all(clone: Path, case: dict, receipt: dict, prove_fn, outdir: Path, kinds=KINDS) -> list[dict]:
     rows = []
-    for kind in KINDS:
+    for kind in kinds:
         try:
             sha, note = build(kind, clone, case["parent"], case["sha"], receipt)
         except Exception as e:  # report, never hide

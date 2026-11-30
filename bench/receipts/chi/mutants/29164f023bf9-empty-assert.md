@@ -1,6 +1,6 @@
 ### noproof: NO-PROOF
 
-Base `bc02284e9d` -> head `4527dd1f9f` | runner `go` | 15.57 s
+Base `bc02284e9d` -> head `104d977af1` | runner `go` | 9.94 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -12,4 +12,4 @@ Base `bc02284e9d` -> head `4527dd1f9f` | runner `go` | 15.57 s
 
 Replay: `noproof replay bench/receipts/chi/mutants/29164f023bf9-empty-assert.json`
 
-<sub>noproof 0.1.0 | tree `27d814a2b6f5` | sha256:55c06131cb67</sub>
+<sub>noproof 0.1.0 | tree `27d814a2b6f5` | sha256:4a5c41743e63</sub>

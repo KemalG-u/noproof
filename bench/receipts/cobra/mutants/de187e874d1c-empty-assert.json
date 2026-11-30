@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:38:30Z",
+  "created": "2026-11-30T02:51:46Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "07861c800d0779867f821501b892e635660847d2"
   },
   "head": {
-    "ref": "53716a39068e6d12d4ee1dd72d776fe9ced90d95",
-    "commit": "53716a39068e6d12d4ee1dd72d776fe9ced90d95",
+    "ref": "6505367b1eb19261daae5cf278cb095b4695dc76",
+    "commit": "6505367b1eb19261daae5cf278cb095b4695dc76",
     "tree": "d84ae883910cc7f0e0ce234b8b9de2de71a9eca8"
   },
   "diff": {
@@ -33,6 +33,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "completions_test.go": [
+      "TestFlagCompletionWorksRootCommandAddedAfterFlags"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -42,7 +47,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 0.81,
+      "duration_s": 0.47,
       "counts": {
         "passed": 164,
         "skipped": 1
@@ -114,7 +119,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.76,
+      "duration_s": 0.48,
       "counts": {
         "passed": 164,
         "skipped": 1
@@ -190,7 +195,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.78,
+        "duration_s": 0.47,
         "counts": {
           "passed": 163,
           "skipped": 1
@@ -200,7 +205,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.37,
+        "duration_s": 0.23,
         "counts": {
           "passed": 164,
           "skipped": 1
@@ -215,7 +220,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 2.82,
+  "duration_s": 1.73,
   "replay": "noproof replay bench/receipts/cobra/mutants/de187e874d1c-empty-assert.json",
-  "digest": "sha256:e2b038d7195b6bff060dabb3fb6039c29a8f006d76debffba6fa04583c1ce2b7"
+  "digest": "sha256:3cf64682bf68b3d505a98195a6a9eeb0d0eb7c229811fc0bcc4009ad5b8d1e14"
 }

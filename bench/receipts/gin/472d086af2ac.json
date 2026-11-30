@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:26:16Z",
+  "created": "2026-11-30T02:33:50Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -30,6 +30,12 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tree_test.go": [
+      "TestTreeFindCaseInsensitivePathWildcardParamAndStaticChild",
+      "TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +45,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 58.61,
+      "duration_s": 2.54,
       "counts": {
         "passed": 439,
         "failed": 2,
@@ -48,11 +54,13 @@
       "tests": {
         "github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "602, 0x3}, 0x1)\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-k60o62we/base+tests/tree.go:676 +0x74\ngithub.com/gin-gonic/gin.TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard(0x14cb5ba99448)\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-k60o62we/base+tests/tree_test.go:1047 +0x1ae\ntesting.tRunner(0x14cb5ba99448, 0x1c59130)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-k60o62we/base+tests/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -117,7 +125,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 26.69,
+      "duration_s": 2.16,
       "counts": {
         "passed": 454,
         "failed": 1,
@@ -129,7 +137,8 @@
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-k60o62we/head/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -201,7 +210,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 18.35,
+        "duration_s": 2.25,
         "counts": {
           "passed": 452,
           "failed": 1,
@@ -212,7 +221,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 9.48,
+        "duration_s": 1.26,
         "counts": {
           "passed": 454,
           "failed": 1,
@@ -227,12 +236,18 @@
       ]
     }
   },
-  "verdict": "NO-PROOF",
+  "verdict": "PROVEN",
   "reasons": [
-    "changed tests fail on head (the fix does not make them pass): github.com/gin-gonic/gin::TestUnixSocket"
+    "1 test(s) fail before the fix and pass after it; no regressions",
+    "1 untouched test(s) in the changed files fail on base and head alike (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "proving_tests": [],
-  "duration_s": 115.15,
+  "proving_tests": [
+    "github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard"
+  ],
+  "preexisting_failures": [
+    "github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "duration_s": 8.31,
   "replay": "noproof replay bench/receipts/gin/472d086af2ac.json",
-  "digest": "sha256:005125d413242b3cb946efd3fc50f82b422caed75126a28852d7b2f6c4d1a8b1"
+  "digest": "sha256:c5e7e58c11376ecd1fd5fbd6d1d48ba71ab9bca94d5b9f39ad52df92adfe39fa"
 }

@@ -1,0 +1,159 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:50:20Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "19c67b9a3479841e9133bea94607c89ee931d3fc",
+    "commit": "19c67b9a3479841e9133bea94607c89ee931d3fc"
+  },
+  "head": {
+    "ref": "141f423f618d72c314a9b89abcae964f252593b5",
+    "commit": "141f423f618d72c314a9b89abcae964f252593b5",
+    "tree": "40fb756365301cbbbbb8c3358ef6a7d8deb33df4"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M rich/markdown.py"
+      ],
+      "test": [
+        "M tests/test_markdown.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_markdown.py": [
+      "render",
+      "replace_link_ids",
+      "test_inline_code",
+      "test_inline_code_in_table_cells",
+      "test_inline_styles_in_table",
+      "test_inline_styles_with_justification",
+      "test_markdown_render",
+      "test_markdown_table",
+      "test_partial_table",
+      "test_table_with_empty_cells"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-7ef2d05ca8-32f9c47e/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-7ef2d05ca8-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fqarrd2g/junit-red.xml -o junit_family=xunit1 tests/test_markdown.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 0.36,
+      "counts": {
+        "passed": 8
+      },
+      "tests": {
+        "test_markdown::test_inline_code": {
+          "status": "passed"
+        },
+        "test_markdown::test_inline_code_in_table_cells": {
+          "status": "passed"
+        },
+        "test_markdown::test_inline_styles_in_table": {
+          "status": "passed"
+        },
+        "test_markdown::test_inline_styles_with_justification": {
+          "status": "passed"
+        },
+        "test_markdown::test_markdown_render": {
+          "status": "passed"
+        },
+        "test_markdown::test_markdown_table": {
+          "status": "passed"
+        },
+        "test_markdown::test_partial_table": {
+          "status": "passed"
+        },
+        "test_markdown::test_table_with_empty_cells": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-7ef2d05ca8-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fqarrd2g/junit-green.xml -o junit_family=xunit1 tests/test_markdown.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.37,
+      "counts": {
+        "passed": 8
+      },
+      "tests": {
+        "test_markdown::test_inline_code": {
+          "status": "passed"
+        },
+        "test_markdown::test_inline_code_in_table_cells": {
+          "status": "passed"
+        },
+        "test_markdown::test_inline_styles_in_table": {
+          "status": "passed"
+        },
+        "test_markdown::test_inline_styles_with_justification": {
+          "status": "passed"
+        },
+        "test_markdown::test_markdown_render": {
+          "status": "passed"
+        },
+        "test_markdown::test_markdown_table": {
+          "status": "passed"
+        },
+        "test_markdown::test_partial_table": {
+          "status": "passed"
+        },
+        "test_markdown::test_table_with_empty_cells": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-7ef2d05ca8-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fqarrd2g/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 5.63,
+        "counts": {
+          "passed": 955,
+          "skipped": 25
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-7ef2d05ca8-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fqarrd2g/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 5.25,
+        "counts": {
+          "passed": 956,
+          "skipped": 25
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 12.19,
+  "replay": "noproof replay bench/receipts/rich/mutants/7ef2d05ca8aa-empty-assert.json",
+  "digest": "sha256:22001277a883a624ae6782d315523b388230ea1664662902eab868b54af86b1c"
+}

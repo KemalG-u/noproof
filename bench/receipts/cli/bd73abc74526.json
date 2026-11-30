@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:58:29Z",
+  "created": "2026-11-30T02:11:17Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -31,6 +31,14 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "flag_ext_test.go": [
+      "TestExtFlagWithoutGet"
+    ],
+    "flag_schema_type_test.go": [
+      "TestExtFlag_SchemaType"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -40,7 +48,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 6.61,
+      "duration_s": 8.53,
       "counts": {
         "passed": 878,
         "skipped": 1,
@@ -49,7 +57,8 @@
       "tests": {
         "github.com/urfave/cli/v3::TestExtFlagWithoutGet": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "3.(*Command).Value(0x156e0ef28c08, {0x9103e1, 0x3})\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sqg80saw/base+tests/command.go:750 +0xb6\ngithub.com/urfave/cli/v3.TestExtFlagWithoutGet(0x156e0efbd688)\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-sqg80saw/base+tests/flag_ext_test.go:255 +0x1bb\ntesting.tRunner(0x156e0efbd688, 0xe792e0)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/urfave/cli/v3::TestArgNotSet": {
           "status": "passed"
@@ -66,7 +75,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 7.35,
+      "duration_s": 7.51,
       "counts": {
         "passed": 1617,
         "skipped": 5
@@ -145,7 +154,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 9.79,
+        "duration_s": 8.7,
         "counts": {
           "passed": 1615,
           "skipped": 5
@@ -155,7 +164,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 2.52,
+        "duration_s": 2.85,
         "counts": {
           "passed": 1617,
           "skipped": 5
@@ -172,7 +181,7 @@
   "proving_tests": [
     "github.com/urfave/cli/v3::TestExtFlagWithoutGet"
   ],
-  "duration_s": 26.79,
+  "duration_s": 28.1,
   "replay": "noproof replay bench/receipts/cli/bd73abc74526.json",
-  "digest": "sha256:8c99c6f9edc12f86873293972652f9550f67eb1ca63b62f5670c148bba57f9e9"
+  "digest": "sha256:adc03cf5edab3db18bcc6e49ebec4f0a5c240c200a6b21b804c5bbcb1a9598a7"
 }

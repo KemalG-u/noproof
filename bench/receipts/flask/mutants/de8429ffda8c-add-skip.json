@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:44:15Z",
+  "created": "2026-11-30T02:35:35Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -13,8 +13,8 @@
     "commit": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b"
   },
   "head": {
-    "ref": "994fe75f9fe3e0a6f9075b77548d36f8e232a970",
-    "commit": "994fe75f9fe3e0a6f9075b77548d36f8e232a970",
+    "ref": "d2f86828b563101b9738c18b82473f46c5b51fc9",
+    "commit": "d2f86828b563101b9738c18b82473f46c5b51fc9",
     "tree": "0a8250381bf78bb929c06b6a9315248d85fd0cf5"
   },
   "diff": {
@@ -43,7 +43,7 @@
     "added-skip: tests/test_testing.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.03,
+  "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/flask/mutants/de8429ffda8c-add-skip.json",
-  "digest": "sha256:2db4c1708ad877692367a207bd649e19922808ac59cc9e44a0bb55f57325c2a2"
+  "digest": "sha256:f7a373c83d0453be1f221fa7fa9da50df44e7c8e97f2225975c832155ce3628a"
 }

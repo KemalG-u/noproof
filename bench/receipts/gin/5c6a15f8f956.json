@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:02:44Z",
+  "created": "2026-11-30T02:32:03Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -32,6 +32,15 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "context_test.go": [
+      "TestContextRenderHTMLWithoutRenderer"
+    ],
+    "render/render_test.go": [
+      "TestRenderHTMLTemplate",
+      "TestRenderHTMLWithoutTemplate"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -41,7 +50,7 @@
       "command": "go test -json -count=1 . ./render",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 4.14,
+      "duration_s": 2.68,
       "counts": {
         "passed": 509,
         "failed": 7,
@@ -50,31 +59,38 @@
       "tests": {
         "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "0x1792500, 0x37797dc141c0})\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-w4q75oo4/base+tests/render/html.go:93 +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x37797dc26d88)\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-w4q75oo4/base+tests/render/render_test.go:636 +0xab\ntesting.tRunner(0x37797dc26d88, 0x1799ef0)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestContextRenderHTMLWithoutRenderer\n--- FAIL: TestContextRenderHTMLWithoutRenderer (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/body_allowed": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "noproof/tmp/noproof-w4q75oo4/base+tests/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x1135d940c248, 0x1135d8e6e190)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 6\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/body_allowed\n--- FAIL: TestContextRenderHTMLWithoutRenderer/body_allowed (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/head": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "atlayan/_gecici/noproof/tmp/noproof-w4q75oo4/base+tests/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x1135d940c908, 0x1135d8e6e370)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 6\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/head\n--- FAIL: TestContextRenderHTMLWithoutRenderer/head (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/no_content": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "ici/noproof/tmp/noproof-w4q75oo4/base+tests/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x1135d940c488, 0x1135d8e6e230)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 6\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/no_content\n--- FAIL: TestContextRenderHTMLWithoutRenderer/no_content (0.00s)"
         },
         "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/not_modified": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "noproof/tmp/noproof-w4q75oo4/base+tests/context_test.go:1410 +0x3a9\n        \t            \ttesting.tRunner(0x1135d940c6c8, 0x1135d8e6e2d0)\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\n        \t            \tcreated by testing.(*T).Run in goroutine 6\n        \t            \t\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4\n        \tTest:       \tTestContextRenderHTMLWithoutRenderer/not_modified\n--- FAIL: TestContextRenderHTMLWithoutRenderer/not_modified (0.00s)"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-w4q75oo4/base+tests/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
           "status": "passed"
@@ -124,7 +140,7 @@
       "command": "go test -json -count=1 . ./render",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.72,
+      "duration_s": 2.45,
       "counts": {
         "passed": 525,
         "failed": 1,
@@ -151,7 +167,8 @@
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-w4q75oo4/head/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
           "status": "passed"
@@ -224,7 +241,7 @@
         "command": "go test -json -count=1 . ./render",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 2.47,
+        "duration_s": 2.73,
         "counts": {
           "passed": 519,
           "failed": 1,
@@ -235,7 +252,7 @@
         "command": "go test -json -count=1 . ./render",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 1.38,
+        "duration_s": 1.43,
         "counts": {
           "passed": 525,
           "failed": 1,
@@ -250,12 +267,23 @@
       ]
     }
   },
-  "verdict": "NO-PROOF",
+  "verdict": "PROVEN",
   "reasons": [
-    "changed tests fail on head (the fix does not make them pass): github.com/gin-gonic/gin::TestUnixSocket"
+    "6 test(s) fail before the fix and pass after it; no regressions",
+    "1 untouched test(s) in the changed files fail on base and head alike (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "proving_tests": [],
-  "duration_s": 10.85,
+  "proving_tests": [
+    "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate",
+    "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer",
+    "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/body_allowed",
+    "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/head",
+    "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/no_content",
+    "github.com/gin-gonic/gin::TestContextRenderHTMLWithoutRenderer/not_modified"
+  ],
+  "preexisting_failures": [
+    "github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "duration_s": 9.45,
   "replay": "noproof replay bench/receipts/gin/5c6a15f8f956.json",
-  "digest": "sha256:417b35e4599a33d22ef8a37b3a2a036cd905d533ed09e2c4550ad1c979c18eee"
+  "digest": "sha256:32df01716ded39fdd0eadba06da71c0ac42d2a2f3bbc87e62b5d0ff7abb307cc"
 }

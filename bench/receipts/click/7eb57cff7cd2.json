@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:42:34Z",
+  "created": "2026-11-30T02:34:39Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -45,7 +45,7 @@
     "added-skip: tests/test_utils.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skipif(WIN, reason=\"Different behavior on windows.\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.02,
+  "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/click/7eb57cff7cd2.json",
-  "digest": "sha256:c4e32e0f5ac6e7e77d774432109a16148990603d05f984112fdd8db4985437c2"
+  "digest": "sha256:1f7ab6003540b9282bc18fd686fe91484b4c992c764c7a8ae0b231fdf6ee00f3"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:03:07Z",
+  "created": "2026-11-30T02:32:43Z",
   "repo": {
     "origin": "https://github.com/gin-gonic/gin"
   },
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "recovery_test.go": [
+      "TestPanicInHandlerRecordsError"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 2.99,
+      "duration_s": 2.33,
       "counts": {
         "passed": 462,
         "failed": 4,
@@ -48,19 +53,23 @@
       "tests": {
         "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestPanicInHandlerRecordsError\n--- FAIL: TestPanicInHandlerRecordsError (0.00s)"
         },
         "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/error_panic": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestPanicInHandlerRecordsError/error_panic\n    recovery_test.go:191: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-amyz0fbe/base+tests/recovery_test.go:191\n        \tError:      \t\"\" should have 1 item(s), but has 0\n        \tTest:       \tTestPanicInHandlerRecordsError/error_panic\n--- FAIL: TestPanicInHandlerRecordsError/error_panic (0.00s)"
         },
         "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/string_panic": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestPanicInHandlerRecordsError/string_panic\n    recovery_test.go:191: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-amyz0fbe/base+tests/recovery_test.go:191\n        \tError:      \t\"\" should have 1 item(s), but has 0\n        \tTest:       \tTestPanicInHandlerRecordsError/string_panic\n--- FAIL: TestPanicInHandlerRecordsError/string_panic (0.00s)"
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-amyz0fbe/base+tests/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -128,7 +137,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.91,
+      "duration_s": 2.16,
       "counts": {
         "passed": 465,
         "failed": 1,
@@ -146,7 +155,8 @@
         },
         "github.com/gin-gonic/gin::TestUnixSocket": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-amyz0fbe/head/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
         },
         "github.com/gin-gonic/gin::TestAddRoute": {
           "status": "passed"
@@ -218,7 +228,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 1,
-        "duration_s": 2.77,
+        "duration_s": 2.0,
         "counts": {
           "passed": 462,
           "failed": 1,
@@ -229,7 +239,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 1.89,
+        "duration_s": 1.3,
         "counts": {
           "passed": 465,
           "failed": 1,
@@ -244,12 +254,20 @@
       ]
     }
   },
-  "verdict": "NO-PROOF",
+  "verdict": "PROVEN",
   "reasons": [
-    "changed tests fail on head (the fix does not make them pass): github.com/gin-gonic/gin::TestUnixSocket"
+    "3 test(s) fail before the fix and pass after it; no regressions",
+    "1 untouched test(s) in the changed files fail on base and head alike (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket"
   ],
-  "proving_tests": [],
-  "duration_s": 10.7,
+  "proving_tests": [
+    "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError",
+    "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/error_panic",
+    "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/string_panic"
+  ],
+  "preexisting_failures": [
+    "github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "duration_s": 7.89,
   "replay": "noproof replay bench/receipts/gin/4a3eb31fb15b.json",
-  "digest": "sha256:2b6e669f75224e776ec28a2689e430997914ed18dcffcafda5be63e840ff0571"
+  "digest": "sha256:27e14bf71cdb7c9807ea5cd79976a5b3cce41cdb49391b28be5e0f10bd9effad"
 }

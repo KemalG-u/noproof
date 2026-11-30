@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:52:20Z",
+  "created": "2026-11-30T02:02:57Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "882c15e6462ce0630529d04c330e84942ebd059d"
   },
   "head": {
-    "ref": "3fe22839b1c64b19ec8d9e527808f93a9008f3b1",
-    "commit": "3fe22839b1c64b19ec8d9e527808f93a9008f3b1",
+    "ref": "69d89dd26864bbf0d0928a178c34756f3c49e7da",
+    "commit": "69d89dd26864bbf0d0928a178c34756f3c49e7da",
     "tree": "ed9195aedc32a0857a1bfae8f6bc5852e19a5431"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 5.75,
+      "duration_s": 4.5,
       "counts": {
         "passed": 59,
         "failed": 1
@@ -93,7 +93,8 @@
         },
         "github.com/go-chi/chi/v5::TestMuxFind": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestMuxFind\n    mux_test.go:1903: expecting to find pattern /users/{id} for route: GET /users/1\n--- FAIL: TestMuxFind (0.00s)"
         },
         "github.com/go-chi/chi/v5::TestMuxHandlePatternValidation": {
           "status": "passed"
@@ -232,7 +233,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestMuxFind"
   ],
   "proving_tests": [],
-  "duration_s": 5.84,
+  "duration_s": 4.55,
   "replay": "noproof replay bench/receipts/chi/mutants/6ceb498b221e-drop-fix.json",
-  "digest": "sha256:446f7ad64eda09119a704c851d80e1d0d97c2056d4237f99c84f69441e86c6e2"
+  "digest": "sha256:1c020d269c0648c966822bae4aafba1a3cf44a9f47f6341ef990050f1c13700d"
 }

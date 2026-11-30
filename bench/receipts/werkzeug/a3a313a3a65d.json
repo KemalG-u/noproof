@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:54:21Z",
+  "created": "2026-11-30T02:42:37Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -32,39 +32,334 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_test.py": [
+      "__call__",
+      "__init__",
+      "__iter__",
+      "__next__",
+      "app",
+      "bar",
+      "check_list_content",
+      "close",
+      "cookie_app",
+      "depends_on_close",
+      "external_redirect_demo_app",
+      "external_subdomain_redirect_demo_app",
+      "inner",
+      "iterable_middleware",
+      "late_start_response",
+      "local_redirect_app",
+      "multi_value_post_app",
+      "no_response_headers_app",
+      "open",
+      "read",
+      "redirect_loop_app",
+      "redirect_with_get_app",
+      "simple_app",
+      "test_app",
+      "test_auth_object",
+      "test_basic_auth",
+      "test_builder_from_environ",
+      "test_content_type",
+      "test_cookie_across_redirect",
+      "test_cookie_default_path",
+      "test_cookie_for_different_path",
+      "test_cookie_forging",
+      "test_cookiejar_stores_cookie",
+      "test_correct_encoding",
+      "test_correct_open_invocation_on_redirect",
+      "test_create_environ",
+      "test_create_environ_query_string_error",
+      "test_delete_requests_with_form",
+      "test_disable_cookies",
+      "test_environ_builder_basics",
+      "test_environ_builder_content_type",
+      "test_environ_builder_data",
+      "test_environ_builder_empty_file",
+      "test_environ_builder_headers",
+      "test_environ_builder_headers_content_type",
+      "test_environ_builder_json",
+      "test_environ_builder_paths",
+      "test_environ_builder_stream_switch",
+      "test_environ_builder_unicode_file_mix",
+      "test_envrion_builder_multiple_headers",
+      "test_file_closing",
+      "test_follow_external_redirect",
+      "test_follow_external_redirect_on_same_subdomain",
+      "test_follow_local_redirect",
+      "test_follow_redirect",
+      "test_follow_redirect_body",
+      "test_follow_redirect_exhaust_intermediate",
+      "test_follow_redirect_loop",
+      "test_follow_redirect_non_root_base_url",
+      "test_full_url_requests_with_args",
+      "test_iri_support",
+      "test_lazy_start_response_empty_response_app",
+      "test_multi_value_submit",
+      "test_multiple_cookies",
+      "test_no_content_type_header_addition",
+      "test_no_initial_cookie",
+      "test_path_info_script_name_unquoting",
+      "test_post_with_file_descriptor",
+      "test_raw_request_uri",
+      "test_redirects_are_tracked",
+      "test_resent_cookie",
+      "test_run_wsgi_app_closing_iterator",
+      "test_run_wsgi_apps",
+      "test_set_cookie_app",
+      "yielding_app"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-8224a9db/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-1d1ac698/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zhnn87k6/junit-red.xml -o junit_family=xunit1 tests/test_test.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ievasda4/junit-red.xml -o junit_family=xunit1 tests/test_test.py",
       "tree": "base+tests",
-      "exit_code": 4,
-      "duration_s": 0.18,
-      "counts": {},
-      "env_error": "pytest exited 4 (internal or usage error)",
-      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zhnn87k6/base+tests/tests/conftest.py'.\ntests/conftest.py:11: in <module>\n    from xprocess import ProcessStarter\nE   ModuleNotFoundError: No module named 'xprocess'\n",
-      "tests": {}
+      "exit_code": 1,
+      "duration_s": 0.43,
+      "counts": {
+        "passed": 58,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_test::test_environ_builder_empty_file": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ValueError: Cannot generate Field(name='s', headers=Headers([])) in state: State.DATA_START\ndef test_environ_builder_empty_file():\n        f = FileStorage(BytesIO(rb\"\"), \"empty.txt\")\n        d = MultiDict(dict(f=f, s=\"\"))\n>       stream, length, boundary = stream_encode_multipart(d)\n\ntests/test_test.py:363: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/werkzeug/test.py:145: in stream_encode_multipart\n    write_binary(encoder.send_event(Field(name=key, head"
+        },
+        "tests.test_test::test_auth_object": {
+          "status": "passed"
+        },
+        "tests.test_test::test_basic_auth": {
+          "status": "passed"
+        },
+        "tests.test_test::test_builder_from_environ": {
+          "status": "passed"
+        },
+        "tests.test_test::test_content_type": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_across_redirect": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_default_path": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_for_different_path": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_forging": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookiejar_stores_cookie": {
+          "status": "passed"
+        },
+        "tests.test_test::test_correct_encoding": {
+          "status": "passed"
+        },
+        "tests.test_test::test_correct_open_invocation_on_redirect": {
+          "status": "passed"
+        },
+        "tests.test_test::test_create_environ": {
+          "status": "passed"
+        },
+        "tests.test_test::test_create_environ_query_string_error": {
+          "status": "passed"
+        },
+        "tests.test_test::test_delete_requests_with_form": {
+          "status": "passed"
+        },
+        "tests.test_test::test_disable_cookies": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_basics": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_content_type": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_data": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_headers": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_headers_content_type": {
+          "status": "passed"
+        }
+      }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zhnn87k6/junit-green.xml -o junit_family=xunit1 tests/test_test.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ievasda4/junit-green.xml -o junit_family=xunit1 tests/test_test.py",
       "tree": "head",
-      "exit_code": 4,
-      "duration_s": 0.17,
-      "counts": {},
-      "env_error": "pytest exited 4 (internal or usage error)",
-      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zhnn87k6/head/tests/conftest.py'.\ntests/conftest.py:11: in <module>\n    from xprocess import ProcessStarter\nE   ModuleNotFoundError: No module named 'xprocess'\n",
-      "tests": {}
+      "exit_code": 0,
+      "duration_s": 0.38,
+      "counts": {
+        "passed": 59
+      },
+      "tests": {
+        "tests.test_test::test_environ_builder_empty_file": {
+          "status": "passed"
+        },
+        "tests.test_test::test_auth_object": {
+          "status": "passed"
+        },
+        "tests.test_test::test_basic_auth": {
+          "status": "passed"
+        },
+        "tests.test_test::test_builder_from_environ": {
+          "status": "passed"
+        },
+        "tests.test_test::test_content_type": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_across_redirect": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_default_path": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_for_different_path": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_forging": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookiejar_stores_cookie": {
+          "status": "passed"
+        },
+        "tests.test_test::test_correct_encoding": {
+          "status": "passed"
+        },
+        "tests.test_test::test_correct_open_invocation_on_redirect": {
+          "status": "passed"
+        },
+        "tests.test_test::test_create_environ": {
+          "status": "passed"
+        },
+        "tests.test_test::test_create_environ_query_string_error": {
+          "status": "passed"
+        },
+        "tests.test_test::test_delete_requests_with_form": {
+          "status": "passed"
+        },
+        "tests.test_test::test_disable_cookies": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_basics": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_content_type": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_data": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_headers": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_headers_content_type": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ievasda4/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 4.02,
+        "counts": {
+          "passed": 902,
+          "error": 24,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ievasda4/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 4.09,
+        "counts": {
+          "passed": 903,
+          "error": 24,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [
+        "tests.middleware.test_http_proxy::test_http_proxy",
+        "tests.test_debug::test_basic[False]",
+        "tests.test_debug::test_basic[True]",
+        "tests.test_serving::test_500_error",
+        "tests.test_serving::test_chunked_request[False]",
+        "tests.test_serving::test_chunked_request[True]",
+        "tests.test_serving::test_content_type_and_length",
+        "tests.test_serving::test_double_slash_path",
+        "tests.test_serving::test_multiline_header_folding",
+        "tests.test_serving::test_multiple_headers_concatenated",
+        "tests.test_serving::test_reloader_sys_path[stat]",
+        "tests.test_serving::test_reloader_sys_path[watchdog]",
+        "tests.test_serving::test_server[http]",
+        "tests.test_serving::test_server[https]",
+        "tests.test_serving::test_server[reloader]",
+        "tests.test_serving::test_server[unix socket]",
+        "tests.test_serving::test_ssl_dev_cert",
+        "tests.test_serving::test_ssl_object",
+        "tests.test_serving::test_streaming_chunked_response",
+        "tests.test_serving::test_streaming_chunked_truncation",
+        "tests.test_serving::test_streaming_close_response[]",
+        "tests.test_serving::test_streaming_close_response[crash]",
+        "tests.test_serving::test_untrusted_host",
+        "tests.test_serving::test_wrong_protocol"
+      ],
+      "failing_on_head": [
+        "tests.middleware.test_http_proxy::test_http_proxy",
+        "tests.test_debug::test_basic[False]",
+        "tests.test_debug::test_basic[True]",
+        "tests.test_serving::test_500_error",
+        "tests.test_serving::test_chunked_request[False]",
+        "tests.test_serving::test_chunked_request[True]",
+        "tests.test_serving::test_content_type_and_length",
+        "tests.test_serving::test_double_slash_path",
+        "tests.test_serving::test_multiline_header_folding",
+        "tests.test_serving::test_multiple_headers_concatenated",
+        "tests.test_serving::test_reloader_sys_path[stat]",
+        "tests.test_serving::test_reloader_sys_path[watchdog]",
+        "tests.test_serving::test_server[http]",
+        "tests.test_serving::test_server[https]",
+        "tests.test_serving::test_server[reloader]",
+        "tests.test_serving::test_server[unix socket]",
+        "tests.test_serving::test_ssl_dev_cert",
+        "tests.test_serving::test_ssl_object",
+        "tests.test_serving::test_streaming_chunked_response",
+        "tests.test_serving::test_streaming_chunked_truncation",
+        "tests.test_serving::test_streaming_close_response[]",
+        "tests.test_serving::test_streaming_close_response[crash]",
+        "tests.test_serving::test_untrusted_host",
+        "tests.test_serving::test_wrong_protocol"
+      ]
     }
   },
-  "verdict": "ENV-ERROR",
+  "verdict": "PROVEN",
   "reasons": [
-    "red run could not execute: pytest exited 4 (internal or usage error)"
+    "1 test(s) fail before the fix and pass after it; no regressions"
   ],
-  "proving_tests": [],
-  "duration_s": 0.79,
+  "proving_tests": [
+    "tests.test_test::test_environ_builder_empty_file"
+  ],
+  "disappeared_tests": [
+    "tests.test_send_file::test_from_directory[/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ievasda4/base/tests/res-test.txt]",
+    "tests.test_send_file::test_path[/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ievasda4/base/tests/res/index.html]"
+  ],
+  "duration_s": 9.31,
   "replay": "noproof replay bench/receipts/werkzeug/a3a313a3a65d.json",
-  "digest": "sha256:ca5d18d598adf2ffa2d78040058cba220d2aad6ac694a34c627fa51fb30f3491"
+  "digest": "sha256:4519a14f53e06eb090c59a7f95315958ad2f5e9d9d73c94391d9f6544f4eaad4"
 }

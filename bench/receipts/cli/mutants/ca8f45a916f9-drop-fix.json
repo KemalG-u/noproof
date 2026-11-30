@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:54:45Z",
+  "created": "2026-11-30T02:05:37Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "d854bb40d9441bd4bfba5eee6e33034d9e4f47e4"
   },
   "head": {
-    "ref": "eefbc85a7cbba8a815dad9370b25622e6dcacf3e",
-    "commit": "eefbc85a7cbba8a815dad9370b25622e6dcacf3e",
+    "ref": "cb12dd5cdb87495224acb40c88e4b8a485525ead",
+    "commit": "cb12dd5cdb87495224acb40c88e4b8a485525ead",
     "tree": "10841c10407baa02e4b92a00f95cac21824ccd26"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 4.37,
+      "duration_s": 10.49,
       "counts": {
         "passed": 1636,
         "skipped": 5,
@@ -652,7 +652,7 @@
     "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestWrapLineCountsRunes"
   ],
   "proving_tests": [],
-  "duration_s": 4.47,
+  "duration_s": 10.7,
   "replay": "noproof replay bench/receipts/cli/mutants/ca8f45a916f9-drop-fix.json",
-  "digest": "sha256:45c3830087637f56cf5f81c8bbfbdb5514941492652bc1c45909000d8049cf32"
+  "digest": "sha256:15873df0149d9091127b7501e20e3714c4dc98ae4ccab88003781ad4c83b7373"
 }

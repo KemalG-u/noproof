@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:40:33Z",
+  "created": "2026-11-30T02:32:56Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "420c8fb44eeadb537cae69d2fee3796e808558dd"
   },
   "head": {
-    "ref": "18802cfc3beaa21305b524f4477aaf365549308b",
-    "commit": "18802cfc3beaa21305b524f4477aaf365549308b",
+    "ref": "9f411845e6f11c0c356e7445e676b8b6c840b8bc",
+    "commit": "9f411845e6f11c0c356e7445e676b8b6c840b8bc",
     "tree": "a9429f121b5144dd59f3b01898316e37ad1293c4"
   },
   "diff": {
@@ -30,15 +30,15 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hmayke7u/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-txn9zu2f/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 5.36,
+      "duration_s": 0.33,
       "counts": {
         "passed": 7,
         "failed": 3
@@ -53,7 +53,7 @@
         "tests.test_utils.test_sentinel::test_parameter_duplication[pickle]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: <object object at 0x7241e9c28380> is not a valid Sentinel\nduplicate = <function <lambda> at 0x7241e9f79c60>\n\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_parameter_duplication(duplicate):\n        \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n        optio"
+          "message": "ValueError: <object object at 0x7b147e508350> is not a valid Sentinel\nduplicate = <function <lambda> at 0x7b147e66e660>\n\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_parameter_duplication(duplicate):\n        \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n        optio"
         },
         "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[copy-Sentinel.FLAG_NEEDS_VALUE]": {
           "status": "passed"
@@ -70,12 +70,12 @@
         "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.FLAG_NEEDS_VALUE]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: <object object at 0x7241eb37a400> is not a valid Sentinel\nsentinel = Sentinel.FLAG_NEEDS_VALUE\nduplicate = <function <lambda> at 0x7241e9f6f600>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identit"
+          "message": "ValueError: <object object at 0x7b147f57a3c0> is not a valid Sentinel\nsentinel = Sentinel.FLAG_NEEDS_VALUE\nduplicate = <function <lambda> at 0x7b147e66c040>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identit"
         },
         "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.UNSET]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: <object object at 0x7241eb37a090> is not a valid Sentinel\nsentinel = Sentinel.UNSET, duplicate = <function <lambda> at 0x7241e9f6f600>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identity(sentinel"
+          "message": "ValueError: <object object at 0x7b147f579fa0> is not a valid Sentinel\nsentinel = Sentinel.UNSET, duplicate = <function <lambda> at 0x7b147e66c040>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identity(sentinel"
         },
         "tests.test_utils.test_sentinel::test_unset_sentinel": {
           "status": "passed"
@@ -88,7 +88,7 @@
     "tests-only change and the tests do not pass: tests.test_utils.test_sentinel::test_parameter_duplication[pickle], tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.FLAG_NEEDS_VALUE], tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.UNSET]"
   ],
   "proving_tests": [],
-  "duration_s": 6.92,
+  "duration_s": 0.51,
   "replay": "noproof replay bench/receipts/click/mutants/f58ca3e81424-drop-fix.json",
-  "digest": "sha256:055c655f456dcb364281ebdcafe99f0274cf9e30ad9f8ab2088f70f83787d170"
+  "digest": "sha256:b565d9872a5265b9c8a3e8d81665a4f4a1c3d04af7ed54e175108232b9b891f1"
 }

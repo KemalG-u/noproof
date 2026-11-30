@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:33:29Z",
+  "repo": {
+    "origin": "https://github.com/gin-gonic/gin"
+  },
+  "base": {
+    "ref": "2e4d4f38962a6f15ae496d59b294f307eef95429",
+    "commit": "2e4d4f38962a6f15ae496d59b294f307eef95429"
+  },
+  "head": {
+    "ref": "95be5ef2e50edb5ef4794d1fd4feded5f6fc20b3",
+    "commit": "95be5ef2e50edb5ef4794d1fd4feded5f6fc20b3",
+    "tree": "d6690bec23b336d0f35353efb58bcb29fdcffc7a"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M context.go"
+      ],
+      "test": [
+        "M context_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "context_test.go",
+        "detail": "1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: context_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.01,
+  "replay": "noproof replay bench/receipts/gin/mutants/293ad7edebb3-add-skip.json",
+  "digest": "sha256:149b07a82d0731b29ef8ebb245eea1e7a92ceb678d3f3af548045f1318106808"
+}

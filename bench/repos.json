@@ -5,9 +5,12 @@
     "pinned_at": "2026-11-30",
     "runner": "pytest",
     "python": "3.12",
-    "deps": ["pytest"],
+    "deps": [
+      "pytest"
+    ],
     "install_self": "nodeps",
-    "package": "click"
+    "package": "click",
+    "lock_group": "tests"
   },
   "flask": {
     "url": "https://github.com/pallets/flask",
@@ -15,9 +18,14 @@
     "pinned_at": "2026-11-30",
     "runner": "pytest",
     "python": "3.12",
-    "deps": ["pytest", "asgiref", "python-dotenv"],
+    "deps": [
+      "pytest",
+      "asgiref",
+      "python-dotenv"
+    ],
     "install_self": "deps",
-    "package": "flask"
+    "package": "flask",
+    "lock_group": "tests"
   },
   "jinja": {
     "url": "https://github.com/pallets/jinja",
@@ -25,9 +33,14 @@
     "pinned_at": "2026-11-30",
     "runner": "pytest",
     "python": "3.12",
-    "deps": ["pytest", "pytest-timeout", "trio"],
+    "deps": [
+      "pytest",
+      "pytest-timeout",
+      "trio"
+    ],
     "install_self": "deps",
-    "package": "jinja2"
+    "package": "jinja2",
+    "lock_group": "tests"
   },
   "werkzeug": {
     "url": "https://github.com/pallets/werkzeug",
@@ -35,9 +48,18 @@
     "pinned_at": "2026-11-30",
     "runner": "pytest",
     "python": "3.12",
-    "deps": ["pytest", "pytest-timeout", "pytest-xprocess", "cffi", "cryptography", "ephemeral-port-reserve", "watchdog"],
+    "deps": [
+      "pytest",
+      "pytest-timeout",
+      "pytest-xprocess",
+      "cffi",
+      "cryptography",
+      "ephemeral-port-reserve",
+      "watchdog"
+    ],
     "install_self": "deps",
-    "package": "werkzeug"
+    "package": "werkzeug",
+    "lock_group": "tests"
   },
   "attrs": {
     "url": "https://github.com/python-attrs/attrs",
@@ -45,9 +67,16 @@
     "pinned_at": "2026-11-30",
     "runner": "pytest",
     "python": "3.12",
-    "deps": ["pytest>9", "hypothesis", "pympler", "cloudpickle", "pytest-xdist[psutil]"],
+    "deps": [
+      "pytest>9",
+      "hypothesis",
+      "pympler",
+      "cloudpickle",
+      "pytest-xdist[psutil]"
+    ],
     "install_self": "nodeps",
-    "package": "attrs"
+    "package": "attrs",
+    "lock_group": "tests"
   },
   "httpx": {
     "url": "https://github.com/encode/httpx",
@@ -55,7 +84,14 @@
     "pinned_at": "2026-11-30",
     "runner": "pytest",
     "python": "3.12",
-    "deps": ["pytest", "chardet", "cryptography", "trio", "trustme", "uvicorn"],
+    "deps": [
+      "pytest",
+      "chardet",
+      "cryptography",
+      "trio",
+      "trustme",
+      "uvicorn"
+    ],
     "install_self": "deps",
     "self_extras": "brotli,cli,http2,socks,zstd",
     "package": "httpx"
@@ -66,7 +102,11 @@
     "pinned_at": "2026-11-30",
     "runner": "pytest",
     "python": "3.12",
-    "deps": ["pytest>=7.0.0", "attrs>=21.4.0", "typing-extensions>=4.0.0,<5.0"],
+    "deps": [
+      "pytest>=7.0.0",
+      "attrs>=21.4.0",
+      "typing-extensions>=4.0.0,<5.0"
+    ],
     "install_self": "deps",
     "package": "rich"
   },

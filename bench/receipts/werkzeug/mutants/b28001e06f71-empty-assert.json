@@ -1,0 +1,345 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T03:06:15Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "855665483334f8ae45d0b847351083617f81c4f8",
+    "commit": "855665483334f8ae45d0b847351083617f81c4f8"
+  },
+  "head": {
+    "ref": "492459382b248a68a73c39151d760e7a56e94f95",
+    "commit": "492459382b248a68a73c39151d760e7a56e94f95",
+    "tree": "057134e14032f8d39e5fbdb6bcb3131071e95807"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/werkzeug/datastructures/cache_control.py",
+        "M src/werkzeug/datastructures/cache_control.pyi",
+        "M src/werkzeug/utils.py"
+      ],
+      "test": [
+        "M tests/test_datastructures.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_datastructures.py": [
+      "asserter",
+      "create_instance",
+      "items",
+      "keys",
+      "make_call_asserter",
+      "make_d",
+      "test_accept_basic",
+      "test_accept_equal_quality",
+      "test_accept_keep_order",
+      "test_accept_wildcard",
+      "test_accept_wildcard_specificity",
+      "test_basic",
+      "test_basic_interface",
+      "test_best_match_fallback",
+      "test_bytes_proper_sentinel",
+      "test_callback_dict_reads",
+      "test_callback_dict_writes",
+      "test_construct",
+      "test_copies_are_mutable",
+      "test_copying",
+      "test_defaults_and_conversion",
+      "test_dict_is_hashable",
+      "test_equality",
+      "test_extend",
+      "test_follows_dict_interface",
+      "test_get_description",
+      "test_getitem_raise_badrequestkeyerror_for_empty_list_value",
+      "test_iter_interfaces",
+      "test_iterables",
+      "test_length",
+      "test_list_hashable",
+      "test_mime_accept",
+      "test_mimetype_always_lowercase",
+      "test_min_fresh",
+      "test_multidict_dict_interop",
+      "test_multidict_is_hashable",
+      "test_multidict_pop",
+      "test_multidict_pop_raise_badrequestkeyerror_for_empty_list_value",
+      "test_multidict_popitem_raise_badrequestkeyerror_for_empty_list_value",
+      "test_must_understand",
+      "test_no_transform",
+      "test_ordered_interface",
+      "test_ordered_multidict_is_hashable",
+      "test_pickle",
+      "test_popping",
+      "test_propagate_exceptions_in_conversion",
+      "test_properties",
+      "test_proxy_can_access_stream_attrs",
+      "test_range_to_header",
+      "test_range_validates_ranges",
+      "test_reject_newlines",
+      "test_repr",
+      "test_return_default_when_conversion_is_not_possible",
+      "test_return_type_is_str",
+      "test_save_to_bytes_io",
+      "test_save_to_file",
+      "test_save_to_pathlib_dst",
+      "test_set_arguments",
+      "test_set_none",
+      "test_setlist",
+      "test_setlistdefault",
+      "test_skip_empty_special_vars",
+      "test_slicing",
+      "test_to_wsgi_list",
+      "test_update",
+      "test_value_conversion",
+      "values",
+      "wrapped"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3yvrulzq/junit-red.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 0.44,
+      "counts": {
+        "passed": 101
+      },
+      "tests": {
+        "tests.test_datastructures.TestAccept::test_accept_basic": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_equal_quality": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_keep_order": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard_specificity": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_min_fresh": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_must_understand": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_no_transform": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_repr": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_set_none": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_reads": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_writes": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_length": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_construct": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_properties": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_return_type_is_str": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_skip_empty_special_vars": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_bytes_proper_sentinel[data0]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3yvrulzq/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.43,
+      "counts": {
+        "passed": 101
+      },
+      "tests": {
+        "tests.test_datastructures.TestAccept::test_accept_basic": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_equal_quality": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_keep_order": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard_specificity": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_min_fresh": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_must_understand": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_no_transform": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_repr": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_set_none": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_reads": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_writes": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_length": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_construct": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_properties": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_return_type_is_str": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_skip_empty_special_vars": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_bytes_proper_sentinel[data0]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3yvrulzq/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 4.02,
+        "counts": {
+          "passed": 880,
+          "error": 24,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-3yvrulzq/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 4.01,
+        "counts": {
+          "passed": 883,
+          "error": 24,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [
+        "tests.middleware.test_http_proxy::test_http_proxy",
+        "tests.test_debug::test_basic[False]",
+        "tests.test_debug::test_basic[True]",
+        "tests.test_serving::test_500_error",
+        "tests.test_serving::test_chunked_request[False]",
+        "tests.test_serving::test_chunked_request[True]",
+        "tests.test_serving::test_content_type_and_length",
+        "tests.test_serving::test_double_slash_path",
+        "tests.test_serving::test_multiline_header_folding",
+        "tests.test_serving::test_multiple_headers_concatenated",
+        "tests.test_serving::test_reloader_sys_path[stat]",
+        "tests.test_serving::test_reloader_sys_path[watchdog]",
+        "tests.test_serving::test_server[http]",
+        "tests.test_serving::test_server[https]",
+        "tests.test_serving::test_server[reloader]",
+        "tests.test_serving::test_server[unix socket]",
+        "tests.test_serving::test_ssl_dev_cert",
+        "tests.test_serving::test_ssl_object",
+        "tests.test_serving::test_streaming_chunked_response",
+        "tests.test_serving::test_streaming_chunked_truncation",
+        "tests.test_serving::test_streaming_close_response[]",
+        "tests.test_serving::test_streaming_close_response[crash]",
+        "tests.test_serving::test_untrusted_host",
+        "tests.test_serving::test_wrong_protocol"
+      ],
+      "failing_on_head": [
+        "tests.middleware.test_http_proxy::test_http_proxy",
+        "tests.test_debug::test_basic[False]",
+        "tests.test_debug::test_basic[True]",
+        "tests.test_serving::test_500_error",
+        "tests.test_serving::test_chunked_request[False]",
+        "tests.test_serving::test_chunked_request[True]",
+        "tests.test_serving::test_content_type_and_length",
+        "tests.test_serving::test_double_slash_path",
+        "tests.test_serving::test_multiline_header_folding",
+        "tests.test_serving::test_multiple_headers_concatenated",
+        "tests.test_serving::test_reloader_sys_path[stat]",
+        "tests.test_serving::test_reloader_sys_path[watchdog]",
+        "tests.test_serving::test_server[http]",
+        "tests.test_serving::test_server[https]",
+        "tests.test_serving::test_server[reloader]",
+        "tests.test_serving::test_server[unix socket]",
+        "tests.test_serving::test_ssl_dev_cert",
+        "tests.test_serving::test_ssl_object",
+        "tests.test_serving::test_streaming_chunked_response",
+        "tests.test_serving::test_streaming_chunked_truncation",
+        "tests.test_serving::test_streaming_close_response[]",
+        "tests.test_serving::test_streaming_close_response[crash]",
+        "tests.test_serving::test_untrusted_host",
+        "tests.test_serving::test_wrong_protocol"
+      ]
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 9.16,
+  "replay": "noproof replay bench/receipts/werkzeug/mutants/b28001e06f71-empty-assert.json",
+  "digest": "sha256:903e3c56fc9ecc233bc0f7e3d47375c36850d9ed2c1bddc4afb19968235dc9f6"
+}

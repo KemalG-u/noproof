@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:39:44Z",
+  "created": "2026-11-30T02:32:44Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -32,17 +32,23 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_utils/test_sentinel.py": [
+      "test_parameter_duplication",
+      "test_sentinel_duplication_preserves_identity"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4i1cajat/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uf86585d/junit-red.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 1.33,
+      "duration_s": 0.33,
       "counts": {
         "passed": 7,
         "failed": 3
@@ -51,17 +57,17 @@
         "tests.test_utils.test_sentinel::test_parameter_duplication[pickle]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: <object object at 0x732376f14380> is not a valid Sentinel\nduplicate = <function <lambda> at 0x73237725e020>\n\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_parameter_duplication(duplicate):\n        \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n        optio"
+          "message": "ValueError: <object object at 0x7280048ec350> is not a valid Sentinel\nduplicate = <function <lambda> at 0x728004c46a20>\n\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_parameter_duplication(duplicate):\n        \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n        optio"
         },
         "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.FLAG_NEEDS_VALUE]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: <object object at 0x7323788a2400> is not a valid Sentinel\nsentinel = Sentinel.FLAG_NEEDS_VALUE\nduplicate = <function <lambda> at 0x7323772579c0>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identit"
+          "message": "ValueError: <object object at 0x728005b7a3c0> is not a valid Sentinel\nsentinel = Sentinel.FLAG_NEEDS_VALUE\nduplicate = <function <lambda> at 0x728004c44400>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identit"
         },
         "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.UNSET]": {
           "status": "failed",
           "kind": "assert",
-          "message": "ValueError: <object object at 0x7323788a2090> is not a valid Sentinel\nsentinel = Sentinel.UNSET, duplicate = <function <lambda> at 0x7323772579c0>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identity(sentinel"
+          "message": "ValueError: <object object at 0x728005b79fa0> is not a valid Sentinel\nsentinel = Sentinel.UNSET, duplicate = <function <lambda> at 0x728004c44400>\n\n    @pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n    @pytest.mark.parametrize(\n        \"duplicate\",\n        (\n            copy.copy,\n            copy.deepcopy,\n            lambda value: pickle.loads(pickle.dumps(value)),\n        ),\n        ids=(\"copy\", \"deepcopy\", \"pickle\"),\n    )\n    def test_sentinel_duplication_preserves_identity(sentinel"
         },
         "tests.test_utils.test_sentinel::test_parameter_duplication[copy]": {
           "status": "passed"
@@ -87,10 +93,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4i1cajat/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uf86585d/junit-green.xml -o junit_family=xunit1 tests/test_utils/test_sentinel.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.69,
+      "duration_s": 0.25,
       "counts": {
         "passed": 10
       },
@@ -132,20 +138,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4i1cajat/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uf86585d/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 10.74,
+        "duration_s": 5.19,
         "counts": {
           "passed": 1991,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-76142ebc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-4i1cajat/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/click-f58ca3e814-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uf86585d/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 30.25,
+        "duration_s": 5.92,
         "counts": {
           "passed": 2000,
           "skipped": 25
@@ -164,7 +170,7 @@
     "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.FLAG_NEEDS_VALUE]",
     "tests.test_utils.test_sentinel::test_sentinel_duplication_preserves_identity[pickle-Sentinel.UNSET]"
   ],
-  "duration_s": 45.01,
+  "duration_s": 12.18,
   "replay": "noproof replay bench/receipts/click/f58ca3e81424.json",
-  "digest": "sha256:438d49b5b79e9f100c25509522c18a8954dbb0ac0ba7c7d0c8a5d47e2fc06c90"
+  "digest": "sha256:f0b258e36b329b8aac000c0f5870f8b6fd7210d966201db34323ada53556a016"
 }

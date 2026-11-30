@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:57:39Z",
+  "created": "2026-11-30T02:10:14Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -31,6 +31,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "completion_test.go": [
+      "TestCompletionUsesRunArguments"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -40,7 +45,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 7.56,
+      "duration_s": 7.38,
       "counts": {
         "passed": 1619,
         "skipped": 5,
@@ -49,7 +54,8 @@
       "tests": {
         "github.com/urfave/cli/v3::TestCompletionUsesRunArguments": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompletionUsesRunArguments\n    completion_test.go:572: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-2okdsc65/base+tests/completion_test.go:572\n        \tError:      \t\"\" does not contain \"sub\"\n        \tTest:       \tTestCompletionUsesRunArguments\n--- FAIL: TestCompletionUsesRunArguments (0.00s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -117,7 +123,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 7.06,
+      "duration_s": 9.18,
       "counts": {
         "passed": 1620,
         "skipped": 5
@@ -196,7 +202,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 7.46,
+        "duration_s": 10.76,
         "counts": {
           "passed": 1619,
           "skipped": 5
@@ -206,7 +212,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 1.72,
+        "duration_s": 2.63,
         "counts": {
           "passed": 1620,
           "skipped": 5
@@ -223,7 +229,7 @@
   "proving_tests": [
     "github.com/urfave/cli/v3::TestCompletionUsesRunArguments"
   ],
-  "duration_s": 24.34,
+  "duration_s": 30.57,
   "replay": "noproof replay bench/receipts/cli/768449de9791.json",
-  "digest": "sha256:ecd8bd2ff03f24ba57a3c4c10a8925ad59fb3bff160814f421df99d63d9952ae"
+  "digest": "sha256:09515250f9d2bd3bc1debe7be8f4c33f94780a9bdb67507809dba7f67e6831c5"
 }

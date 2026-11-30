@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:36:09Z",
+  "created": "2026-11-30T02:49:43Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "df5dbc05580a4c3225e70153729e2a306d67a472"
   },
   "head": {
-    "ref": "e66f3cde0c767d7cfcff289e143f1891f3b4db23",
-    "commit": "e66f3cde0c767d7cfcff289e143f1891f3b4db23",
+    "ref": "4dadca7b6f62771284ad676aa19968d9d2770a73",
+    "commit": "4dadca7b6f62771284ad676aa19968d9d2770a73",
     "tree": "6f02153c469c4edb796d77680c49a3f58dae3ed1"
   },
   "diff": {
@@ -30,17 +30,56 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_urlparse.py": [
+      "test_copy_with",
+      "test_fragment_percent_encoding",
+      "test_param_does_not_require_encoding",
+      "test_param_requires_encoding",
+      "test_param_with_existing_escape_requires_encoding",
+      "test_path_percent_encoding",
+      "test_query_percent_encoding",
+      "test_urlparse",
+      "test_urlparse_escaped_idna_host",
+      "test_urlparse_escaped_path",
+      "test_urlparse_excessively_long_component",
+      "test_urlparse_excessively_long_url",
+      "test_urlparse_invalid_idna_host",
+      "test_urlparse_invalid_ipv4",
+      "test_urlparse_invalid_ipv6",
+      "test_urlparse_invalid_port",
+      "test_urlparse_leading_dot_prefix_on_absolute_url",
+      "test_urlparse_leading_dot_prefix_on_relative_url",
+      "test_urlparse_no_authority",
+      "test_urlparse_no_scheme",
+      "test_urlparse_non_printing_character_in_component",
+      "test_urlparse_non_printing_character_in_url",
+      "test_urlparse_normalized_host",
+      "test_urlparse_normalized_path",
+      "test_urlparse_normalized_port",
+      "test_urlparse_unescaped_idna_host",
+      "test_urlparse_valid_host",
+      "test_urlparse_valid_ipv4",
+      "test_urlparse_valid_ipv6",
+      "test_urlparse_valid_port",
+      "test_urlparse_with_components",
+      "test_urlparse_with_invalid_component",
+      "test_urlparse_with_invalid_path",
+      "test_urlparse_with_invalid_scheme",
+      "test_urlparse_with_relative_path"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-8fba2303/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-a2076f27/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8jaa77t_/junit-red.xml -o junit_family=xunit1 tests/test_urlparse.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lumkfco1/junit-red.xml -o junit_family=xunit1 tests/test_urlparse.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 11.1,
+      "duration_s": 0.84,
       "counts": {
         "passed": 35
       },
@@ -108,10 +147,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8jaa77t_/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lumkfco1/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 7.96,
+      "duration_s": 0.82,
       "counts": {
         "passed": 35
       },
@@ -183,35 +222,27 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8jaa77t_/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lumkfco1/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
-        "exit_code": 1,
-        "duration_s": 74.07,
+        "exit_code": 0,
+        "duration_s": 4.84,
         "counts": {
-          "passed": 821,
-          "skipped": 1,
-          "failed": 2
+          "passed": 823,
+          "skipped": 1
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8jaa77t_/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-ee432c0d30-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lumkfco1/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
-        "exit_code": 1,
-        "duration_s": 102.6,
+        "exit_code": 0,
+        "duration_s": 4.76,
         "counts": {
-          "passed": 824,
-          "skipped": 1,
-          "failed": 2
+          "passed": 826,
+          "skipped": 1
         }
       },
-      "failing_on_base": [
-        "tests.test_main::test_download",
-        "tests.test_timeouts::test_write_timeout[trio]"
-      ],
-      "failing_on_head": [
-        "tests.test_main::test_download",
-        "tests.test_timeouts::test_write_timeout[trio]"
-      ]
+      "failing_on_base": [],
+      "failing_on_head": []
     }
   },
   "verdict": "NO-PROOF",
@@ -219,7 +250,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 197.51,
+  "duration_s": 11.53,
   "replay": "noproof replay bench/receipts/httpx/mutants/ee432c0d3098-empty-assert.json",
-  "digest": "sha256:a5710185ab2324b96089c50a566ac23a37a5a5a01cdc6f87853238beb9e690d8"
+  "digest": "sha256:105c4d1613aaef8209c408b00ea89362fc8a5b81f5743016a62980c703f3201b"
 }

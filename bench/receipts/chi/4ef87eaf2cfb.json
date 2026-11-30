@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:44:30Z",
+  "created": "2026-11-30T01:55:13Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "middleware/wrap_writer_test.go": [
+      "TestHttpFancyWriterReadFromByteCountWithTee"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 27.75,
+      "duration_s": 26.94,
       "counts": {
         "passed": 92,
         "failed": 1
@@ -47,7 +52,8 @@
       "tests": {
         "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestHttpFancyWriterReadFromByteCountWithTee\n    wrap_writer_test.go:109: expecting values to be equal but got: '11' and '22'\n--- FAIL: TestHttpFancyWriterReadFromByteCountWithTee (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestBasicWriterDiscardsWritesToOriginalResponseWriter": {
           "status": "passed"
@@ -115,7 +121,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 27.76,
+      "duration_s": 26.85,
       "counts": {
         "passed": 93
       },
@@ -193,7 +199,7 @@
         "command": "go test -json -count=1 ./middleware",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 27.91,
+        "duration_s": 26.82,
         "counts": {
           "passed": 92
         }
@@ -202,7 +208,7 @@
         "command": "go test -json -count=1 ./middleware",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 27.32,
+        "duration_s": 26.67,
         "counts": {
           "passed": 93
         }
@@ -218,7 +224,7 @@
   "proving_tests": [
     "github.com/go-chi/chi/v5/middleware::TestHttpFancyWriterReadFromByteCountWithTee"
   ],
-  "duration_s": 110.9,
+  "duration_s": 107.36,
   "replay": "noproof replay bench/receipts/chi/4ef87eaf2cfb.json",
-  "digest": "sha256:65925c5e6ee554021f3f5ced951a9b5874883f0d52a36aedde8786cbe140ad0d"
+  "digest": "sha256:802ce40799e17a569f6096f0032e45b6b74360681f42ce9434e254e9acc2270e"
 }

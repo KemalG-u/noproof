@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:48:40Z",
+  "created": "2026-11-30T01:59:15Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "6eb35881c0e438ffb663ddbad3a61babaa5e5d8a"
   },
   "head": {
-    "ref": "c2e6a7ffac5e2da1fc29777a8e26b1583707aaf0",
-    "commit": "c2e6a7ffac5e2da1fc29777a8e26b1583707aaf0",
+    "ref": "9d9928181e0396b4a93dfc816eb5cd6468859dfb",
+    "commit": "9d9928181e0396b4a93dfc816eb5cd6468859dfb",
     "tree": "861641c4695a94bd5cbcd16623e66c08c53e8dc7"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 27.61,
+      "duration_s": 27.24,
       "counts": {
         "passed": 90,
         "failed": 2
@@ -240,7 +240,8 @@
         },
         "github.com/go-chi/chi/v5/middleware::TestRouteHeaders": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestRouteHeaders\n--- FAIL: TestRouteHeaders (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/RouteAny_should_match_any_of_the_provided_patterns": {
           "status": "passed"
@@ -250,7 +251,8 @@
         },
         "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/empty_router_should_call_next_handler_exactly_once": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestRouteHeaders/empty_router_should_call_next_handler_exactly_once\n    route_headers_test.go:27: expected next handler to be called exactly once, but was called 2 times\n--- FAIL: TestRouteHeaders/empty_router_should_call_next_handler_exactly_once (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestRouteHeaders/matching_header_should_route_to_correct_middleware": {
           "status": "passed"
@@ -329,7 +331,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5/middleware::TestRouteHeaders, github.com/go-chi/chi/v5/middleware::TestRouteHeaders/empty_router_should_call_next_handler_exactly_once"
   ],
   "proving_tests": [],
-  "duration_s": 27.67,
+  "duration_s": 27.29,
   "replay": "noproof replay bench/receipts/chi/mutants/05f1ef7bb50b-drop-fix.json",
-  "digest": "sha256:418c5de5e4a2e5e30553de83ba16f05c4e97018666f34c2adb29e9a1d9e4a3a4"
+  "digest": "sha256:98801b7b3f343513c04cf2bf10227f9d3b03a09b6fce95ad742e7b0d215026bd"
 }

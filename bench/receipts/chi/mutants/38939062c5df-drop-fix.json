@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:41:14Z",
+  "created": "2026-11-30T01:52:17Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "9b6ddcddb96aa14648702e7eaabef38e14e65157"
   },
   "head": {
-    "ref": "09508043210cbf276b78a04da6a4fe0e7ddb4ad0",
-    "commit": "09508043210cbf276b78a04da6a4fe0e7ddb4ad0",
+    "ref": "d3b1cbb12c71a018d2292c791ea617103e17f4cf",
+    "commit": "d3b1cbb12c71a018d2292c791ea617103e17f4cf",
     "tree": "f48089cca518a98846ee1952a3b474e7a114eea0"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 27.7,
+      "duration_s": 26.89,
       "counts": {
         "passed": 189,
         "failed": 5
@@ -333,26 +333,31 @@
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards\n--- FAIL: TestCompressorWildcards (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#1": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards/catch-all_wildcard_#1\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern '*/*'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/catch-all_wildcard_#1 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#2": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards/catch-all_wildcard_#2\n    compress_test.go:200: expected 0 allowedWildcards, got 1\n    compress_test.go:192: Unexpected value recovered: <nil>\n--- FAIL: TestCompressorWildcards/catch-all_wildcard_#2 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/defaults": {
           "status": "passed"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards/invalid_wildcard_#1\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'audio/*wav'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/invalid_wildcard_#1 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards/invalid_wildcard_#2\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'application*/*'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/invalid_wildcard_#2 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/mixed": {
           "status": "passed"
@@ -638,7 +643,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5/middleware::TestCompressorWildcards, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#1, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#2, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1, github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2"
   ],
   "proving_tests": [],
-  "duration_s": 27.76,
+  "duration_s": 26.92,
   "replay": "noproof replay bench/receipts/chi/mutants/38939062c5df-drop-fix.json",
-  "digest": "sha256:a93f63b11b874810f20ef085299e86ac0004b479ffe5fe6782909afe49e2c59f"
+  "digest": "sha256:01d9e157ae556b5f10e1d204538e0196d4a11a9d315bcbe9d79ea4ac5bbe8f0c"
 }

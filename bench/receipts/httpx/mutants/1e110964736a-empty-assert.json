@@ -1,0 +1,243 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:49:04Z",
+  "repo": {
+    "origin": "https://github.com/encode/httpx"
+  },
+  "base": {
+    "ref": "90538a3b4610ba49ce16c997bcfdb9101f9503be",
+    "commit": "90538a3b4610ba49ce16c997bcfdb9101f9503be"
+  },
+  "head": {
+    "ref": "e799c107f37c520dc3633462183b4eb080858541",
+    "commit": "e799c107f37c520dc3633462183b4eb080858541",
+    "tree": "c202c278ae8b0727a5f94ffb7ee1312cc3e920c4"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M httpx/_decoders.py",
+        "M httpx/_models.py"
+      ],
+      "test": [
+        "M tests/test_decoders.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_decoders.py": [
+      "autodetect",
+      "compress",
+      "iterator",
+      "test_brotli",
+      "test_decoders_empty_cases",
+      "test_decoding_errors",
+      "test_deflate",
+      "test_empty_content",
+      "test_gzip",
+      "test_invalid_content_encoding_header",
+      "test_line_decoder_cr",
+      "test_line_decoder_crnl",
+      "test_line_decoder_nl",
+      "test_multi",
+      "test_multi_with_identity",
+      "test_streaming",
+      "test_streaming_text_decoder",
+      "test_text_decoder_empty_cases",
+      "test_text_decoder_known_encoding",
+      "test_text_decoder_with_autodetect",
+      "test_zlib"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ookzzv1z/junit-red.xml -o junit_family=xunit1 tests/test_decoders.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 1.0,
+      "counts": {
+        "passed": 35
+      },
+      "tests": {
+        "tests.test_decoders::test_brotli": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoders_empty_cases[br]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoders_empty_cases[deflate]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoders_empty_cases[gzip]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoders_empty_cases[identity]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoding_errors[br]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoding_errors[deflate]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoding_errors[gzip]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_deflate": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_empty_content[br]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_empty_content[deflate]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_empty_content[gzip]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_empty_content[identity]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_gzip": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_invalid_content_encoding_header": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_line_decoder_cr": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_line_decoder_crnl": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_line_decoder_nl": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_multi": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_multi_with_identity": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ookzzv1z/junit-green.xml -o junit_family=xunit1 tests/test_decoders.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 1.02,
+      "counts": {
+        "passed": 35
+      },
+      "tests": {
+        "tests.test_decoders::test_brotli": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoders_empty_cases[br]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoders_empty_cases[deflate]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoders_empty_cases[gzip]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoders_empty_cases[identity]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoding_errors[br]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoding_errors[deflate]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_decoding_errors[gzip]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_deflate": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_empty_content[br]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_empty_content[deflate]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_empty_content[gzip]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_empty_content[identity]": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_gzip": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_invalid_content_encoding_header": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_line_decoder_cr": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_line_decoder_crnl": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_line_decoder_nl": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_multi": {
+          "status": "passed"
+        },
+        "tests.test_decoders::test_multi_with_identity": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ookzzv1z/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 5.18,
+        "counts": {
+          "passed": 844,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-1e11096473-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ookzzv1z/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 5.06,
+        "counts": {
+          "passed": 845,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 12.52,
+  "replay": "noproof replay bench/receipts/httpx/mutants/1e110964736a-empty-assert.json",
+  "digest": "sha256:6d072ce70707279b167572f63f98b4fa592f13ffac95d221196526aa5729ef16"
+}

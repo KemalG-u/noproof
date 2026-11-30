@@ -1,0 +1,273 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:56:11Z",
+  "repo": {
+    "origin": "https://github.com/gin-gonic/gin"
+  },
+  "base": {
+    "ref": "293ad7edebb3ae30369288bd6416ca0d78474727",
+    "commit": "293ad7edebb3ae30369288bd6416ca0d78474727"
+  },
+  "head": {
+    "ref": "c6f26a4e8ebf728ca9801db0322b387d5fb404ee",
+    "commit": "c6f26a4e8ebf728ca9801db0322b387d5fb404ee",
+    "tree": "a20751691939eb0a6af3219c6d379be73f8c4176"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M recovery.go"
+      ],
+      "test": [
+        "M recovery_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "recovery_test.go": [
+      "TestPanicInHandlerRecordsError"
+    ]
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 .",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 2.01,
+      "counts": {
+        "passed": 462,
+        "failed": 4,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "=== RUN   TestPanicInHandlerRecordsError\n--- FAIL: TestPanicInHandlerRecordsError (0.00s)"
+        },
+        "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/error_panic": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "=== RUN   TestPanicInHandlerRecordsError/error_panic\n    recovery_test.go:191: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-37qzzue2/base+tests/recovery_test.go:191\n        \tError:      \t\"\" should have 1 item(s), but has 0\n        \tTest:       \tTestPanicInHandlerRecordsError/error_panic\n--- FAIL: TestPanicInHandlerRecordsError/error_panic (0.00s)"
+        },
+        "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/string_panic": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "=== RUN   TestPanicInHandlerRecordsError/string_panic\n    recovery_test.go:191: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-37qzzue2/base+tests/recovery_test.go:191\n        \tError:      \t\"\" should have 1 item(s), but has 0\n        \tTest:       \tTestPanicInHandlerRecordsError/string_panic\n--- FAIL: TestPanicInHandlerRecordsError/string_panic (0.00s)"
+        },
+        "github.com/gin-gonic/gin::TestUnixSocket": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-37qzzue2/base+tests/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+        },
+        "github.com/gin-gonic/gin::TestAddRoute": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestAddRouteFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadFileDescriptor": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadListener": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadTrustedCIDRs": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadUnixSocket": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401WithCustomRealm": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthAuthorizationHeader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxy407": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxySucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSearchCredential": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindMiddleware": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUri": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUriError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindWith": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestCatchAllAfterSlash": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.01,
+      "counts": {
+        "passed": 465,
+        "failed": 1,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/error_panic": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/string_panic": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestUnixSocket": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-37qzzue2/head/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+        },
+        "github.com/gin-gonic/gin::TestAddRoute": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestAddRouteFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadFileDescriptor": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadListener": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadTrustedCIDRs": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadUnixSocket": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401WithCustomRealm": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthAuthorizationHeader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxy407": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxySucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSearchCredential": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindMiddleware": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUri": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUriError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindWith": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestCatchAllAfterSlash": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "."
+      ],
+      "base": {
+        "command": "go test -json -count=1 .",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 2.23,
+        "counts": {
+          "passed": 462,
+          "failed": 1,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 .",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 1.43,
+        "counts": {
+          "passed": 465,
+          "failed": 1,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [
+        "github.com/gin-gonic/gin::TestUnixSocket"
+      ],
+      "failing_on_head": [
+        "github.com/gin-gonic/gin::TestUnixSocket"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "3 test(s) fail before the fix and pass after it; no regressions",
+    "1 untouched test(s) in the changed files fail on base and head alike (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "proving_tests": [
+    "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError",
+    "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/error_panic",
+    "github.com/gin-gonic/gin::TestPanicInHandlerRecordsError/string_panic"
+  ],
+  "preexisting_failures": [
+    "github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "duration_s": 7.78,
+  "replay": "noproof replay bench/receipts/gin/mutants/4a3eb31fb15b-empty-assert.json",
+  "digest": "sha256:816e14b7eeb5fdd6bafde686ebfd12f0ba96e680342576a180426e629815920b"
+}

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:57:06Z",
+  "created": "2026-11-30T02:09:37Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "6898360ab3624054a58cd2cc2e90d1724f8eed1e"
   },
   "head": {
-    "ref": "273b3fa86e987aae380854f7257a0b5a876b2507",
-    "commit": "273b3fa86e987aae380854f7257a0b5a876b2507",
+    "ref": "67f0d0ad3d183151ea2b8e17f30150c49d80e38f",
+    "commit": "67f0d0ad3d183151ea2b8e17f30150c49d80e38f",
     "tree": "96a9a84265a68757e6e4f783aa23792462e2d1e5"
   },
   "diff": {
@@ -39,7 +39,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 5.59,
+      "duration_s": 7.85,
       "counts": {
         "passed": 1617,
         "skipped": 5,
@@ -654,7 +654,7 @@
     "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestFishCompletion, github.com/urfave/cli/v3::TestFishCompletionPersistentFlags, github.com/urfave/cli/v3::TestHelpOutput"
   ],
   "proving_tests": [],
-  "duration_s": 5.71,
+  "duration_s": 8.03,
   "replay": "noproof replay bench/receipts/cli/mutants/7b834860b8af-drop-fix.json",
-  "digest": "sha256:4bc35ff198d2289504b03bb0720a9f8a59926218c05784c59afbe1421cc5b5ce"
+  "digest": "sha256:b0a670db98b4b84b5260ce4c02aab9566e3928a43773e1c808b47e42c2a07403"
 }

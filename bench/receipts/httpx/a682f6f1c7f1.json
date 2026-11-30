@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:27:30Z",
+  "created": "2026-11-30T02:06:10Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -32,17 +32,22 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_asgi.py": [
+      "test_asgi_exc_no_raise"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-a2076f27/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wjue7553/junit-red.xml -o junit_family=xunit1 tests/test_asgi.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9nllqtzx/junit-red.xml -o junit_family=xunit1 tests/test_asgi.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 21.86,
+      "duration_s": 3.01,
       "counts": {
         "passed": 20,
         "failed": 2
@@ -51,12 +56,12 @@
         "tests.test_asgi::test_asgi_exc_no_raise[asyncio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get(\"http://www.example.org/\")\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_asgi.py:201: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return "
+          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get(\"http://www.example.org/\")\n\ntests/test_asgi.py:201: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return await self.request(\nhttpx/_client.py:1530: in request\n    return aw"
         },
         "tests.test_asgi::test_asgi_exc_no_raise[trio]": {
           "status": "failed",
           "kind": "assert",
-          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get(\"http://www.example.org/\")\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_asgi.py:201: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return "
+          "message": "RuntimeError\n@pytest.mark.anyio\n    async def test_asgi_exc_no_raise():\n        transport = ASGITransport(app=raise_exc, raise_app_exceptions=False)\n        async with httpx.AsyncClient(transport=transport) as client:\n>           response = await client.get(\"http://www.example.org/\")\n\ntests/test_asgi.py:201: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhttpx/_client.py:1757: in get\n    return await self.request(\nhttpx/_client.py:1530: in request\n    return aw"
         },
         "tests.test_asgi::test_asgi[asyncio]": {
           "status": "passed"
@@ -121,10 +126,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wjue7553/junit-green.xml -o junit_family=xunit1 tests/test_asgi.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9nllqtzx/junit-green.xml -o junit_family=xunit1 tests/test_asgi.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 10.05,
+      "duration_s": 2.3,
       "counts": {
         "passed": 22
       },
@@ -202,35 +207,27 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wjue7553/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9nllqtzx/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
-        "exit_code": 1,
-        "duration_s": 96.81,
+        "exit_code": 0,
+        "duration_s": 14.37,
         "counts": {
-          "passed": 825,
-          "skipped": 1,
-          "failed": 2
+          "passed": 827,
+          "skipped": 1
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wjue7553/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-a682f6f1c7-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9nllqtzx/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
-        "exit_code": 1,
-        "duration_s": 52.58,
+        "exit_code": 0,
+        "duration_s": 13.41,
         "counts": {
-          "passed": 827,
-          "skipped": 1,
-          "failed": 2
+          "passed": 829,
+          "skipped": 1
         }
       },
-      "failing_on_base": [
-        "tests.test_main::test_download",
-        "tests.test_timeouts::test_write_timeout[trio]"
-      ],
-      "failing_on_head": [
-        "tests.test_main::test_download",
-        "tests.test_timeouts::test_write_timeout[trio]"
-      ]
+      "failing_on_base": [],
+      "failing_on_head": []
     }
   },
   "verdict": "PROVEN",
@@ -241,7 +238,7 @@
     "tests.test_asgi::test_asgi_exc_no_raise[asyncio]",
     "tests.test_asgi::test_asgi_exc_no_raise[trio]"
   ],
-  "duration_s": 190.57,
+  "duration_s": 34.26,
   "replay": "noproof replay bench/receipts/httpx/a682f6f1c7f1.json",
-  "digest": "sha256:6c644d67357c5156981adbca58306a7a2fa3ceb438766f011f7fcbca34ec5755"
+  "digest": "sha256:7df6f6eff8ec224b25f0349c4a78cbaa7c8c520fdcb0a377f39fe7ed108034d2"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:36:32Z",
+  "created": "2026-11-30T02:34:18Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -30,6 +30,12 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "completions_test.go": [
+      "TestCompleteWithRootAndLegacyArgs",
+      "TestCompletionFuncCompatibility"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +45,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 2.41,
+      "duration_s": 0.12,
       "counts": {
         "error": 1
       },
@@ -55,7 +61,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 3.99,
+      "duration_s": 0.96,
       "counts": {
         "passed": 401
       },
@@ -130,7 +136,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 3.5,
+        "duration_s": 0.93,
         "counts": {
           "passed": 393
         }
@@ -139,7 +145,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 1.85,
+        "duration_s": 0.46,
         "counts": {
           "passed": 401
         }
@@ -156,7 +162,7 @@
   "weak_red_tests": [
     "github.com/spf13/cobra::(build)"
   ],
-  "duration_s": 12.04,
+  "duration_s": 2.56,
   "replay": "noproof replay bench/receipts/cobra/a97f9fd47b29.json",
-  "digest": "sha256:b0572ade38266720cf456a897e2e359b31b4f6e2f4fa1e5d87d04f0d67bc5735"
+  "digest": "sha256:2a498a502860ec021fe8182737416a83a76baab19bf6806dde9797932bb03ee2"
 }

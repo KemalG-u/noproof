@@ -1,0 +1,281 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:33:13Z",
+  "repo": {
+    "origin": "https://github.com/gin-gonic/gin"
+  },
+  "base": {
+    "ref": "2e4d4f38962a6f15ae496d59b294f307eef95429",
+    "commit": "2e4d4f38962a6f15ae496d59b294f307eef95429"
+  },
+  "head": {
+    "ref": "d4424ea464308a4addb24c146781698cf9b00974",
+    "commit": "d4424ea464308a4addb24c146781698cf9b00974",
+    "tree": "d412ae32b4543ad01e88188130ae6922a28145d3"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M context_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.98,
+      "counts": {
+        "passed": 73,
+        "failed": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin::TestBasicAuth": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401WithCustomRealm": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthAuthorizationHeader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxy407": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxySucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSearchCredential": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextCopy": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextCopyCopiesErrors": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "/kutu/.local/go/src/testing/testing.go:2128 +0x329\npanic({0x1bacf10?, 0x381d5906d188?})\n\t/home/kutu/.local/go/src/runtime/panic.go:859 +0x125\ngithub.com/gin-gonic/gin.TestContextCopyCopiesErrors(0x381d5910d8c8)\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cp3oa95z/head/context_test.go:702 +0x497\ntesting.tRunner(0x381d5910d8c8, 0x1bf7ff8)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+        },
+        "github.com/gin-gonic/gin::TestContextFile": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/HEAD_request": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/Range_request": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/serve_directory": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/serve_existing_file": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/serve_non-existent_file": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFileNotFound": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFileSimple": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFormFile": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFormFileFailed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetDuration": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetErrorSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetFloat32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetFloat32Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetFloat64": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetFloat64Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt16": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt16Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt32Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt64": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt64Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt8": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt8Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetIntSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetString": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetStringMap": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetStringMapString": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetStringMapStringSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetStringSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetTime": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint16": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint16Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint32Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint64": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint64Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint8": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint8Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUintSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextHandlers": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextMultipartForm": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextReset": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGet": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/*gin.key": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/float32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/gin.key": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/int": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/int32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/int64": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/uint": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetBool": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetPanicsWhenKeyNotComparable": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetValues": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestSaveUploadedCreateFailed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestSaveUploadedFileWithPermission": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestSaveUploadedFileWithPermissionFailed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestSaveUploadedOpenFailed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestSetGetDelete": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestContextCopyCopiesErrors"
+  ],
+  "proving_tests": [],
+  "duration_s": 3.06,
+  "replay": "noproof replay bench/receipts/gin/mutants/293ad7edebb3-drop-fix.json",
+  "digest": "sha256:50de88f60c8c95286387db15c6b34ac5021092c60c187c16036d218ff9dcc2ff"
+}

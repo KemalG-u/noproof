@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:45:17Z",
+  "created": "2026-11-30T02:36:23Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -32,41 +32,156 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_cli.py": [
+      "test_run_exclude_patterns"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-737d203c/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ir9xauyn/junit-red.xml -o junit_family=xunit1 tests/test_cli.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-vqdc5rl9/junit-red.xml -o junit_family=xunit1 tests/test_cli.py",
       "tree": "base+tests",
-      "exit_code": 1,
-      "duration_s": 0.76,
+      "exit_code": 0,
+      "duration_s": 0.56,
       "counts": {
-        "error": 1
+        "passed": 58
       },
       "tests": {
-        "tests.test_cli::(collect)": {
-          "status": "error",
-          "kind": "import",
-          "message": "collection failure\nImportError while importing test module '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ir9xauyn/base+tests/tests/test_cli.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_cli.py:14: in <module>\n    from _pytest.monkeypatch import notset\nE   I"
+        "tests.test_cli.TestRoutes::test_all_methods": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_host": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_no_routes": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_simple": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_sort": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_subdomain": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_app_cli_has_app_context": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_appgroup_app_context": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_cli_blueprints": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_cli_empty": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_cli_name": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_disable_dotenv_from_env": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_dotenv_optional": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_dotenv_path": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_find_best_app": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_flaskgroup_app_context": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_flaskgroup_debug[False]": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_flaskgroup_debug[True]": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_flaskgroup_nested": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_get_version": {
+          "status": "passed"
         }
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ir9xauyn/junit-green.xml -o junit_family=xunit1 tests/test_cli.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-vqdc5rl9/junit-green.xml -o junit_family=xunit1 tests/test_cli.py",
       "tree": "head",
-      "exit_code": 1,
-      "duration_s": 0.7,
+      "exit_code": 0,
+      "duration_s": 0.51,
       "counts": {
-        "error": 1
+        "passed": 58
       },
       "tests": {
-        "tests.test_cli::(collect)": {
-          "status": "error",
-          "kind": "import",
-          "message": "collection failure\nImportError while importing test module '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ir9xauyn/head/tests/test_cli.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_cli.py:14: in <module>\n    from _pytest.monkeypatch import notset\nE   ImportE"
+        "tests.test_cli.TestRoutes::test_all_methods": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_host": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_no_routes": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_simple": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_sort": {
+          "status": "passed"
+        },
+        "tests.test_cli.TestRoutes::test_subdomain": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_app_cli_has_app_context": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_appgroup_app_context": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_cli_blueprints": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_cli_empty": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_cli_name": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_disable_dotenv_from_env": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_dotenv_optional": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_dotenv_path": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_find_best_app": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_flaskgroup_app_context": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_flaskgroup_debug[False]": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_flaskgroup_debug[True]": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_flaskgroup_nested": {
+          "status": "passed"
+        },
+        "tests.test_cli::test_get_version": {
+          "status": "passed"
         }
       }
     },
@@ -75,137 +190,35 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ir9xauyn/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-vqdc5rl9/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
-        "exit_code": 1,
-        "duration_s": 4.93,
+        "exit_code": 0,
+        "duration_s": 1.68,
         "counts": {
-          "error": 425,
+          "passed": 481,
           "skipped": 2
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ir9xauyn/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-1af8f95785-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-vqdc5rl9/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
-        "exit_code": 1,
-        "duration_s": 4.77,
+        "exit_code": 0,
+        "duration_s": 1.71,
         "counts": {
-          "error": 425,
+          "passed": 482,
           "skipped": 2
         }
       },
-      "failing_on_base": [
-        "tests.test_appctx::test_app_context_provides_current_app",
-        "tests.test_appctx::test_app_ctx_globals_methods",
-        "tests.test_appctx::test_app_tearing_down",
-        "tests.test_appctx::test_app_tearing_down_with_handled_exception_by_app_handler",
-        "tests.test_appctx::test_app_tearing_down_with_handled_exception_by_except_block",
-        "tests.test_appctx::test_app_tearing_down_with_previous_exception",
-        "tests.test_appctx::test_app_tearing_down_with_unhandled_exception",
-        "tests.test_appctx::test_basic_url_generation",
-        "tests.test_appctx::test_clean_pop",
-        "tests.test_appctx::test_context_refcounts",
-        "tests.test_appctx::test_custom_app_ctx_globals_class",
-        "tests.test_appctx::test_request_context_means_app_context",
-        "tests.test_appctx::test_url_generation_requires_server_name",
-        "tests.test_appctx::test_url_generation_without_context_fails",
-        "tests.test_async::test_async_before_after_request",
-        "tests.test_async::test_async_error_handler[/bp/error]",
-        "tests.test_async::test_async_error_handler[/error]",
-        "tests.test_async::test_async_route[/]",
-        "tests.test_async::test_async_route[/bp/]",
-        "tests.test_async::test_async_route[/home]",
-        "tests.test_async::test_async_route[/methodview]",
-        "tests.test_async::test_async_route[/view]",
-        "tests.test_basic::test_after_request_processing",
-        "tests.test_basic::test_app_freed_on_zero_refcount",
-        "tests.test_basic::test_baseexception_error_handling",
-        "tests.test_basic::test_before_after_request_order",
-        "tests.test_basic::test_before_request_and_routing_errors",
-        "tests.test_basic::test_build_error_handler",
-        "tests.test_basic::test_build_error_handler_reraise",
-        "tests.test_basic::test_disallow_string_for_allowed_methods",
-        "tests.test_basic::test_enctype_debug_helper",
-        "tests.test_basic::test_endpoint_decorator",
-        "tests.test_basic::test_error_handler_after_processor_error",
-        "tests.test_basic::test_error_handling",
-        "tests.test_basic::test_error_handling_processing",
-        "tests.test_basic::test_errorhandler_precedence",
-        "tests.test_basic::test_exception_propagation[DEBUG]",
-        "tests.test_basic::test_exception_propagation[None]",
-        "tests.test_basic::test_exception_propagation[PROPAGATE_EXCEPTIONS]",
-        "tests.test_basic::test_exception_propagation[TESTING]",
-        "tests.test_basic::test_extended_flashing",
-        "tests.test_basic::test_flashes",
-        "tests.test_basic::test_g_iteration_protocol",
-        "tests.test_basic::test_get_method_on_g",
-        "tests.test_basic::test_http_error_subclass_handling",
-        "tests.test_basic::test_inject_blueprint_url_defaults",
-        "tests.test_basic::test_json_dump_dataclass",
-        "tests.test_basic::test_jsonify_args_and_kwargs_check",
-        "tests.test_basic::test_jsonify_mimetype",
-        "tests.test_basic::test_jsonify_no_prettyprint[False]"
-      ],
-      "failing_on_head": [
-        "tests.test_appctx::test_app_context_provides_current_app",
-        "tests.test_appctx::test_app_ctx_globals_methods",
-        "tests.test_appctx::test_app_tearing_down",
-        "tests.test_appctx::test_app_tearing_down_with_handled_exception_by_app_handler",
-        "tests.test_appctx::test_app_tearing_down_with_handled_exception_by_except_block",
-        "tests.test_appctx::test_app_tearing_down_with_previous_exception",
-        "tests.test_appctx::test_app_tearing_down_with_unhandled_exception",
-        "tests.test_appctx::test_basic_url_generation",
-        "tests.test_appctx::test_clean_pop",
-        "tests.test_appctx::test_context_refcounts",
-        "tests.test_appctx::test_custom_app_ctx_globals_class",
-        "tests.test_appctx::test_request_context_means_app_context",
-        "tests.test_appctx::test_url_generation_requires_server_name",
-        "tests.test_appctx::test_url_generation_without_context_fails",
-        "tests.test_async::test_async_before_after_request",
-        "tests.test_async::test_async_error_handler[/bp/error]",
-        "tests.test_async::test_async_error_handler[/error]",
-        "tests.test_async::test_async_route[/]",
-        "tests.test_async::test_async_route[/bp/]",
-        "tests.test_async::test_async_route[/home]",
-        "tests.test_async::test_async_route[/methodview]",
-        "tests.test_async::test_async_route[/view]",
-        "tests.test_basic::test_after_request_processing",
-        "tests.test_basic::test_app_freed_on_zero_refcount",
-        "tests.test_basic::test_baseexception_error_handling",
-        "tests.test_basic::test_before_after_request_order",
-        "tests.test_basic::test_before_request_and_routing_errors",
-        "tests.test_basic::test_build_error_handler",
-        "tests.test_basic::test_build_error_handler_reraise",
-        "tests.test_basic::test_disallow_string_for_allowed_methods",
-        "tests.test_basic::test_enctype_debug_helper",
-        "tests.test_basic::test_endpoint_decorator",
-        "tests.test_basic::test_error_handler_after_processor_error",
-        "tests.test_basic::test_error_handling",
-        "tests.test_basic::test_error_handling_processing",
-        "tests.test_basic::test_errorhandler_precedence",
-        "tests.test_basic::test_exception_propagation[DEBUG]",
-        "tests.test_basic::test_exception_propagation[None]",
-        "tests.test_basic::test_exception_propagation[PROPAGATE_EXCEPTIONS]",
-        "tests.test_basic::test_exception_propagation[TESTING]",
-        "tests.test_basic::test_extended_flashing",
-        "tests.test_basic::test_flashes",
-        "tests.test_basic::test_g_iteration_protocol",
-        "tests.test_basic::test_get_method_on_g",
-        "tests.test_basic::test_http_error_subclass_handling",
-        "tests.test_basic::test_inject_blueprint_url_defaults",
-        "tests.test_basic::test_json_dump_dataclass",
-        "tests.test_basic::test_jsonify_args_and_kwargs_check",
-        "tests.test_basic::test_jsonify_mimetype",
-        "tests.test_basic::test_jsonify_no_prettyprint[False]"
-      ]
+      "failing_on_base": [],
+      "failing_on_head": []
     }
   },
-  "verdict": "ENV-ERROR",
+  "verdict": "NO-PROOF",
   "reasons": [
-    "changed tests cannot load on base or head (import); missing dependency? tests.test_cli::(collect)"
+    "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 12.46,
+  "duration_s": 4.83,
   "replay": "noproof replay bench/receipts/flask/1af8f95785b8.json",
-  "digest": "sha256:c22ec1fe037dfbad84638a45194ce06a78e0f97a9c5acfa31654228060ef8ebc"
+  "digest": "sha256:ab7cb053130cbec382ce7aedc808d8c081c6f4870b7e838a18ba8c357956a038"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:01:19Z",
+  "created": "2026-11-30T02:47:02Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -35,7 +35,7 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-6c89173db8-3947d608/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-6c89173db8-4325db2d/bin/python",
     "selected": "pytest"
   },
   "steps": {},
@@ -44,7 +44,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 0.68,
+  "duration_s": 0.31,
   "replay": "noproof replay bench/receipts/attrs/6c89173db8c9.json",
-  "digest": "sha256:51fdbaf52ed28927794423ac502df0c7e9a72288c3d8a1da5014b1b14258f679"
+  "digest": "sha256:0687479631c1613c9db0cf8f3836c439d6efd69d55d168f0cf824e79f980a4b6"
 }

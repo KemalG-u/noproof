@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:37:31Z",
+  "created": "2026-11-30T02:51:40Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "e63925d3216142ba2c8d7641d729c6c15f4433e7"
   },
   "head": {
-    "ref": "deb1286b6e2e1813fd6b2c9770450a6ade03e8a5",
-    "commit": "deb1286b6e2e1813fd6b2c9770450a6ade03e8a5",
+    "ref": "a8b0e00d28d66e4aaad9cfc97d4d11057f2ce69b",
+    "commit": "a8b0e00d28d66e4aaad9cfc97d4d11057f2ce69b",
     "tree": "b1b45f47fc834ed00ff7d9d94cd87cdeadbf87e7"
   },
   "diff": {
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "command_test.go": [
+      "TestPlugin"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 1.19,
+      "duration_s": 0.57,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -47,7 +52,8 @@
       "tests": {
         "github.com/spf13/cobra::TestPlugin": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "e \"kubectl plugin [command] --help\" for more information about a command.\n        \n    command_test.go:76: Expected to contain: \n         kubectl plugin help [path to command]\n        Got:\n         Help provides help for any command in the application.\n        Simply type kubectl-plugin help [path to command] for full details.\n        \n        Usage:\n          kubectl plugin help [command] [flags]\n        \n        Flags:\n          -h, --help   help for help\n        \n--- FAIL: TestPlugin (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -115,7 +121,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.1,
+      "duration_s": 0.64,
       "counts": {
         "passed": 355
       },
@@ -193,7 +199,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 1.05,
+        "duration_s": 0.61,
         "counts": {
           "passed": 355
         }
@@ -202,7 +208,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.38,
+        "duration_s": 0.26,
         "counts": {
           "passed": 355
         }
@@ -218,7 +224,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestPlugin"
   ],
-  "duration_s": 3.84,
+  "duration_s": 2.16,
   "replay": "noproof replay bench/receipts/cobra/mutants/df547f5fc6ee-empty-assert.json",
-  "digest": "sha256:e90638061e54615440c874e9ca67d323a1d0ded785f9b9256ed2b793c70befaf"
+  "digest": "sha256:a10721994c17f8a1ab69374790f7208a8fca21e6ca019b824ef5a6eb7ebfe008"
 }

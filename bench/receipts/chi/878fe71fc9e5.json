@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:42:21Z",
+  "created": "2026-11-30T01:53:07Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -31,6 +31,13 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "middleware/recoverer_test.go": [
+      "TestRecoverer",
+      "TestRecovererAbortHandler",
+      "TestRecovererNoColor"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -40,7 +47,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 27.47,
+      "duration_s": 26.89,
       "counts": {
         "passed": 186
       },
@@ -111,7 +118,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 27.43,
+      "duration_s": 27.22,
       "counts": {
         "passed": 186
       },
@@ -186,7 +193,7 @@
         "command": "go test -json -count=1 ./middleware",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 27.62,
+        "duration_s": 27.39,
         "counts": {
           "passed": 185
         }
@@ -195,7 +202,7 @@
         "command": "go test -json -count=1 ./middleware",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 26.72,
+        "duration_s": 27.04,
         "counts": {
           "passed": 186
         }
@@ -209,7 +216,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 109.37,
+  "duration_s": 108.67,
   "replay": "noproof replay bench/receipts/chi/878fe71fc9e5.json",
-  "digest": "sha256:315547fbbe4c58b73e31b59ccabe52006f3d6e2ea161531a8bec5e813e475843"
+  "digest": "sha256:70e4e957fbbcdf26164eb070c45b0d186b9121a53be2dcd6b944ee6081c1efc9"
 }

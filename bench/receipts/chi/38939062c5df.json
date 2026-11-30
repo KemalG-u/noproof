@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:39:10Z",
+  "created": "2026-11-30T01:50:29Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "middleware/compress_test.go": [
+      "TestCompressorWildcards"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 28.99,
+      "duration_s": 26.97,
       "counts": {
         "passed": 189,
         "failed": 5
@@ -47,23 +52,28 @@
       "tests": {
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards\n--- FAIL: TestCompressorWildcards (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#1": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards/catch-all_wildcard_#1\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern '*/*'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/catch-all_wildcard_#1 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/catch-all_wildcard_#2": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards/catch-all_wildcard_#2\n    compress_test.go:200: expected 0 allowedWildcards, got 1\n    compress_test.go:192: Unexpected value recovered: <nil>\n--- FAIL: TestCompressorWildcards/catch-all_wildcard_#2 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards/invalid_wildcard_#1\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'audio/*wav'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/invalid_wildcard_#1 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompressorWildcards/invalid_wildcard_#2\n    compress_test.go:192: Unexpected value recovered: middleware/compress: Unsupported content-type wildcard pattern 'application*/*'. Only '/*' supported\n--- FAIL: TestCompressorWildcards/invalid_wildcard_#2 (0.00s)"
         },
         "github.com/go-chi/chi/v5/middleware::Example_clientIP": {
           "status": "passed"
@@ -131,7 +141,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 29.06,
+      "duration_s": 27.03,
       "counts": {
         "passed": 194
       },
@@ -221,7 +231,7 @@
         "command": "go test -json -count=1 ./middleware",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 33.44,
+        "duration_s": 27.13,
         "counts": {
           "passed": 192
         }
@@ -230,7 +240,7 @@
         "command": "go test -json -count=1 ./middleware",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 32.44,
+        "duration_s": 26.63,
         "counts": {
           "passed": 194
         }
@@ -250,7 +260,7 @@
     "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#1",
     "github.com/go-chi/chi/v5/middleware::TestCompressorWildcards/invalid_wildcard_#2"
   ],
-  "duration_s": 124.28,
+  "duration_s": 107.85,
   "replay": "noproof replay bench/receipts/chi/38939062c5df.json",
-  "digest": "sha256:d15e3583c566550f2f0eecbb0c838778e2892fd755cae6a18acd00c8f87bcb79"
+  "digest": "sha256:a962f07a517d72076616904eb1f847e48d547421f3278aa2b9f3201145aa9884"
 }

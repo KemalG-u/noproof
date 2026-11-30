@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `514fc6b3e8` -> head `de8429ffda` | runner `pytest` | 10.03 s
+Base `514fc6b3e8` -> head `de8429ffda` | runner `pytest` | 4.99 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -15,4 +15,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/flask/de8429ffda8c.json`
 
-<sub>noproof 0.1.0 | tree `e6badf485959` | sha256:efb5a47f5192</sub>
+<sub>noproof 0.1.0 | tree `e6badf485959` | sha256:a3ba4a9024c5</sub>

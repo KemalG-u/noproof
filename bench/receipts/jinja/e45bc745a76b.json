@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:46:24Z",
+  "created": "2026-11-30T02:37:20Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -32,17 +32,22 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_api.py": [
+      "test_overlay_enable_async"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dluskgr9/junit-red.xml -o junit_family=xunit1 tests/test_api.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-thrd6t_v/junit-red.xml -o junit_family=xunit1 tests/test_api.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 0.7,
+      "duration_s": 0.29,
       "counts": {
         "passed": 34
       },
@@ -110,10 +115,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dluskgr9/junit-green.xml -o junit_family=xunit1 tests/test_api.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-thrd6t_v/junit-green.xml -o junit_family=xunit1 tests/test_api.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 0.79,
+      "duration_s": 0.29,
       "counts": {
         "passed": 34
       },
@@ -185,19 +190,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dluskgr9/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-thrd6t_v/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 5.7,
+        "duration_s": 2.08,
         "counts": {
           "passed": 900
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-dluskgr9/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/jinja-e45bc745a7-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-thrd6t_v/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 5.87,
+        "duration_s": 2.16,
         "counts": {
           "passed": 901
         }
@@ -211,7 +216,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 13.89,
+  "duration_s": 5.15,
   "replay": "noproof replay bench/receipts/jinja/e45bc745a76b.json",
-  "digest": "sha256:f60fe70c25b5a9abbb2fea5bd0af743c8dfc231f7c7ecbcfd17d159c45d27b94"
+  "digest": "sha256:918161f342d74f493d0f944dfd694c99f7e6c64eaa7c2ed2589ac1086e0ce8c2"
 }

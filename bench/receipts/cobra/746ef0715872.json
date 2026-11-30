@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:36:04Z",
+  "created": "2026-11-30T02:34:09Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "completions_test.go": [
+      "TestCompletionDoesNotMutateOsArgs"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 3.16,
+      "duration_s": 1.09,
       "counts": {
         "passed": 405,
         "failed": 1
@@ -47,7 +52,8 @@
       "tests": {
         "github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompletionDoesNotMutateOsArgs\n    completions_test.go:4127: os.Args[2] was mutated: expected \"x\", got \"--\"\n--- FAIL: TestCompletionDoesNotMutateOsArgs (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -115,7 +121,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 3.69,
+      "duration_s": 1.04,
       "counts": {
         "passed": 406
       },
@@ -193,7 +199,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 3.39,
+        "duration_s": 0.99,
         "counts": {
           "passed": 405
         }
@@ -202,7 +208,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 1.02,
+        "duration_s": 0.48,
         "counts": {
           "passed": 406
         }
@@ -218,7 +224,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs"
   ],
-  "duration_s": 11.52,
+  "duration_s": 3.69,
   "replay": "noproof replay bench/receipts/cobra/746ef0715872.json",
-  "digest": "sha256:3930282961c6b3a042bcb0a4d9969149e63138e30a79785a3d7dd0d0805c8d8e"
+  "digest": "sha256:a1e9b1a4d122623bd76fcfa2555e32174b4ce65baa7c3b9b7856d6347ee44b72"
 }

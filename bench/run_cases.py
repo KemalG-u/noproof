@@ -88,7 +88,8 @@ def _export(clone: Path, sha: str) -> Path:
     return dest
 
 
-def _build_venv(path: Path, spec, clone: Path, sha: str, python: str, exclude_newer: str | None):
+def _build_venv(path: Path, spec, clone: Path, sha: str, python: str, exclude_newer: str | None,
+                from_lock: bool = False):
     py = path / "bin" / "python"
     uv = shutil.which("uv")
     if uv:
@@ -97,8 +98,22 @@ def _build_venv(path: Path, spec, clone: Path, sha: str, python: str, exclude_ne
     else:
         sh([sys.executable, "-m", "venv", str(path)])
         pip = [str(py), "-m", "pip", "install", "-q"]
-    sh([*pip, *spec["deps"]])
     mode = spec.get("install_self")
+    if from_lock:
+        # The repo's own uv.lock at this commit: the versions its CI used. Project runtime
+        # deps plus the test dependency group; the project itself is added below.
+        src = _export(clone, sha)
+        try:
+            req = sh([uv, "export", "--frozen", "--no-hashes", "--no-emit-project", "--no-header",
+                      "--group", spec["lock_group"], "--directory", str(src)]).stdout
+        finally:
+            shutil.rmtree(src, ignore_errors=True)  # our own export
+        reqfile = path / "noproof-lock-requirements.txt"
+        reqfile.write_text(req)
+        sh([*pip, "-r", str(reqfile)])
+        mode = "nodeps" if mode else None
+    else:
+        sh([*pip, *spec["deps"]])
     if mode:
         # install_self: the case's own head commit, so its metadata and (for "deps") its
         # runtime dependencies of that time exist. The code under test still comes from
@@ -117,9 +132,11 @@ def _build_venv(path: Path, spec, clone: Path, sha: str, python: str, exclude_ne
 def make_venv(path: Path, spec, clone: Path, sha: str) -> tuple[str, list[str], dict]:
     """Create the case's virtualenv once; return (python, pip freeze, how it was built).
 
-    First try the dependencies as they were on the commit date (uv --exclude-newer,
-    Python 3.11 for commits before 2024); if that cannot be resolved or built,
-    fall back to today's versions on the repo's Python. The choice is recorded.
+    Order: the repo's own uv.lock at that commit (if it has one and the spec names its
+    test group); else the dependencies as they were on the commit date (uv
+    --exclude-newer, Python 3.11 for commits before 2024, 3.10 if pytest does not load on
+    3.11); else today's versions. Every Python venv must import pytest or the next option is tried.
+    The choice, and why an earlier option failed, is recorded per case.
     """
     marker = path / "noproof-env.json"
     if not marker.exists():
@@ -127,14 +144,27 @@ def make_venv(path: Path, spec, clone: Path, sha: str) -> tuple[str, list[str], 
         nxt = time.strftime("%Y-%m-%d", time.gmtime(time.mktime(time.strptime(date, "%Y-%m-%d")) + 2 * 86400))
         old_py = "3.11" if date < "2024-01-01" else spec.get("python", "3.12")
         attempts = []
+        has_lock = sh(["git", "cat-file", "-e", f"{sha}:uv.lock"], cwd=clone, check=False).returncode == 0
+        if shutil.which("uv") and spec.get("lock_group") and has_lock:
+            attempts.append({"deps_from": "uv.lock", "deps_as_of": None, "python": spec.get("python", "3.12")})
         if shutil.which("uv"):
-            attempts.append({"deps_as_of": nxt, "python": old_py})
-        attempts.append({"deps_as_of": "latest", "python": spec.get("python", "3.12")})
+            attempts.append({"deps_from": "as-of-date", "deps_as_of": nxt, "python": old_py})
+            if date < "2022-10-24":
+                # Python 3.11 came out on that day; some older pins (pytest 6.2) do not load on it.
+                attempts.append({"deps_from": "as-of-date", "deps_as_of": nxt, "python": "3.10"})
+        attempts.append({"deps_from": "latest", "deps_as_of": "latest", "python": spec.get("python", "3.12")})
         errors = []
         for how in attempts:
             try:
                 _build_venv(path, spec, clone, sha, how["python"],
-                            None if how["deps_as_of"] == "latest" else how["deps_as_of"])
+                            how["deps_as_of"] if how["deps_from"] == "as-of-date" else None,
+                            from_lock=how["deps_from"] == "uv.lock")
+                if spec.get("runner", "pytest") == "pytest":
+                    # A venv whose test runner cannot even be imported is not an environment.
+                    chk = sh([str(path / "bin" / "python"), "-c", "import pytest"], check=False)
+                    if chk.returncode != 0:
+                        tail = (chk.stderr or chk.stdout or "").strip().splitlines()[-1:] or ["?"]
+                        raise SetupError(f"{how['deps_from']} py{how['python']}: pytest does not import: {tail[0]}")
                 how["fallback_reason"] = errors[-1][:300] if errors else None
                 marker.write_text(json.dumps(how))
                 break
@@ -190,7 +220,8 @@ def run_case(case, clone: Path, spec, work: Path, with_mutants: bool) -> dict:
     python, freeze, setup_s, env_how = None, [], 0.0, None
     if spec["runner"] in ("pytest", "unittest"):
         recipe = json.dumps(["v2-as-of", spec.get("python"), spec["deps"], spec.get("install_self"),
-                             spec.get("self_extras")], sort_keys=True)
+                             spec.get("self_extras")] + ([spec["lock_group"]] if spec.get("lock_group") else []),
+                            sort_keys=True)
         venv = work / "venvs" / f"{case['repo']}-{case['sha'][:10]}-{hashlib.sha256(recipe.encode()).hexdigest()[:8]}"
         t0 = time.monotonic()
         try:
@@ -254,13 +285,52 @@ class locked:
         self.fh.close()
 
 
+def rerun_mutants(repo: str, kind: str) -> None:
+    spec = json.loads((HERE / "repos.json").read_text())[repo]
+    work = Path(os.environ.get("NOPROOF_BENCH_DIR", HERE / "work")).resolve()
+    clone = ensure_clone(spec, work, repo)
+    data = json.loads((HERE / "results.json").read_text())
+    for c in data["repos"][repo]["cases"]:
+        if c["verdict"] != "PROVEN":
+            continue
+        python = None
+        if spec["runner"] in ("pytest", "unittest"):
+            recipe = json.dumps(["v2-as-of", spec.get("python"), spec["deps"], spec.get("install_self"),
+                                 spec.get("self_extras")] + ([spec["lock_group"]] if spec.get("lock_group") else []),
+                                sort_keys=True)
+            venv = work / "venvs" / f"{repo}-{c['sha'][:10]}-{hashlib.sha256(recipe.encode()).hexdigest()[:8]}"
+            python = make_venv(venv, spec, clone, c["sha"])[0]
+        receipt = json.loads((ROOT / c["receipt"]).read_text())
+        new = mutants_mod.run_all(clone, {"repo": repo, **c}, receipt,
+                                  lambda b, h, rc: prove(clone, b, h, spec, python, rc)[0],
+                                  HERE / "receipts" / repo / "mutants", kinds=(kind,))
+        c["mutants"] = [m for m in c.get("mutants", []) if m["kind"] != kind] + new
+        c["mutants"].sort(key=lambda m: mutants_mod.KINDS.index(m["kind"]))
+        print(f"bench: {repo} {c['sha'][:10]} {kind} -> {new[0]['verdict']}", file=sys.stderr)
+    with locked():
+        # merge only the mutant rows we re-ran; other processes may have updated cases meanwhile
+        data2 = json.loads((HERE / "results.json").read_text())
+        done = {c["sha"]: c for c in data["repos"][repo]["cases"] if c["verdict"] == "PROVEN"}
+        for c in data2["repos"][repo]["cases"]:
+            if c["sha"] in done and c["verdict"] == "PROVEN" and c.get("receipt") == done[c["sha"]].get("receipt"):
+                c["mutants"] = done[c["sha"]]["mutants"]
+        data2["repos"][repo]["mutants"] = mutant_summary(data2["repos"][repo]["cases"])
+        (HERE / "results.json").write_text(json.dumps(data2, indent=2) + "\n")
+    m = data2["repos"][repo]["mutants"]
+    print(f"{repo} mutants: blocked {m['blocked']}/{m['applied']} (n/a {m['not_applicable']})")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--case", help="run one case (SHA prefix)")
     ap.add_argument("--mutants", action="store_true", help="also run 4 synthetic bad PRs per PROVEN case")
+    ap.add_argument("--mutants-only", metavar="KIND", help="re-run one mutant kind for the PROVEN cases already "
+                    "in results.json, without re-proving the cases")
     a = ap.parse_args(argv)
+    if a.mutants_only:
+        return rerun_mutants(a.repo, a.mutants_only)
     spec = json.loads((HERE / "repos.json").read_text())[a.repo]
     work = Path(os.environ.get("NOPROOF_BENCH_DIR", HERE / "work")).resolve()
     work.mkdir(parents=True, exist_ok=True)

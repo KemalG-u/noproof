@@ -1,9 +1,9 @@
 ### noproof: TAMPERED
 
-Base `2318fd822c` -> head `dad533949b` | runner `-` | 0.2 s
+Base `2318fd822c` -> head `fb02a38b22` | runner `-` | 0.03 s
 
 > added-skip: tests/test_utils.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason="noproof mutant")'
 
 Replay: `noproof replay bench/receipts/httpx/mutants/3b9060ee1121-add-skip.json`
 
-<sub>noproof 0.1.0 | tree `7c16b5b4cfd7` | sha256:b93e4eae0e2c</sub>
+<sub>noproof 0.1.0 | tree `7c16b5b4cfd7` | sha256:54e894639707</sub>

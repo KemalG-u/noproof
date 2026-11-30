@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:36:16Z",
+  "created": "2026-11-30T02:34:13Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "f2878bab8c96afd6e36968af96343b35dbb82a82"
   },
   "head": {
-    "ref": "514458456cc661010a1d6f5791abec51f20703d3",
-    "commit": "514458456cc661010a1d6f5791abec51f20703d3",
+    "ref": "32f23d72d929113230ff537cc40abb2e6a1240df",
+    "commit": "32f23d72d929113230ff537cc40abb2e6a1240df",
     "tree": "3004cb562fd758f51f2750f11f203b4edacf7e19"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 3.42,
+      "duration_s": 0.99,
       "counts": {
         "passed": 405,
         "failed": 1
@@ -279,7 +279,8 @@
         },
         "github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestCompletionDoesNotMutateOsArgs\n    completions_test.go:4127: os.Args[2] was mutated: expected \"x\", got \"--\"\n--- FAIL: TestCompletionDoesNotMutateOsArgs (0.00s)"
         },
         "github.com/spf13/cobra::TestCompletionForGroupedFlags": {
           "status": "passed"
@@ -652,7 +653,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestCompletionDoesNotMutateOsArgs"
   ],
   "proving_tests": [],
-  "duration_s": 3.49,
+  "duration_s": 1.03,
   "replay": "noproof replay bench/receipts/cobra/mutants/746ef0715872-drop-fix.json",
-  "digest": "sha256:b2120956e5d65d79796caccac10d61698a530e84342448bdc180198c1340be96"
+  "digest": "sha256:b383d027a3d4669c582ea38b24a189e59fa184229c48cd780b3f6032c1e03c4a"
 }

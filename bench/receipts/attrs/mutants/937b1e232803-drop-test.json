@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:59:55Z",
+  "created": "2026-11-30T02:46:24Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -13,8 +13,8 @@
     "commit": "94caa57142c057ce52504cdf239ae0ed3168f9b5"
   },
   "head": {
-    "ref": "44c9e48d8e6fa1f965c1258342896e18fd1cc0b6",
-    "commit": "44c9e48d8e6fa1f965c1258342896e18fd1cc0b6",
+    "ref": "ad153ade7bb3c69765ee2860211d0e3d7c089c8e",
+    "commit": "ad153ade7bb3c69765ee2860211d0e3d7c089c8e",
     "tree": "6717efccd069d5f642885b4bdb139b39207353df"
   },
   "diff": {
@@ -32,7 +32,7 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-937b1e2328-3947d608/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-937b1e2328-4325db2d/bin/python",
     "selected": "pytest"
   },
   "steps": {},
@@ -41,7 +41,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 0.26,
+  "duration_s": 0.11,
   "replay": "noproof replay bench/receipts/attrs/mutants/937b1e232803-drop-test.json",
-  "digest": "sha256:5257be5c85c526950530ced173e10a630842e463fc2867ef8975f64cb6a53c66"
+  "digest": "sha256:c14c8df51e18226c2afe0d2cac64620d4bb68cf8262ff68bb94db551b2bf2965"
 }

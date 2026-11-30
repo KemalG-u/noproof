@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:38:01Z",
+  "created": "2026-11-30T02:34:44Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "dbf85f6104904d539cabceebec234e817fa0df0c"
   },
   "head": {
-    "ref": "7b3af2d4aa032a28f3927b072806e3a6006fcacd",
-    "commit": "7b3af2d4aa032a28f3927b072806e3a6006fcacd",
+    "ref": "59a67a2ec8a263393a8c98959c7488e2e1ee386b",
+    "commit": "59a67a2ec8a263393a8c98959c7488e2e1ee386b",
     "tree": "f9138b935794a5ceae4d8640e0a9aae3cd477c85"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 2.18,
+      "duration_s": 0.49,
       "counts": {
         "passed": 218,
         "failed": 2
@@ -132,7 +132,8 @@
         },
         "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestChildFlagShadowsParentPersistentFlag\n    command_test.go:732: InheritedFlags should not contain shadowed flag \"intf\"\n    command_test.go:735: LocalFlags expected to contain \"intf\", got \"nil\"\n--- FAIL: TestChildFlagShadowsParentPersistentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestChildFlagWithParentLocalFlag": {
           "status": "passed"
@@ -361,7 +362,8 @@
         },
         "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "child foo usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n        \n        \n        Got:\n        Usage:\n          parent child [flags]\n        \n        Flags:\n              --baz    child baz usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n              --foo   parent foo usage\n        \n--- FAIL: TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestHelpExecutedOnNonRunnableChild": {
           "status": "passed"
@@ -653,7 +655,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag, github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
   ],
   "proving_tests": [],
-  "duration_s": 2.25,
+  "duration_s": 0.52,
   "replay": "noproof replay bench/receipts/cobra/mutants/22b617914c88-drop-fix.json",
-  "digest": "sha256:24e50964d13f7a7eb6b347d7fd4ad3b7f8468a382fb63706b7c42c9c24459c12"
+  "digest": "sha256:463b44e6cf4630f7875cf080ac4010c814a504402ac33396c9f7879bafaf6912"
 }

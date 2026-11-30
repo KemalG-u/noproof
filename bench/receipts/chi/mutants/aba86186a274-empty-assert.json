@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:38:54Z",
+  "created": "2026-11-30T02:51:48Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "735ae2b87f8c733d616e809ae86e0985c1bc3350"
   },
   "head": {
-    "ref": "4b622bbbf4ce9d6518fbb0ffa980d3793c2a71fc",
-    "commit": "4b622bbbf4ce9d6518fbb0ffa980d3793c2a71fc",
+    "ref": "3f1cafa3c1e00dfada4f55f53a2a5982b089aa23",
+    "commit": "3f1cafa3c1e00dfada4f55f53a2a5982b089aa23",
     "tree": "360b1128b1f2868ab79e181fd1509a896c8336ce"
   },
   "diff": {
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "mux_test.go": [
+      "TestMountingSelf"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 3.68,
+      "duration_s": 2.42,
       "counts": {
         "passed": 80
       },
@@ -110,7 +115,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 3.76,
+      "duration_s": 2.46,
       "counts": {
         "passed": 80
       },
@@ -185,7 +190,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 4.51,
+        "duration_s": 2.56,
         "counts": {
           "passed": 77
         }
@@ -194,7 +199,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 3.04,
+        "duration_s": 2.26,
         "counts": {
           "passed": 80
         }
@@ -208,7 +213,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 15.13,
+  "duration_s": 9.77,
   "replay": "noproof replay bench/receipts/chi/mutants/aba86186a274-empty-assert.json",
-  "digest": "sha256:39693db3a6a625240817050f0ad75fbb4f357d8f286d25d893f46066594c7ee2"
+  "digest": "sha256:2111de67cad119ea9487b23d49ea12db073cdab9b79bcc95eb38992c4eb94ad7"
 }

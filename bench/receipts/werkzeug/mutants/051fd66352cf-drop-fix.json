@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:51:45Z",
+  "created": "2026-11-30T02:39:42Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,8 +13,8 @@
     "commit": "795f4eaf6ef1fdc2fd1d7114c61ad384ede4322c"
   },
   "head": {
-    "ref": "a35b5b36523282207149eb2cd1bede6e46e97468",
-    "commit": "a35b5b36523282207149eb2cd1bede6e46e97468",
+    "ref": "b63c4965941ab1e00732da9838e37fdd4cd442ca",
+    "commit": "b63c4965941ab1e00732da9838e37fdd4cd442ca",
     "tree": "6b4157f06d01e23e37fb7e1307d603018bdb84eb"
   },
   "diff": {
@@ -30,15 +30,15 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-8224a9db/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-1d1ac698/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-zps283qv/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-051fd66352-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-pjvnasih/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 0.57,
+      "duration_s": 0.43,
       "counts": {
         "passed": 123,
         "failed": 1
@@ -239,6 +239,9 @@
         "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"\\U0001f40d.txt\"-expect21]": {
           "status": "passed"
         },
+        "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\-expect25]": {
+          "status": "passed"
+        },
         "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=\"b c\"-expect8]": {
           "status": "passed"
         },
@@ -267,9 +270,6 @@
           "status": "passed"
         },
         "tests.test_http.TestHTTPUtility::test_parse_options_header[v;a=b;c=d;-expect0]": {
-          "status": "passed"
-        },
-        "tests.test_http.TestHTTPUtility::test_parse_options_header[value25-expect25]": {
           "status": "passed"
         },
         "tests.test_http.TestHTTPUtility::test_parse_options_header_broken_values": {
@@ -311,7 +311,7 @@
         "tests.test_http.TestHTTPUtility::test_www_authenticate_header": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: assert 'Bearer ' == 'Bearer'\n  \n  - Bearer\n  + Bearer \n  ?       +\nself = <test_http.TestHTTPUtility object at 0x75eaa8e44c80>\n\n    def test_www_authenticate_header(self):\n        wa = WWWAuthenticate.from_header('Basic realm=\"WallyWorld\"')\n        assert wa.type == \"basic\"\n        assert wa.realm == \"WallyWorld\"\n        wa.realm = \"Foo Bar\"\n        assert wa.to_header() == 'Basic realm=\"Foo Bar\"'\n    \n        wa = WWWAuthenticate(\"bearer\")\n>       assert wa.to_header() == \"Beare"
+          "message": "AssertionError: assert 'Bearer ' == 'Bearer'\n  \n  - Bearer\n  + Bearer \n  ?       +\nself = <test_http.TestHTTPUtility object at 0x7aba7db6d310>\n\n    def test_www_authenticate_header(self):\n        wa = WWWAuthenticate.from_header('Basic realm=\"WallyWorld\"')\n        assert wa.type == \"basic\"\n        assert wa.realm == \"WallyWorld\"\n        wa.realm = \"Foo Bar\"\n        assert wa.to_header() == 'Basic realm=\"Foo Bar\"'\n    \n        wa = WWWAuthenticate(\"bearer\")\n>       assert wa.to_header() == \"Beare"
         },
         "tests.test_http.TestHTTPUtility::test_www_authenticate_token_padding": {
           "status": "passed"
@@ -346,7 +346,7 @@
         "tests.test_http::test_authorization_to_header[Basic V2Vya3pldWc6V2VrcnpldWc=]": {
           "status": "passed"
         },
-        "tests.test_http::test_authorization_to_header[value1]": {
+        "tests.test_http::test_authorization_to_header[Digest username=Mufasa, realm=\"testrealm@host.invalid\", nonce=dcd98b7102dd2f0e8b11d0f600bfb0c093, uri=\"/dir/index.html\", qop=auth, nc=00000001, cnonce=0a4f113b, response=6629fae49393a05397450978507c4ef1, opaque=5ccc069c403ebaf9f0171e9517f40e41]": {
           "status": "passed"
         },
         "tests.test_http::test_content_range_invalid_int[*/\\U0001fbf1\\U0001fbf2\\U0001fbf3]": {
@@ -426,7 +426,7 @@
     "tests-only change and the tests do not pass: tests.test_http.TestHTTPUtility::test_www_authenticate_header"
   ],
   "proving_tests": [],
-  "duration_s": 0.8,
+  "duration_s": 0.58,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/051fd66352cf-drop-fix.json",
-  "digest": "sha256:95e5e7f32746c41b3d1a998035449917c2400032ea067b42b94e96e127216684"
+  "digest": "sha256:a5ccfe77f936c628b4e778232a35a40aa3ca2abc28e1923a195ed2a7775d03fe"
 }

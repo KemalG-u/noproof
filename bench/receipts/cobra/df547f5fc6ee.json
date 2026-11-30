@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:37:25Z",
+  "created": "2026-11-30T02:34:31Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "command_test.go": [
+      "TestPlugin"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 1.18,
+      "duration_s": 0.56,
       "counts": {
         "passed": 354,
         "failed": 1
@@ -47,7 +52,8 @@
       "tests": {
         "github.com/spf13/cobra::TestPlugin": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "e \"kubectl plugin [command] --help\" for more information about a command.\n        \n    command_test.go:76: Expected to contain: \n         kubectl plugin help [path to command]\n        Got:\n         Help provides help for any command in the application.\n        Simply type kubectl-plugin help [path to command] for full details.\n        \n        Usage:\n          kubectl plugin help [command] [flags]\n        \n        Flags:\n          -h, --help   help for help\n        \n--- FAIL: TestPlugin (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -115,7 +121,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.23,
+      "duration_s": 0.59,
       "counts": {
         "passed": 355
       },
@@ -193,7 +199,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 1.24,
+        "duration_s": 0.57,
         "counts": {
           "passed": 355
         }
@@ -202,7 +208,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.51,
+        "duration_s": 0.28,
         "counts": {
           "passed": 355
         }
@@ -218,7 +224,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestPlugin"
   ],
-  "duration_s": 4.3,
+  "duration_s": 2.09,
   "replay": "noproof replay bench/receipts/cobra/df547f5fc6ee.json",
-  "digest": "sha256:bf05b1a3e550d8f464945393c08425ed10d586b24f068851cedd2f84597d707e"
+  "digest": "sha256:b135b8139b3ab58177a7ba3b34b813d411f6505321c7bd3c851ad77b8cf970da"
 }

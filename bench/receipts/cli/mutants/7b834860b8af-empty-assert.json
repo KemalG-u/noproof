@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:57:12Z",
+  "created": "2026-11-30T02:54:36Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "6898360ab3624054a58cd2cc2e90d1724f8eed1e"
   },
   "head": {
-    "ref": "7eb40fc465c37cfb8e1b1b7e45a4862417536a2a",
-    "commit": "7eb40fc465c37cfb8e1b1b7e45a4862417536a2a",
+    "ref": "08fdec0387292ffcbf8ccf37a0879d8529829507",
+    "commit": "08fdec0387292ffcbf8ccf37a0879d8529829507",
     "tree": "b0037a3d6cddcc1ddbf49e7278e1436e0359d29a"
   },
   "diff": {
@@ -32,6 +32,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "fish_test.go": [
+      "TestFishCompletionPersistentFlags"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -41,7 +46,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 6.61,
+      "duration_s": 4.63,
       "counts": {
         "passed": 1618,
         "skipped": 5,
@@ -50,11 +55,13 @@
       "tests": {
         "github.com/urfave/cli/v3::TestFishCompletion": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "seen_subcommand_from usage u; and __fish_seen_subcommand_from help h' -l foofile -r\n        \t            \t+complete -c greet -n '__fish_seen_subcommand_from usage u; and __fish_seen_subcommand_from help h' -l flag -l fl -s f -r\n        \t            \t+complete -c greet -n '__fish_seen_subcommand_from usage u; and __fish_seen_subcommand_from help h' -f -l another-flag -s b -d 'another usage text'\n        \t            \t \n        \tTest:       \tTestFishCompletion\n--- FAIL: TestFishCompletion (0.00s)"
         },
         "github.com/urfave/cli/v3::TestHelpOutput": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "command_from config cfg; and __fish_seen_subcommand_from help h' -f -l debug -d 'enable debug output'\n        \t            \t+complete -c app -n '__fish_seen_subcommand_from config cfg; and __fish_seen_subcommand_from help h' -f -l log -r -d 'log file'\n        \t            \t+complete -c app -n '__fish_seen_subcommand_from config cfg; and __fish_seen_subcommand_from help h' -f -l level -r -d 'some level'\n        \t            \t+\n        \tTest:       \tTestHelpOutput\n--- FAIL: TestHelpOutput (0.01s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -122,7 +129,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 8.72,
+      "duration_s": 4.67,
       "counts": {
         "passed": 1620,
         "skipped": 5
@@ -204,7 +211,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 8.95,
+        "duration_s": 4.6,
         "counts": {
           "passed": 1619,
           "skipped": 5
@@ -214,7 +221,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 2.14,
+        "duration_s": 1.19,
         "counts": {
           "passed": 1620,
           "skipped": 5
@@ -232,7 +239,7 @@
     "github.com/urfave/cli/v3::TestFishCompletion",
     "github.com/urfave/cli/v3::TestHelpOutput"
   ],
-  "duration_s": 26.96,
+  "duration_s": 15.49,
   "replay": "noproof replay bench/receipts/cli/mutants/7b834860b8af-empty-assert.json",
-  "digest": "sha256:0e9afb51e1eda3783228efbec0a9589ed769067f9aa76fb474a4b7562004a203"
+  "digest": "sha256:0bfc3493c94a7972a96afdbcb7a7477d4a5d9df37704a8ddad6ce18e1b8279b1"
 }

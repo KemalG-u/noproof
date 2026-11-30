@@ -1,0 +1,240 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:48:52Z",
+  "repo": {
+    "origin": "https://github.com/encode/httpx"
+  },
+  "base": {
+    "ref": "2318fd822cdb16435ccb5cabcba16c0b7969c1e4",
+    "commit": "2318fd822cdb16435ccb5cabcba16c0b7969c1e4"
+  },
+  "head": {
+    "ref": "fbfe95b92e2c06b7d74fbaf13c2b5e4e9b4e18d0",
+    "commit": "fbfe95b92e2c06b7d74fbaf13c2b5e4e9b4e18d0",
+    "tree": "7d86c54928b09bafd5ae6cff9c5df20a1b09f4d7"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M httpx/_utils.py"
+      ],
+      "test": [
+        "M tests/test_utils.py"
+      ],
+      "docs": [
+        "M CHANGELOG.md"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_utils.py": [
+      "test_bad_utf_like_encoding",
+      "test_encoded",
+      "test_get_environment_proxies",
+      "test_get_ssl_cert_file",
+      "test_guess_by_bom",
+      "test_is_https_redirect",
+      "test_is_not_https_redirect",
+      "test_is_not_https_redirect_if_not_default_ports",
+      "test_logging_redirect_chain",
+      "test_logging_request",
+      "test_logging_ssl",
+      "test_not_same_origin",
+      "test_obfuscate_sensitive_headers",
+      "test_parse_header_links",
+      "test_pattern_priority",
+      "test_same_origin",
+      "test_url_matches"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-3b9060ee11-a2076f27/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "red": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-3b9060ee11-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v4ykzjg6/junit-red.xml -o junit_family=xunit1 tests/test_utils.py",
+      "tree": "base+tests",
+      "exit_code": 0,
+      "duration_s": 1.1,
+      "counts": {
+        "passed": 55
+      },
+      "tests": {
+        "tests.test_utils::test_bad_utf_like_encoding": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-16-be]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-16-le]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-16]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-32-be]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-32-le]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-32]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-8-sig]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-8]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment0-proxies0]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment1-proxies1]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment10-proxies10]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment11-proxies11]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment2-proxies2]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment3-proxies3]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment4-proxies4]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment5-proxies5]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment6-proxies6]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment7-proxies7]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment8-proxies8]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-3b9060ee11-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v4ykzjg6/junit-green.xml -o junit_family=xunit1 tests/test_utils.py",
+      "tree": "head",
+      "exit_code": 0,
+      "duration_s": 0.97,
+      "counts": {
+        "passed": 55
+      },
+      "tests": {
+        "tests.test_utils::test_bad_utf_like_encoding": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-16-be]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-16-le]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-16]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-32-be]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-32-le]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-32]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-8-sig]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_encoded[utf-8]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment0-proxies0]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment1-proxies1]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment10-proxies10]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment11-proxies11]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment2-proxies2]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment3-proxies3]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment4-proxies4]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment5-proxies5]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment6-proxies6]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment7-proxies7]": {
+          "status": "passed"
+        },
+        "tests.test_utils::test_get_environment_proxies[environment8-proxies8]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-3b9060ee11-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v4ykzjg6/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 0,
+        "duration_s": 5.17,
+        "counts": {
+          "passed": 845,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-3b9060ee11-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-v4ykzjg6/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 0,
+        "duration_s": 5.06,
+        "counts": {
+          "passed": 846,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 12.53,
+  "replay": "noproof replay bench/receipts/httpx/mutants/3b9060ee1121-empty-assert.json",
+  "digest": "sha256:f6a1ca49973ed61042c286caf0b97fb426a9b954ddbced15440f233c821f4c1d"
+}

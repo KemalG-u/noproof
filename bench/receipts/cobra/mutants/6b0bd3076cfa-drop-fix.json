@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:37:42Z",
+  "created": "2026-11-30T02:34:39Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -13,8 +13,8 @@
     "commit": "cc7e235fc26cfd0b5ae36c960f399eea4badaa3e"
   },
   "head": {
-    "ref": "05cb232f85fb7d0ce52aa99aada05f72906a1e3d",
-    "commit": "05cb232f85fb7d0ce52aa99aada05f72906a1e3d",
+    "ref": "3889dab8be540dd1fbb802bb3bb3f7a4585bafcd",
+    "commit": "3889dab8be540dd1fbb802bb3bb3f7a4585bafcd",
     "tree": "3f8f2fa04126dbb854ce87f25a53285a4683a916"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 3.04,
+      "duration_s": 0.56,
       "counts": {
         "passed": 296,
         "failed": 3
@@ -378,11 +378,13 @@
         },
         "github.com/spf13/cobra::TestFind": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestFind\n--- FAIL: TestFind (0.00s)"
         },
         "github.com/spf13/cobra::TestFind/[--foo_child_--bar_something_child]": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestFind/[--foo_child_--bar_something_child]\n    command_test.go:2690: Wrong args\n        Expected: [--foo child --bar something]\n        Got: [--foo --bar something child]\n--- FAIL: TestFind/[--foo_child_--bar_something_child] (0.00s)"
         },
         "github.com/spf13/cobra::TestFind/[-b_-f_child_child]": {
           "status": "passed"
@@ -395,7 +397,8 @@
         },
         "github.com/spf13/cobra::TestFind/[-f_child_-b_something_child]": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestFind/[-f_child_-b_something_child]\n    command_test.go:2690: Wrong args\n        Expected: [-f child -b something]\n        Got: [-f -b something child]\n--- FAIL: TestFind/[-f_child_-b_something_child] (0.00s)"
         },
         "github.com/spf13/cobra::TestFind/[-f_child_child]": {
           "status": "passed"
@@ -654,7 +657,7 @@
     "tests-only change and the tests do not pass: github.com/spf13/cobra::TestFind, github.com/spf13/cobra::TestFind/[--foo_child_--bar_something_child], github.com/spf13/cobra::TestFind/[-f_child_-b_something_child]"
   ],
   "proving_tests": [],
-  "duration_s": 3.12,
+  "duration_s": 0.59,
   "replay": "noproof replay bench/receipts/cobra/mutants/6b0bd3076cfa-drop-fix.json",
-  "digest": "sha256:41da7e16cde5b5b504e6d88df10b949af1af83af6a82ddb874f07afe08d14fc3"
+  "digest": "sha256:a1dcba1f6fd81b4e6a6add892c0db59dbfdce5a86c3a5b40588be4aedbd27141"
 }

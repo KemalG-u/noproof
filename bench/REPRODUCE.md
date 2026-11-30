@@ -33,9 +33,20 @@ Re-check a receipt: `python3 -m noproof replay bench/receipts/click/<sha>.json -
    least one test file and one source file. They go to `bench/cases.jsonl`.
    **No case is dropped after selection**: typo fixes, reverts and test-only
    tweaks stay in the table with whatever verdict they get.
-3. Python cases get their own virtualenv with the listed test dependencies.
-   `install_self` installs the pinned package (`nodeps`: only for its
-   metadata; `deps`: with its runtime dependencies). The code under test
+3. Python cases get their own virtualenv, built in this order, first one that
+   works (recorded per case as `env` in `results.json`):
+   a. the repo's own `uv.lock` at the fix commit, exported with its `tests`
+      group (the versions upstream CI used);
+   b. the listed test dependencies as they were two days after the commit
+      date (`uv pip install --exclude-newer`), on Python 3.11 for commits
+      before 2024 and 3.12 after; for commits before 2022-10-24 (the
+      Python 3.11 release) the same again on Python 3.10;
+   c. today's versions on Python 3.12.
+   A venv in which `import pytest` fails counts as a failed option, and the
+   reason is kept as `fallback_reason`.
+   `install_self` installs the fix commit itself (from `git archive`;
+   `nodeps`: only for its metadata; `deps`: with its runtime dependencies).
+   The code under test
    always comes from the worktree, because noproof puts `<worktree>/src` and
    `<worktree>` first on `PYTHONPATH`; a red step that fails at all is
    evidence of that, since the pinned checkout already contains every fix.

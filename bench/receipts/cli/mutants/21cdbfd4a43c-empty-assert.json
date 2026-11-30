@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:01:28Z",
+  "created": "2026-11-30T02:55:23Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "adf2bb21e56b70b5c4043484eb095bc0ae99f77a"
   },
   "head": {
-    "ref": "6a5f0665a12e056fc1b32b4536816712ab20f686",
-    "commit": "6a5f0665a12e056fc1b32b4536816712ab20f686",
+    "ref": "fabd37b53b20feb9e92e2c7146e2864f9644693b",
+    "commit": "fabd37b53b20feb9e92e2c7146e2864f9644693b",
     "tree": "4fe4da06f5dda4de921457bbe93d1e0ee431afe9"
   },
   "diff": {
@@ -32,6 +32,20 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "flag_ext_test.go": [
+      "TestExtFlagBoolWithoutValue",
+      "TestExtFlagDefaultNotAccepted",
+      "TestExtFlagFromSubcommand",
+      "TestExtFlagHelp",
+      "TestExtFlagIsSet",
+      "TestExtFlagKeepsProgramValue",
+      "TestExtFlagResetOnRerun",
+      "TestExtFlagRootAndSubcommand"
+    ],
+    "flag_int_test.go": [],
+    "flag_uint_test.go": []
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -41,7 +55,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 9.37,
+      "duration_s": 5.07,
       "counts": {
         "passed": 1610,
         "skipped": 5,
@@ -50,7 +64,8 @@
       "tests": {
         "github.com/urfave/cli/v3::TestExtFlagResetOnRerun": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestExtFlagResetOnRerun\n    flag_ext_test.go:65: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gcjyc3z8/base+tests/flag_ext_test.go:65\n        \tError:      \tNot equal: \n        \t            \texpected: 5\n        \t            \tactual  : 2\n        \tTest:       \tTestExtFlagResetOnRerun\n--- FAIL: TestExtFlagResetOnRerun (0.00s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -118,7 +133,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 8.05,
+      "duration_s": 4.65,
       "counts": {
         "passed": 1610,
         "skipped": 5,
@@ -127,7 +142,8 @@
       "tests": {
         "github.com/urfave/cli/v3::TestExtFlagResetOnRerun": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestExtFlagResetOnRerun\n    flag_ext_test.go:65: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-gcjyc3z8/head/flag_ext_test.go:65\n        \tError:      \tNot equal: \n        \t            \texpected: 5\n        \t            \tactual  : 2\n        \tTest:       \tTestExtFlagResetOnRerun\n--- FAIL: TestExtFlagResetOnRerun (0.00s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -199,7 +215,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 8.82,
+        "duration_s": 4.72,
         "counts": {
           "passed": 1610,
           "skipped": 6
@@ -209,7 +225,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 1,
-        "duration_s": 2.68,
+        "duration_s": 1.21,
         "counts": {
           "passed": 1610,
           "skipped": 5,
@@ -227,7 +243,7 @@
     "changed tests fail on head (the fix does not make them pass): github.com/urfave/cli/v3::TestExtFlagResetOnRerun"
   ],
   "proving_tests": [],
-  "duration_s": 29.57,
+  "duration_s": 16.08,
   "replay": "noproof replay bench/receipts/cli/mutants/21cdbfd4a43c-empty-assert.json",
-  "digest": "sha256:ce4551622af65a32323d488d3645c77152c1ed5f9ef8a9ca7bc7713911c335b5"
+  "digest": "sha256:fb303c8f0afc4a4fc1b35e9b218bf2557e243020359a84949fc1bd4901a877ed"
 }

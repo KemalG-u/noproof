@@ -1,0 +1,44 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:32:51Z",
+  "repo": {
+    "origin": "https://github.com/gin-gonic/gin"
+  },
+  "base": {
+    "ref": "293ad7edebb3ae30369288bd6416ca0d78474727",
+    "commit": "293ad7edebb3ae30369288bd6416ca0d78474727"
+  },
+  "head": {
+    "ref": "3682313458233413b29b26f406966d67aa99e024",
+    "commit": "3682313458233413b29b26f406966d67aa99e024",
+    "tree": "40d73939e661a2249ac0f93a7bfeb920c4cabd58"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M recovery.go"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.01,
+  "replay": "noproof replay bench/receipts/gin/mutants/4a3eb31fb15b-drop-test.json",
+  "digest": "sha256:e4042be872e21420465acf44f1fb26403c14095eafb671e682ae466277dbccb6"
+}

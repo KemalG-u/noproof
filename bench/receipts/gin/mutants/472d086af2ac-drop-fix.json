@@ -1,0 +1,658 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:33:59Z",
+  "repo": {
+    "origin": "https://github.com/gin-gonic/gin"
+  },
+  "base": {
+    "ref": "fb2583442c4d9bccb75e6d26f1aa6e7c01950db6",
+    "commit": "fb2583442c4d9bccb75e6d26f1aa6e7c01950db6"
+  },
+  "head": {
+    "ref": "f7cb0bf0be51bcd8cba2f237b38cc5a0a6829f92",
+    "commit": "f7cb0bf0be51bcd8cba2f237b38cc5a0a6829f92",
+    "tree": "c439519ae1e0b50dff9efd80ff7d69511ecb9d4d"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tree_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "green": {
+      "command": "go test -json -count=1 .",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.09,
+      "counts": {
+        "passed": 439,
+        "failed": 2,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin::TestAddRoute": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestAddRouteFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadFileDescriptor": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadListener": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadTrustedCIDRs": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBadUnixSocket": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuth401WithCustomRealm": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthAuthorizationHeader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthFails": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxy407": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthForProxySucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSearchCredential": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBasicAuthSucceed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUri": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindUriError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestBindWith": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestCatchAllAfterSlash": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestColorForLatency": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestColorForMethod": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestColorForStatus": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestConcurrentHandleContext": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextAbortWithError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextAbortWithStatus": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextAbortWithStatusJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextAbortWithStatusPureJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextAddParam": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextAutoBindJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextAutoShouldBindJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBadAutoBind": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBadAutoShouldBind": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBindHeader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBindPlain": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBindRequestTooLarge": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBindWithJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBindWithQuery": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBindWithTOML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBindWithXML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBindWithYAML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextBodyAllowedForStatus": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextClientIP": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextClientIPWithMultipleHeaders": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextClientIPWithSingleHeader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextContentType": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextCopy": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextCopyShouldNotCancel": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextDefaultQueryOnEmptyRequest": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/HEAD_request": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/Range_request": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/serve_directory": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/serve_existing_file": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFile/serve_non-existent_file": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFileNotFound": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFileSimple": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFormFile": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextFormFileFailed": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetCookie": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetDuration": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetErrorSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetFloat32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetFloat32Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetFloat64": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetFloat64Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt16": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt16Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt32Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt64": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt64Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt8": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetInt8Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetIntSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetRawData": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetRawDataNilBody": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetString": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetStringMap": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetStringMapString": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetStringMapStringSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetStringSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetTime": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint16": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint16Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint32Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint64": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint64Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint8": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUint8Slice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGetUintSlice": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextGolangContext": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextHandler": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextHandlerName": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextHandlerNames": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextHandlers": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextHeaders": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextInitQueryCache": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextInitQueryCache/queryCache_should_be_empty_when_Request.URL_is_nil": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextInitQueryCache/queryCache_should_be_empty_when_Request_is_nil": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextInitQueryCache/queryCache_should_be_populated_when_it_not_yet_populated_and_Request_+_Request.URL_are_non_nil": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextInitQueryCache/queryCache_should_remain_unchanged_if_already_not_nil": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextIsAborted": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextMultipartForm": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationFormat": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationFormat2": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationFormatCustom": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationFormatWithAccept": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationFormatWithWildcardAccept": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationNotSupport": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationWithBSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationWithHTML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationWithJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationWithPROTOBUF": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationWithTOML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationWithXML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNegotiationWithYAML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextNext": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextPostFormMultipart": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextQuery": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextQueryAndPostForm": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderAPIJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderAndEscapeAttachment": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderAttachment": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderData": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderDataFromReader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderDataFromReaderNoHeaders": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderFile": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderFileFromFS": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTML2": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderHTMLString": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderIfErr": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderIndentedJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderJSONP": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderJSONPWithoutCallback": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentAPIJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentAsciiJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentData": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentHTML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentHTMLString": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentIndentedJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentSecureJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentString": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderNoContentXML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderProtoBuf": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderPureJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderRedirectAll": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderRedirectWith201": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderRedirectWithAbsolutePath": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderRedirectWithRelativePath": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderSSE": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderSecureJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderString": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderTOML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderUTF8Attachment": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderXML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextRenderYAML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextReset": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextResetInHandler": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetCookie": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetCookieData": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetCookieData/SameSite=None_is_included": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetCookieData/SameSite=Strict_is_included": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetCookieData/SameSiteDefaultMode_inherits_context_sameSite": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetCookiePathEmpty": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGet": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/*gin.key": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/float32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/gin.key": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/int": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/int32": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/int64": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetAnyKey/uint": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetBool": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetPanicsWhenKeyNotComparable": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextSetGetValues": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindBodyWith": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindBodyWithJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindBodyWithPlain": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindBodyWithTOML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindBodyWithXML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindBodyWithYAML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindHeader": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindPlain": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindWithJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindWithQuery": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindWithTOML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindWithXML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextShouldBindWithYAML": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextStream": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextStreamWithClientGone": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestContextTypedError": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: github.com/gin-gonic/gin::TestTreeFindCaseInsensitivePathWithMultipleChildrenAndWildcard, github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.12,
+  "replay": "noproof replay bench/receipts/gin/mutants/472d086af2ac-drop-fix.json",
+  "digest": "sha256:2ff972bc611e6485cd402985ef122ab9f40336f0b0ba428c70a56ca444b761ec"
+}

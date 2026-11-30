@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:00:47Z",
+  "created": "2026-11-30T02:13:34Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -32,6 +32,20 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "flag_ext_test.go": [
+      "TestExtFlagBoolWithoutValue",
+      "TestExtFlagDefaultNotAccepted",
+      "TestExtFlagFromSubcommand",
+      "TestExtFlagHelp",
+      "TestExtFlagIsSet",
+      "TestExtFlagKeepsProgramValue",
+      "TestExtFlagResetOnRerun",
+      "TestExtFlagRootAndSubcommand"
+    ],
+    "flag_int_test.go": [],
+    "flag_uint_test.go": []
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -41,7 +55,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 8.73,
+      "duration_s": 6.82,
       "counts": {
         "passed": 1607,
         "skipped": 5,
@@ -50,19 +64,23 @@
       "tests": {
         "github.com/urfave/cli/v3::TestExtFlagDefaultNotAccepted": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestExtFlagDefaultNotAccepted\n    flag_ext_test.go:51: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ty2ranxu/base+tests/flag_ext_test.go:51\n        \tError:      \tReceived unexpected error:\n        \t            \tsyntax error: expect file.go:234\n        \tTest:       \tTestExtFlagDefaultNotAccepted\n--- FAIL: TestExtFlagDefaultNotAccepted (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagKeepsProgramValue": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestExtFlagKeepsProgramValue\n    flag_ext_test.go:84: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ty2ranxu/base+tests/flag_ext_test.go:84\n        \tError:      \tNot equal: \n        \t            \texpected: 7\n        \t            \tactual  : 2\n        \tTest:       \tTestExtFlagKeepsProgramValue\n--- FAIL: TestExtFlagKeepsProgramValue (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagResetOnRerun": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestExtFlagResetOnRerun\n    flag_ext_test.go:70: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ty2ranxu/base+tests/flag_ext_test.go:70\n        \tError:      \tShould be empty, but was bob\n        \tTest:       \tTestExtFlagResetOnRerun\n--- FAIL: TestExtFlagResetOnRerun (0.00s)"
         },
         "github.com/urfave/cli/v3::TestExtFlagRootAndSubcommand": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestExtFlagRootAndSubcommand\n    flag_ext_test.go:140: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ty2ranxu/base+tests/flag_ext_test.go:140\n        \tError:      \tNot equal: \n        \t            \texpected: 5\n        \t            \tactual  : 2\n        \tTest:       \tTestExtFlagRootAndSubcommand\n--- FAIL: TestExtFlagRootAndSubcommand (0.00s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -130,7 +148,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 9.01,
+      "duration_s": 8.13,
       "counts": {
         "passed": 1611,
         "skipped": 5
@@ -218,7 +236,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 9.94,
+        "duration_s": 7.83,
         "counts": {
           "passed": 1610,
           "skipped": 6
@@ -228,7 +246,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 1.82,
+        "duration_s": 1.29,
         "counts": {
           "passed": 1611,
           "skipped": 5
@@ -251,7 +269,7 @@
   "disappeared_tests": [
     "github.com/urfave/cli/v3::TestUintFlagExt/valid_hex_default"
   ],
-  "duration_s": 30.13,
+  "duration_s": 24.65,
   "replay": "noproof replay bench/receipts/cli/21cdbfd4a43c.json",
-  "digest": "sha256:fe968b1355cb9da3a740e6f045bf7986e48678d94c0390e0b0976688fbcb0177"
+  "digest": "sha256:3b0cee7f2606f4dde990604dc5906d11aa230b1241e5bb56ea18e751389d6108"
 }

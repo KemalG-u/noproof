@@ -1,0 +1,237 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:36:43Z",
+  "repo": {
+    "origin": "https://github.com/pallets/flask"
+  },
+  "base": {
+    "ref": "fa1ee7066807c21256e90089731c548b313394d2",
+    "commit": "fa1ee7066807c21256e90089731c548b313394d2"
+  },
+  "head": {
+    "ref": "ec62fc58479898a82decff56d1fcc3e513c8f552",
+    "commit": "ec62fc58479898a82decff56d1fcc3e513c8f552",
+    "tree": "d82f36982ec66a36824658d5cff8d0ab280955cd"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_blueprints.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8ul0l4dy/junit-green.xml -o junit_family=xunit1 tests/test_blueprints.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 0.56,
+      "counts": {
+        "passed": 58,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_blueprints::test_add_template_filter": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter_with_name": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter_with_name_and_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test_with_name": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test_with_name_and_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_app_request_processing": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_app_url_processors": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_app_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[-/-/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[-/bar-/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/--/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/-/-/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo--/foo]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo-/bar-/foo/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/--/foo/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/-//bar-/foo/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/-/bar-/foo/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/-bar-/foo/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo//-/bar-/foo/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_renaming": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_specific_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_specific_user_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_url_defaults": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_url_processors": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_child_overrides_parent_subdomain": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_context_processing": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_default_static_max_age": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_dotted_name_not_allowed": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_dotted_names_from_app": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_empty_url_defaults": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_endpoint_decorator": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_nested_blueprint": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_nested_callback_order": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_nesting_subdomains": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert 404 == 200\n +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_nesting_subdomains(app, client) -> None:\n        subdomain = \"api\"\n        parent = flask.Blueprint(\"parent\", __name__)\n        child = flask.Blueprint(\"child\", __name__)\n    \n        @child.route(\"/child/\")\n        def index():\n            return \"child\"\n    \n        parent.register_blueprint(child)\n        app.registe"
+        },
+        "tests.test_blueprints::test_nesting_url_prefixes[/other-/something-/parent-/child]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_nesting_url_prefixes[/parent-/child-None-None]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_nesting_url_prefixes[/parent-None-None-/child]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_nesting_url_prefixes[None-None-/parent-/child]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_request_processing": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_route_decorator_custom_endpoint": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_route_decorator_custom_endpoint_with_dots": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_self_registration": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_filter": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_filter_after_route_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_filter_with_name": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_filter_with_name_and_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_filter_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_global": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_test": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_test_after_route_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_test_with_name": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_test_with_name_and_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_template_test_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_templates_and_static": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_templates_list": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_unique_blueprint_names": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_blueprints::test_nesting_subdomains"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.69,
+  "replay": "noproof replay bench/receipts/flask/mutants/d7b6c1f6703d-drop-fix.json",
+  "digest": "sha256:80c31ab34f4a5621dcd1f2c4424e941ab99a2a607ff01e6b0e470d28e805dab6"
+}

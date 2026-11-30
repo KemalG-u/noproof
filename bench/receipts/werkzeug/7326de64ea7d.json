@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:54:17Z",
+  "created": "2026-11-30T02:41:18Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -33,39 +33,389 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/live_apps/run.py": [
+      "app"
+    ],
+    "tests/test_serving.py": [
+      "test_host_with_ipv6_scope"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-8224a9db/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-un4sftkd/junit-red.xml -o junit_family=xunit1 tests/test_serving.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1ehnqrt9/junit-red.xml -o junit_family=xunit1 tests/test_serving.py",
       "tree": "base+tests",
-      "exit_code": 4,
-      "duration_s": 0.18,
-      "counts": {},
-      "env_error": "pytest exited 4 (internal or usage error)",
-      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-un4sftkd/base+tests/tests/conftest.py'.\ntests/conftest.py:11: in <module>\n    from xprocess import ProcessStarter\nE   ModuleNotFoundError: No module named 'xprocess'\n",
-      "tests": {}
+      "exit_code": 1,
+      "duration_s": 0.4,
+      "counts": {
+        "error": 22,
+        "passed": 5,
+        "skipped": 1
+      },
+      "tests": {
+        "tests.test_serving::test_500_error": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_chunked_request[False]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_chunked_request[True]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_content_type_and_length": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_double_slash_path": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_host_with_ipv6_scope": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_multiline_header_folding": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_multiple_headers_concatenated": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_reloader_sys_path[stat]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_reloader_sys_path[watchdog]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_server[http]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_server[https]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_server[reloader]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_server[unix socket]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_ssl_dev_cert": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_ssl_object": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_streaming_chunked_response": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_streaming_chunked_truncation": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_streaming_close_response[]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_streaming_close_response[crash]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_untrusted_host": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_wrong_protocol": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_exclude_patterns[_find_stat_paths]": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_exclude_patterns[_find_watchdog_paths]": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_port_is_int": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_watchdog_reloader_ignores_closed_no_write": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_watchdog_reloader_ignores_opened": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_windows_get_args_for_reloading": {
+          "status": "skipped"
+        }
+      }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-un4sftkd/junit-green.xml -o junit_family=xunit1 tests/test_serving.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1ehnqrt9/junit-green.xml -o junit_family=xunit1 tests/test_serving.py",
       "tree": "head",
-      "exit_code": 4,
-      "duration_s": 0.17,
-      "counts": {},
-      "env_error": "pytest exited 4 (internal or usage error)",
-      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-un4sftkd/head/tests/conftest.py'.\ntests/conftest.py:11: in <module>\n    from xprocess import ProcessStarter\nE   ModuleNotFoundError: No module named 'xprocess'\n",
-      "tests": {}
+      "exit_code": 1,
+      "duration_s": 0.39,
+      "counts": {
+        "error": 22,
+        "passed": 5,
+        "skipped": 1
+      },
+      "tests": {
+        "tests.test_serving::test_500_error": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_chunked_request[False]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_chunked_request[True]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_content_type_and_length": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_double_slash_path": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_host_with_ipv6_scope": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_multiline_header_folding": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_multiple_headers_concatenated": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_reloader_sys_path[stat]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_reloader_sys_path[watchdog]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_server[http]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_server[https]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_server[reloader]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_server[unix socket]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_ssl_dev_cert": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_ssl_object": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_streaming_chunked_response": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_streaming_chunked_truncation": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_streaming_close_response[]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_streaming_close_response[crash]": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_untrusted_host": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_wrong_protocol": {
+          "status": "error",
+          "kind": "error",
+          "message": "failed on setup with \"AttributeError: 'Config' object has no attribute 'cache'\"\nrequest = <SubRequest 'xprocess' for <Function test_server[http]>>\n\n    @pytest.fixture(scope=\"session\")\n    def xprocess(request):\n        \"\"\"yield session-scoped XProcess helper to manage long-running\n        processes required for testing.\"\"\"\n    \n>       rootdir = getrootdir(request.config)\n\n../../../../../_depolar/venvs/werkzeug-7326de64ea-1d1ac698/lib/python3.12/site-packages/xprocess/pytest_xprocess.py:52: \n_ "
+        },
+        "tests.test_serving::test_exclude_patterns[_find_stat_paths]": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_exclude_patterns[_find_watchdog_paths]": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_port_is_int": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_watchdog_reloader_ignores_closed_no_write": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_watchdog_reloader_ignores_opened": {
+          "status": "passed"
+        },
+        "tests.test_serving::test_windows_get_args_for_reloading": {
+          "status": "skipped"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1ehnqrt9/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 3.79,
+        "counts": {
+          "passed": 881,
+          "error": 24,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-7326de64ea-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1ehnqrt9/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 3.76,
+        "counts": {
+          "passed": 881,
+          "error": 25,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [
+        "tests.middleware.test_http_proxy::test_http_proxy",
+        "tests.test_debug::test_basic[False]",
+        "tests.test_debug::test_basic[True]",
+        "tests.test_serving::test_500_error",
+        "tests.test_serving::test_chunked_request[False]",
+        "tests.test_serving::test_chunked_request[True]",
+        "tests.test_serving::test_content_type_and_length",
+        "tests.test_serving::test_double_slash_path",
+        "tests.test_serving::test_multiline_header_folding",
+        "tests.test_serving::test_multiple_headers_concatenated",
+        "tests.test_serving::test_reloader_sys_path[stat]",
+        "tests.test_serving::test_reloader_sys_path[watchdog]",
+        "tests.test_serving::test_server[http]",
+        "tests.test_serving::test_server[https]",
+        "tests.test_serving::test_server[reloader]",
+        "tests.test_serving::test_server[unix socket]",
+        "tests.test_serving::test_ssl_dev_cert",
+        "tests.test_serving::test_ssl_object",
+        "tests.test_serving::test_streaming_chunked_response",
+        "tests.test_serving::test_streaming_chunked_truncation",
+        "tests.test_serving::test_streaming_close_response[]",
+        "tests.test_serving::test_streaming_close_response[crash]",
+        "tests.test_serving::test_untrusted_host",
+        "tests.test_serving::test_wrong_protocol"
+      ],
+      "failing_on_head": [
+        "tests.middleware.test_http_proxy::test_http_proxy",
+        "tests.test_debug::test_basic[False]",
+        "tests.test_debug::test_basic[True]",
+        "tests.test_serving::test_500_error",
+        "tests.test_serving::test_chunked_request[False]",
+        "tests.test_serving::test_chunked_request[True]",
+        "tests.test_serving::test_content_type_and_length",
+        "tests.test_serving::test_double_slash_path",
+        "tests.test_serving::test_host_with_ipv6_scope",
+        "tests.test_serving::test_multiline_header_folding",
+        "tests.test_serving::test_multiple_headers_concatenated",
+        "tests.test_serving::test_reloader_sys_path[stat]",
+        "tests.test_serving::test_reloader_sys_path[watchdog]",
+        "tests.test_serving::test_server[http]",
+        "tests.test_serving::test_server[https]",
+        "tests.test_serving::test_server[reloader]",
+        "tests.test_serving::test_server[unix socket]",
+        "tests.test_serving::test_ssl_dev_cert",
+        "tests.test_serving::test_ssl_object",
+        "tests.test_serving::test_streaming_chunked_response",
+        "tests.test_serving::test_streaming_chunked_truncation",
+        "tests.test_serving::test_streaming_close_response[]",
+        "tests.test_serving::test_streaming_close_response[crash]",
+        "tests.test_serving::test_untrusted_host",
+        "tests.test_serving::test_wrong_protocol"
+      ]
     }
   },
-  "verdict": "ENV-ERROR",
+  "verdict": "NO-PROOF",
   "reasons": [
-    "red run could not execute: pytest exited 4 (internal or usage error)"
+    "changed tests fail on head (the fix does not make them pass): tests.test_serving::test_host_with_ipv6_scope"
   ],
   "proving_tests": [],
-  "duration_s": 0.81,
+  "duration_s": 8.73,
   "replay": "noproof replay bench/receipts/werkzeug/7326de64ea7d.json",
-  "digest": "sha256:4240ebaaa3420aeab4eafa43025bf85066a840d681edc5cb16f5452d404f241b"
+  "digest": "sha256:175079230116bee01c2fde2e4c648976fc97e79a841a62367791ca27d5f52cd0"
 }

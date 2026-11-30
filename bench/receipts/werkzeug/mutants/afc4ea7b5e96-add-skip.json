@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:54:16Z",
+  "created": "2026-11-30T02:41:18Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -13,8 +13,8 @@
     "commit": "d1f60d68ac9788aec05712aca29867abd00d5cc3"
   },
   "head": {
-    "ref": "061301e89e2111bb0fd0d1fa0f7815eda679ce46",
-    "commit": "061301e89e2111bb0fd0d1fa0f7815eda679ce46",
+    "ref": "5912ad1eb2fb48d39b135e6abc03fd84d33a460f",
+    "commit": "5912ad1eb2fb48d39b135e6abc03fd84d33a460f",
     "tree": "6d69f988e885551020472d8128d1282e0ea99c5b"
   },
   "diff": {
@@ -47,5 +47,5 @@
   "proving_tests": [],
   "duration_s": 0.01,
   "replay": "noproof replay bench/receipts/werkzeug/mutants/afc4ea7b5e96-add-skip.json",
-  "digest": "sha256:da104a0f0040ba27601cb91507d063194f2b32492693192f9edfbec64e5d7e1e"
+  "digest": "sha256:a073b5bfda89acc6c9ed1d77c348091ff188658632fab47130ef0dd186b28189"
 }

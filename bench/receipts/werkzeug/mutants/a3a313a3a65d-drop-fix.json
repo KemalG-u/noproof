@@ -1,0 +1,237 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:42:47Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "3712c7b24511e2a5d70a3572ccbe2af9e2c969c1",
+    "commit": "3712c7b24511e2a5d70a3572ccbe2af9e2c969c1"
+  },
+  "head": {
+    "ref": "ddbe65e3478181f77b1fa2516e4248db8f91b985",
+    "commit": "ddbe65e3478181f77b1fa2516e4248db8f91b985",
+    "tree": "6f304efceaf9f823063cbb6a42ace728a5e8beb5"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_test.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-1d1ac698/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-a3a313a3a6-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-vatfo3l4/junit-green.xml -o junit_family=xunit1 tests/test_test.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 0.39,
+      "counts": {
+        "passed": 58,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_test::test_auth_object": {
+          "status": "passed"
+        },
+        "tests.test_test::test_basic_auth": {
+          "status": "passed"
+        },
+        "tests.test_test::test_builder_from_environ": {
+          "status": "passed"
+        },
+        "tests.test_test::test_content_type": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_across_redirect": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_default_path": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_for_different_path": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookie_forging": {
+          "status": "passed"
+        },
+        "tests.test_test::test_cookiejar_stores_cookie": {
+          "status": "passed"
+        },
+        "tests.test_test::test_correct_encoding": {
+          "status": "passed"
+        },
+        "tests.test_test::test_correct_open_invocation_on_redirect": {
+          "status": "passed"
+        },
+        "tests.test_test::test_create_environ": {
+          "status": "passed"
+        },
+        "tests.test_test::test_create_environ_query_string_error": {
+          "status": "passed"
+        },
+        "tests.test_test::test_delete_requests_with_form": {
+          "status": "passed"
+        },
+        "tests.test_test::test_disable_cookies": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_basics": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_content_type": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_data": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_empty_file": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ValueError: Cannot generate Field(name='s', headers=Headers([])) in state: State.DATA_START\ndef test_environ_builder_empty_file():\n        f = FileStorage(BytesIO(rb\"\"), \"empty.txt\")\n        d = MultiDict(dict(f=f, s=\"\"))\n>       stream, length, boundary = stream_encode_multipart(d)\n\ntests/test_test.py:363: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/werkzeug/test.py:145: in stream_encode_multipart\n    write_binary(encoder.send_event(Field(name=key, head"
+        },
+        "tests.test_test::test_environ_builder_headers": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_headers_content_type": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_json": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_paths": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_stream_switch": {
+          "status": "passed"
+        },
+        "tests.test_test::test_environ_builder_unicode_file_mix": {
+          "status": "passed"
+        },
+        "tests.test_test::test_envrion_builder_multiple_headers": {
+          "status": "passed"
+        },
+        "tests.test_test::test_file_closing": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_external_redirect": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_external_redirect_on_same_subdomain": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_local_redirect": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_redirect": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_redirect_body[301-False]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_redirect_body[302-False]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_redirect_body[307-True]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_redirect_body[308-True]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_redirect_exhaust_intermediate": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_redirect_loop": {
+          "status": "passed"
+        },
+        "tests.test_test::test_follow_redirect_non_root_base_url": {
+          "status": "passed"
+        },
+        "tests.test_test::test_full_url_requests_with_args": {
+          "status": "passed"
+        },
+        "tests.test_test::test_iri_support": {
+          "status": "passed"
+        },
+        "tests.test_test::test_lazy_start_response_empty_response_app[False-False]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_lazy_start_response_empty_response_app[False-True]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_lazy_start_response_empty_response_app[True-False]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_lazy_start_response_empty_response_app[True-True]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_multi_value_submit": {
+          "status": "passed"
+        },
+        "tests.test_test::test_multiple_cookies": {
+          "status": "passed"
+        },
+        "tests.test_test::test_no_content_type_header_addition": {
+          "status": "passed"
+        },
+        "tests.test_test::test_no_initial_cookie": {
+          "status": "passed"
+        },
+        "tests.test_test::test_path_info_script_name_unquoting": {
+          "status": "passed"
+        },
+        "tests.test_test::test_post_with_file_descriptor": {
+          "status": "passed"
+        },
+        "tests.test_test::test_raw_request_uri": {
+          "status": "passed"
+        },
+        "tests.test_test::test_redirects_are_tracked": {
+          "status": "passed"
+        },
+        "tests.test_test::test_resent_cookie": {
+          "status": "passed"
+        },
+        "tests.test_test::test_run_wsgi_app_closing_iterator": {
+          "status": "passed"
+        },
+        "tests.test_test::test_run_wsgi_apps[False-False]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_run_wsgi_apps[False-True]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_run_wsgi_apps[True-False]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_run_wsgi_apps[True-True]": {
+          "status": "passed"
+        },
+        "tests.test_test::test_set_cookie_app": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_test::test_environ_builder_empty_file"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.53,
+  "replay": "noproof replay bench/receipts/werkzeug/mutants/a3a313a3a65d-drop-fix.json",
+  "digest": "sha256:04cd722b85db7f4205e512f3ab57d1fd682efe73c600f4d5378b398f253f99ca"
+}

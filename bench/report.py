@@ -1,6 +1,7 @@
 """Print the README evidence tables from bench/results.json (no hand-typed numbers).
 
-    python3 bench/report.py            # markdown to stdout
+    python3 bench/report.py                     # markdown to stdout
+    python3 bench/report.py --readme README.md  # replace the block between the bench markers
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ def esc(s: str) -> str:
     return s.replace("|", "\\|").replace("\n", " ")
 
 
-def main() -> None:
+def render() -> str:
     data = json.loads((HERE / "results.json").read_text())
     repos = [r for r in ORDER if r in data["repos"]] + sorted(set(data["repos"]) - set(ORDER))
     out = []
@@ -41,6 +42,15 @@ def main() -> None:
                    + " | ".join(str(c[v]) for v in VERDICTS) + f" | {med:.0f} s |")
     out.append(f"| **Total** | | | **{n}** | " + " | ".join(f"**{tot[v]}**" for v in VERDICTS) + " | |")
     out.append("")
+    envs = [c.get("env") for name in repos for c in data["repos"][name]["cases"] if c.get("env")]
+    if envs:
+        kinds = {}
+        for e in envs:
+            k = e.get("deps_from") or ("latest" if e.get("deps_as_of") == "latest" else "as-of-date")
+            kinds[k] = kinds.get(k, 0) + 1
+        out.append("Python test environments: " + ", ".join(f"{v} from {k}" for k, v in sorted(kinds.items()))
+                   + " (see bench/REPRODUCE.md).")
+        out.append("")
 
     rows = [(name, m) for name in repos for c in data["repos"][name]["cases"] for m in c.get("mutants", [])]
     if rows:
@@ -65,10 +75,20 @@ def main() -> None:
         out.append("")
         esc_rows = [(name, m) for name, m in rows if m["verdict"] in PASSING]
         if esc_rows:
-            out.append("Mutants that got through:")
+            out.append("Mutants that got through, with how the proving test still failed on the base tree:")
             out.append("")
             for name, m in esc_rows:
-                out.append(f"- {name} `{m['sha'][:10]}` {m['kind']}: {m['verdict']} ({esc('; '.join(m.get('reasons', [])))[:200]})")
+                case = next(c for c in data["repos"][name]["cases"] for x in c.get("mutants", []) if x is m)
+                path = HERE / "receipts" / name / "mutants" / f"{case['sha'][:12]}-{m['kind']}.json"
+                why = ""
+                if path.exists():
+                    r = json.loads(path.read_text())
+                    t = (r.get("proving_tests") or [""])[0]
+                    info = r.get("steps", {}).get("red", {}).get("tests", {}).get(t, {})
+                    lines = [ln.strip() for ln in (info.get("message") or "").splitlines() if ln.strip()]
+                    pick = next((ln for ln in lines if "panic:" in ln or "Error" in ln or "error" in ln), lines[0] if lines else "")
+                    why = f"`{t}`: {esc(pick)[:140]}"
+                out.append(f"- {name} `{case['sha'][:10]}` ({esc(case['subject'])[:60]}), {m['kind']} -> {m['verdict']}. {why}")
             out.append("")
 
     out.append("Every case that is not PROVEN, with the reason noproof gave:")
@@ -82,7 +102,23 @@ def main() -> None:
                 if len(reason) > 180:
                     reason = reason[:177] + "..."
                 out.append(f"| {name} | `{c['sha'][:10]}` | {esc(c['subject'])[:70]} | {c['verdict']} | {reason} |")
-    print("\n".join(out))
+    return "\n".join(out)
+
+
+def main() -> None:
+    import sys
+
+    text = render()
+    if len(sys.argv) == 3 and sys.argv[1] == "--readme":
+        path = Path(sys.argv[2])
+        doc = path.read_text(encoding="utf-8")
+        a, b = "<!-- bench:begin -->", "<!-- bench:end -->"
+        head, rest = doc.split(a, 1)
+        _, tail = rest.split(b, 1)
+        path.write_text(f"{head}{a}\n{text}\n{b}{tail}", encoding="utf-8")
+        print(f"updated {path}")
+    else:
+        print(text)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:44:59Z",
+  "created": "2026-11-30T02:10:13Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -32,17 +32,134 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/client/test_async_client.py": [
+      "__aenter__",
+      "__aexit__",
+      "__aiter__",
+      "__init__",
+      "aclose",
+      "hello_world",
+      "mounted",
+      "response_with_cancel_during_stream",
+      "test_100_continue",
+      "test_access_content_stream_response",
+      "test_async_mock_transport",
+      "test_build_request",
+      "test_cancellation_during_stream",
+      "test_cannot_stream_sync_request",
+      "test_client_closed_state_using_implicit_open",
+      "test_client_closed_state_using_with_block",
+      "test_context_managed_transport",
+      "test_context_managed_transport_and_mount",
+      "test_delete",
+      "test_get",
+      "test_get_invalid_url",
+      "test_head",
+      "test_mounted_transport",
+      "test_options",
+      "test_patch",
+      "test_post",
+      "test_post_json",
+      "test_put",
+      "test_raise_for_status",
+      "test_server_extensions",
+      "test_stream_request",
+      "test_stream_response",
+      "unmounted"
+    ],
+    "tests/client/test_auth.py": [
+      "__call__",
+      "__init__",
+      "async_auth_flow",
+      "auth",
+      "auth_flow",
+      "challenge_send",
+      "handle_async_request",
+      "streaming_body",
+      "sync_auth_flow",
+      "test_async_auth",
+      "test_async_auth_history",
+      "test_async_auth_reads_response_body",
+      "test_async_digest_auth_raises_protocol_error_on_malformed_header",
+      "test_auth_disable_per_request",
+      "test_auth_hidden_header",
+      "test_auth_hidden_url",
+      "test_auth_invalid_type",
+      "test_auth_property",
+      "test_basic_auth",
+      "test_basic_auth_in_url",
+      "test_basic_auth_on_session",
+      "test_basic_auth_with_stream",
+      "test_custom_auth",
+      "test_digest_auth",
+      "test_digest_auth_200_response_including_digest_auth_header",
+      "test_digest_auth_401_response_without_digest_auth_header",
+      "test_digest_auth_incorrect_credentials",
+      "test_digest_auth_no_specified_qop",
+      "test_digest_auth_qop_auth_int_not_implemented",
+      "test_digest_auth_qop_including_spaces_and_auth_returns_auth",
+      "test_digest_auth_qop_must_be_auth_or_auth_int",
+      "test_digest_auth_resets_nonce_count_after_401",
+      "test_digest_auth_returns_no_auth_if_alternate_auth_scheme",
+      "test_digest_auth_returns_no_auth_if_no_digest_header_in_response",
+      "test_digest_auth_reuses_challenge",
+      "test_digest_auth_unavailable_streaming_body",
+      "test_netrc_auth_credentials_do_not_exist",
+      "test_netrc_auth_credentials_exist",
+      "test_netrc_auth_nopassword",
+      "test_netrc_auth_nopassword_parse_error",
+      "test_sync_auth",
+      "test_sync_auth_history",
+      "test_sync_auth_reads_response_body",
+      "test_sync_digest_auth_raises_protocol_error_on_malformed_header"
+    ],
+    "tests/client/test_redirects.py": [
+      "cookie_sessions",
+      "handle_request",
+      "redirects",
+      "streaming_body",
+      "test_async_invalid_redirect",
+      "test_async_next_request",
+      "test_async_too_many_redirects",
+      "test_body_redirect",
+      "test_can_stream_if_no_redirect",
+      "test_cannot_redirect_streaming_body",
+      "test_cross_domain_https_redirect_with_auth_header",
+      "test_cross_domain_redirect_with_auth",
+      "test_cross_domain_redirect_with_auth_header",
+      "test_cross_subdomain_redirect",
+      "test_fragment_redirect",
+      "test_head_redirect",
+      "test_invalid_redirect",
+      "test_malformed_redirect",
+      "test_multiple_redirects",
+      "test_next_request",
+      "test_no_body_redirect",
+      "test_no_scheme_redirect",
+      "test_redirect_301",
+      "test_redirect_302",
+      "test_redirect_303",
+      "test_redirect_cookie_behavior",
+      "test_redirect_custom_scheme",
+      "test_redirect_loop",
+      "test_relative_redirect",
+      "test_same_domain_https_redirect_with_auth_header",
+      "test_same_domain_redirect",
+      "test_sync_too_many_redirects"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-8fba2303/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c07odrje/junit-red.xml -o junit_family=xunit1 tests/client/test_async_client.py tests/client/test_auth.py tests/client/test_redirects.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-17crxaob/junit-red.xml -o junit_family=xunit1 tests/client/test_async_client.py tests/client/test_auth.py tests/client/test_redirects.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 13.5,
+      "duration_s": 3.72,
       "counts": {
         "passed": 163,
         "skipped": 1
@@ -111,10 +228,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c07odrje/junit-green.xml -o junit_family=xunit1 tests/client/test_async_client.py tests/client/test_auth.py tests/client/test_redirects.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-17crxaob/junit-green.xml -o junit_family=xunit1 tests/client/test_async_client.py tests/client/test_auth.py tests/client/test_redirects.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 8.51,
+      "duration_s": 2.99,
       "counts": {
         "passed": 163,
         "skipped": 1
@@ -187,35 +304,27 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c07odrje/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-17crxaob/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
-        "exit_code": 1,
-        "duration_s": 41.53,
+        "exit_code": 0,
+        "duration_s": 11.73,
         "counts": {
-          "passed": 817,
-          "skipped": 1,
-          "failed": 2
+          "passed": 819,
+          "skipped": 1
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-8fba2303/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-c07odrje/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/httpx-f0fd91925b-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-17crxaob/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
-        "exit_code": 1,
-        "duration_s": 70.49,
+        "exit_code": 0,
+        "duration_s": 13.86,
         "counts": {
-          "passed": 817,
-          "skipped": 1,
-          "failed": 2
+          "passed": 819,
+          "skipped": 1
         }
       },
-      "failing_on_base": [
-        "tests.test_main::test_download",
-        "tests.test_timeouts::test_write_timeout[trio]"
-      ],
-      "failing_on_head": [
-        "tests.test_main::test_download",
-        "tests.test_timeouts::test_write_timeout[trio]"
-      ]
+      "failing_on_base": [],
+      "failing_on_head": []
     }
   },
   "verdict": "NO-PROOF",
@@ -223,7 +332,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 136.52,
+  "duration_s": 33.26,
   "replay": "noproof replay bench/receipts/httpx/f0fd91925bc8.json",
-  "digest": "sha256:027f7e53b1e1bdaae6a960fc82b853e37f5c4d09c2b561ffec3046fe8c3e9fee"
+  "digest": "sha256:6878e52b7f95aa01d3bb44a5412293f7c524c93b11d7dacdb0df768e08e6fbde"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:54:23Z",
+  "created": "2026-11-30T02:42:58Z",
   "repo": {
     "origin": "https://github.com/pallets/werkzeug"
   },
@@ -32,39 +32,260 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_http.py": [
+      "test_authorization_basic_incorrect_padding"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-8224a9db/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-1d1ac698/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uukeqonp/junit-red.xml -o junit_family=xunit1 tests/test_http.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7lta2ka5/junit-red.xml -o junit_family=xunit1 tests/test_http.py",
       "tree": "base+tests",
-      "exit_code": 4,
-      "duration_s": 0.2,
-      "counts": {},
-      "env_error": "pytest exited 4 (internal or usage error)",
-      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uukeqonp/base+tests/tests/conftest.py'.\ntests/conftest.py:11: in <module>\n    from xprocess import ProcessStarter\nE   ModuleNotFoundError: No module named 'xprocess'\n",
-      "tests": {}
+      "exit_code": 1,
+      "duration_s": 0.43,
+      "counts": {
+        "passed": 102,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_http.TestHTTPUtility::test_authorization_basic_incorrect_padding": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "binascii.Error: Incorrect padding\nself = <test_http.TestHTTPUtility object at 0x7a47a562a390>\n\n    def test_authorization_basic_incorrect_padding(self):\n>       assert Authorization.from_header(\"Basic foo\") is None\n\ntests/test_http.py:220: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/werkzeug/datastructures/auth.py:109: in from_header\n    username, _, password = base64.b64decode(rest).decode().partition(\":\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_matches": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_mime_specificity": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_parameter_with_space": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_eq": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_token_padding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_authorization_header_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_cookies": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cache_control_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_charset_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_resolving": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_maxsize": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_quoting": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[None-foo=bar]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[lax-foo=bar; SameSite=Lax]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[none-foo=bar; SameSite=None]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[strict-foo=bar; SameSite=Strict]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_invalid": {
+          "status": "passed"
+        }
+      }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-8224a9db/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uukeqonp/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7lta2ka5/junit-green.xml -o junit_family=xunit1 tests/test_http.py",
       "tree": "head",
-      "exit_code": 4,
-      "duration_s": 0.23,
-      "counts": {},
-      "env_error": "pytest exited 4 (internal or usage error)",
-      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-uukeqonp/head/tests/conftest.py'.\ntests/conftest.py:11: in <module>\n    from xprocess import ProcessStarter\nE   ModuleNotFoundError: No module named 'xprocess'\n",
-      "tests": {}
+      "exit_code": 0,
+      "duration_s": 0.39,
+      "counts": {
+        "passed": 103
+      },
+      "tests": {
+        "tests.test_http.TestHTTPUtility::test_authorization_basic_incorrect_padding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_matches": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_mime_specificity": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_accept_parameter_with_space": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_eq": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_authorization_token_padding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_authorization_header_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_bad_cookies": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cache_control_header": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_charset_accept": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_encoding": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_domain_resolving": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_maxsize": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_quoting": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[None-foo=bar]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[lax-foo=bar; SameSite=Lax]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[none-foo=bar; SameSite=None]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_attribute[strict-foo=bar; SameSite=Strict]": {
+          "status": "passed"
+        },
+        "tests.test_http.TestHTTPUtility::test_cookie_samesite_invalid": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7lta2ka5/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 4.07,
+        "counts": {
+          "passed": 861,
+          "error": 24,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-c52fa3770e-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7lta2ka5/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 4.0,
+        "counts": {
+          "passed": 862,
+          "error": 24,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [
+        "tests.middleware.test_http_proxy::test_http_proxy",
+        "tests.test_debug::test_basic[False]",
+        "tests.test_debug::test_basic[True]",
+        "tests.test_serving::test_500_error",
+        "tests.test_serving::test_chunked_request[False]",
+        "tests.test_serving::test_chunked_request[True]",
+        "tests.test_serving::test_content_type_and_length",
+        "tests.test_serving::test_double_slash_path",
+        "tests.test_serving::test_multiline_header_folding",
+        "tests.test_serving::test_multiple_headers_concatenated",
+        "tests.test_serving::test_reloader_sys_path[stat]",
+        "tests.test_serving::test_reloader_sys_path[watchdog]",
+        "tests.test_serving::test_server[http]",
+        "tests.test_serving::test_server[https]",
+        "tests.test_serving::test_server[reloader]",
+        "tests.test_serving::test_server[unix socket]",
+        "tests.test_serving::test_ssl_dev_cert",
+        "tests.test_serving::test_ssl_object",
+        "tests.test_serving::test_streaming_chunked_response",
+        "tests.test_serving::test_streaming_chunked_truncation",
+        "tests.test_serving::test_streaming_close_response[]",
+        "tests.test_serving::test_streaming_close_response[crash]",
+        "tests.test_serving::test_untrusted_host",
+        "tests.test_serving::test_wrong_protocol"
+      ],
+      "failing_on_head": [
+        "tests.middleware.test_http_proxy::test_http_proxy",
+        "tests.test_debug::test_basic[False]",
+        "tests.test_debug::test_basic[True]",
+        "tests.test_serving::test_500_error",
+        "tests.test_serving::test_chunked_request[False]",
+        "tests.test_serving::test_chunked_request[True]",
+        "tests.test_serving::test_content_type_and_length",
+        "tests.test_serving::test_double_slash_path",
+        "tests.test_serving::test_multiline_header_folding",
+        "tests.test_serving::test_multiple_headers_concatenated",
+        "tests.test_serving::test_reloader_sys_path[stat]",
+        "tests.test_serving::test_reloader_sys_path[watchdog]",
+        "tests.test_serving::test_server[http]",
+        "tests.test_serving::test_server[https]",
+        "tests.test_serving::test_server[reloader]",
+        "tests.test_serving::test_server[unix socket]",
+        "tests.test_serving::test_ssl_dev_cert",
+        "tests.test_serving::test_ssl_object",
+        "tests.test_serving::test_streaming_chunked_response",
+        "tests.test_serving::test_streaming_chunked_truncation",
+        "tests.test_serving::test_streaming_close_response[]",
+        "tests.test_serving::test_streaming_close_response[crash]",
+        "tests.test_serving::test_untrusted_host",
+        "tests.test_serving::test_wrong_protocol"
+      ]
     }
   },
-  "verdict": "ENV-ERROR",
+  "verdict": "PROVEN",
   "reasons": [
-    "red run could not execute: pytest exited 4 (internal or usage error)"
+    "1 test(s) fail before the fix and pass after it; no regressions"
   ],
-  "proving_tests": [],
-  "duration_s": 0.93,
+  "proving_tests": [
+    "tests.test_http.TestHTTPUtility::test_authorization_basic_incorrect_padding"
+  ],
+  "disappeared_tests": [
+    "tests.test_send_file::test_from_directory[/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7lta2ka5/base/tests/res-test.txt]",
+    "tests.test_send_file::test_path[/home/kutu/patlayan/_gecici/noproof/tmp/noproof-7lta2ka5/base/tests/res/index.html]"
+  ],
+  "duration_s": 9.26,
   "replay": "noproof replay bench/receipts/werkzeug/c52fa3770e73.json",
-  "digest": "sha256:87ef8337dc443ac0ac6a96af64c50d54fa95b4524f1f6b8d6346e29907aac3a6"
+  "digest": "sha256:920b10cb240d21eea297fd5fca0916de7e7a13d9e07fc930a5a6634f69ea74af"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:55:47Z",
+  "created": "2026-11-30T02:07:53Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "7b834860b8afb13bc311cb1ca420e488a9facfc2"
   },
   "head": {
-    "ref": "fab5e590c338d37ea514330770582a0d049ae29e",
-    "commit": "fab5e590c338d37ea514330770582a0d049ae29e",
+    "ref": "482bc5d8ebbe1ab06a7676d62ec1503f185491cd",
+    "commit": "482bc5d8ebbe1ab06a7676d62ec1503f185491cd",
     "tree": "d10d60b0714aa59000dd80d5bbcc6e954d1b2c6a"
   },
   "diff": {
@@ -43,7 +43,7 @@
     "added-skip: fish_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.02,
+  "duration_s": 0.03,
   "replay": "noproof replay bench/receipts/cli/mutants/ce39339c4736-add-skip.json",
-  "digest": "sha256:d324c355b7b4edb02f7e97ded700cc4c56479c4cf740dd251128155f0542cd42"
+  "digest": "sha256:90d6f3e5e29947fd40c04e1ac9bd6140a07d136c6319724a1055a966d6588106"
 }

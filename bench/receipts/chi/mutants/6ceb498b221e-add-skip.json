@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:52:45Z",
+  "created": "2026-11-30T02:03:17Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "882c15e6462ce0630529d04c330e84942ebd059d"
   },
   "head": {
-    "ref": "cda4a125b0ff81f67be9dddbf630287944312ec5",
-    "commit": "cda4a125b0ff81f67be9dddbf630287944312ec5",
+    "ref": "6333ed5fcebe5b14d3f4281aed79c24858ff6ec8",
+    "commit": "6333ed5fcebe5b14d3f4281aed79c24858ff6ec8",
     "tree": "19da70760ec7e17f06f8584cef08ba330d311251"
   },
   "diff": {
@@ -43,7 +43,7 @@
     "added-skip: mux_test.go: 1 skip/xfail marker(s) added, e.g. 't.Skip(\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.02,
+  "duration_s": 0.04,
   "replay": "noproof replay bench/receipts/chi/mutants/6ceb498b221e-add-skip.json",
-  "digest": "sha256:58b89a9249f9eef51bd328711c0c4cca222731250b74bbf909cfd1f8fb46910b"
+  "digest": "sha256:b04748647e40b5cf358341951a23134930de2f9f804f86bc4736eb7e4a7ac0f9"
 }

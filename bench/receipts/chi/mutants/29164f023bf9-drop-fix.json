@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:42:01Z",
+  "created": "2026-11-30T01:52:54Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "bc02284e9db220c644912320fe1db6bc9b4a087c"
   },
   "head": {
-    "ref": "f71203f24f48474a49c7cacb0e78bd0213ee48ee",
-    "commit": "f71203f24f48474a49c7cacb0e78bd0213ee48ee",
+    "ref": "252ec9e9e5099639fb15a7855cafebeebdce6677",
+    "commit": "252ec9e9e5099639fb15a7855cafebeebdce6677",
     "tree": "95db6bac809fa2847b7dc09b493a5f39170a1fa6"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 3.68,
+      "duration_s": 2.62,
       "counts": {
         "passed": 75,
         "failed": 1
@@ -267,7 +267,8 @@
         },
         "github.com/go-chi/chi/v5::TestWalkRouteWithHandlerAndSubrouter": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestWalkRouteWithHandlerAndSubrouter\n    tree_test.go:605: expected Walk to include GET /foo/bar, got map[GET /foo/bar/{id}:true]\n--- FAIL: TestWalkRouteWithHandlerAndSubrouter (0.00s)"
         },
         "github.com/go-chi/chi/v5::TestWalker": {
           "status": "passed"
@@ -280,7 +281,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestWalkRouteWithHandlerAndSubrouter"
   ],
   "proving_tests": [],
-  "duration_s": 3.71,
+  "duration_s": 2.64,
   "replay": "noproof replay bench/receipts/chi/mutants/29164f023bf9-drop-fix.json",
-  "digest": "sha256:352b84cda98a7932f5df7a30c08ce8bf5836c2a73667fb72301830bb46826d9a"
+  "digest": "sha256:775f3750b4e4052e99a8b0e35c4a2b35c5041298f0570a11ae46ca1dd1c1168e"
 }

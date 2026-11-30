@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:38:16Z",
+  "created": "2026-11-30T02:34:49Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "command_test.go": [
+      "TestPersistentHooks"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 3.83,
+      "duration_s": 0.57,
       "counts": {
         "passed": 169,
         "skipped": 1
@@ -111,7 +116,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.62,
+      "duration_s": 0.47,
       "counts": {
         "passed": 169,
         "skipped": 1
@@ -187,7 +192,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 1.66,
+        "duration_s": 0.47,
         "counts": {
           "passed": 169,
           "skipped": 1
@@ -197,7 +202,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.56,
+        "duration_s": 0.24,
         "counts": {
           "passed": 169,
           "skipped": 1
@@ -212,7 +217,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 7.92,
+  "duration_s": 1.83,
   "replay": "noproof replay bench/receipts/cobra/1854bb5c96be.json",
-  "digest": "sha256:cc89a511c50f46c5798773cfd031460ffa7517e1265cb80eee6b688061964159"
+  "digest": "sha256:0a16f637f980e215fa10fae02d7f8cf334fcf86c0287d0647fb0d0dd18231616"
 }

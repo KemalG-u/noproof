@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:55:48Z",
+  "created": "2026-11-30T02:07:53Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "help_test.go": [
+      "TestHelpCommand_NestedPath"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 7.22,
+      "duration_s": 11.37,
       "counts": {
         "passed": 1619,
         "skipped": 5,
@@ -48,19 +53,23 @@
       "tests": {
         "github.com/urfave/cli/v3::TestHelpCommand_NestedPath": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestHelpCommand_NestedPath\n--- FAIL: TestHelpCommand_NestedPath (0.00s)"
         },
         "github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_flag_with_a_subcommand_path": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "Error Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cgzci3ht/base+tests/help_test.go:453\n        \tError:      \t\"NAME:\\n   app cmd - runs cmd\\n\\nUSAGE:\\n   app cmd [command [command options]]\\n\\nCOMMANDS:\\n   subcmd, s  runs subcmd\\n\\nOPTIONS:\\n   --help, -h  show help\\n\" does not contain \"app cmd subcmd - runs subcmd\"\n        \tTest:       \tTestHelpCommand_NestedPath/help_flag_with_a_subcommand_path\n--- FAIL: TestHelpCommand_NestedPath/help_flag_with_a_subcommand_path (0.00s)"
         },
         "github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_with_a_subcommand_alias_in_the_path": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cgzci3ht/base+tests/help_test.go:453\n        \tError:      \t\"NAME:\\n   app cmd - runs cmd\\n\\nUSAGE:\\n   app cmd [command [command options]]\\n\\nCOMMANDS:\\n   subcmd, s  runs subcmd\\n\\nOPTIONS:\\n   --help, -h  show help\\n\" does not contain \"app cmd subcmd - runs subcmd\"\n        \tTest:       \tTestHelpCommand_NestedPath/help_with_a_subcommand_alias_in_the_path\n--- FAIL: TestHelpCommand_NestedPath/help_with_a_subcommand_alias_in_the_path (0.00s)"
         },
         "github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_with_a_subcommand_path": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "st.go:453: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-cgzci3ht/base+tests/help_test.go:453\n        \tError:      \t\"NAME:\\n   app cmd - runs cmd\\n\\nUSAGE:\\n   app cmd [command [command options]]\\n\\nCOMMANDS:\\n   subcmd, s  runs subcmd\\n\\nOPTIONS:\\n   --help, -h  show help\\n\" does not contain \"app cmd subcmd - runs subcmd\"\n        \tTest:       \tTestHelpCommand_NestedPath/help_with_a_subcommand_path\n--- FAIL: TestHelpCommand_NestedPath/help_with_a_subcommand_path (0.00s)"
         },
         "github.com/urfave/cli/v3::ExampleBoolWithInverseFlag": {
           "status": "passed"
@@ -128,7 +137,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 6.87,
+      "duration_s": 10.51,
       "counts": {
         "passed": 1623,
         "skipped": 5
@@ -216,7 +225,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 6.99,
+        "duration_s": 10.41,
         "counts": {
           "passed": 1618,
           "skipped": 5
@@ -226,7 +235,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 1.7,
+        "duration_s": 2.51,
         "counts": {
           "passed": 1623,
           "skipped": 5
@@ -246,7 +255,7 @@
     "github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_with_a_subcommand_alias_in_the_path",
     "github.com/urfave/cli/v3::TestHelpCommand_NestedPath/help_with_a_subcommand_path"
   ],
-  "duration_s": 23.25,
+  "duration_s": 35.51,
   "replay": "noproof replay bench/receipts/cli/1d8baf6f2622.json",
-  "digest": "sha256:ba939c255a95a27358a25db86888e76ee074e4d791710890cdcd7a2bf7d3ac6c"
+  "digest": "sha256:592cb631cda15597aaa405c471113a84115bcb711fcf7485376428c3692528e2"
 }

@@ -1,0 +1,244 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:55:55Z",
+  "repo": {
+    "origin": "https://github.com/gin-gonic/gin"
+  },
+  "base": {
+    "ref": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4",
+    "commit": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4"
+  },
+  "head": {
+    "ref": "dc518ba1667ad5eef8156717e44ddfd0f802df81",
+    "commit": "dc518ba1667ad5eef8156717e44ddfd0f802df81",
+    "tree": "da4ad0890aa15aca6628d269fd4fd52b242e09da"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M context.go",
+        "M render/html.go"
+      ],
+      "test": [
+        "M context_test.go",
+        "M render/render_test.go"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "context_test.go": [
+      "TestContextRenderHTMLWithoutRenderer"
+    ],
+    "render/render_test.go": [
+      "TestRenderHTMLTemplate",
+      "TestRenderHTMLWithoutTemplate"
+    ]
+  },
+  "runner": {
+    "name": "go",
+    "selected": "go"
+  },
+  "steps": {
+    "red": {
+      "command": "go test -json -count=1 . ./render",
+      "tree": "base+tests",
+      "exit_code": 1,
+      "duration_s": 2.08,
+      "counts": {
+        "passed": 514,
+        "failed": 2,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "0x1791e20, 0x17cd6c9d9180})\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8jwniaix/base+tests/render/html.go:93 +0x125\ngithub.com/gin-gonic/gin/render.TestRenderHTMLWithoutTemplate(0x17cd6ca16d88)\n\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8jwniaix/base+tests/render/render_test.go:636 +0xab\ntesting.tRunner(0x17cd6ca16d88, 0x1799810)\n\t/home/kutu/.local/go/src/testing/testing.go:2195 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/kutu/.local/go/src/testing/testing.go:2260 +0x4d4"
+        },
+        "github.com/gin-gonic/gin::TestUnixSocket": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8jwniaix/base+tests/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+        },
+        "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderAsciiJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderAsciiJSONFail": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSONError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSONWriteError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderData": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/0": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/1": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/100": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/100000": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplate": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "go test -json -count=1 . ./render",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.15,
+      "counts": {
+        "passed": 525,
+        "failed": 1,
+        "skipped": 1
+      },
+      "tests": {
+        "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin::TestUnixSocket": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "=== RUN   TestUnixSocket\n    gin_integration_test.go:264: \n        \tError Trace:\t/home/kutu/patlayan/_gecici/noproof/tmp/noproof-8jwniaix/head/gin_integration_test.go:264\n        \tError:      \tReceived unexpected error:\n        \t            \tdial unix /home/kutu/patlayan/_gecici/noproof/tmp/unix_unit_test: connect: connection refused\n        \tTest:       \tTestUnixSocket\n--- FAIL: TestUnixSocket (0.01s)"
+        },
+        "github.com/gin-gonic/gin/render::TestReaderRenderNoHeaders": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderAsciiJSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderAsciiJSONFail": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSON": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSONError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderBSONWriteError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderData": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/0": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/1": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/100": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataContentLength/100000": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderDataError": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugFS": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugFiles": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugGlob": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLDebugPanics": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplate": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplateEmptyName": {
+          "status": "passed"
+        },
+        "github.com/gin-gonic/gin/render::TestRenderHTMLTemplateError": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        ".",
+        "./render"
+      ],
+      "base": {
+        "command": "go test -json -count=1 . ./render",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 2.02,
+        "counts": {
+          "passed": 519,
+          "failed": 1,
+          "skipped": 1
+        }
+      },
+      "head": {
+        "command": "go test -json -count=1 . ./render",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 1.24,
+        "counts": {
+          "passed": 525,
+          "failed": 1,
+          "skipped": 1
+        }
+      },
+      "failing_on_base": [
+        "github.com/gin-gonic/gin::TestUnixSocket"
+      ],
+      "failing_on_head": [
+        "github.com/gin-gonic/gin::TestUnixSocket"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "1 test(s) fail before the fix and pass after it; no regressions",
+    "1 untouched test(s) in the changed files fail on base and head alike (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "proving_tests": [
+    "github.com/gin-gonic/gin/render::TestRenderHTMLWithoutTemplate"
+  ],
+  "preexisting_failures": [
+    "github.com/gin-gonic/gin::TestUnixSocket"
+  ],
+  "duration_s": 7.61,
+  "replay": "noproof replay bench/receipts/gin/mutants/5c6a15f8f956-empty-assert.json",
+  "digest": "sha256:c8ad7e51940a2f5edba63246af28eee23a6bf78334f9c60745a66ed225580e21"
+}

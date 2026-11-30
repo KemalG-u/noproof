@@ -1,0 +1,367 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:41:38Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "855665483334f8ae45d0b847351083617f81c4f8",
+    "commit": "855665483334f8ae45d0b847351083617f81c4f8"
+  },
+  "head": {
+    "ref": "2bea29086a5652a1f8566b031ea379e8ff7c3833",
+    "commit": "2bea29086a5652a1f8566b031ea379e8ff7c3833",
+    "tree": "cb4a19ba53a1baac66d60159b708271f1073576d"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_datastructures.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/werkzeug-b28001e06f-1d1ac698/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-bthqosh7/junit-green.xml -o junit_family=xunit1 tests/test_datastructures.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 0.47,
+      "counts": {
+        "passed": 98,
+        "failed": 3
+      },
+      "tests": {
+        "tests.test_datastructures.TestAccept::test_accept_basic": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_equal_quality": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_keep_order": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestAccept::test_accept_wildcard_specificity": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_min_fresh": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '*' is None\n +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\nself = <test_datastructures.TestCacheControl object at 0x7f82071ba780>\n\n    def test_min_fresh(self):\n        cc = ds.RequestCacheControl([(\"min-fresh\", \"0\")])\n        assert cc.min_fresh == 0\n        cc = ds.RequestCacheControl([(\"min-fresh\", None)])\n>       assert cc.min_fresh is None\nE       AssertionError: assert '*' is None\nE        +  where '*' = <RequestCacheControl min-fresh=None>.min_fresh\n"
+        },
+        "tests.test_datastructures.TestCacheControl::test_must_understand": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\nself = <test_datastructures.TestCacheControl object at 0x7f82071dc200>\n\n    def test_must_understand(self):\n        cc = ds.ResponseCacheControl([(\"must-understand\", None)])\n>       assert cc.must_understand is True\nE       AttributeError: 'ResponseCacheControl' object has no attribute 'must_understand'\n\ntests/test_datastructures.py:972: AttributeError"
+        },
+        "tests.test_datastructures.TestCacheControl::test_no_transform": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert None is True\n +  where None = <RequestCacheControl no-transform=None>.no_transform\nself = <test_datastructures.TestCacheControl object at 0x7f82071ba1e0>\n\n    def test_no_transform(self):\n        cc = ds.RequestCacheControl([(\"no-transform\", None)])\n>       assert cc.no_transform is True\nE       assert None is True\nE        +  where None = <RequestCacheControl no-transform=None>.no_transform\n\ntests/test_datastructures.py:958: AssertionError"
+        },
+        "tests.test_datastructures.TestCacheControl::test_repr": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCacheControl::test_set_none": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_reads": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCallbackDict::test_callback_dict_writes": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestCombinedMultiDict::test_length": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_construct": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestContentSecurityPolicy::test_properties": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_return_type_is_str": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestEnvironHeaders::test_skip_empty_special_vars": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_bytes_proper_sentinel[data0]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_bytes_proper_sentinel[data1]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_mimetype_always_lowercase": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_proxy_can_access_stream_attrs[BytesIO]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_proxy_can_access_stream_attrs[SpooledTemporaryFile]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_save_to_bytes_io": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_save_to_file": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestFileStorage::test_save_to_pathlib_dst": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaderSet::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_copying": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_defaults_and_conversion": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_equality": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_extend": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_popping": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_reject_newlines": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_set_arguments": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_setlist": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_setlistdefault": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_slicing": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_to_wsgi_list": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestHeaders::test_update": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableDict::test_copies_are_mutable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableDict::test_dict_is_hashable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableDict::test_follows_dict_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableList::test_list_hashable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableMultiDict::test_copies_are_mutable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableMultiDict::test_dict_is_hashable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableMultiDict::test_follows_dict_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableMultiDict::test_multidict_is_hashable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableOrderedMultiDict::test_copies_are_mutable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableOrderedMultiDict::test_dict_is_hashable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableOrderedMultiDict::test_follows_dict_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableOrderedMultiDict::test_ordered_multidict_is_hashable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableTypeConversionDict::test_copies_are_mutable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableTypeConversionDict::test_dict_is_hashable": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestImmutableTypeConversionDict::test_follows_dict_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values0-matches0-None-en]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values1-matches1-None-en_US]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values10-matches10-None-aus]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values11-matches11-None-aus-EN]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values2-matches2-None-None]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values3-matches3-None-None]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values4-matches4-None-de]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values5-matches5-None-en]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values6-matches6-None-en-us]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values7-matches7-None-en-us]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values8-matches8-en-US-en]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestLanguageAccept::test_best_match_fallback[values9-matches9-en-US-en-US]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMIMEAccept::test_mime_accept[values0-matches0-None-text/html]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMIMEAccept::test_mime_accept[values1-matches1-text/plain-text/plain]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMIMEAccept::test_mime_accept[values2-matches2-None-None]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMIMEAccept::test_mime_accept[values3-matches3-None-text/html]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMIMEAccept::test_mime_accept[values4-matches4-None-image/png]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMIMEAccept::test_mime_accept[values5-matches5-None-text/html]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMIMEAccept::test_mime_accept[values6-matches6-None-image/png]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMIMEAccept::test_mime_accept[values7-matches7-None-text/html;level=1]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMultiDict::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMultiDict::test_getitem_raise_badrequestkeyerror_for_empty_list_value": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMultiDict::test_iter_interfaces": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMultiDict::test_multidict_dict_interop": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMultiDict::test_multidict_pop": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMultiDict::test_multidict_pop_raise_badrequestkeyerror_for_empty_list_value": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMultiDict::test_multidict_popitem_raise_badrequestkeyerror_for_empty_list_value": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMultiDict::test_pickle": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestMultiDict::test_setlistdefault": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestNativeItermethods::test_basic": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestOrderedMultiDict::test_basic_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestOrderedMultiDict::test_get_description": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestOrderedMultiDict::test_iterables": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestOrderedMultiDict::test_multidict_dict_interop": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestOrderedMultiDict::test_ordered_interface": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestOrderedMultiDict::test_pickle": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestTypeConversionDict::test_propagate_exceptions_in_conversion": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestTypeConversionDict::test_return_default_when_conversion_is_not_possible": {
+          "status": "passed"
+        },
+        "tests.test_datastructures.TestTypeConversionDict::test_value_conversion": {
+          "status": "passed"
+        },
+        "tests.test_datastructures::test_range_to_header[ranges0]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures::test_range_to_header[ranges1]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures::test_range_validates_ranges[ranges0]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures::test_range_validates_ranges[ranges1]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures::test_range_validates_ranges[ranges2]": {
+          "status": "passed"
+        },
+        "tests.test_datastructures::test_range_validates_ranges[ranges3]": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_datastructures.TestCacheControl::test_min_fresh, tests.test_datastructures.TestCacheControl::test_must_understand, tests.test_datastructures.TestCacheControl::test_no_transform"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.61,
+  "replay": "noproof replay bench/receipts/werkzeug/mutants/b28001e06f71-drop-fix.json",
+  "digest": "sha256:78d37feb6d97871e7a75c0b78d97609bdd003c0027f60fb10e8410befafceb3d"
+}

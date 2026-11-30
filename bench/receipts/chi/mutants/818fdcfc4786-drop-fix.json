@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:44:26Z",
+  "created": "2026-11-30T01:55:10Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "f975af0cb10cbefaccf0422385420fe62722d648"
   },
   "head": {
-    "ref": "e41fc2f43b34b2538784822b4ddef8da913d5ab4",
-    "commit": "e41fc2f43b34b2538784822b4ddef8da913d5ab4",
+    "ref": "ee32dcf0b17fec0aa40a44f3ea18e3c308d01379",
+    "commit": "ee32dcf0b17fec0aa40a44f3ea18e3c308d01379",
     "tree": "0eb8a54a23886d4f996619e63417a89a6499a531"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 4.05,
+      "duration_s": 3.28,
       "counts": {
         "passed": 68,
         "failed": 2
@@ -192,14 +192,16 @@
         },
         "github.com/go-chi/chi/v5::TestPattern": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestPattern\n--- FAIL: TestPattern (0.04s)"
         },
         "github.com/go-chi/chi/v5::TestPattern/Basic_path_value": {
           "status": "passed"
         },
         "github.com/go-chi/chi/v5::TestPattern/Nested_sub-router": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestPattern/Nested_sub-router\n    pattern_test.go:66: expecting \"/accounts/{accountID}/hi\", got \"/hi\"\n--- FAIL: TestPattern/Nested_sub-router (0.01s)"
         },
         "github.com/go-chi/chi/v5::TestPattern/Two_path_values": {
           "status": "passed"
@@ -263,7 +265,7 @@
     "tests-only change and the tests do not pass: github.com/go-chi/chi/v5::TestPattern, github.com/go-chi/chi/v5::TestPattern/Nested_sub-router"
   ],
   "proving_tests": [],
-  "duration_s": 4.1,
+  "duration_s": 3.32,
   "replay": "noproof replay bench/receipts/chi/mutants/818fdcfc4786-drop-fix.json",
-  "digest": "sha256:9607e6f0688a21b56c523ac3998db6df7e3d99c9584b2ff575a55fdddc90b43b"
+  "digest": "sha256:b5981309c0eda0759b524a01caad140e44fe066794729d4bbe684c5ca3a7e924"
 }

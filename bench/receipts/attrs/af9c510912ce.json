@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:54:29Z",
+  "created": "2026-11-30T02:43:25Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -32,17 +32,22 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_validators.py": [
+      "test_disabled_ctx_nested"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-4325db2d/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wdqcxzkq/junit-red.xml -o junit_family=xunit1 tests/test_validators.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9ne2hngz/junit-red.xml -o junit_family=xunit1 tests/test_validators.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 1.15,
+      "duration_s": 0.9,
       "counts": {
         "passed": 162,
         "failed": 1
@@ -51,7 +56,7 @@
         "tests.test_validators.TestDisableValidators::test_disabled_ctx_nested": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert True is False\n +  where True = _config._run_validators\nself = <tests.test_validators.TestDisableValidators object at 0x7cdfec36d550>\n\n    def test_disabled_ctx_nested(self):\n        \"\"\"\n        Nested contextmanagers restore correct state.\n        \"\"\"\n        assert _config._run_validators is True\n    \n        with validator_module.disabled():\n            assert _config._run_validators is False\n    \n            with validator_module.disabled():\n                assert _config._run_validato"
+          "message": "assert True is False\n +  where True = _config._run_validators\nself = <tests.test_validators.TestDisableValidators object at 0x7ec06ea8a930>\n\n    def test_disabled_ctx_nested(self):\n        \"\"\"\n        Nested contextmanagers restore correct state.\n        \"\"\"\n        assert _config._run_validators is True\n    \n        with validator_module.disabled():\n            assert _config._run_validators is False\n    \n            with validator_module.disabled():\n                assert _config._run_validato"
         },
         "tests.test_validators.TestAnd::test_fail": {
           "status": "passed"
@@ -116,10 +121,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wdqcxzkq/junit-green.xml -o junit_family=xunit1 tests/test_validators.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9ne2hngz/junit-green.xml -o junit_family=xunit1 tests/test_validators.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.5,
+      "duration_s": 0.82,
       "counts": {
         "passed": 163
       },
@@ -194,20 +199,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wdqcxzkq/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9ne2hngz/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 11.8,
+        "duration_s": 10.1,
         "counts": {
           "passed": 1373,
           "skipped": 9
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wdqcxzkq/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9ne2hngz/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 11.76,
+        "duration_s": 10.18,
         "counts": {
           "passed": 1374,
           "skipped": 9
@@ -224,7 +229,7 @@
   "proving_tests": [
     "tests.test_validators.TestDisableValidators::test_disabled_ctx_nested"
   ],
-  "duration_s": 26.8,
+  "duration_s": 22.42,
   "replay": "noproof replay bench/receipts/attrs/af9c510912ce.json",
-  "digest": "sha256:bcaacee1b5c588e649b0b0b69b429542111b144df602d55eeb821878ed4262b2"
+  "digest": "sha256:7321e27b804fb6ab56893c40f8c003b073c348bc9ed68e2afdbdc9e97989b97e"
 }

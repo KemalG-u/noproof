@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:46:08Z",
+  "created": "2026-11-30T02:37:14Z",
   "repo": {
     "origin": "https://github.com/pallets/jinja"
   },
@@ -13,8 +13,8 @@
     "commit": "fbc3a696c729d177340cc089531de7e2e5b6f065"
   },
   "head": {
-    "ref": "3ab1aec290dd3ad2f62bfed6c92dfabff330caf9",
-    "commit": "3ab1aec290dd3ad2f62bfed6c92dfabff330caf9",
+    "ref": "8bc55c11ad0902eb881108aab474d234d70f8c64",
+    "commit": "8bc55c11ad0902eb881108aab474d234d70f8c64",
     "tree": "f8efef7fa20effc21a38d64461d6764d5f997872"
   },
   "diff": {
@@ -30,15 +30,15 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-6935f8cc/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-6935f8cc/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-wgc706o1/junit-green.xml -o junit_family=xunit1 tests/test_regression.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/jinja-66587ce989-e643fc21/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-lirj4ngu/junit-green.xml -o junit_family=xunit1 tests/test_regression.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 0.95,
+      "duration_s": 0.34,
       "counts": {
         "passed": 53,
         "failed": 1
@@ -200,7 +200,7 @@
         "tests.test_regression::test_load_parameter_when_set_in_all_if_branches": {
           "status": "failed",
           "kind": "assert",
-          "message": "jinja2.exceptions.UndefinedError: 'a' is undefined\nenv = <jinja2.environment.Environment object at 0x7255b2708140>\n\n    def test_load_parameter_when_set_in_all_if_branches(env):\n        tmpl = env.from_string(\n            \"{% if True %}{{ a.b }}{% set a = 1 %}\"\n            \"{% elif False %}{% set a = 2 %}\"\n            \"{% else %}{% set a = 3 %}{% endif %}\"\n            \"{{ a }}\"\n        )\n>       assert tmpl.render(a={\"b\": 0}) == \"01\"\n               ^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_regression."
+          "message": "jinja2.exceptions.UndefinedError: 'a' is undefined\nenv = <jinja2.environment.Environment object at 0x7f392deac410>\n\n    def test_load_parameter_when_set_in_all_if_branches(env):\n        tmpl = env.from_string(\n            \"{% if True %}{{ a.b }}{% set a = 1 %}\"\n            \"{% elif False %}{% set a = 2 %}\"\n            \"{% else %}{% set a = 3 %}{% endif %}\"\n            \"{{ a }}\"\n        )\n>       assert tmpl.render(a={\"b\": 0}) == \"01\"\n\ntests/test_regression.py:760: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "
         },
         "tests.test_regression::test_unicode_whitespace[\\x0c]": {
           "status": "passed"
@@ -216,7 +216,7 @@
     "tests-only change and the tests do not pass: tests.test_regression::test_load_parameter_when_set_in_all_if_branches"
   ],
   "proving_tests": [],
-  "duration_s": 1.29,
+  "duration_s": 0.46,
   "replay": "noproof replay bench/receipts/jinja/mutants/66587ce989e5-drop-fix.json",
-  "digest": "sha256:18e60afae9af069039127245b9c2e9163ebf76b85af9c08882626496d6459465"
+  "digest": "sha256:b08c406217137ae12e8124f3bf16bf5554aea912832f87105a170389b261fbcd"
 }

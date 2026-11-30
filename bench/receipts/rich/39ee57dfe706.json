@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T01:08:52Z",
+  "created": "2026-11-30T02:28:28Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -30,17 +30,22 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_text.py": [
+      "test_soft_wrap_styled"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-32f9c47e/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mkyj3niu/junit-red.xml -o junit_family=xunit1 tests/test_text.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-5e9mvpfo/junit-red.xml -o junit_family=xunit1 tests/test_text.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 4.71,
+      "duration_s": 0.48,
       "counts": {
         "passed": 112,
         "failed": 1
@@ -114,10 +119,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mkyj3niu/junit-green.xml -o junit_family=xunit1 tests/test_text.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-5e9mvpfo/junit-green.xml -o junit_family=xunit1 tests/test_text.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 4.26,
+      "duration_s": 0.54,
       "counts": {
         "passed": 113
       },
@@ -192,45 +197,27 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mkyj3niu/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-5e9mvpfo/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
-        "exit_code": 1,
-        "duration_s": 37.38,
+        "exit_code": 0,
+        "duration_s": 6.95,
         "counts": {
-          "passed": 926,
-          "failed": 7,
+          "passed": 933,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-mkyj3niu/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-39ee57dfe7-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-5e9mvpfo/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
-        "exit_code": 1,
-        "duration_s": 29.6,
+        "exit_code": 0,
+        "duration_s": 6.06,
         "counts": {
-          "passed": 927,
-          "failed": 7,
+          "passed": 934,
           "skipped": 25
         }
       },
-      "failing_on_base": [
-        "test_card::test_card_render",
-        "test_syntax::test_option_no_wrap",
-        "test_syntax::test_python_render",
-        "test_syntax::test_python_render_indent_guides",
-        "test_syntax::test_python_render_simple",
-        "test_syntax::test_python_render_simple_passing_lexer_instance",
-        "test_syntax::test_syntax_highlight_ranges"
-      ],
-      "failing_on_head": [
-        "test_card::test_card_render",
-        "test_syntax::test_option_no_wrap",
-        "test_syntax::test_python_render",
-        "test_syntax::test_python_render_indent_guides",
-        "test_syntax::test_python_render_simple",
-        "test_syntax::test_python_render_simple_passing_lexer_instance",
-        "test_syntax::test_syntax_highlight_ranges"
-      ]
+      "failing_on_base": [],
+      "failing_on_head": []
     }
   },
   "verdict": "PROVEN",
@@ -240,7 +227,7 @@
   "proving_tests": [
     "test_text::test_soft_wrap_styled"
   ],
-  "duration_s": 81.15,
+  "duration_s": 14.76,
   "replay": "noproof replay bench/receipts/rich/39ee57dfe706.json",
-  "digest": "sha256:fbe16471aa0597453340ab59328e7d202557bf296115d0893269018020f435f0"
+  "digest": "sha256:1061654a6ebac3f2036517931ff83d6517f911abacdf78bb98ef6f41209003ae"
 }

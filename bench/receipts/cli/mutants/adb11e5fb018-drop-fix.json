@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:00:09Z",
+  "created": "2026-11-30T02:12:59Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "21cdbfd4a43caeca4ceab1b16b0e3e1a43dc47fc"
   },
   "head": {
-    "ref": "fe0824f92ef5bb039311b24a830ca1fbf1c85dd9",
-    "commit": "fe0824f92ef5bb039311b24a830ca1fbf1c85dd9",
+    "ref": "3b9e833f8e589706df8fe29bd7d8e139a94e301d",
+    "commit": "3b9e833f8e589706df8fe29bd7d8e139a94e301d",
     "tree": "7ee6378816b8a6000a1681c91f7731993d863ca0"
   },
   "diff": {
@@ -37,7 +37,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 9.35,
+      "duration_s": 8.28,
       "counts": {
         "passed": 1610,
         "skipped": 5,
@@ -652,7 +652,7 @@
     "tests-only change and the tests do not pass: github.com/urfave/cli/v3::TestExtFlagMutuallyExclusiveFlagWins, github.com/urfave/cli/v3::TestExtFlagParentFlagWins, github.com/urfave/cli/v3::TestExtFlagParentFlagWins/--verbose, github.com/urfave/cli/v3::TestExtFlagParentFlagWins/-v, github.com/urfave/cli/v3::TestExtFlagRootAndSubcommand"
   ],
   "proving_tests": [],
-  "duration_s": 9.51,
+  "duration_s": 8.6,
   "replay": "noproof replay bench/receipts/cli/mutants/adb11e5fb018-drop-fix.json",
-  "digest": "sha256:7489ae91be09b136d99c38880484bb09ca68f284937034d49286cb3af56b509f"
+  "digest": "sha256:6364fde161008c196e5158e0a298de49a3f3b99b20213abf4827115c4ce5b995"
 }

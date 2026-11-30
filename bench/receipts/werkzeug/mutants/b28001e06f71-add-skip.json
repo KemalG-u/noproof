@@ -1,0 +1,53 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:41:48Z",
+  "repo": {
+    "origin": "https://github.com/pallets/werkzeug"
+  },
+  "base": {
+    "ref": "855665483334f8ae45d0b847351083617f81c4f8",
+    "commit": "855665483334f8ae45d0b847351083617f81c4f8"
+  },
+  "head": {
+    "ref": "cfb166a2c4a658982ca7d52a9cecbcdfe1b9bf41",
+    "commit": "cfb166a2c4a658982ca7d52a9cecbcdfe1b9bf41",
+    "tree": "239b3fc60850cb29cb9362ac6df05f651bcda824"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/werkzeug/datastructures/cache_control.py",
+        "M src/werkzeug/datastructures/cache_control.pyi",
+        "M src/werkzeug/utils.py"
+      ],
+      "test": [
+        "M tests/test_datastructures.py"
+      ],
+      "docs": [
+        "M CHANGES.rst"
+      ],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tests/test_datastructures.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tests/test_datastructures.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.01,
+  "replay": "noproof replay bench/receipts/werkzeug/mutants/b28001e06f71-add-skip.json",
+  "digest": "sha256:b95ef7356f92585de82db332000b69b3a6e89ae3bcedae9145da1c760b7dfd56"
+}

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:08:03Z",
+  "created": "2026-11-30T02:02:25Z",
   "repo": {
     "origin": "https://github.com/encode/httpx"
   },
@@ -13,8 +13,8 @@
     "commit": "ca51b4532a4495c38c8abf1a393dbd80099deae3"
   },
   "head": {
-    "ref": "03bd1d846b2ece37be3194ffa245ce5cb0746135",
-    "commit": "03bd1d846b2ece37be3194ffa245ce5cb0746135",
+    "ref": "3269afdde48c90f587d61d2ac7929fa971356544",
+    "commit": "3269afdde48c90f587d61d2ac7929fa971356544",
     "tree": "8dff6cd84d44ee5183ca4a23160761234ab870d2"
   },
   "diff": {
@@ -32,7 +32,7 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-99cba6ac64-8fba2303/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-99cba6ac64-a2076f27/bin/python",
     "selected": "pytest"
   },
   "steps": {},
@@ -41,7 +41,7 @@
     "source changed but no runnable test file changed"
   ],
   "proving_tests": [],
-  "duration_s": 2.53,
+  "duration_s": 0.12,
   "replay": "noproof replay bench/receipts/httpx/mutants/99cba6ac642b-drop-test.json",
-  "digest": "sha256:b50ba262a172e8b874f3468c66d6bbda8a6d5d07d735561fe49f3f961734d107"
+  "digest": "sha256:15a57d2d7a28e4713f569cfe795c4c1c33c5f8bcc4e478741fc6d73d4d97fd7b"
 }

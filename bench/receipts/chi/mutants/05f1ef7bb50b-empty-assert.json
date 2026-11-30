@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:49:08Z",
+  "created": "2026-11-30T02:52:08Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -13,8 +13,8 @@
     "commit": "6eb35881c0e438ffb663ddbad3a61babaa5e5d8a"
   },
   "head": {
-    "ref": "e230e4b9e0e5cee2cc3276cfab597046a3142198",
-    "commit": "e230e4b9e0e5cee2cc3276cfab597046a3142198",
+    "ref": "b6407a73c7f79e99ed5c7bde6762d3c67e04a6b0",
+    "commit": "b6407a73c7f79e99ed5c7bde6762d3c67e04a6b0",
     "tree": "0b80d0367fb1cd8daffb02edb0b33225bfe698de"
   },
   "diff": {
@@ -30,6 +30,12 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "middleware/route_headers_test.go": [
+      "TestPattern",
+      "TestRouteHeaders"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +45,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 27.22,
+      "duration_s": 26.78,
       "counts": {
         "passed": 92
       },
@@ -110,7 +116,7 @@
       "command": "go test -json -count=1 ./middleware",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 27.5,
+      "duration_s": 26.8,
       "counts": {
         "passed": 92
       },
@@ -185,7 +191,7 @@
         "command": "go test -json -count=1 ./middleware",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 28.04,
+        "duration_s": 26.76,
         "counts": {
           "passed": 75
         }
@@ -194,7 +200,7 @@
         "command": "go test -json -count=1 ./middleware",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 28.02,
+        "duration_s": 26.55,
         "counts": {
           "passed": 92
         }
@@ -208,7 +214,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 110.98,
+  "duration_s": 106.97,
   "replay": "noproof replay bench/receipts/chi/mutants/05f1ef7bb50b-empty-assert.json",
-  "digest": "sha256:3eedf57b2827d0ca0da9607303f6f80e9e80286a51e0821508fbde46a10ed4fd"
+  "digest": "sha256:b8f7c94e9a0f7c3a7bd2d0ca0e684f2786fae3963322258c8185d805ca368c50"
 }

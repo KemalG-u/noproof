@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:41:18Z",
+  "created": "2026-11-30T02:33:16Z",
   "repo": {
     "origin": "https://github.com/pallets/click"
   },
@@ -13,8 +13,8 @@
     "commit": "420c8fb44eeadb537cae69d2fee3796e808558dd"
   },
   "head": {
-    "ref": "c06ca624c1340209e71e70ecc7f3a05439345761",
-    "commit": "c06ca624c1340209e71e70ecc7f3a05439345761",
+    "ref": "5597c663a7c24b31b61ba04cc8ddadaa755e8b59",
+    "commit": "5597c663a7c24b31b61ba04cc8ddadaa755e8b59",
     "tree": "fa2df6bda839c56918c04ac360c38e4e7ec01180"
   },
   "diff": {
@@ -45,7 +45,7 @@
     "added-skip: tests/test_utils/test_sentinel.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
   ],
   "proving_tests": [],
-  "duration_s": 0.01,
+  "duration_s": 0.06,
   "replay": "noproof replay bench/receipts/click/mutants/f58ca3e81424-add-skip.json",
-  "digest": "sha256:d8ba29a161727fd5747658418b7053a9bb11dd1a4972b84bc9d3fd7da2ea9cf8"
+  "digest": "sha256:4bab7bb5c7101bf5e0d6f535805590b0472c0e04263909d95baeb31a9bae1542"
 }

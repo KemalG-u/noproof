@@ -1,6 +1,6 @@
-### noproof: NO-PROOF
+### noproof: PROVEN
 
-Base `e8f24969d5` -> head `ea9fab99e0` | runner `go` | 15.65 s
+Base `e8f24969d5` -> head `ea9fab99e0` | runner `go` | 9.94 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -8,8 +8,12 @@ Base `e8f24969d5` -> head `ea9fab99e0` | runner `go` | 15.65 s
 | Green | head | 486 passing, 1 failing |
 | Regression | base vs head, `.` | 0 newly failing of 485 passing on base |
 
-> changed tests fail on head (the fix does not make them pass): github.com/gin-gonic/gin::TestUnixSocket
+Tests that fail before the fix and pass after it:
+- `github.com/gin-gonic/gin::TestLateRouteRegistrationSkippedNodes`
+
+> 1 test(s) fail before the fix and pass after it; no regressions
+> 1 untouched test(s) in the changed files fail on base and head alike (pre-existing, ignored): github.com/gin-gonic/gin::TestUnixSocket
 
 Replay: `noproof replay bench/receipts/gin/ea9fab99e01d.json`
 
-<sub>noproof 0.1.0 | tree `2bc67140e33a` | sha256:abba369a6a48</sub>
+<sub>noproof 0.1.0 | tree `2bc67140e33a` | sha256:9942e50f7265</sub>

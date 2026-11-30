@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:37:35Z",
+  "created": "2026-11-30T02:34:37Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "command_test.go": [
+      "TestFind"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 1.51,
+      "duration_s": 0.58,
       "counts": {
         "passed": 296,
         "failed": 3
@@ -47,15 +52,18 @@
       "tests": {
         "github.com/spf13/cobra::TestFind": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestFind\n--- FAIL: TestFind (0.00s)"
         },
         "github.com/spf13/cobra::TestFind/[--foo_child_--bar_something_child]": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestFind/[--foo_child_--bar_something_child]\n    command_test.go:2690: Wrong args\n        Expected: [--foo child --bar something]\n        Got: [--foo --bar something child]\n--- FAIL: TestFind/[--foo_child_--bar_something_child] (0.00s)"
         },
         "github.com/spf13/cobra::TestFind/[-f_child_-b_something_child]": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestFind/[-f_child_-b_something_child]\n    command_test.go:2690: Wrong args\n        Expected: [-f child -b something]\n        Got: [-f -b something child]\n--- FAIL: TestFind/[-f_child_-b_something_child] (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -123,7 +131,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.4,
+      "duration_s": 0.54,
       "counts": {
         "passed": 299
       },
@@ -207,7 +215,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 2.07,
+        "duration_s": 0.58,
         "counts": {
           "passed": 285
         }
@@ -216,7 +224,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.89,
+        "duration_s": 0.23,
         "counts": {
           "passed": 299
         }
@@ -234,7 +242,7 @@
     "github.com/spf13/cobra::TestFind/[--foo_child_--bar_something_child]",
     "github.com/spf13/cobra::TestFind/[-f_child_-b_something_child]"
   ],
-  "duration_s": 6.04,
+  "duration_s": 2.01,
   "replay": "noproof replay bench/receipts/cobra/6b0bd3076cfa.json",
-  "digest": "sha256:789b6907858731dd406734e49684885f14c96ba1ab502043d5f43ed0e6d10535"
+  "digest": "sha256:141b0e114190122d4981afb17c8516733aae50c76996df30288e4aed14c15b5c"
 }

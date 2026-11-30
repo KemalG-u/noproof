@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:54:57Z",
+  "created": "2026-11-30T02:43:48Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -13,8 +13,8 @@
     "commit": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e"
   },
   "head": {
-    "ref": "7530d00a4c40d465ce077315d8c45e541807a3b4",
-    "commit": "7530d00a4c40d465ce077315d8c45e541807a3b4",
+    "ref": "6f03ef46cf206dd43e056b0494e4e64d3168519b",
+    "commit": "6f03ef46cf206dd43e056b0494e4e64d3168519b",
     "tree": "e9f3e003eac0c464bd35595be6b2bde9d544a8d6"
   },
   "diff": {
@@ -30,15 +30,15 @@
   },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-4325db2d/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-afqlqcos/junit-green.xml -o junit_family=xunit1 tests/test_validators.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-af9c510912-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-y791gw6v/junit-green.xml -o junit_family=xunit1 tests/test_validators.py",
       "tree": "head",
       "exit_code": 1,
-      "duration_s": 1.17,
+      "duration_s": 0.86,
       "counts": {
         "passed": 162,
         "failed": 1
@@ -209,7 +209,7 @@
         "tests.test_validators.TestDisableValidators::test_disabled_ctx_nested": {
           "status": "failed",
           "kind": "assert",
-          "message": "assert True is False\n +  where True = _config._run_validators\nself = <tests.test_validators.TestDisableValidators object at 0x7afe0691d790>\n\n    def test_disabled_ctx_nested(self):\n        \"\"\"\n        Nested contextmanagers restore correct state.\n        \"\"\"\n        assert _config._run_validators is True\n    \n        with validator_module.disabled():\n            assert _config._run_validators is False\n    \n            with validator_module.disabled():\n                assert _config._run_validato"
+          "message": "assert True is False\n +  where True = _config._run_validators\nself = <tests.test_validators.TestDisableValidators object at 0x7e6db2c3a900>\n\n    def test_disabled_ctx_nested(self):\n        \"\"\"\n        Nested contextmanagers restore correct state.\n        \"\"\"\n        assert _config._run_validators is True\n    \n        with validator_module.disabled():\n            assert _config._run_validators is False\n    \n            with validator_module.disabled():\n                assert _config._run_validato"
         },
         "tests.test_validators.TestDisableValidators::test_disabled_ctx_with_errors": {
           "status": "passed"
@@ -543,7 +543,7 @@
     "tests-only change and the tests do not pass: tests.test_validators.TestDisableValidators::test_disabled_ctx_nested"
   ],
   "proving_tests": [],
-  "duration_s": 1.39,
+  "duration_s": 1.0,
   "replay": "noproof replay bench/receipts/attrs/mutants/af9c510912ce-drop-fix.json",
-  "digest": "sha256:eab30388dcd442cf017e6a91e8ad8bd3db73e28f1525597a41a0068acecf1771"
+  "digest": "sha256:268f5df836318542a1fb98e3ff8fcd113b8af70c7404460204dbd05225c4e68c"
 }

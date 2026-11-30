@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:38:24Z",
+  "created": "2026-11-30T02:34:51Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -33,6 +33,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "completions_test.go": [
+      "TestFlagCompletionWorksRootCommandAddedAfterFlags"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -42,7 +47,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 1.38,
+      "duration_s": 0.47,
       "counts": {
         "passed": 163,
         "skipped": 1,
@@ -51,7 +56,8 @@
       "tests": {
         "github.com/spf13/cobra::TestFlagCompletionWorksRootCommandAddedAfterFlags": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestFlagCompletionWorksRootCommandAddedAfterFlags\n    completions_test.go:2005: expected: \"myval\\n:0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\", got: \":0\\nCompletion ended with directive: ShellCompDirectiveDefault\\n\"\n--- FAIL: TestFlagCompletionWorksRootCommandAddedAfterFlags (0.00s)"
         },
         "github.com/spf13/cobra::TestAddTemplateFunctions": {
           "status": "passed"
@@ -119,7 +125,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.13,
+      "duration_s": 0.48,
       "counts": {
         "passed": 164,
         "skipped": 1
@@ -198,7 +204,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 0.92,
+        "duration_s": 0.48,
         "counts": {
           "passed": 163,
           "skipped": 1
@@ -208,7 +214,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.47,
+        "duration_s": 0.23,
         "counts": {
           "passed": 164,
           "skipped": 1
@@ -225,7 +231,7 @@
   "proving_tests": [
     "github.com/spf13/cobra::TestFlagCompletionWorksRootCommandAddedAfterFlags"
   ],
-  "duration_s": 4.07,
+  "duration_s": 1.74,
   "replay": "noproof replay bench/receipts/cobra/de187e874d1c.json",
-  "digest": "sha256:9b5d448748d1fc94a745f6e5daae668a729d2cbf86e0619b0874a47a9d578333"
+  "digest": "sha256:5aaf330833b03bee04dcef6e0024a8126eff352414d911025752452f1651bc48"
 }

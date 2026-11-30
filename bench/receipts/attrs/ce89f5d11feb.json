@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:55:27Z",
+  "created": "2026-11-30T02:44:12Z",
   "repo": {
     "origin": "https://github.com/python-attrs/attrs"
   },
@@ -30,17 +30,22 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_functional.py": [
+      "test_frozen_instance"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-osktf9m7/junit-red.xml -o junit_family=xunit1 tests/test_functional.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-x37foreg/junit-red.xml -o junit_family=xunit1 tests/test_functional.py",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 2.18,
+      "duration_s": 1.4,
       "counts": {
         "passed": 405,
         "failed": 2,
@@ -50,12 +55,12 @@
         "tests.test_functional.TestFunctional::test_frozen_instance[FrozenToo]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x745cd78a8620>\nfrozen_class = <class 'tests.test_functional.FrozenToo'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        F"
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x71a885b369c0>\nfrozen_class = <class 'tests.test_functional.FrozenToo'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        F"
         },
         "tests.test_functional.TestFunctional::test_frozen_instance[Frozen]": {
           "status": "failed",
           "kind": "assert",
-          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x745cd7893f20>\nfrozen_class = <class 'tests.test_functional.Frozen'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        Froz"
+          "message": "AssertionError: Regex pattern did not match.\n  Expected regex: \"can't set attribute\"\n  Actual message: ''\nself = <tests.test_functional.TestFunctional object at 0x71a885b368d0>\nfrozen_class = <class 'tests.test_functional.Frozen'>\n\n    @pytest.mark.parametrize(\n        \"frozen_class\",\n        [\n            Frozen,  # has slots=True\n            attr.make_class(\"FrozenToo\", [\"x\"], slots=False, frozen=True),\n        ],\n    )\n    def test_frozen_instance(self, frozen_class):\n        \"\"\"\n        Froz"
         },
         "tests.test_functional.TestFunctional::test_asdict[C1Slots]": {
           "status": "passed"
@@ -120,10 +125,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-osktf9m7/junit-green.xml -o junit_family=xunit1 tests/test_functional.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-x37foreg/junit-green.xml -o junit_family=xunit1 tests/test_functional.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 2.05,
+      "duration_s": 1.29,
       "counts": {
         "passed": 407,
         "skipped": 3
@@ -202,20 +207,20 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-osktf9m7/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-x37foreg/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 16.72,
+        "duration_s": 9.99,
         "counts": {
           "passed": 1373,
           "skipped": 9
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-3947d608/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-osktf9m7/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/attrs-ce89f5d11f-4325db2d/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-x37foreg/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 18.97,
+        "duration_s": 10.39,
         "counts": {
           "passed": 1373,
           "skipped": 9
@@ -233,7 +238,7 @@
     "tests.test_functional.TestFunctional::test_frozen_instance[FrozenToo]",
     "tests.test_functional.TestFunctional::test_frozen_instance[Frozen]"
   ],
-  "duration_s": 40.43,
+  "duration_s": 23.48,
   "replay": "noproof replay bench/receipts/attrs/ce89f5d11feb.json",
-  "digest": "sha256:3a50d9ca9d9a1090d07e090d00d34c415d48792f890918660a3ca395d2c80d70"
+  "digest": "sha256:ff2ecc08d41783604f837bbf2b0557f8ac80317315846ea5f4da9cf0150bf06b"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:45:33Z",
+  "created": "2026-11-30T02:36:37Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -30,39 +30,325 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_blueprints.py": [
+      "a",
+      "about",
+      "add_language_code",
+      "after_app",
+      "after_bp",
+      "answer_context_processor",
+      "app_before1",
+      "app_before2",
+      "app_ctx",
+      "app_forbidden",
+      "app_index",
+      "app_page",
+      "app_teardown1",
+      "app_teardown2",
+      "b",
+      "backend_forbidden",
+      "backend_no",
+      "bar",
+      "bar_foo",
+      "before_app",
+      "before_bp",
+      "before_first_request",
+      "blue_deco_test",
+      "blue_func_test",
+      "boolean",
+      "bp_endpoint",
+      "bp_forbidden",
+      "bp_page",
+      "child_before1",
+      "child_before2",
+      "child_ctx",
+      "child_index",
+      "child_no",
+      "child_teardown1",
+      "child_teardown2",
+      "error",
+      "foo",
+      "foo_bar",
+      "foo_bar_foo",
+      "foobar",
+      "forbidden",
+      "forbidden_handler",
+      "frontend_forbidden",
+      "frontend_no",
+      "get_answer",
+      "get_send_file_max_age",
+      "grandchild_forbidden",
+      "grandchild_index",
+      "grandchild_no",
+      "index",
+      "index2",
+      "is_boolean",
+      "my_decorator_exception_handler",
+      "my_function_exception_handler",
+      "my_reverse",
+      "not_answer_context_processor",
+      "parent_before1",
+      "parent_before2",
+      "parent_ctx",
+      "parent_index",
+      "parent_no",
+      "parent_teardown1",
+      "parent_teardown2",
+      "pull_lang_code",
+      "sideend_no",
+      "something",
+      "super_reverse",
+      "teardown_app",
+      "teardown_bp",
+      "test_add_template_filter",
+      "test_add_template_filter_with_name",
+      "test_add_template_filter_with_name_and_template",
+      "test_add_template_filter_with_template",
+      "test_add_template_test",
+      "test_add_template_test_with_name",
+      "test_add_template_test_with_name_and_template",
+      "test_add_template_test_with_template",
+      "test_app_request_processing",
+      "test_app_url_processors",
+      "test_blueprint_app_error_handling",
+      "test_blueprint_prefix_slash",
+      "test_blueprint_renaming",
+      "test_blueprint_specific_error_handling",
+      "test_blueprint_specific_user_error_handling",
+      "test_blueprint_url_defaults",
+      "test_blueprint_url_processors",
+      "test_child_overrides_parent_subdomain",
+      "test_context_processing",
+      "test_default_static_max_age",
+      "test_dotted_name_not_allowed",
+      "test_dotted_names_from_app",
+      "test_empty_url_defaults",
+      "test_endpoint_decorator",
+      "test_nested_blueprint",
+      "test_nested_callback_order",
+      "test_nesting_subdomains",
+      "test_nesting_url_prefixes",
+      "test_request_processing",
+      "test_route_decorator_custom_endpoint",
+      "test_route_decorator_custom_endpoint_with_dots",
+      "test_self_registration",
+      "test_template_filter",
+      "test_template_filter_after_route_with_template",
+      "test_template_filter_with_name",
+      "test_template_filter_with_name_and_template",
+      "test_template_filter_with_template",
+      "test_template_global",
+      "test_template_test",
+      "test_template_test_after_route_with_template",
+      "test_template_test_with_name",
+      "test_template_test_with_name_and_template",
+      "test_template_test_with_template",
+      "test_templates_and_static",
+      "test_templates_list",
+      "test_unique_blueprint_names",
+      "view"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fp9j_j0m/junit-red.xml -o junit_family=xunit1 tests/test_blueprints.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9xq22upk/junit-red.xml -o junit_family=xunit1 tests/test_blueprints.py",
       "tree": "base+tests",
-      "exit_code": 4,
+      "exit_code": 1,
       "duration_s": 0.63,
-      "counts": {},
-      "env_error": "pytest exited 4 (internal or usage error)",
-      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fp9j_j0m/base+tests/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .app import Flask as Flask\nsrc/flask/app.py:30: in <module>\n    from werkzeug.urls import url_quote\nE   ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/lib/python3.12/site-packages/werkzeug/urls.py)\n",
-      "tests": {}
+      "counts": {
+        "passed": 58,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_blueprints::test_nesting_subdomains": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert 404 == 200\n +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_nesting_subdomains(app, client) -> None:\n        subdomain = \"api\"\n        parent = flask.Blueprint(\"parent\", __name__)\n        child = flask.Blueprint(\"child\", __name__)\n    \n        @child.route(\"/child/\")\n        def index():\n            return \"child\"\n    \n        parent.register_blueprint(child)\n        app.registe"
+        },
+        "tests.test_blueprints::test_add_template_filter": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter_with_name": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter_with_name_and_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test_with_name": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test_with_name_and_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_app_request_processing": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_app_url_processors": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_app_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[-/-/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[-/bar-/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/--/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/-/-/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo--/foo]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo-/bar-/foo/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/--/foo/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/-//bar-/foo/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/-/bar-/foo/bar]": {
+          "status": "passed"
+        }
+      }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fp9j_j0m/junit-green.xml -o junit_family=xunit1 tests/test_blueprints.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9xq22upk/junit-green.xml -o junit_family=xunit1 tests/test_blueprints.py",
       "tree": "head",
-      "exit_code": 4,
-      "duration_s": 0.96,
-      "counts": {},
-      "env_error": "pytest exited 4 (internal or usage error)",
-      "log_tail": "ImportError while loading conftest '/home/kutu/patlayan/_gecici/noproof/tmp/noproof-fp9j_j0m/head/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .app import Flask as Flask\nsrc/flask/app.py:30: in <module>\n    from werkzeug.urls import url_quote\nE   ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-737d203c/lib/python3.12/site-packages/werkzeug/urls.py)\n",
-      "tests": {}
+      "exit_code": 0,
+      "duration_s": 0.54,
+      "counts": {
+        "passed": 59
+      },
+      "tests": {
+        "tests.test_blueprints::test_nesting_subdomains": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter_with_name": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter_with_name_and_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_filter_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test_with_name": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test_with_name_and_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_add_template_test_with_template": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_app_request_processing": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_app_url_processors": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_app_error_handling": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[-/-/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[-/bar-/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/--/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/-/-/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo--/foo]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo-/bar-/foo/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/--/foo/]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/-//bar-/foo/bar]": {
+          "status": "passed"
+        },
+        "tests.test_blueprints::test_blueprint_prefix_slash[/foo/-/bar-/foo/bar]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9xq22upk/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "base",
+        "exit_code": 1,
+        "duration_s": 2.01,
+        "counts": {
+          "passed": 472,
+          "failed": 1,
+          "skipped": 10
+        }
+      },
+      "head": {
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-d7b6c1f670-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-9xq22upk/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "head",
+        "exit_code": 1,
+        "duration_s": 2.0,
+        "counts": {
+          "passed": 474,
+          "failed": 1,
+          "skipped": 10
+        }
+      },
+      "failing_on_base": [
+        "tests.test_instance_config::test_egg_installed_paths"
+      ],
+      "failing_on_head": [
+        "tests.test_instance_config::test_egg_installed_paths"
+      ]
     }
   },
-  "verdict": "ENV-ERROR",
+  "verdict": "PROVEN",
   "reasons": [
-    "red run could not execute: pytest exited 4 (internal or usage error)"
+    "1 test(s) fail before the fix and pass after it; no regressions"
   ],
-  "proving_tests": [],
-  "duration_s": 2.18,
+  "proving_tests": [
+    "tests.test_blueprints::test_nesting_subdomains"
+  ],
+  "duration_s": 5.53,
   "replay": "noproof replay bench/receipts/flask/d7b6c1f6703d.json",
-  "digest": "sha256:615d14a3530b7103e573d480be251f05a6bd8cf1c002a4c2a3f0d37b0c987319"
+  "digest": "sha256:f1170edcb6bd513242f6c76e3fa35ec27b8f3270fd1b52deb2e15f8e92477b6a"
 }

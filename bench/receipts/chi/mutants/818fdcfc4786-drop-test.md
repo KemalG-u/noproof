@@ -1,9 +1,9 @@
 ### noproof: NO-PROOF
 
-Base `f975af0cb1` -> head `993e14fca0` | runner `go` | 0.02 s
+Base `f975af0cb1` -> head `d3a16316f2` | runner `go` | 0.02 s
 
 > source changed but no runnable test file changed
 
 Replay: `noproof replay bench/receipts/chi/mutants/818fdcfc4786-drop-test.json`
 
-<sub>noproof 0.1.0 | tree `ea6cfed52936` | sha256:d0f84e6df48a</sub>
+<sub>noproof 0.1.0 | tree `ea6cfed52936` | sha256:a3ea1326251a</sub>

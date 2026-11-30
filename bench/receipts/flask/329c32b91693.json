@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:43:22Z",
+  "created": "2026-11-30T02:35:05Z",
   "repo": {
     "origin": "https://github.com/pallets/flask"
   },
@@ -30,17 +30,57 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_testing.py": [
+      "action",
+      "add",
+      "create_app",
+      "echo",
+      "get_session",
+      "hello",
+      "hello_command",
+      "index",
+      "other",
+      "test_blueprint_with_subdomain",
+      "test_cli_custom_obj",
+      "test_cli_invoke",
+      "test_cli_runner_class",
+      "test_client_json_no_app_context",
+      "test_client_open_environ",
+      "test_client_pop_all_preserved",
+      "test_environ_base_default",
+      "test_environ_base_modified",
+      "test_environ_defaults",
+      "test_environ_defaults_from_config",
+      "test_environbuilder_json_dumps",
+      "test_full_url_request",
+      "test_json_request_and_response",
+      "test_nosubdomain",
+      "test_path_is_url",
+      "test_redirect_session",
+      "test_reuse_client",
+      "test_session_transaction_ipv6",
+      "test_session_transaction_needs_cookies",
+      "test_session_transactions",
+      "test_session_transactions_keep_context",
+      "test_session_transactions_no_null_sessions",
+      "test_specify_url_scheme",
+      "test_subdomain",
+      "test_test_client_context_binding",
+      "view"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-737d203c/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-2cf343bf/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-z4v92bp_/junit-red.xml -o junit_family=xunit1 tests/test_testing.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hkp0wjmu/junit-red.xml -o junit_family=xunit1 tests/test_testing.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 0.75,
+      "duration_s": 0.55,
       "counts": {
         "passed": 26
       },
@@ -108,10 +148,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-z4v92bp_/junit-green.xml -o junit_family=xunit1 tests/test_testing.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hkp0wjmu/junit-green.xml -o junit_family=xunit1 tests/test_testing.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.04,
+      "duration_s": 0.47,
       "counts": {
         "passed": 26
       },
@@ -183,19 +223,19 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-z4v92bp_/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hkp0wjmu/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 3.36,
+        "duration_s": 1.81,
         "counts": {
           "passed": 494
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-737d203c/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-z4v92bp_/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/flask-329c32b916-2cf343bf/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-hkp0wjmu/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 3.04,
+        "duration_s": 1.77,
         "counts": {
           "passed": 494
         }
@@ -209,7 +249,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 9.26,
+  "duration_s": 5.02,
   "replay": "noproof replay bench/receipts/flask/329c32b91693.json",
-  "digest": "sha256:af1b4edb7cabc6e5f82d528c41d21d57ed1989d75c289e0a0d9b4d2f95394c88"
+  "digest": "sha256:93db4d2e9483b30bfc3fb6d8157d696b91b4677b864a20a5213fd3cb8cc4b498"
 }

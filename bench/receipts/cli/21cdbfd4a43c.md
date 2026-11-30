@@ -1,6 +1,6 @@
 ### noproof: PROVEN
 
-Base `adf2bb21e5` -> head `21cdbfd4a4` | runner `go` | 30.13 s
+Base `adf2bb21e5` -> head `21cdbfd4a4` | runner `go` | 24.65 s
 
 | Step | Tree | Result |
 |---|---|---|
@@ -18,4 +18,4 @@ Tests that fail before the fix and pass after it:
 
 Replay: `noproof replay bench/receipts/cli/21cdbfd4a43c.json`
 
-<sub>noproof 0.1.0 | tree `208f7e93debf` | sha256:fe968b1355cb</sub>
+<sub>noproof 0.1.0 | tree `208f7e93debf` | sha256:3b0cee7f2606</sub>

@@ -1,0 +1,168 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:05:35Z",
+  "repo": {
+    "origin": "https://github.com/encode/httpx"
+  },
+  "base": {
+    "ref": "3ba5fe0d7ac70222590e759c31442b1cab263791",
+    "commit": "3ba5fe0d7ac70222590e759c31442b1cab263791"
+  },
+  "head": {
+    "ref": "84d85a8c946a432cfd50f8ee02a1ad1a177eac1d",
+    "commit": "84d85a8c946a432cfd50f8ee02a1ad1a177eac1d",
+    "tree": "17b8996fa95d18e6fac88d8b12c5a2c336c51216"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_urlparse.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/httpx-e63b6594f2-a2076f27/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-_lne0dlx/junit-green.xml -o junit_family=xunit1 tests/test_urlparse.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 2.33,
+      "counts": {
+        "passed": 35,
+        "failed": 1
+      },
+      "tests": {
+        "tests.test_urlparse::test_copy_with": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_fragment_percent_encoding": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_param_does_not_require_encoding": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_param_requires_encoding": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_param_with_existing_escape_requires_encoding": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_path_percent_encoding": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_query_percent_encoding": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_escaped_idna_host": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_escaped_path": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_excessively_long_component": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_excessively_long_url": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_invalid_idna_host": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_invalid_ipv4": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_invalid_ipv6": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_invalid_port": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_ipv4_like_host": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "httpx.InvalidURL: Invalid IPv4 address: '023b76x43144'\nhost = '023b76x43144'\n\n    def encode_host(host: str) -> str:\n        if not host:\n            return \"\"\n    \n        elif IPv4_STYLE_HOSTNAME.match(host):\n            # Validate IPv4 hostnames like #.#.#.#\n            #\n            # From https://datatracker.ietf.org/doc/html/rfc3986/#section-3.2.2\n            #\n            # IPv4address = dec-octet \".\" dec-octet \".\" dec-octet \".\" dec-octet\n            try:\n>               ipaddress.IPv4Add"
+        },
+        "tests.test_urlparse::test_urlparse_leading_dot_prefix_on_absolute_url": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_leading_dot_prefix_on_relative_url": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_no_authority": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_no_scheme": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_non_printing_character_in_component": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_non_printing_character_in_url": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_normalized_host": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_normalized_path": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_normalized_port": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_unescaped_idna_host": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_valid_host": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_valid_ipv4": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_valid_ipv6": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_valid_port": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_with_components": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_with_invalid_component": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_with_invalid_path": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_with_invalid_scheme": {
+          "status": "passed"
+        },
+        "tests.test_urlparse::test_urlparse_with_relative_path": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_urlparse::test_urlparse_ipv4_like_host"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.8,
+  "replay": "noproof replay bench/receipts/httpx/mutants/e63b6594f286-drop-fix.json",
+  "digest": "sha256:fde1c6679dc29a39f3c6e3d02b0b609e8a2bce6c49cf2092c24059d770dc4a2c"
+}

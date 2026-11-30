@@ -34,17 +34,20 @@ class Decision:
     preexisting: list[str] = field(default_factory=list)
 
 
-def split_green_failures(red: RunResult, green: RunResult, is_changed=lambda t: True):
+def split_green_failures(red: RunResult, green: RunResult, is_changed=lambda t: True, base: RunResult | None = None):
     """(failures that count, pre-existing failures).
 
     A failure on head is pre-existing when the diff did not edit that test and
-    it already failed on the base tree with the head's tests. Everything else
-    counts, including untouched tests that passed on base+tests (that is a
-    regression inside the changed file).
+    it already failed on the base side: on base+tests (RED) or, when RED never
+    reached it (a Go panic aborts the rest of the package), on the untouched
+    base tree of the regression run. Everything else counts, including
+    untouched tests that passed on base (a regression inside the changed file).
     """
     counted, pre = [], []
     for t in green.ids(*FAILING):
         r = red.tests.get(t)
+        if r is None and base is not None and not base.env_error:
+            r = base.tests.get(t)
         if not is_changed(t) and r is not None and r.status in FAILING:
             pre.append(t)
         else:
@@ -52,9 +55,10 @@ def split_green_failures(red: RunResult, green: RunResult, is_changed=lambda t: 
     return counted, pre
 
 
-def analyze_red_green(red: RunResult, green: RunResult, knows_kind: bool = True, is_changed=lambda t: True):
+def analyze_red_green(red: RunResult, green: RunResult, knows_kind: bool = True, is_changed=lambda t: True,
+                      base: RunResult | None = None):
     """Return (real, weak, green_failures, preexisting) test id lists."""
-    green_fail, pre = split_green_failures(red, green, is_changed)
+    green_fail, pre = split_green_failures(red, green, is_changed, base)
     real, weak = [], []
     for tid, r in red.tests.items():
         if r.status not in FAILING:
@@ -87,6 +91,13 @@ def decide_runs(
     regression_note: str | None,
     is_changed=lambda t: True,
 ) -> Decision:
+    if red.env_error and red.env_error.startswith("timeout") and not green.env_error and green.tests:
+        # The base tree hung while head finished: evidence of the bug (often an
+        # infinite loop), but not tied to one failing test.
+        green_fail, pre = split_green_failures(red, green, is_changed, reg_base)
+        if not green_fail:
+            return Decision("WEAK", [f"red run hit the {red.env_error.split()[-1]} timeout on base (a hang?) while "
+                                     "head passes; no single failing test to point at"], preexisting=pre)
     for label, run in (("red", red), ("green", green)):
         if run.env_error:
             return Decision("ENV-ERROR", [f"{label} run could not execute: {run.env_error}"])
@@ -95,7 +106,7 @@ def decide_runs(
     if not red.tests:
         return Decision("ENV-ERROR", ["no tests were collected on the base tree for the changed test files"])
 
-    real, weak, green_fail, pre = analyze_red_green(red, green, knows_kind, is_changed)
+    real, weak, green_fail, pre = analyze_red_green(red, green, knows_kind, is_changed, reg_base)
     if green_fail:
         kinds = {green.tests[t].kind for t in green_fail}
         red_could_not_load = any(r.kind in WEAK_KINDS for r in red.tests.values() if r.status in FAILING)

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T01:14:01Z",
+  "created": "2026-11-30T02:51:08Z",
   "repo": {
     "origin": "https://github.com/Textualize/rich"
   },
@@ -13,8 +13,8 @@
     "commit": "fe55a131c2780fa856464ad04d7d6dc8a1079b72"
   },
   "head": {
-    "ref": "c629aa392ce87b0528b5fd492ca1080c068dbdcc",
-    "commit": "c629aa392ce87b0528b5fd492ca1080c068dbdcc",
+    "ref": "c4f1c482539240a5d02c82452eaa148642766bac",
+    "commit": "c4f1c482539240a5d02c82452eaa148642766bac",
     "tree": "8d0ba5cbfd9bb8920afd216c2fefc3fa5b47a253"
   },
   "diff": {
@@ -31,17 +31,40 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "tests/test_columns.py": [
+      "render",
+      "test_render"
+    ],
+    "tests/test_table.py": [
+      "make_table",
+      "render_tables",
+      "test_columns_highlight_added_by_add_row",
+      "test_get_row_style",
+      "test_init_append_column",
+      "test_min_width",
+      "test_no_columns",
+      "test_not_renderable",
+      "test_padding_width",
+      "test_placement_table_box_elements",
+      "test_render_table",
+      "test_rich_measure",
+      "test_section",
+      "test_table_show_header_false_substitution",
+      "test_vertical_align_top"
+    ]
+  },
   "runner": {
     "name": "pytest",
-    "python": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-f8154690/bin/python",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python",
     "selected": "pytest"
   },
   "steps": {
     "red": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ibp89f2u/junit-red.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1kbheyuv/junit-red.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 7.14,
+      "duration_s": 0.37,
       "counts": {
         "passed": 22
       },
@@ -70,16 +93,16 @@
         "test_table::test_padding_width": {
           "status": "passed"
         },
-        "test_table::test_placement_table_box_elements[False-False-expected0]": {
+        "test_table::test_placement_table_box_elements[False-False-abbbbbcbbbbbbbbbcbbbbcbbbbbd\\n1Dec  2Skywalker2275M2375M 3\\n4May  5Solo     5275M5393M 6\\nijjjjjkjjjjjjjjjkjjjjkjjjjjl\\n7Dec  8Last Jedi8262M81333M9\\nqrrrrrsrrrrrrrrrsrrrrsrrrrrt\\n]": {
           "status": "passed"
         },
-        "test_table::test_placement_table_box_elements[False-True-expected2]": {
+        "test_table::test_placement_table_box_elements[False-True-abbbbbcbbbbbbbbbcbbbbcbbbbbd\\n1Dec  2Skywalker2275M2375M 3\\n4May  5Solo     5275M5393M 6\\nijjjjjkjjjjjjjjjkjjjjkjjjjjl\\n4Dec  5Last Jedi5262M51333M6\\nmnnnnnonnnnnnnnnonnnnonnnnnp\\n7MONTH8NICKNAME 8COST8GROSS9\\nqrrrrrsrrrrrrrrrsrrrrsrrrrrt\\n]": {
           "status": "passed"
         },
-        "test_table::test_placement_table_box_elements[True-False-expected1]": {
+        "test_table::test_placement_table_box_elements[True-False-abbbbbcbbbbbbbbbcbbbbcbbbbbd\\n1Month2Nickname 2Cost2Gross3\\nefffffgfffffffffgffffgfffffh\\n4Dec  5Skywalker5275M5375M 6\\n4May  5Solo     5275M5393M 6\\nijjjjjkjjjjjjjjjkjjjjkjjjjjl\\n7Dec  8Last Jedi8262M81333M9\\nqrrrrrsrrrrrrrrrsrrrrsrrrrrt\\n]": {
           "status": "passed"
         },
-        "test_table::test_placement_table_box_elements[True-True-expected3]": {
+        "test_table::test_placement_table_box_elements[True-True-abbbbbcbbbbbbbbbcbbbbcbbbbbd\\n1Month2Nickname 2Cost2Gross3\\nefffffgfffffffffgffffgfffffh\\n4Dec  5Skywalker5275M5375M 6\\n4May  5Solo     5275M5393M 6\\nijjjjjkjjjjjjjjjkjjjjkjjjjjl\\n4Dec  5Last Jedi5262M51333M6\\nmnnnnnonnnnnnnnnonnnnonnnnnp\\n7MONTH8NICKNAME 8COST8GROSS9\\nqrrrrrsrrrrrrrrrsrrrrsrrrrrt\\n]": {
           "status": "passed"
         },
         "test_table::test_render_table": {
@@ -109,10 +132,10 @@
       }
     },
     "green": {
-      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ibp89f2u/junit-green.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1kbheyuv/junit-green.xml -o junit_family=xunit1 tests/test_columns.py tests/test_table.py",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 5.43,
+      "duration_s": 0.36,
       "counts": {
         "passed": 22
       },
@@ -141,16 +164,16 @@
         "test_table::test_padding_width": {
           "status": "passed"
         },
-        "test_table::test_placement_table_box_elements[False-False-expected0]": {
+        "test_table::test_placement_table_box_elements[False-False-abbbbbcbbbbbbbbbcbbbbcbbbbbd\\n1Dec  2Skywalker2275M2375M 3\\n4May  5Solo     5275M5393M 6\\nijjjjjkjjjjjjjjjkjjjjkjjjjjl\\n7Dec  8Last Jedi8262M81333M9\\nqrrrrrsrrrrrrrrrsrrrrsrrrrrt\\n]": {
           "status": "passed"
         },
-        "test_table::test_placement_table_box_elements[False-True-expected2]": {
+        "test_table::test_placement_table_box_elements[False-True-abbbbbcbbbbbbbbbcbbbbcbbbbbd\\n1Dec  2Skywalker2275M2375M 3\\n4May  5Solo     5275M5393M 6\\nijjjjjkjjjjjjjjjkjjjjkjjjjjl\\n4Dec  5Last Jedi5262M51333M6\\nmnnnnnonnnnnnnnnonnnnonnnnnp\\n7MONTH8NICKNAME 8COST8GROSS9\\nqrrrrrsrrrrrrrrrsrrrrsrrrrrt\\n]": {
           "status": "passed"
         },
-        "test_table::test_placement_table_box_elements[True-False-expected1]": {
+        "test_table::test_placement_table_box_elements[True-False-abbbbbcbbbbbbbbbcbbbbcbbbbbd\\n1Month2Nickname 2Cost2Gross3\\nefffffgfffffffffgffffgfffffh\\n4Dec  5Skywalker5275M5375M 6\\n4May  5Solo     5275M5393M 6\\nijjjjjkjjjjjjjjjkjjjjkjjjjjl\\n7Dec  8Last Jedi8262M81333M9\\nqrrrrrsrrrrrrrrrsrrrrsrrrrrt\\n]": {
           "status": "passed"
         },
-        "test_table::test_placement_table_box_elements[True-True-expected3]": {
+        "test_table::test_placement_table_box_elements[True-True-abbbbbcbbbbbbbbbcbbbbcbbbbbd\\n1Month2Nickname 2Cost2Gross3\\nefffffgfffffffffgffffgfffffh\\n4Dec  5Skywalker5275M5375M 6\\n4May  5Solo     5275M5393M 6\\nijjjjjkjjjjjjjjjkjjjjkjjjjjl\\n4Dec  5Last Jedi5262M51333M6\\nmnnnnnonnnnnnnnnonnnnonnnnnp\\n7MONTH8NICKNAME 8COST8GROSS9\\nqrrrrrsrrrrrrrrrsrrrrsrrrrrt\\n]": {
           "status": "passed"
         },
         "test_table::test_render_table": {
@@ -184,45 +207,27 @@
         "tests"
       ],
       "base": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ibp89f2u/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1kbheyuv/junit-regression-base.xml -o junit_family=xunit1 tests",
         "tree": "base",
-        "exit_code": 1,
-        "duration_s": 32.32,
+        "exit_code": 0,
+        "duration_s": 5.21,
         "counts": {
-          "passed": 922,
-          "failed": 7,
+          "passed": 929,
           "skipped": 25
         }
       },
       "head": {
-        "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-f8154690/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-ibp89f2u/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "command": "/home/kutu/patlayan/_depolar/venvs/rich-1c5e03eb32-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-1kbheyuv/junit-regression-head.xml -o junit_family=xunit1 tests",
         "tree": "head",
-        "exit_code": 1,
-        "duration_s": 43.58,
+        "exit_code": 0,
+        "duration_s": 5.2,
         "counts": {
-          "passed": 923,
-          "failed": 7,
+          "passed": 930,
           "skipped": 25
         }
       },
-      "failing_on_base": [
-        "test_card::test_card_render",
-        "test_syntax::test_option_no_wrap",
-        "test_syntax::test_python_render",
-        "test_syntax::test_python_render_indent_guides",
-        "test_syntax::test_python_render_simple",
-        "test_syntax::test_python_render_simple_passing_lexer_instance",
-        "test_syntax::test_syntax_highlight_ranges"
-      ],
-      "failing_on_head": [
-        "test_card::test_card_render",
-        "test_syntax::test_option_no_wrap",
-        "test_syntax::test_python_render",
-        "test_syntax::test_python_render_indent_guides",
-        "test_syntax::test_python_render_simple",
-        "test_syntax::test_python_render_simple_passing_lexer_instance",
-        "test_syntax::test_syntax_highlight_ranges"
-      ]
+      "failing_on_base": [],
+      "failing_on_head": []
     }
   },
   "verdict": "NO-PROOF",
@@ -230,7 +235,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 94.83,
+  "duration_s": 11.74,
   "replay": "noproof replay bench/receipts/rich/mutants/1c5e03eb3202-empty-assert.json",
-  "digest": "sha256:fcbd25676743cb8d3efd0e97652999f10e2ff720f101916dca396d799ff21a61"
+  "digest": "sha256:7f9c198f2c1cc23b6ab78f2ab6e224929251dbcfaa1ed0bfff572e746c534013"
 }

@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:37:55Z",
+  "created": "2026-11-30T02:34:42Z",
   "repo": {
     "origin": "https://github.com/spf13/cobra"
   },
@@ -30,6 +30,12 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "command_test.go": [
+      "TestChildFlagShadowsParentPersistentFlag",
+      "TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +45,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 1.82,
+      "duration_s": 0.5,
       "counts": {
         "passed": 218,
         "failed": 2
@@ -47,11 +53,13 @@
       "tests": {
         "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestChildFlagShadowsParentPersistentFlag\n    command_test.go:732: InheritedFlags should not contain shadowed flag \"intf\"\n    command_test.go:735: LocalFlags expected to contain \"intf\", got \"nil\"\n--- FAIL: TestChildFlagShadowsParentPersistentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "child foo usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n        \n        \n        Got:\n        Usage:\n          parent child [flags]\n        \n        Flags:\n              --baz    child baz usage\n          -h, --help   help for child\n        \n        Global Flags:\n              --bar   parent bar usage\n              --foo   parent foo usage\n        \n--- FAIL: TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag (0.00s)"
         },
         "github.com/spf13/cobra::TestActiveHelpAlone": {
           "status": "passed"
@@ -119,7 +127,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 1.68,
+      "duration_s": 0.51,
       "counts": {
         "passed": 220
       },
@@ -200,7 +208,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 1.67,
+        "duration_s": 0.52,
         "counts": {
           "passed": 218,
           "skipped": 1
@@ -210,7 +218,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 0.72,
+        "duration_s": 0.22,
         "counts": {
           "passed": 220
         }
@@ -227,7 +235,7 @@
     "github.com/spf13/cobra::TestChildFlagShadowsParentPersistentFlag",
     "github.com/spf13/cobra::TestHelpCommandExecutedOnChildWithFlagThatShadowsParentFlag"
   ],
-  "duration_s": 6.14,
+  "duration_s": 1.82,
   "replay": "noproof replay bench/receipts/cobra/22b617914c88.json",
-  "digest": "sha256:b17a43bbba93f594ecffeb39eeca9cee7580f7b4df3524d26a67b034692292cb"
+  "digest": "sha256:e5b048e05f8242fc4aef3fc7bfd2af4c90d732cdb8da0e41b454360c9dd32eab"
 }

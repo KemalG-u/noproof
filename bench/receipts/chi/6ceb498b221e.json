@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-29T23:52:05Z",
+  "created": "2026-11-30T02:02:35Z",
   "repo": {
     "origin": "https://github.com/go-chi/chi"
   },
@@ -30,6 +30,11 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "mux_test.go": [
+      "TestMuxFind"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -39,7 +44,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 1,
-      "duration_s": 3.5,
+      "duration_s": 4.13,
       "counts": {
         "passed": 59,
         "failed": 1
@@ -47,7 +52,8 @@
       "tests": {
         "github.com/go-chi/chi/v5::TestMuxFind": {
           "status": "failed",
-          "kind": "assert"
+          "kind": "assert",
+          "message": "=== RUN   TestMuxFind\n    mux_test.go:1903: expecting to find pattern /users/{id} for route: GET /users/1\n--- FAIL: TestMuxFind (0.00s)"
         },
         "github.com/go-chi/chi/v5::TestCustomHTTPMethod": {
           "status": "passed"
@@ -115,7 +121,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 3.81,
+      "duration_s": 4.32,
       "counts": {
         "passed": 60
       },
@@ -193,7 +199,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 2.96,
+        "duration_s": 9.59,
         "counts": {
           "passed": 60
         }
@@ -202,7 +208,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 4.71,
+        "duration_s": 2.72,
         "counts": {
           "passed": 60
         }
@@ -218,7 +224,7 @@
   "proving_tests": [
     "github.com/go-chi/chi/v5::TestMuxFind"
   ],
-  "duration_s": 15.08,
+  "duration_s": 20.91,
   "replay": "noproof replay bench/receipts/chi/6ceb498b221e.json",
-  "digest": "sha256:515f884654bd20a226b05a148ee3cdaf0f2c205d2bfa422ebc5d587f22364436"
+  "digest": "sha256:c4365c12773920d3feaa3734f5523e1ea0c252d3e6a5fc1dd3bc3c2ea50a8312"
 }

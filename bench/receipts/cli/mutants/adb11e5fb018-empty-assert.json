@@ -4,7 +4,7 @@
     "name": "noproof",
     "version": "0.1.0"
   },
-  "created": "2026-11-30T00:00:19Z",
+  "created": "2026-11-30T02:55:07Z",
   "repo": {
     "origin": "https://github.com/urfave/cli"
   },
@@ -13,8 +13,8 @@
     "commit": "21cdbfd4a43caeca4ceab1b16b0e3e1a43dc47fc"
   },
   "head": {
-    "ref": "9a3b806ee6ba518a6c4b59737baf22b892dc4b05",
-    "commit": "9a3b806ee6ba518a6c4b59737baf22b892dc4b05",
+    "ref": "cf1cb2b86b920be72a8298dd9b0fdd233c98237d",
+    "commit": "cf1cb2b86b920be72a8298dd9b0fdd233c98237d",
     "tree": "81e3065329a15a618ceb5f93637c5e8a5d9d9a13"
   },
   "diff": {
@@ -31,6 +31,13 @@
     },
     "tamper": []
   },
+  "changed_tests": {
+    "flag_ext_test.go": [
+      "TestExtFlagMutuallyExclusiveFlagWins",
+      "TestExtFlagParentFlagWins",
+      "TestExtFlagRootAndSubcommand"
+    ]
+  },
   "runner": {
     "name": "go",
     "selected": "go"
@@ -40,7 +47,7 @@
       "command": "go test -json -count=1 .",
       "tree": "base+tests",
       "exit_code": 0,
-      "duration_s": 7.97,
+      "duration_s": 4.6,
       "counts": {
         "passed": 1615,
         "skipped": 5
@@ -112,7 +119,7 @@
       "command": "go test -json -count=1 .",
       "tree": "head",
       "exit_code": 0,
-      "duration_s": 8.06,
+      "duration_s": 4.47,
       "counts": {
         "passed": 1615,
         "skipped": 5
@@ -188,7 +195,7 @@
         "command": "go test -json -count=1 .",
         "tree": "base",
         "exit_code": 0,
-        "duration_s": 9.43,
+        "duration_s": 4.6,
         "counts": {
           "passed": 1611,
           "skipped": 5
@@ -198,7 +205,7 @@
         "command": "go test -json -count=1 .",
         "tree": "head",
         "exit_code": 0,
-        "duration_s": 1.89,
+        "duration_s": 1.26,
         "counts": {
           "passed": 1615,
           "skipped": 5
@@ -213,7 +220,7 @@
     "changed tests already pass without the fix: the test never shows the bug"
   ],
   "proving_tests": [],
-  "duration_s": 27.88,
+  "duration_s": 15.3,
   "replay": "noproof replay bench/receipts/cli/mutants/adb11e5fb018-empty-assert.json",
-  "digest": "sha256:06c5fdc779adf2fb1844e317dcfd5e4e226ed93910d43d959fb8e9360b7e72c8"
+  "digest": "sha256:d77f582df9bb2ed2b31ae68a2a2b0d5ccb4cb14e2173497c1e7b5320270b63c1"
 }

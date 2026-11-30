@@ -139,6 +139,24 @@ class TestDecide(unittest.TestCase):
         d = decide_runs(run({"t": ("error", "import")}), run({"t": ("error", "import")}), None, None, True, None)
         self.assertEqual(d.verdict, "ENV-ERROR")
 
+    def test_untouched_failure_missing_from_red_uses_base_run(self):
+        red = run({"t": ("failed", "assert")})  # red aborted before "env" ran
+        green = run({"t": ("passed",), "env": ("failed", "assert")})
+        changed = lambda tid: tid == "t"
+        d = decide_runs(red, green, run({"env": ("failed", "assert")}), run({"env": ("failed", "assert")}), True, None,
+                        changed)
+        self.assertEqual((d.verdict, d.preexisting), ("PROVEN", ["env"]))
+        d = decide_runs(red, green, run({"env": ("passed",)}), run({"env": ("failed", "assert")}), True, None, changed)
+        self.assertEqual(d.verdict, "NO-PROOF")
+
+    def test_red_timeout_with_green_passing_is_weak(self):
+        red = run({})
+        red.env_error = "timeout after 900s"
+        d = decide_runs(red, run({"t": ("passed",)}), None, None, True, None)
+        self.assertEqual(d.verdict, "WEAK")
+        d = decide_runs(red, run({"t": ("failed", "assert")}), None, None, True, None)
+        self.assertEqual(d.verdict, "ENV-ERROR")
+
     def test_disappeared_is_reported_not_fatal(self):
         d = decide_runs(run({"t": ("failed", "assert")}), run({"t": ("passed",)}),
                         run({"old": ("passed",)}), run({}), True, None)

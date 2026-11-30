@@ -1,0 +1,84 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:11:18Z",
+  "repo": {
+    "origin": "https://github.com/Textualize/rich"
+  },
+  "base": {
+    "ref": "19c67b9a3479841e9133bea94607c89ee931d3fc",
+    "commit": "19c67b9a3479841e9133bea94607c89ee931d3fc"
+  },
+  "head": {
+    "ref": "98f52cacd19a782acdca31c285fd8d19f59b992b",
+    "commit": "98f52cacd19a782acdca31c285fd8d19f59b992b",
+    "tree": "cf22384d74e5168957c943827fc0ce3c813a582e"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_markdown.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/rich-7ef2d05ca8-32f9c47e/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/rich-7ef2d05ca8-32f9c47e/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-eivdt1p6/junit-green.xml -o junit_family=xunit1 tests/test_markdown.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 0.94,
+      "counts": {
+        "passed": 7,
+        "failed": 1
+      },
+      "tests": {
+        "test_markdown::test_inline_code": {
+          "status": "passed"
+        },
+        "test_markdown::test_inline_code_in_table_cells": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert '\\n\\x1b[36m  ...    \\x1b[0m\\n' == '\\n\\x1b[36m  ...    \\x1b[0m\\n'\n  \n  Skipping 110 identical leading characters in diff, use -v to show\n  - 36m #x1B[0m#x1B[38;2;248;248;242;48;2;39;40;34mprint#x1B[0m#x1B[38;2;248;248;242;48;2;39;40;34m(#x1B[0m#x1B[38;2;230;219;116;48;2;39;40;34m'#x1B[0m#x1B[38;2;230;219;116;48;2;39;40;34mhello#x1B[0m#x1B[38;2;230;219;116;48;2;39;40;34m'#x1B[0m#x1B[38;2;248;248;242;48;2;39;40;34m)#x1B[0m#x1B[38;2;248;248;242;48;2;39;40;34m;#x1B[0m#x1B[36m #"
+        },
+        "test_markdown::test_inline_styles_in_table": {
+          "status": "passed"
+        },
+        "test_markdown::test_inline_styles_with_justification": {
+          "status": "passed"
+        },
+        "test_markdown::test_markdown_render": {
+          "status": "passed"
+        },
+        "test_markdown::test_markdown_table": {
+          "status": "passed"
+        },
+        "test_markdown::test_partial_table": {
+          "status": "passed"
+        },
+        "test_markdown::test_table_with_empty_cells": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: test_markdown::test_inline_code_in_table_cells"
+  ],
+  "proving_tests": [],
+  "duration_s": 1.47,
+  "replay": "noproof replay bench/receipts/rich/mutants/7ef2d05ca8aa-drop-fix.json",
+  "digest": "sha256:0f730e1091362caf843e1544f84482ff9bccd0ede5152f023e65961e3f5ab3bb"
+}

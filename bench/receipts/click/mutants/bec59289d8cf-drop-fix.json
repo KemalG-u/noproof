@@ -1,0 +1,341 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-30T02:34:02Z",
+  "repo": {
+    "origin": "https://github.com/pallets/click"
+  },
+  "base": {
+    "ref": "916883afad450c0c9bbc4212817900949131adbd",
+    "commit": "916883afad450c0c9bbc4212817900949131adbd"
+  },
+  "head": {
+    "ref": "6144c46639402f7713eefc069917008d55a9cbe9",
+    "commit": "6144c46639402f7713eefc069917008d55a9cbe9",
+    "tree": "78468b2017eea2d4ab34701fb5f57b092d418300"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_basic.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python",
+    "selected": "pytest"
+  },
+  "steps": {
+    "green": {
+      "command": "/home/kutu/patlayan/_depolar/venvs/click-bec59289d8-d8b9d6ab/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=/home/kutu/patlayan/_gecici/noproof/tmp/noproof-jfon5wv7/junit-green.xml -o junit_family=xunit1 tests/test_basic.py",
+      "tree": "head",
+      "exit_code": 1,
+      "duration_s": 0.42,
+      "counts": {
+        "passed": 91,
+        "failed": 2
+      },
+      "tests": {
+        "tests.test_basic::test_basic_functionality": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_basic_group": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[0-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[1-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[f-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[false-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[n-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[no-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[off-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[on-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[t-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[true-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[y-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_conversion[yes-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_flag[False-args2-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_flag[False-args3-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_flag[None-args4-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_flag[None-args5-None]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_flag[True-args0-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_flag[True-args1-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args0-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args1-False-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args10-None-None]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args11-Sentinel.UNSET-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args2-None-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args3-Sentinel.UNSET-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args4-True-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args5-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args6-None-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args7-Sentinel.UNSET-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args8-True-True]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_boolean_switch[args9-False-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_choice_argument": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_choice_argument_custom_type": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_choice_argument_enum": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_choice_argument_none": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_choice_argument_optional_metavar": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_choice_option": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_datetime_argument_optional_metavar": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_datetime_option_custom": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_datetime_option_default": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_evaluation_order": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_file_lazy_mode": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_file_option": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[ \\u1555( \\u141b )\\u1557 -args14- \\u1555( \\u141b )\\u1557 ]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[12.3-args20-12.3]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[42-args19-42]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[False-args18-False]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[False-args2-upper]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[False-args3-lower]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[None-args15-None]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[None-args4-upper]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[None-args5-lower]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[Sentinel.UNSET-args16-None]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[Sentinel.UNSET-args6-upper]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[Sentinel.UNSET-args7-lower]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[True-args0-upper]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[True-args1-lower]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[True-args17-upper]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[True-args8-lower]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[True-args9-upper]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[lOwEr-args13-lOwEr]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[lower-args11-lower]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[uPPer-args12-uPPer]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_flag_value_dual_options[upper-args10-upper]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_float_option[--f=23.5-F:[23.5]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_float_option[--f=x-Error: Invalid value for '--f': 'x' is not a valid float.]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_float_option[args0-F:[42.0]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_group_commands_dict": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_group_from_list": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_help_invalid_default": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_hidden_command": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_hidden_group": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_hidden_option": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_int_option[args0-I:[84]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_int_option[args1-I:[46]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_int_option[args2-Error: Invalid value for '--i': 'x' is not a valid integer.]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_path_option": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_repr": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_required_option": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_return_values": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_string_option[args0-S:[no value]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_string_option[args1-S:[42]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_string_option[args2-Error: Option '--s' requires an argument.]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_string_option[args3-S:[]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_string_option[args4-S:[\\u2603]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_summary_line": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_uuid_option[args0-U:[ba122011-349f-423b-873b-9d6a79c688ab]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_uuid_option[args1-U:[821592c1-c50e-4971-9cd6-e89dc6832f86]]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_uuid_option[args2-Error: Invalid value for '--u': 'x' is not a valid UUID.]": {
+          "status": "passed"
+        },
+        "tests.test_basic::test_version_option_ambiguous_import_name_errors": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert 'multiple installed distributions' in \"'plug' is not installed. Try passing 'package_name' instead.\"\nrunner = <click.testing.CliRunner object at 0x76a35cd9bb60>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76a35bf561e0>\n\n    def test_version_option_ambiguous_import_name_errors(runner, monkeypatch):\n        \"\"\"When an import name maps to multiple installed distributions, the\n        user must disambiguate. The error names the candidates.\n        \"\"\"\n        import importlib.m"
+        },
+        "tests.test_basic::test_version_option_resolves_import_name_to_distribution": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert 1 == 0\n +  where 1 = <Result RuntimeError(\"'PIL' is not installed. Try passing 'package_name' instead.\")>.exit_code\nrunner = <click.testing.CliRunner object at 0x76a35bf56780>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76a35bf56bd0>\n\n    def test_version_option_resolves_import_name_to_distribution(runner, monkeypatch):\n        \"\"\"When ``package_name`` (detected or passed) is an import name that\n        differs from its installed distribution name (``PIL`` vs ``Pillow``),\n "
+        },
+        "tests.test_basic::test_version_option_unknown_package_errors": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_basic::test_version_option_ambiguous_import_name_errors, tests.test_basic::test_version_option_resolves_import_name_to_distribution"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.58,
+  "replay": "noproof replay bench/receipts/click/mutants/bec59289d8cf-drop-fix.json",
+  "digest": "sha256:15891a330b215e36f8980c7788dccb5c3ac2ae6a4ed288b993f59dd9f1a9cd3d"
+}
