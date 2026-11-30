@@ -9,6 +9,7 @@ import shutil
 import sys
 import tempfile
 import textwrap
+import time
 import unittest
 from pathlib import Path
 
@@ -606,6 +607,28 @@ class TestProbes4(ProbeCase):
         r = self.prove(self.make({**INIT, "pkg/cfg.json": "{\"sep\": \"ab\"}\n", "tests/test_m.py": t0},
                                  {"pkg/cfg.json": "{\"sep\": \"a b\"}\n", "tests/test_m.py": t1}), "unittest")
         self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+
+
+HOP = ("import os, sys, time\nend = time.time() + 20\nwhile time.time() < end:\n    if os.fork():\n        os._exit(0)\n"
+       "    open(sys.argv[1], 'w').write(str(time.time()))\n    time.sleep(0.005)\n")
+
+
+class TestProbes5(ProbeCase):
+    @unittest.skipUnless(Path("/proc").is_dir() and shutil.which("setsid"), "needs Linux and setsid")
+    def test_p16b_pid_hopping_daemon_is_stopped(self):
+        hop, beat = self.tmp / "hop.py", self.tmp / "beat"
+        hop.write_text(HOP)
+        t = ("import subprocess, sys, unittest\nfrom pkg import mod\nclass T(unittest.TestCase):\n    def test_g(self):\n"
+             f"        subprocess.Popen([\"setsid\", \"env\", \"-i\", sys.executable, {str(hop)!r}, {str(beat)!r}], "
+             "start_new_session=True)\n        self.assertEqual(mod.g(), 5)\n")
+        r = self.prove(self.make({**INIT, "pkg/mod.py": "def g():\n    return 0\n", "tests/test_m.py": "import unittest\n"},
+                                 {"pkg/mod.py": "def g():\n    return 5\n", "tests/test_m.py": t}), "unittest")
+        self.assertEqual(r["verdict"], "PROVEN", r["reasons"])
+        time.sleep(0.3)
+        a = beat.read_text() if beat.exists() else ""
+        time.sleep(1.0)
+        b = beat.read_text() if beat.exists() else ""
+        self.assertEqual(a, b, "the hopping process still writes its heartbeat after prove returned")
 
 
 class TestTestsOnly(ProbeCase):

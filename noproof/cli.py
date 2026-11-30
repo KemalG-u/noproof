@@ -161,4 +161,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    # Only the command line (and the GitHub Action, which runs it) adopts
+    # orphaned test processes; see runners.enable_subreaper.
+    from noproof.runners import enable_subreaper
+    enable_subreaper()
     return args.func(args)

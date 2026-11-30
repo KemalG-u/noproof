@@ -109,68 +109,124 @@ class Runner:
         return {"name": self.name}
 
 
-_SUBREAPER: bool | None = None
+_SUBREAPER = False
 
 
-def _become_subreaper() -> bool:
-    """On Linux, adopt orphaned descendants (PR_SET_CHILD_SUBREAPER), so a
-    process that a test detaches with setsid/double fork stays our descendant
-    and can be found by parent id."""
+def enable_subreaper() -> bool:
+    """Make this process a child subreaper (Linux PR_SET_CHILD_SUBREAPER), so
+    a process a test detaches with setsid or a double fork is re-parented to
+    noproof instead of init and the descendant walk still finds it.
+
+    Called by the CLI (and so by the GitHub Action) only: it changes how the
+    whole process treats orphans, which a library caller may not want."""
     global _SUBREAPER
-    if _SUBREAPER is None:
-        _SUBREAPER = False
-        if os.uname().sysname == "Linux" if hasattr(os, "uname") else False:
-            try:
-                import ctypes
-                libc = ctypes.CDLL(None, use_errno=True)
-                _SUBREAPER = libc.prctl(36, 1, 0, 0, 0) == 0  # PR_SET_CHILD_SUBREAPER
-            except (OSError, AttributeError):
-                _SUBREAPER = False
+    if not _SUBREAPER and Path("/proc/self/stat").exists():
+        try:
+            import ctypes
+            libc = ctypes.CDLL(None, use_errno=True)
+            _SUBREAPER = libc.prctl(36, 1, 0, 0, 0) == 0  # PR_SET_CHILD_SUBREAPER
+        except (OSError, AttributeError):
+            _SUBREAPER = False
     return _SUBREAPER
 
 
-def _children() -> dict[int, list[int]]:
-    kids: dict[int, list[int]] = {}
+def _proc_table() -> dict[int, tuple[int, str]]:
+    """pid -> (ppid, start time) for every process in /proc."""
+    table: dict[int, tuple[int, str]] = {}
     for d in Path("/proc").iterdir():
         if not d.name.isdigit():
             continue
         try:
-            stat = (d / "stat").read_text()
-        except OSError:
+            rest = (d / "stat").read_text().rsplit(")", 1)[1].split()
+        except (OSError, IndexError):
             continue
-        ppid = int(stat.rsplit(")", 1)[1].split()[1])
-        kids.setdefault(ppid, []).append(int(d.name))
-    return kids
+        table[int(d.name)] = (int(rest[1]), rest[19])  # ppid, starttime (fields 4 and 22)
+    return table
 
 
-def _descendants(root: int) -> list[int]:
-    kids, out, todo = _children(), [], [root]
+def _descendants(root: int, table: dict[int, tuple[int, str]] | None = None) -> dict[int, str]:
+    """pid -> start time of every descendant of ``root``."""
+    table = _proc_table() if table is None else table
+    kids: dict[int, list[int]] = {}
+    for pid, (ppid, _) in table.items():
+        kids.setdefault(ppid, []).append(pid)
+    out, todo = {}, [root]
     while todo:
         for c in kids.get(todo.pop(), []):
-            out.append(c)
+            out[c] = table[c][1]
             todo.append(c)
     return out
 
 
-def _kill_new_descendants(before: set[int]) -> None:
-    """Kill every descendant of this process that did not exist before the run
-    (repeat: a dying process can still fork), then collect the zombies."""
+def _start_time(pid: int) -> str | None:
+    try:
+        return (Path("/proc") / str(pid) / "stat").read_text().rsplit(")", 1)[1].split()[19]
+    except (OSError, IndexError):
+        return None
+
+
+def _kill_exact(pid: int, start: str) -> None:
+    """SIGKILL ``pid`` only if it is still the process that started at
+    ``start``: through a pidfd where the kernel has one (the pid cannot be
+    reused while the fd is open), else a plain kill after the same check."""
+    fd = None
+    try:
+        fd = os.pidfd_open(pid)
+    except (AttributeError, OSError):
+        fd = None
+    try:
+        if _start_time(pid) != start:
+            return  # gone, or the pid now belongs to another process
+        if fd is not None and hasattr(signal, "pidfd_send_signal"):
+            signal.pidfd_send_signal(fd, signal.SIGKILL)
+        else:
+            os.kill(pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError, OSError):
+        pass
+    finally:
+        if fd is not None:
+            os.close(fd)
+
+
+def _stat(pid: int) -> tuple[int, str] | None:
+    try:
+        rest = (Path("/proc") / str(pid) / "stat").read_text().rsplit(")", 1)[1].split()
+        return int(rest[1]), rest[19]
+    except (OSError, IndexError, ValueError):
+        return None
+
+
+def _kill_new_descendants(before: dict[int, str], budget: float = 2.0) -> None:
+    """Kill every descendant of this process that was not there before the run,
+    pass after pass, until a pass finds none or ``budget`` seconds are spent,
+    collecting zombies. After one full scan, a pass reads /proc/<pid>/stat only
+    for new pids and for pids whose parent died (they were re-parented), so
+    it is fast enough to catch a process that keeps forking and exiting; one
+    that still outruns it survives."""
     me = os.getpid()
-    for _ in range(5):
-        new = [p for p in _descendants(me) if p not in before]
+    deadline = time.monotonic() + budget
+    table = _proc_table()
+    while True:
+        live = {int(n) for n in os.listdir("/proc") if n.isdigit()}
+        for pid in [p for p in table if p not in live]:
+            del table[pid]
+        for pid in live:
+            if pid not in table or table[pid][0] not in table:
+                st = _stat(pid)
+                if st is not None:
+                    table[pid] = st
+        new = {p: st for p, st in _descendants(me, table).items() if before.get(p) != st}
         if not new:
             return
-        for p in new:
-            try:
-                os.kill(p, signal.SIGKILL)
-            except (ProcessLookupError, PermissionError, OSError):
-                pass
+        for p, st in new.items():
+            _kill_exact(p, st)
         for p in new:
             try:
                 os.waitpid(p, os.WNOHANG)
             except (ChildProcessError, OSError):
                 pass
-        time.sleep(0.05)
+        if time.monotonic() > deadline:
+            return
 
 
 def _reap(marker: str, pgid: int | None) -> None:
@@ -208,10 +264,13 @@ def run_process(cmd: list[str], cwd: Path, ctx: Context, env_extra: dict | None 
     worktree root, so one run cannot see files an earlier run left in a temp
     dir found through TMPDIR (a hard-coded ``/tmp`` path is not isolated). It
     runs in a new session. When it ends or times out, its process group is
-    killed and, on Linux, where noproof is a child subreaper, every process
-    that descends from noproof and did not exist before the run, also one that
-    called setsid or cleared its environment; processes carrying the run's
-    NOPROOF_RUN marker are killed as a second net.
+    killed and, on Linux, every process that descends from noproof and did not
+    exist before the run (pass after pass, up to about 2 s, by pidfd where
+    available). When the CLI made noproof a child subreaper this includes
+    processes that called setsid or cleared their environment. Processes
+    carrying the run's NOPROOF_RUN marker are killed as a second net. Best
+    effort: a process that outruns the passes by re-forking, or one started
+    through an outside daemon (docker, systemd, at), can survive.
     """
     env = dict(os.environ)
     env.update(ctx.env)
@@ -224,8 +283,8 @@ def run_process(cmd: list[str], cwd: Path, ctx: Context, env_extra: dict | None 
     marker = f"{os.getpid()}-{time.monotonic_ns()}"
     env["NOPROOF_RUN"] = marker
     posix = os.name == "posix"
-    linux = Path("/proc/self/stat").exists() and _become_subreaper()
-    before = set(_descendants(os.getpid())) if linux else set()
+    linux = Path("/proc/self/stat").exists()
+    before = _descendants(os.getpid()) if linux else {}
     t0 = time.monotonic()
     # Output goes to files, not pipes: a server the tests leave running would
     # hold a pipe open and make the read wait for the whole timeout.
@@ -259,7 +318,7 @@ def run_process(cmd: list[str], cwd: Path, ctx: Context, env_extra: dict | None 
             if proc.poll() is None:
                 proc.kill()
             if linux:
-                _kill_new_descendants(before | {proc.pid})
+                _kill_new_descendants(before)
             try:
                 proc.wait(timeout=10)
             except subprocess.TimeoutExpired:
