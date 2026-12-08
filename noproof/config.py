@@ -54,7 +54,10 @@ def load(repo: Path) -> Config:
         if key in data:
             setattr(cfg, key, str(data[key]))
     if "timeout" in data:
-        cfg.timeout = int(data["timeout"])
+        try:
+            cfg.timeout = int(data["timeout"])
+        except (TypeError, ValueError) as e:
+            raise ConfigError(f".noproof.toml: timeout must be an integer, got {data['timeout']!r}") from e
     if "regression" in data:
         cfg.regression = bool(data["regression"])
     if "test_globs" in data:
