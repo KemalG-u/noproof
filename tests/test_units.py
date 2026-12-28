@@ -157,6 +157,17 @@ class TestDecide(unittest.TestCase):
         d = decide_runs(run({"t": ("passed",)}), run({"t": ("passed",)}), run({}), run({}), True, None)
         self.assertEqual(d.verdict, "NO-PROOF")
 
+    def test_skipped_changed_tests_are_not_reported_as_passing(self):
+        changed = lambda t: t != "other"
+        skipped = run({"t": ("skipped",), "other": ("passed",)})
+        d = decide_runs(skipped, skipped, None, None, True, None, changed)
+        self.assertEqual(d.verdict, "NO-PROOF")
+        self.assertIn("skipped here", d.reasons[0])
+        self.assertNotIn("pass without the fix", d.reasons[0])
+        mixed = run({"t": ("skipped",), "t2": ("passed",)})
+        d = decide_runs(mixed, mixed, None, None, True, None, changed)
+        self.assertIn("pass without the fix", d.reasons[0])
+
     def test_green_import_error_is_env(self):
         d = decide_runs(run({"t": ("error", "import")}), run({"t": ("error", "import")}), None, None, True, None)
         self.assertEqual(d.verdict, "ENV-ERROR")
