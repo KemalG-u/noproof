@@ -1,0 +1,77 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:46:04Z",
+  "repo": {
+    "origin": "https://github.com/lmfit/lmfit-py"
+  },
+  "base": {
+    "ref": "d927d36404def3ad497eca42bc5ea7c23f0623a8",
+    "commit": "d927d36404def3ad497eca42bc5ea7c23f0623a8"
+  },
+  "head": {
+    "ref": "f9aea208305d1168017ff78b40ebcc822d7e9ebf",
+    "commit": "f9aea208305d1168017ff78b40ebcc822d7e9ebf",
+    "tree": "9ae32383dade575884f016ea0b162c651e28b1d5"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M lmfit/minimizer.py"
+      ],
+      "test": [
+        "M tests/test_bounded_jacobian.py"
+      ],
+      "docs": [
+        "M doc/whatsnew.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_bounded_jacobian.py": [
+      "test_jacobian_does_not_modify_the_input_array",
+      "test_jacobian_read_only_array"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "lmfit-f9aea20830-be340353"
+  },
+  "steps": {
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_bounded_jacobian.py",
+      "tree": "t1/lmfit",
+      "exit_code": 4,
+      "duration_s": 3.98,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '<tmp>/t1/lmfit/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    import lmfit\nlmfit/__init__.py:45: in <module>\n    from lmfit.version import version as __version__\nE   ModuleNotFoundError: No module named 'lmfit.version'\n",
+      "tests": {}
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_bounded_jacobian.py",
+      "tree": "t2/lmfit",
+      "exit_code": 4,
+      "duration_s": 4.34,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '<tmp>/t2/lmfit/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    import lmfit\nlmfit/__init__.py:45: in <module>\n    from lmfit.version import version as __version__\nE   ModuleNotFoundError: No module named 'lmfit.version'\n",
+      "tests": {}
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "red run could not execute: pytest exited 4 (internal or usage error)"
+  ],
+  "proving_tests": [],
+  "duration_s": 8.7,
+  "replay": "noproof replay bench/receipts/lmfit/f9aea208305d.json",
+  "digest": "sha256:8717953bd1564c001617aa7566a26571147df03dae7490423011449f6e4a2ef7"
+}

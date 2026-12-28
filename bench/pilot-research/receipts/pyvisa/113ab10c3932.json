@@ -1,0 +1,58 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:37Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "d9b60baf70255c4fc7af1e55ea5ef847ef5b9ee5",
+    "commit": "d9b60baf70255c4fc7af1e55ea5ef847ef5b9ee5"
+  },
+  "head": {
+    "ref": "113ab10c3932a1e3bf512806b261912e23b3d8d8",
+    "commit": "113ab10c3932a1e3bf512806b261912e23b3d8d8",
+    "tree": "b8f54dda7cad21b0fecd9fdccb756a4b850efd2a"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pyvisa/resources/messagebased.py",
+        "M pyvisa/testsuite/keysight_assisted_tests/messagebased_resource_utils.py",
+        "M pyvisa/util.py"
+      ],
+      "test": [
+        "M pyvisa/testsuite/keysight_assisted_tests/test_resource_manager.py",
+        "M pyvisa/testsuite/keysight_assisted_tests/test_tcpip_resources.py",
+        "M pyvisa/testsuite/test_util.py"
+      ],
+      "docs": [
+        "M CHANGES",
+        "M docs/source/introduction/communication.rst"
+      ],
+      "ci": [
+        "M .github/workflows/ci.yml"
+      ]
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "pyvisa/testsuite/keysight_assisted_tests/test_resource_manager.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: pyvisa/testsuite/keysight_assisted_tests/test_resource_manager.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.01,
+  "replay": "noproof replay bench/receipts/pyvisa/113ab10c3932.json",
+  "digest": "sha256:9139a0b156b10fa5022d41e621f2a0dd7acddb71ab8cd031f108fd5dbac4356e"
+}

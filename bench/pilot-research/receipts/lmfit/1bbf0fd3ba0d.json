@@ -1,0 +1,76 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:46:15Z",
+  "repo": {
+    "origin": "https://github.com/lmfit/lmfit-py"
+  },
+  "base": {
+    "ref": "1c7f6be3d7c76a227018c22f4d8a9bfd51d05fcd",
+    "commit": "1c7f6be3d7c76a227018c22f4d8a9bfd51d05fcd"
+  },
+  "head": {
+    "ref": "1bbf0fd3ba0d354fd7c7cc97bc67b58b242f3f0e",
+    "commit": "1bbf0fd3ba0d354fd7c7cc97bc67b58b242f3f0e",
+    "tree": "6f7199b30f0c33ba4dbffe197927ed3eaa571681"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M lmfit/models.py"
+      ],
+      "test": [
+        "M tests/test_stepmodel.py"
+      ],
+      "docs": [
+        "M doc/whatsnew.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_stepmodel.py": [
+      "test_rectangle_guess_away_from_zero"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "lmfit-1bbf0fd3ba-be340353"
+  },
+  "steps": {
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_stepmodel.py",
+      "tree": "t1/lmfit",
+      "exit_code": 4,
+      "duration_s": 4.39,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '<tmp>/t1/lmfit/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    import lmfit\nlmfit/__init__.py:45: in <module>\n    from lmfit.version import version as __version__\nE   ModuleNotFoundError: No module named 'lmfit.version'\n",
+      "tests": {}
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_stepmodel.py",
+      "tree": "t2/lmfit",
+      "exit_code": 4,
+      "duration_s": 4.44,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '<tmp>/t2/lmfit/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    import lmfit\nlmfit/__init__.py:45: in <module>\n    from lmfit.version import version as __version__\nE   ModuleNotFoundError: No module named 'lmfit.version'\n",
+      "tests": {}
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "red run could not execute: pytest exited 4 (internal or usage error)"
+  ],
+  "proving_tests": [],
+  "duration_s": 9.17,
+  "replay": "noproof replay bench/receipts/lmfit/1bbf0fd3ba0d.json",
+  "digest": "sha256:f8812b36b59eb0d507df0b9046f89bd7cbb6b92dc68dff821c91cefa8283d047"
+}

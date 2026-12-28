@@ -1,0 +1,670 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:46:34Z",
+  "repo": {
+    "origin": "https://github.com/hgrecco/pint"
+  },
+  "base": {
+    "ref": "5eba2c87f340e1fad53bfbeb554c9d07e17d1917",
+    "commit": "5eba2c87f340e1fad53bfbeb554c9d07e17d1917"
+  },
+  "head": {
+    "ref": "a96283376f89742b35025c39d3d9a5565131e0da",
+    "commit": "a96283376f89742b35025c39d3d9a5565131e0da",
+    "tree": "57319011655764d47dc3571c26f67aee4d39f340"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M pint/testsuite/test_quantity.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "pint/testsuite/test_quantity.py": [
+      "test_offset_zero_equal_offset_zero",
+      "test_offset_zero_equal_offset_zero_NP"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pint-12b327b1f5-18102981"
+  },
+  "steps": {
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 pint/testsuite/test_quantity.py",
+      "tree": "t1/pint",
+      "exit_code": 1,
+      "duration_s": 12.62,
+      "counts": {
+        "passed": 578,
+        "skipped": 10,
+        "failed": 2
+      },
+      "tests": {
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_equal_nan": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_equal_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_equal_zero_nan_NP": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_gt_nan": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_gt_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_gt_zero_nan_NP": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_autoconvert_equal_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_autoconvert_gt_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_equal_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_gt_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_zero_equal_offset_zero": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert not Quantity(0, \"degree_Celsius\") == Quantity(0, \"degree_Fahrenheit\")\n +  where Quantity(0, \"degree_Celsius\") = <class 'pint.Quantity'>(0, 'degC')\n +  and   Quantity(0, \"degree_Fahrenheit\") = <class 'pint.Quantity'>(0, 'degF')\nself = <pint.testsuite.test_quantity.TestCompareNeutral object at 0x7b87a022e6c0>\n\n    def test_offset_zero_equal_offset_zero(self):\n        # Zero in one offset unit is not zero in another one.\n        Q_ = self.Q_\n>       assert not (Q_(0, \"degC\") == Q_(0, \"degF\")"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_zero_equal_offset_zero_NP": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: \nArrays are not equal\n\nMismatched elements: 2 / 2 (100%)\nMismatch at indices:\n [0]: True (ACTUAL), False (DESIRED)\n [1]: True (ACTUAL), False (DESIRED)\n ACTUAL: array([ True,  True])\n DESIRED: array([False, False])\nself = <pint.testsuite.test_quantity.TestCompareNeutral object at 0x7b87a022dfa0>\n\n    @helpers.requires_numpy\n    def test_offset_zero_equal_offset_zero_NP(self):\n>       np.testing.assert_array_equal(\n            self.Q_(np.zeros(2), \"degC\") == self.Q_(np.zeros(2), \""
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_types": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_imul_and_div_reduction": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_mul_and_div_reduction": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_nocoerce_creation": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_reduction_to_dimensionless": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_dimensionality": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_dimensionality_after_inplace_operation": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_dimensionality_after_ito": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_get_dimensionality": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_inclusion": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionsWithDefaultRegistry::test_dimensionality": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionsWithDefaultRegistry::test_dimensionality_after_inplace_operation": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionsWithDefaultRegistry::test_dimensionality_after_ito": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionsWithDefaultRegistry::test_get_dimensionality": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionsWithDefaultRegistry::test_inclusion": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestGenericQuantityTyping::test_generic_type_use": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple0-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple1-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple10-expected10]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple11-expected11]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple12-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple13-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple14-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple15-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple16-expected16]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple17-expected17]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple18-expected18]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple19-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple2-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple20-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple21-expected21]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple22-expected22]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple23-expected23]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple24-expected24]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple25-expected25]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple26-expected26]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple27-expected27]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple28-expected28]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple29-expected29]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple3-expected3]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple30-expected30]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple31-expected31]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple32-expected32]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple33-expected33]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple34-expected34]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple35-expected35]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple4-expected4]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple5-expected5]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple6-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple7-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple8-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_addition[input_tuple9-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_division_with_scalar[input_tuple0-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_division_with_scalar[input_tuple1-expected1]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_division_with_scalar[input_tuple2-expected2]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_division_with_scalar[input_tuple3-expected3]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_division_with_scalar[input_tuple4-expected4]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_division_with_scalar[input_tuple5-expected5]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_division_with_scalar[input_tuple6-expected6]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_division_with_scalar[input_tuple7-expected7]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_division_with_scalar[input_tuple8-expected8]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple0-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple1-expected1]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple10-expected10]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple11-expected11]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple12-expected12]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple2-expected2]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple3-expected3]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple4-expected4]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple5-expected5]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple6-expected6]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple7-expected7]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple8-expected8]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation[input_tuple9-expected9]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation_force_ndarray[False-False]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation_force_ndarray[False-True]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation_force_ndarray[True-False]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_exponentiation_force_ndarray[True-True]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple0-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple1-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple10-expected10]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple11-expected11]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple12-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple13-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple14-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple15-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple16-expected16]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple17-expected17]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple18-expected18]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple19-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple2-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple20-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple21-expected21]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple22-expected22]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple23-expected23]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple24-expected24]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple25-expected25]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple26-expected26]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple27-expected27]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple28-expected28]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple29-expected29]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple3-expected3]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple30-expected30]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple31-expected31]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple32-expected32]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple33-expected33]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple34-expected34]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple35-expected35]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple4-expected4]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple5-expected5]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple6-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple7-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple8-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_addition[input_tuple9-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple0-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple1-expected1]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple10-expected10]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple11-expected11]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple12-expected12]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple2-expected2]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple3-expected3]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple4-expected4]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple5-expected5]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple6-expected6]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple7-expected7]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple8-expected8]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_exponentiation[input_tuple9-expected9]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple0-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple1-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple10-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple11-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple12-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple13-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple14-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple15-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple16-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple17-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple18-expected18]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple19-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple2-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple20-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple21-expected21]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple22-expected22]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple23-expected23]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple24-expected24]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple25-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple26-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple27-expected27]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple28-expected28]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple29-expected29]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple3-expected3]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple30-expected30]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple31-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple32-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple33-expected33]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple34-expected34]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple35-expected35]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple4-expected4]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple5-expected5]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple6-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple7-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple8-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication[input_tuple9-error]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple0-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple1-expected1]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple10-expected10]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple11-expected11]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple12-expected12]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple13-expected13]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple14-expected14]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple15-expected15]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple16-expected16]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple17-expected17]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple18-expected18]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple19-expected19]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple2-expected2]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple3-expected3]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple4-expected4]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple5-expected5]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple6-expected6]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple7-expected7]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple8-expected8]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_multiplication_with_autoconvert[input_tuple9-expected9]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_subtraction[input_tuple0-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_subtraction[input_tuple1-expected1]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_subtraction[input_tuple10-expected10]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_subtraction[input_tuple11-expected11]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestOffsetUnitMath::test_inplace_subtraction[input_tuple12-expected12]": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: pint.testsuite.test_quantity.TestCompareNeutral::test_offset_zero_equal_offset_zero, pint.testsuite.test_quantity.TestCompareNeutral::test_offset_zero_equal_offset_zero_NP"
+  ],
+  "proving_tests": [],
+  "duration_s": 12.97,
+  "replay": "noproof replay bench/receipts/pint/mutants/12b327b1f55f-drop-fix.json",
+  "digest": "sha256:9581ac71e04423b68c68786c9b0b14b8a524b6c862baaa81802a5acdc75a41e0"
+}

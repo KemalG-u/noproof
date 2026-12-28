@@ -1,0 +1,315 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:56:36Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "102a60b8f1b0ce1bda6627c2be44b9c693abb86c",
+    "commit": "102a60b8f1b0ce1bda6627c2be44b9c693abb86c"
+  },
+  "head": {
+    "ref": "d0f471771e2b4049a23e5a42e5b2c6eb7f166eeb",
+    "commit": "d0f471771e2b4049a23e5a42e5b2c6eb7f166eeb",
+    "tree": "65204c9a0855612606419163bc08dbe36c480085"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/pydicom/util/codify.py"
+      ],
+      "test": [
+        "M tests/test_util.py"
+      ],
+      "docs": [
+        "M doc/release_notes/v3.1.0.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_util.py": [
+      "test_code_dataelem_without_keyword"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pydicom-b3732c80e0-053652e1"
+  },
+  "steps": {
+    "red_again": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 tests/test_util.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 1.52,
+      "counts": {
+        "passed": 33,
+        "failed": 7
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_util.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 1.57,
+      "counts": {
+        "passed": 33,
+        "failed": 7
+      },
+      "tests": {
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1572961-DS-1.5]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = '1.5'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x708c77ca9f70>, tag = 1572961\nvr = 'DS', value = '1.5'\n\n    @pytest.mark.parametrize('tag, vr, value', [(524802, 'OB', b'12'), (1572961, 'DS', '1.5'), (1610821, 'OB', b'12'), (2621472, 'OB', b'12'), (67109653, 'FL', 1.5), (805962037, 'OB', b'12'), (805963650, 'US', 42)])\n    def test_code_dataelem_without_keyword(self, tag, vr, value):\n        elem = DataElement(tag, vr, va"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1610821-OB-12]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = b'12'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x708c77ca84d0>, tag = 1610821\nvr = 'OB', value = b'12'\n\n    @pytest.mark.parametrize('tag, vr, value', [(524802, 'OB', b'12'), (1572961, 'DS', '1.5'), (1610821, 'OB', b'12'), (2621472, 'OB', b'12'), (67109653, 'FL', 1.5), (805962037, 'OB', b'12'), (805963650, 'US', 42)])\n    def test_code_dataelem_without_keyword(self, tag, vr, value):\n        elem = DataElement(tag, vr, va"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[2621472-OB-12]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = b'12'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x708c77ca8380>, tag = 2621472\nvr = 'OB', value = b'12'\n\n    @pytest.mark.parametrize('tag, vr, value', [(524802, 'OB', b'12'), (1572961, 'DS', '1.5'), (1610821, 'OB', b'12'), (2621472, 'OB', b'12'), (67109653, 'FL', 1.5), (805962037, 'OB', b'12'), (805963650, 'US', 42)])\n    def test_code_dataelem_without_keyword(self, tag, vr, value):\n        elem = DataElement(tag, vr, va"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[524802-OB-12]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = b'12'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x708c77ca8230>, tag = 524802\nvr = 'OB', value = b'12'\n\n    @pytest.mark.parametrize('tag, vr, value', [(524802, 'OB', b'12'), (1572961, 'DS', '1.5'), (1610821, 'OB', b'12'), (2621472, 'OB', b'12'), (67109653, 'FL', 1.5), (805962037, 'OB', b'12'), (805963650, 'US', 42)])\n    def test_code_dataelem_without_keyword(self, tag, vr, value):\n        elem = DataElement(tag, vr, val"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[67109653-FL-1.5]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = 1.5\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x708c77f012b0>, tag = 67109653\nvr = 'FL', value = 1.5\n\n    @pytest.mark.parametrize('tag, vr, value', [(524802, 'OB', b'12'), (1572961, 'DS', '1.5'), (1610821, 'OB', b'12'), (2621472, 'OB', b'12'), (67109653, 'FL', 1.5), (805962037, 'OB', b'12'), (805963650, 'US', 42)])\n    def test_code_dataelem_without_keyword(self, tag, vr, value):\n        elem = DataElement(tag, vr, value"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805962037-OB-12]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = b'12'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x708c77caa1e0>, tag = 805962037\nvr = 'OB', value = b'12'\n\n    @pytest.mark.parametrize('tag, vr, value', [(524802, 'OB', b'12'), (1572961, 'DS', '1.5'), (1610821, 'OB', b'12'), (2621472, 'OB', b'12'), (67109653, 'FL', 1.5), (805962037, 'OB', b'12'), (805963650, 'US', 42)])\n    def test_code_dataelem_without_keyword(self, tag, vr, value):\n        elem = DataElement(tag, vr, "
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805963650-US-42]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = 42\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x708c77caa450>, tag = 805963650\nvr = 'US', value = 42\n\n    @pytest.mark.parametrize('tag, vr, value', [(524802, 'OB', b'12'), (1572961, 'DS', '1.5'), (1610821, 'OB', b'12'), (2621472, 'OB', b'12'), (67109653, 'FL', 1.5), (805962037, 'OB', b'12'), (805963650, 'US', 42)])\n    def test_code_dataelem_without_keyword(self, tag, vr, value):\n        elem = DataElement(tag, vr, value)"
+        },
+        "tests.test_util.TestCodify::test_camel_to_underscore": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_at": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_exclude_size": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_private": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_standard": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_deflated": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_save_as": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_imports": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_relative_filename": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_codify_recurring_keyword": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_default_name_filter": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_tag_repr": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_bad_separator": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_impl_vr_comma": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_null_value_for_fixed_vr": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_process_unknown_vr": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_space_delimiter": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_util.py",
+      "tree": "t2/pydicom",
+      "exit_code": 0,
+      "duration_s": 1.47,
+      "counts": {
+        "passed": 40
+      },
+      "tests": {
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1572961-DS-1.5]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1610821-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[2621472-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[524802-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[67109653-FL-1.5]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805962037-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805963650-US-42]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_camel_to_underscore": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_at": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_exclude_size": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_private": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_standard": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_deflated": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_save_as": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_imports": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_relative_filename": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_codify_recurring_keyword": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_default_name_filter": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_tag_repr": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_bad_separator": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_impl_vr_comma": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_null_value_for_fixed_vr": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_process_unknown_vr": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_space_delimiter": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/pydicom",
+        "exit_code": 1,
+        "duration_s": 57.27,
+        "counts": {
+          "passed": 3887,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/pydicom",
+        "exit_code": 1,
+        "duration_s": 60.81,
+        "counts": {
+          "passed": 3894,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "failing_on_base": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ],
+      "failing_on_head": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "7 changed test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1572961-DS-1.5]",
+    "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1610821-OB-12]",
+    "tests.test_util.TestCodify::test_code_dataelem_without_keyword[2621472-OB-12]",
+    "tests.test_util.TestCodify::test_code_dataelem_without_keyword[524802-OB-12]",
+    "tests.test_util.TestCodify::test_code_dataelem_without_keyword[67109653-FL-1.5]",
+    "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805962037-OB-12]",
+    "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805963650-US-42]"
+  ],
+  "duration_s": 123.47,
+  "replay": "noproof replay bench/receipts/pydicom/mutants/b3732c80e0fe-empty-assert.json",
+  "digest": "sha256:794775e7a83287890445eeeaad805c6b673307263f21e74d81ac79dec05a8c58"
+}

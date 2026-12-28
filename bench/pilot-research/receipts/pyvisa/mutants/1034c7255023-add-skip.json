@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:27Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "a9507e54eba892a968c47c19250771e65f05aab7",
+    "commit": "a9507e54eba892a968c47c19250771e65f05aab7"
+  },
+  "head": {
+    "ref": "af1ff23ba3209d673b3e93cd2523d8f90adfb22e",
+    "commit": "af1ff23ba3209d673b3e93cd2523d8f90adfb22e",
+    "tree": "a7c4e36eb25a258a29a6d0070c74569355176d84"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pyvisa/rname.py"
+      ],
+      "test": [
+        "M pyvisa/testsuite/test_rname.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "pyvisa/testsuite/test_rname.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: pyvisa/testsuite/test_rname.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.01,
+  "replay": "noproof replay bench/receipts/pyvisa/mutants/1034c7255023-add-skip.json",
+  "digest": "sha256:f824da8f5382a9edd54357c4687b2ac79c99ec44f194696256995871ad3b7ad1"
+}

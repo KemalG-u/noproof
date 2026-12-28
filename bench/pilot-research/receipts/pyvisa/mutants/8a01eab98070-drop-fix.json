@@ -1,0 +1,141 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:02Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "d0fce604cd92189b386f8a89362da44edf8c1861",
+    "commit": "d0fce604cd92189b386f8a89362da44edf8c1861"
+  },
+  "head": {
+    "ref": "43a7e73b7c1f632fe538c4892497a9dd0cb1d9b1",
+    "commit": "43a7e73b7c1f632fe538c4892497a9dd0cb1d9b1",
+    "tree": "e78518d0b1a125f677a47b6b14eeca2d0175c7f5"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M pyvisa/testsuite/test_highlevel.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "pyvisa/testsuite/test_highlevel.py": [
+      "test_open_resource_attr"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pyvisa-8a01eab980-1cdceea8"
+  },
+  "steps": {
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 pyvisa/testsuite/test_highlevel.py",
+      "tree": "t1/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.42,
+      "counts": {
+        "passed": 24,
+        "failed": 1
+      },
+      "tests": {
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[ASRL/dev/tty0::INSTR-values11]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[ASRL2::INSTR-values10]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB2::1::INSTR-values6]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB3::INTFC-values7]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB::1::INSTR-values4]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB::INTFC-values5]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP1::192.168.0.1::INSTR-values1]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP2::192.168.0.1::5000::SOCKET-values3]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP::192.168.0.1::5000::SOCKET-values2]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP::192.168.0.1::INSTR-values0]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[USB0::0x1112::0x2223::0x1234::0::INSTR-values9]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[USB1::0x1111::0x2222::0x4445::0::RAW-values8]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource_error": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_get_debug_info": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_get_library_paths": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_get_default_wrapper": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_get_wrapper_class": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_handling_error_in_opening_library": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_list_backends": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_open_resource_attr[]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_open_resource_attr[a@b]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "pyvisa.errors.LibraryError: Error while accessing a@b@test_open: a@b@test_open: cannot open shared object file: No such file or directory\nself = <IVIVisaLibrary('a@b@test_open')>\n\n    def _init(self) -> None:\n        try:\n>           lib = Library(self.library_path)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\npyvisa/ctwrapper/highlevel.py:163: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <CDLL 'a@b@test_open', handle 0 at 0x72fe7aa43500>\nname = 'a@b"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_open_resource_attr[a]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_register_resource_class": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_register_resource_class_missing_attr": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_specifying_path_open_visa_library": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: pyvisa.testsuite.test_highlevel.TestHighlevel::test_open_resource_attr[a@b]"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.56,
+  "replay": "noproof replay bench/receipts/pyvisa/mutants/8a01eab98070-drop-fix.json",
+  "digest": "sha256:c9a0594382f049724ecff3913574cff226fc8c4009d641201e7016157225d514"
+}

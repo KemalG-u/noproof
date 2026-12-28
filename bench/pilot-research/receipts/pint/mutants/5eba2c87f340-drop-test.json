@@ -1,0 +1,48 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:55:09Z",
+  "repo": {
+    "origin": "https://github.com/hgrecco/pint"
+  },
+  "base": {
+    "ref": "c2a61a9f54bbc62ec95cea3dd3a476a150f0c92f",
+    "commit": "c2a61a9f54bbc62ec95cea3dd3a476a150f0c92f"
+  },
+  "head": {
+    "ref": "7cf429cbd5c2102987756a1fa2149ee84012a980",
+    "commit": "7cf429cbd5c2102987756a1fa2149ee84012a980",
+    "tree": "a9b5940c700d7f753ee8e628a2a5edde40d64b7c"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pint/facets/numpy/quantity.py"
+      ],
+      "test": [],
+      "docs": [
+        "M CHANGES"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pint-5eba2c87f3-18102981"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.38,
+  "replay": "noproof replay bench/receipts/pint/mutants/5eba2c87f340-drop-test.json",
+  "digest": "sha256:3e10f75480ba5ce6594ced00089507f30fcacb905bbdcaf258cbd69a47f48dcd"
+}

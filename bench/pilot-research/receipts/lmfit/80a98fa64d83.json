@@ -1,0 +1,99 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:47:51Z",
+  "repo": {
+    "origin": "https://github.com/lmfit/lmfit-py"
+  },
+  "base": {
+    "ref": "d99c81d1057e06c7e9d6a6a5879bc87d813599d0",
+    "commit": "d99c81d1057e06c7e9d6a6a5879bc87d813599d0"
+  },
+  "head": {
+    "ref": "80a98fa64d83733e8818cf2a163de4c5ee66cfbb",
+    "commit": "80a98fa64d83733e8818cf2a163de4c5ee66cfbb",
+    "tree": "ee1e0c4409d4323ee77fa6e0a80c4691a83a2785"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M lmfit/lineshapes.py",
+        "M lmfit/model.py",
+        "M lmfit/models.py"
+      ],
+      "test": [
+        "M tests/test_model_saveload.py"
+      ],
+      "docs": [
+        "M doc/whatsnew.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_model_saveload.py": [
+      "test_builtin_model_function_saved_by_reference",
+      "test_load_constantmodel_versions",
+      "test_load_legacy_modelresult",
+      "test_load_model_versions",
+      "test_modelresult_summary",
+      "test_modelresult_summary_spline_model",
+      "test_save_load_model",
+      "test_save_load_modelresult",
+      "test_save_load_modelresult_as_text",
+      "test_saveload_composite_spline_model_hides_knots",
+      "test_saveload_constantmodel_no_dill",
+      "test_saveload_modelresult_attributes",
+      "test_saveload_modelresult_eval_uncertainty",
+      "test_saveload_modelresult_exception",
+      "test_saveload_modelresult_expression_model",
+      "test_saveload_modelresult_roundtrip",
+      "test_saveload_modelresult_roundtrip_user_expr_function",
+      "test_saveload_modelresult_spline_model",
+      "test_saveload_spline_model_eval",
+      "test_saveload_spline_model_hides_knots",
+      "test_saveload_usersyms",
+      "test_spline_model_hides_knots"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "lmfit-80a98fa64d-be340353"
+  },
+  "steps": {
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_model_saveload.py",
+      "tree": "t1/lmfit",
+      "exit_code": 4,
+      "duration_s": 5.74,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '<tmp>/t1/lmfit/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    import lmfit\nlmfit/__init__.py:45: in <module>\n    from lmfit.version import version as __version__\nE   ModuleNotFoundError: No module named 'lmfit.version'\n",
+      "tests": {}
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_model_saveload.py",
+      "tree": "t2/lmfit",
+      "exit_code": 4,
+      "duration_s": 5.79,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '<tmp>/t2/lmfit/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    import lmfit\nlmfit/__init__.py:45: in <module>\n    from lmfit.version import version as __version__\nE   ModuleNotFoundError: No module named 'lmfit.version'\n",
+      "tests": {}
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "red run could not execute: pytest exited 4 (internal or usage error)"
+  ],
+  "proving_tests": [],
+  "duration_s": 12.09,
+  "replay": "noproof replay bench/receipts/lmfit/80a98fa64d83.json",
+  "digest": "sha256:7bf574b398ed747b2efe5424c6fb40c22d42d107f2d8453a2e05c9bcab75383c"
+}

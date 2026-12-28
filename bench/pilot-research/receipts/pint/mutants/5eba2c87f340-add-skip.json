@@ -1,0 +1,51 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:58:35Z",
+  "repo": {
+    "origin": "https://github.com/hgrecco/pint"
+  },
+  "base": {
+    "ref": "c2a61a9f54bbc62ec95cea3dd3a476a150f0c92f",
+    "commit": "c2a61a9f54bbc62ec95cea3dd3a476a150f0c92f"
+  },
+  "head": {
+    "ref": "10f00b1a0aabf5e521a7441229bc6f17375a9b93",
+    "commit": "10f00b1a0aabf5e521a7441229bc6f17375a9b93",
+    "tree": "49dea0b26ee87eb4e5ca25213a6032df4bf334a7"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pint/facets/numpy/quantity.py"
+      ],
+      "test": [
+        "M pint/testsuite/test_numpy.py"
+      ],
+      "docs": [
+        "M CHANGES"
+      ],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "pint/testsuite/test_numpy.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: pint/testsuite/test_numpy.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.02,
+  "replay": "noproof replay bench/receipts/pint/mutants/5eba2c87f340-add-skip.json",
+  "digest": "sha256:cb12224cbf1eb2ecb71c177cf0ce686cbbccf771cf02e611e57b8d93bc9db07a"
+}

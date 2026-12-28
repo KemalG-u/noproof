@@ -1,0 +1,274 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:42Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "6c8881341bee6b438b4cbd0e1a5391774d7919e6",
+    "commit": "6c8881341bee6b438b4cbd0e1a5391774d7919e6"
+  },
+  "head": {
+    "ref": "1ae0656114959d072cf9f4abe990db973e397355",
+    "commit": "1ae0656114959d072cf9f4abe990db973e397355",
+    "tree": "295c1e66025a7c9e2c20a7a0a086e42c42504fa3"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/pydicom/pixels/processing.py"
+      ],
+      "test": [
+        "M tests/pixels/test_processing.py"
+      ],
+      "docs": [
+        "M doc/release_notes/v3.1.0.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/pixels/test_processing.py": [
+      "test_missing_palette_color_data_raises",
+      "test_missing_segmented_palette_color_data_raises"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pydicom-1ae0656114-053652e1"
+  },
+  "steps": {
+    "red_again": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 tests/pixels/test_processing.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 1.92,
+      "counts": {
+        "passed": 113,
+        "failed": 2,
+        "skipped": 2
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/pixels/test_processing.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 14.07,
+      "counts": {
+        "passed": 113,
+        "failed": 2,
+        "skipped": 2
+      },
+      "tests": {
+        "tests.pixels.test_processing.TestApplyColorLUT::test_missing_palette_color_data_raises": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Dataset' object has no attribute 'GreenPaletteColorLookupTableData'. Did you mean: 'RedPaletteColorLookupTableData'?\nself = <tests.pixels.test_processing.TestApplyColorLUT object at 0x7bbfea99ef60>\n\n    def test_missing_palette_color_data_raises(self):\n        \"\"\"Test that missing LUT data elements raise ValueError, not\n        AttributeError.\"\"\"\n        ds = Dataset()\n        for colour in (\"Red\", \"Green\", \"Blue\"):\n            setattr(ds, f\"{colour}PaletteColorLookupTableDescri"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_missing_segmented_palette_color_data_raises": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Dataset' object has no attribute 'SegmentedGreenPaletteColorLookupTableData'\nself = <tests.pixels.test_processing.TestApplyColorLUT object at 0x7bbfea982120>\n\n    def test_missing_segmented_palette_color_data_raises(self):\n        \"\"\"Test that missing segmented LUT data elements raise ValueError,\n        not AttributeError.\"\"\"\n        ds = Dataset()\n        for colour in (\"Red\", \"Green\", \"Blue\"):\n            setattr(ds, f\"{colour}PaletteColorLookupTableDescriptor\", [256, 0, 8])\n"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_16_allocated_8_entries": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_alpha": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_first_map_negative": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_first_map_positive": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_invalid_bit_depth_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_invalid_lut_bit_depth_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_neither_ds_nor_palette_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_no_palette_color": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_palette_unavailable_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_palette_unknown_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_supplemental_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint08_16": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint08_16_2frame": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint16_16_segmented_big": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint16_16_segmented_little": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_unchanged": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_unequal_lut_length_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_well_known_palette": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_ds_profile": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_invalid_args_raises": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/pixels/test_processing.py",
+      "tree": "t2/pydicom",
+      "exit_code": 0,
+      "duration_s": 1.67,
+      "counts": {
+        "passed": 115,
+        "skipped": 2
+      },
+      "tests": {
+        "tests.pixels.test_processing.TestApplyColorLUT::test_missing_palette_color_data_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_missing_segmented_palette_color_data_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_16_allocated_8_entries": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_alpha": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_first_map_negative": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_first_map_positive": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_invalid_bit_depth_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_invalid_lut_bit_depth_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_neither_ds_nor_palette_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_no_palette_color": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_palette_unavailable_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_palette_unknown_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_supplemental_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint08_16": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint08_16_2frame": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint16_16_segmented_big": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint16_16_segmented_little": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_unchanged": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_unequal_lut_length_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_well_known_palette": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_ds_profile": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_invalid_args_raises": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/pydicom",
+        "exit_code": 1,
+        "duration_s": 116.82,
+        "counts": {
+          "passed": 3914,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/pydicom",
+        "exit_code": 1,
+        "duration_s": 53.56,
+        "counts": {
+          "passed": 3916,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "failing_on_base": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ],
+      "failing_on_head": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "2 changed test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.pixels.test_processing.TestApplyColorLUT::test_missing_palette_color_data_raises",
+    "tests.pixels.test_processing.TestApplyColorLUT::test_missing_segmented_palette_color_data_raises"
+  ],
+  "duration_s": 188.87,
+  "replay": "noproof replay bench/receipts/pydicom/1ae065611495.json",
+  "digest": "sha256:1981bbab15284f1f5ee3cd2035d9d8c4371871cbd5675a30ea56fc269a965f35"
+}

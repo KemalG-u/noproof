@@ -1,0 +1,78 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:50:43Z",
+  "repo": {
+    "origin": "https://github.com/lmfit/lmfit-py"
+  },
+  "base": {
+    "ref": "1fab26f21985a418cb7d85c15cb52255ce64a23d",
+    "commit": "1fab26f21985a418cb7d85c15cb52255ce64a23d"
+  },
+  "head": {
+    "ref": "5f47e8418c26d98414bcc71a14db0aa5f521cb75",
+    "commit": "5f47e8418c26d98414bcc71a14db0aa5f521cb75",
+    "tree": "eb1d3417baf0f9d307660f325403ee10a254bd8b"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M lmfit/model.py"
+      ],
+      "test": [
+        "M tests/test_custom_independentvar.py"
+      ],
+      "docs": [
+        "M doc/whatsnew.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_custom_independentvar.py": [
+      "test_coerce_arraylike_dtypes",
+      "test_custom_independentvar",
+      "test_list_of_custom_objects_independentvar"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "lmfit-5f47e8418c-be340353"
+  },
+  "steps": {
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_custom_independentvar.py",
+      "tree": "t1/lmfit",
+      "exit_code": 4,
+      "duration_s": 7.6,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '<tmp>/t1/lmfit/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    import lmfit\nlmfit/__init__.py:45: in <module>\n    from lmfit.version import version as __version__\nE   ModuleNotFoundError: No module named 'lmfit.version'\n",
+      "tests": {}
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_custom_independentvar.py",
+      "tree": "t2/lmfit",
+      "exit_code": 4,
+      "duration_s": 7.55,
+      "counts": {},
+      "env_error": "pytest exited 4 (internal or usage error)",
+      "log_tail": "ImportError while loading conftest '<tmp>/t2/lmfit/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    import lmfit\nlmfit/__init__.py:45: in <module>\n    from lmfit.version import version as __version__\nE   ModuleNotFoundError: No module named 'lmfit.version'\n",
+      "tests": {}
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "red run could not execute: pytest exited 4 (internal or usage error)"
+  ],
+  "proving_tests": [],
+  "duration_s": 15.72,
+  "replay": "noproof replay bench/receipts/lmfit/5f47e8418c26.json",
+  "digest": "sha256:e7e163db80f463dc86a84bd64c0159dd4f5e07def17f01b78062b00460969443"
+}

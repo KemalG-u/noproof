@@ -1,0 +1,251 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:21Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "a9507e54eba892a968c47c19250771e65f05aab7",
+    "commit": "a9507e54eba892a968c47c19250771e65f05aab7"
+  },
+  "head": {
+    "ref": "1034c72550239235daba43bfefc88adb94601a23",
+    "commit": "1034c72550239235daba43bfefc88adb94601a23",
+    "tree": "92b37f1a8fb7e4c2e4e4d77a3a85c22ecb81b79a"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pyvisa/rname.py"
+      ],
+      "test": [
+        "M pyvisa/testsuite/test_rname.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "pyvisa/testsuite/test_rname.py": [
+      "test_vicp_intr"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pyvisa-1034c72550-1cdceea8"
+  },
+  "steps": {
+    "red_again": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 pyvisa/testsuite/test_rname.py",
+      "tree": "t1/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.37,
+      "counts": {
+        "passed": 20,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 pyvisa/testsuite/test_rname.py",
+      "tree": "t1/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.57,
+      "counts": {
+        "passed": 20,
+        "failed": 1
+      },
+      "tests": {
+        "pyvisa.testsuite.test_rname.TestParsers::test_vicp_intr": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: VICP::192.168.134.102\nassert {'board': '0'...: 'VICP', ...} == {'_unused': N...: 'VICP', ...}\n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {'canonical_resource_name': 'VICP0::192.168.134.102::INSTR'} != {'canonical_resource_name': 'VICP::192.168.134.102::INSTR'}\n  Left contains 1 more item:\n  {'board': '0'}\n  Right contains 1 more item:\n  {'_unused': None}\n  Use -v to get more diff\nself = <pyvisa.testsuite.test_rname.TestParsers object at 0x7aa97320bcd0>\n\n  "
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_bad_filter": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_bad_filter2": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_filter": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_filter2_no_optional_clause": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_filter2_optional_clause_no_connection": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestInvalidResourceName::test_bad_syntax": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestInvalidResourceName::test_rc_notfound": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestInvalidResourceName::test_subclass_notfound": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_asrl": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_gpib_instr": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_gpib_intf": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_tcpip_intr": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_tcpip_socket": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_usb_instr": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_usb_raw": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestRegisteringSubclass::test_handling_duplicate": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestRegisteringSubclass::test_handling_duplicate_default": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestResourceName::test_accessing_interface_type": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestResourceName::test_creation_from_kwargs": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestResourceName::test_creation_from_string": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 pyvisa/testsuite/test_rname.py",
+      "tree": "t2/pyvisa",
+      "exit_code": 0,
+      "duration_s": 0.42,
+      "counts": {
+        "passed": 21
+      },
+      "tests": {
+        "pyvisa.testsuite.test_rname.TestParsers::test_vicp_intr": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_bad_filter": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_bad_filter2": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_filter": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_filter2_no_optional_clause": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestFilters::test_filter2_optional_clause_no_connection": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestInvalidResourceName::test_bad_syntax": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestInvalidResourceName::test_rc_notfound": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestInvalidResourceName::test_subclass_notfound": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_asrl": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_gpib_instr": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_gpib_intf": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_tcpip_intr": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_tcpip_socket": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_usb_instr": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestParsers::test_usb_raw": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestRegisteringSubclass::test_handling_duplicate": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestRegisteringSubclass::test_handling_duplicate_default": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestResourceName::test_accessing_interface_type": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestResourceName::test_creation_from_kwargs": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_rname.TestResourceName::test_creation_from_string": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "pyvisa"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t3/pyvisa",
+        "exit_code": 1,
+        "duration_s": 1.67,
+        "counts": {
+          "passed": 113,
+          "failed": 1,
+          "skipped": 147
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t2/pyvisa",
+        "exit_code": 1,
+        "duration_s": 1.62,
+        "counts": {
+          "passed": 113,
+          "failed": 1,
+          "skipped": 147
+        }
+      },
+      "failing_on_base": [
+        "pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools::test_visa_info"
+      ],
+      "failing_on_head": [
+        "pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools::test_visa_info"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "pyvisa.testsuite.test_rname.TestParsers::test_vicp_intr"
+  ],
+  "duration_s": 4.95,
+  "replay": "noproof replay bench/receipts/pyvisa/1034c7255023.json",
+  "digest": "sha256:0b7b30613d3a410cdf0b8442f50c3de7b6cd80123091a744783ec65c5728faab"
+}

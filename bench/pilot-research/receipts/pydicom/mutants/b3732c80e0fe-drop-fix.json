@@ -1,0 +1,198 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:56:34Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "102a60b8f1b0ce1bda6627c2be44b9c693abb86c",
+    "commit": "102a60b8f1b0ce1bda6627c2be44b9c693abb86c"
+  },
+  "head": {
+    "ref": "184b4feb242b973a060892b99deb0a09d836e6b7",
+    "commit": "184b4feb242b973a060892b99deb0a09d836e6b7",
+    "tree": "42857e359fac97540c369f4c019cfe1aad86ac9a"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_util.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_util.py": [
+      "test_code_dataelem_without_keyword"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pydicom-b3732c80e0-053652e1"
+  },
+  "steps": {
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_util.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 1.47,
+      "counts": {
+        "passed": 33,
+        "failed": 7
+      },
+      "tests": {
+        "tests.test_util.TestCodify::test_camel_to_underscore": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_at": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_exclude_size": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_private": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_standard": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1572961-DS-1.5]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = '1.5'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x76039561b410>, tag = 1572961\nvr = 'DS', value = '1.5'\n\n    @pytest.mark.parametrize(\n        \"tag, vr, value\",\n        [\n            (0x00080202, \"OB\", b\"12\"),\n            (0x00180061, \"DS\", \"1.5\"),\n            (0x00189445, \"OB\", b\"12\"),\n            (0x00280020, \"OB\", b\"12\"),\n            (0x04000315, \"FL\", 1.5),\n            (0x300A0135, \"OB\", b\"12\"),\n            (0x300A078"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1610821-OB-12]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = b'12'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x76039561aea0>, tag = 1610821\nvr = 'OB', value = b'12'\n\n    @pytest.mark.parametrize(\n        \"tag, vr, value\",\n        [\n            (0x00080202, \"OB\", b\"12\"),\n            (0x00180061, \"DS\", \"1.5\"),\n            (0x00189445, \"OB\", b\"12\"),\n            (0x00280020, \"OB\", b\"12\"),\n            (0x04000315, \"FL\", 1.5),\n            (0x300A0135, \"OB\", b\"12\"),\n            (0x300A078"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[2621472-OB-12]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = b'12'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x76039561b050>, tag = 2621472\nvr = 'OB', value = b'12'\n\n    @pytest.mark.parametrize(\n        \"tag, vr, value\",\n        [\n            (0x00080202, \"OB\", b\"12\"),\n            (0x00180061, \"DS\", \"1.5\"),\n            (0x00189445, \"OB\", b\"12\"),\n            (0x00280020, \"OB\", b\"12\"),\n            (0x04000315, \"FL\", 1.5),\n            (0x300A0135, \"OB\", b\"12\"),\n            (0x300A078"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[524802-OB-12]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = b'12'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x76039561b950>, tag = 524802\nvr = 'OB', value = b'12'\n\n    @pytest.mark.parametrize(\n        \"tag, vr, value\",\n        [\n            (0x00080202, \"OB\", b\"12\"),\n            (0x00180061, \"DS\", \"1.5\"),\n            (0x00189445, \"OB\", b\"12\"),\n            (0x00280020, \"OB\", b\"12\"),\n            (0x04000315, \"FL\", 1.5),\n            (0x300A0135, \"OB\", b\"12\"),\n            (0x300A0782"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[67109653-FL-1.5]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = 1.5\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x7603959689b0>, tag = 67109653\nvr = 'FL', value = 1.5\n\n    @pytest.mark.parametrize(\n        \"tag, vr, value\",\n        [\n            (0x00080202, \"OB\", b\"12\"),\n            (0x00180061, \"DS\", \"1.5\"),\n            (0x00189445, \"OB\", b\"12\"),\n            (0x00280020, \"OB\", b\"12\"),\n            (0x04000315, \"FL\", 1.5),\n            (0x300A0135, \"OB\", b\"12\"),\n            (0x300A0782, "
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805962037-OB-12]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = b'12'\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x760395b0e2d0>, tag = 805962037\nvr = 'OB', value = b'12'\n\n    @pytest.mark.parametrize(\n        \"tag, vr, value\",\n        [\n            (0x00080202, \"OB\", b\"12\"),\n            (0x00180061, \"DS\", \"1.5\"),\n            (0x00189445, \"OB\", b\"12\"),\n            (0x00280020, \"OB\", b\"12\"),\n            (0x04000315, \"FL\", 1.5),\n            (0x300A0135, \"OB\", b\"12\"),\n            (0x300A0"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805963650-US-42]": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "File \"<string>\", line 1\n    ds. = 42\n        ^\nSyntaxError: invalid syntax\nself = <tests.test_util.TestCodify object at 0x760395cda2a0>, tag = 805963650\nvr = 'US', value = 42\n\n    @pytest.mark.parametrize(\n        \"tag, vr, value\",\n        [\n            (0x00080202, \"OB\", b\"12\"),\n            (0x00180061, \"DS\", \"1.5\"),\n            (0x00189445, \"OB\", b\"12\"),\n            (0x00280020, \"OB\", b\"12\"),\n            (0x04000315, \"FL\", 1.5),\n            (0x300A0135, \"OB\", b\"12\"),\n            (0x300A0782, \""
+        },
+        "tests.test_util.TestCodify::test_code_file": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_deflated": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_save_as": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_imports": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_relative_filename": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_codify_recurring_keyword": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_default_name_filter": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_tag_repr": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_bad_separator": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_impl_vr_comma": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_null_value_for_fixed_vr": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_process_unknown_vr": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDataElementCallbackTests::test_space_delimiter": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDump::test_datadump": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDump::test_filedump": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDump::test_hexdump": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDump::test_pretty_print": {
+          "status": "passed"
+        },
+        "tests.test_util.TestDump::test_print_character": {
+          "status": "passed"
+        },
+        "tests.test_util.TestHexUtil::test_bytes_to_hex": {
+          "status": "passed"
+        },
+        "tests.test_util.TestHexUtil::test_hex_to_bytes": {
+          "status": "passed"
+        },
+        "tests.test_util.TestLeanRead::test_UN_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestLeanRead::test_explicit_big": {
+          "status": "passed"
+        },
+        "tests.test_util.TestLeanRead::test_explicit_little": {
+          "status": "passed"
+        },
+        "tests.test_util.TestLeanRead::test_implicit_little": {
+          "status": "passed"
+        },
+        "tests.test_util.TestLeanRead::test_no_meta": {
+          "status": "passed"
+        },
+        "tests.test_util.TestLeanRead::test_no_tsyntax": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_util.TestCodify::test_code_dataelem_without_keyword[1572961-DS-1.5], tests.test_util.TestCodify::test_code_dataelem_without_keyword[1610821-OB-12], tests.test_util.TestCodify::test_code_dataelem_without_keyword[2621472-OB-12], tests.test_util.TestCodify::test_code_dataelem_without_keyword[524802-OB-12], tests.test_util.TestCodify::test_code_dataelem_without_keyword[67109653-FL-1.5]"
+  ],
+  "proving_tests": [],
+  "duration_s": 1.83,
+  "replay": "noproof replay bench/receipts/pydicom/mutants/b3732c80e0fe-drop-fix.json",
+  "digest": "sha256:ab07d62a63fc45b7a4525381a5d1db816eab5763074d508225c667ad75476d95"
+}

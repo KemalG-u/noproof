@@ -1,0 +1,143 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:41Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "085cf865f4586fb4810a9aebcec484fab7794c62",
+    "commit": "085cf865f4586fb4810a9aebcec484fab7794c62"
+  },
+  "head": {
+    "ref": "8c903190fa990f294612de74c762e0efee4d331a",
+    "commit": "8c903190fa990f294612de74c762e0efee4d331a",
+    "tree": "924f9f6fb9f6624be0047e0499ae7ff2c8856c9c"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M .pre-commit-config.yaml"
+      ],
+      "test": [
+        "M pyvisa/testsuite/test_highlevel.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "pyvisa/testsuite/test_highlevel.py": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pyvisa-8c903190fa-1cdceea8"
+  },
+  "steps": {
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 pyvisa/testsuite/test_highlevel.py",
+      "tree": "t1/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.42,
+      "counts": {
+        "error": 1
+      },
+      "tests": {
+        "pyvisa.testsuite.test_highlevel::(collect)": {
+          "status": "error",
+          "kind": "collect",
+          "message": "collection failure\n~/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n<frozen importlib._bootstrap>:1050: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1027: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1006: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:688: in _load_unlocked\n    ???\n~/np/is_pyvisa/venvs/pyvisa-8c90"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 pyvisa/testsuite/test_highlevel.py",
+      "tree": "t2/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.42,
+      "counts": {
+        "error": 1
+      },
+      "tests": {
+        "pyvisa.testsuite.test_highlevel::(collect)": {
+          "status": "error",
+          "kind": "collect",
+          "message": "collection failure\n~/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n<frozen importlib._bootstrap>:1050: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1027: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1006: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:688: in _load_unlocked\n    ???\n~/np/is_pyvisa/venvs/pyvisa-8c90"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "pyvisa"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t3/pyvisa",
+        "exit_code": 1,
+        "duration_s": 0.82,
+        "counts": {
+          "error": 16
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t2/pyvisa",
+        "exit_code": 1,
+        "duration_s": 0.92,
+        "counts": {
+          "error": 16
+        }
+      },
+      "failing_on_base": [
+        "pyvisa.testsuite.fake-extensions.pyvisa_test::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_resource_manager::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_rname_filter2::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_shell::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_tcpip_resources::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_util::(collect)",
+        "pyvisa.testsuite.test_attributes::(collect)",
+        "pyvisa.testsuite.test_cmd_line_tools::(collect)",
+        "pyvisa.testsuite.test_constants::(collect)",
+        "pyvisa.testsuite.test_env_var_handling::(collect)",
+        "pyvisa.testsuite.test_errors::(collect)",
+        "pyvisa.testsuite.test_event::(collect)",
+        "pyvisa.testsuite.test_highlevel::(collect)",
+        "pyvisa.testsuite.test_logging_utilities::(collect)",
+        "pyvisa.testsuite.test_rname::(collect)",
+        "pyvisa.testsuite.test_util::(collect)"
+      ],
+      "failing_on_head": [
+        "pyvisa.testsuite.fake-extensions.pyvisa_test::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_resource_manager::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_rname_filter2::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_shell::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_tcpip_resources::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_util::(collect)",
+        "pyvisa.testsuite.test_attributes::(collect)",
+        "pyvisa.testsuite.test_cmd_line_tools::(collect)",
+        "pyvisa.testsuite.test_constants::(collect)",
+        "pyvisa.testsuite.test_env_var_handling::(collect)",
+        "pyvisa.testsuite.test_errors::(collect)",
+        "pyvisa.testsuite.test_event::(collect)",
+        "pyvisa.testsuite.test_highlevel::(collect)",
+        "pyvisa.testsuite.test_logging_utilities::(collect)",
+        "pyvisa.testsuite.test_rname::(collect)",
+        "pyvisa.testsuite.test_util::(collect)"
+      ]
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "changed tests cannot load on base or head (collect); missing dependency? pyvisa.testsuite.test_highlevel::(collect)"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.76,
+  "replay": "noproof replay bench/receipts/pyvisa/8c903190fa99.json",
+  "digest": "sha256:f747cec1f20f11eb935c2e10cc87af42725ee8fe93105734f2f8eb5a9ba8ab4f"
+}

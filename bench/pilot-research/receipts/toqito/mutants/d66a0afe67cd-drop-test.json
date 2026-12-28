@@ -1,0 +1,46 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T22:04:18Z",
+  "repo": {
+    "origin": "https://github.com/vprusso/toqito"
+  },
+  "base": {
+    "ref": "9e5d5bfa77a41412fa093a6c1862b05267e85907",
+    "commit": "9e5d5bfa77a41412fa093a6c1862b05267e85907"
+  },
+  "head": {
+    "ref": "b368fe8e78d1711cdf7cb52b404f083efe687c24",
+    "commit": "b368fe8e78d1711cdf7cb52b404f083efe687c24",
+    "tree": "486601b27f4683cb274315e53b1a34607bafb379"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M toqito/state_opt/state_exclusion.py"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "toqito-d66a0afe67-963b9753"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.33,
+  "replay": "noproof replay bench/receipts/toqito/mutants/d66a0afe67cd-drop-test.json",
+  "digest": "sha256:b89fa7c9951024b8df06fe0e474118f1568b425ab371aaea1cde553bf0ce2961"
+}

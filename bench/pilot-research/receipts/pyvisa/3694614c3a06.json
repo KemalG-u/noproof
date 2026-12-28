@@ -1,0 +1,58 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:47Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "fc07c82333a6bf258a61a88609e5a2164b755902",
+    "commit": "fc07c82333a6bf258a61a88609e5a2164b755902"
+  },
+  "head": {
+    "ref": "3694614c3a06e6a8de6b3e1d87554d16e21f796a",
+    "commit": "3694614c3a06e6a8de6b3e1d87554d16e21f796a",
+    "tree": "ef2cbaa4e6d4e293d361e4dc9cbf1f6be5447d9d"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pyvisa/testsuite/__init__.py",
+        "M pyvisa/testsuite/keysight_assisted_tests/messagebased_resource_utils.py",
+        "M pyvisa/testsuite/keysight_assisted_tests/resource_utils.py"
+      ],
+      "test": [
+        "M pyvisa/testsuite/keysight_assisted_tests/test_resource_manager.py",
+        "M pyvisa/testsuite/keysight_assisted_tests/test_tcpip_resources.py",
+        "M pyvisa/testsuite/test_attributes.py",
+        "M pyvisa/testsuite/test_cmd_line_tools.py",
+        "M pyvisa/testsuite/test_constants.py",
+        "M pyvisa/testsuite/test_event.py",
+        "M pyvisa/testsuite/test_highlevel.py",
+        "M pyvisa/testsuite/test_rname.py",
+        "M pyvisa/testsuite/test_util.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pyvisa-3694614c3a-1cdceea8"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "the source changes are comments or whitespace only (pyvisa/testsuite/__init__.py, pyvisa/testsuite/keysight_assisted_tests/messagebased_resource_utils.py, pyvisa/testsuite/keysight_assisted_tests/resource_utils.py); the code is the same on base and head, so there is no fix to prove"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.16,
+  "replay": "noproof replay bench/receipts/pyvisa/3694614c3a06.json",
+  "digest": "sha256:b00066a6bb5254a3ce484e7027c46bc07702a67a74377cfff4447d294016b52d"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T22:04:26Z",
+  "repo": {
+    "origin": "https://github.com/networkx/networkx"
+  },
+  "base": {
+    "ref": "b8ddbea92fd41f6c6086d73197922bceed6d9924",
+    "commit": "b8ddbea92fd41f6c6086d73197922bceed6d9924"
+  },
+  "head": {
+    "ref": "d4c56fd628fc13255013d848546c583db164e592",
+    "commit": "d4c56fd628fc13255013d848546c583db164e592",
+    "tree": "2000518b06ced122607c0512b261ab37658a121f"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M networkx/algorithms/shortest_paths/weighted.py"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "networkx-801ebfa076-fafd52bb"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.2,
+  "replay": "noproof replay bench/receipts/networkx/mutants/801ebfa07640-drop-test.json",
+  "digest": "sha256:64e8cfc57585cccf6d42f63208ca89ed3e6e1f803beca4a9106c5e441a454112"
+}

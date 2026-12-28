@@ -1,0 +1,16 @@
+{
+ "pyvisa": {
+  "url": "https://github.com/pyvisa/pyvisa",
+  "sha": "12e2619924e2238eb837b34466f5ecb53b354dcb",
+  "pinned_at": "2026-12-29",
+  "runner": "pytest",
+  "python": "3.12",
+  "deps": [
+   "pytest",
+   "typing_extensions"
+  ],
+  "install_self": "deps",
+  "package": "pyvisa",
+  "lock_group": "tests"
+ }
+}

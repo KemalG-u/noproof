@@ -1,0 +1,20 @@
+{
+ "pint": {
+  "url": "https://github.com/hgrecco/pint",
+  "sha": "bbbb2451b8ffc5d65f6a1ae90f5e2b7ca7aa2703",
+  "pinned_at": "2026-12-29",
+  "runner": "pytest",
+  "python": "3.12",
+  "deps": [
+   "pytest",
+   "numpy",
+   "pytest-subtests",
+   "pytest-mpl",
+   "uncertainties",
+   "babel"
+  ],
+  "install_self": "deps",
+  "package": "pint",
+  "lock_group": "tests"
+ }
+}

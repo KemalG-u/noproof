@@ -1,0 +1,670 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T22:06:04Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "652ec68a24de88e32c47052d8c920cefff738780",
+    "commit": "652ec68a24de88e32c47052d8c920cefff738780"
+  },
+  "head": {
+    "ref": "5c74410d6c986c109bc3cf6ec529b97dda77b589",
+    "commit": "5c74410d6c986c109bc3cf6ec529b97dda77b589",
+    "tree": "c39c7c592c4066d86ff320d26c581f684a233040"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/test_dataelem.py",
+        "M tests/test_valuerep.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_dataelem.py": [
+      "test_equality_ds_decimal_nan"
+    ],
+    "tests/test_valuerep.py": [
+      "test_comparison_with_nan"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pydicom-ff1dd5a6dc-053652e1"
+  },
+  "steps": {
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_dataelem.py tests/test_valuerep.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 2.33,
+      "counts": {
+        "passed": 706,
+        "failed": 2
+      },
+      "tests": {
+        "tests.test_dataelem.TestBufferedDataElement::test_VM": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_deepcopy": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_deepcopy_closed": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_larger": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_multichunk": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_offset": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_invalid_buffer_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_printing_value": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OB or OW]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OB]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OD]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OF]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OL]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OV]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OW]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_unsupported_vr_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestConvertRawDataElementHooks::test_value": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestConvertRawDataElementHooks::test_value_fix_separator": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestConvertRawDataElementHooks::test_value_retry": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestConvertRawDataElementHooks::test_vr": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_AT": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_DSFloat_conversion": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_DSFloat_conversion_auto_format": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_UID": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_VM_1": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_VM_2": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_backslash": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_comparison_with_nan": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_empty_binary_values": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_empty_sequence_is_handled_as_array": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_empty_text_values[False-]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_empty_text_values[True-None]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_equality_class_members": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_equality_ds_decimal_nan": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert (0010,0010) P...     DS: 'NaN' == (0010,0010) P...     DS: 'NaN'\n  \n  Use -v to get more diff\nself = <tests.test_dataelem.TestDataElement object at 0x77074a216f60>\n\n    def test_equality_ds_decimal_nan(self):\n        \"\"\"DataElement: NaN DS values compare equal when use_DS_decimal is set\"\"\"\n        original = config.use_DS_decimal\n        config.DS_decimal(True)\n        try:\n            dd = DataElement(0x00100010, \"DS\", Decimal(\"nan\"))\n            ee = DataElement(0x001000"
+        },
+        "tests.test_dataelem.TestDataElement::test_equality_inheritance": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_equality_not_rlement": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_equality_private_element": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_equality_sequence_element": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_equality_standard_element": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_getitem_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_hash": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_inequality_sequence": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_inequality_standard": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_is_empty_sequence": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_is_private": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_keyword": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_known_tags_with_UN_VR": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_name_group_length": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_name_unknown": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_name_unknown_private": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_private_repeater_tag": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_private_tag_in_repeater_range": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_reading_ds_with_known_tags_with_UN_VR": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_repeater_str": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_repr_seq": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_repval_large_elem": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_repval_large_vm": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_repval_strange_type": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_retired": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_str_no_vr": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_tag_with_long_value_UN_VR": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_unknown_tags_with_UN_VR": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElement::test_vm_sequence": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ae[\\u0420\\u0443\\u0441\\u0441\\u0441\\u043a\\u0438\\u0439]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ae[\\xc4neas]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ae[ctrl\\tchar]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ae[new\\n]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ae[newline\\n]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_as[0012Y]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_as[012B]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_as[012Y\\n]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_as[12Y]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_as[Y012]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_cs[ABC+D]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_cs[ABCD-Z]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_cs[ABC\\n]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_cs[\\xc3\\x84\\xc3\\x96\\xc3\\x9c]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_cs[\\xc4\\xd6\\xdc]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_cs[abcd]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_da[-20101225-]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_da[20101033]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_da[20101040]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_da[20101225 20201224 ]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_da[2010122505]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_da[201012]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_da[20101620]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_da[20102525]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ds[+-123.66]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ds[- 195.6]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ds[-123.5 E4]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ds[123F4 ]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ds[201012+]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ds[20A0]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[+1877123112-0030]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[187712311]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[19190430010161]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[19190430016000]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[19190432010159]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[1984+2000]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[198]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[19]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[20001301]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[20011]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[20200101.222]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[203002020222.2222222]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_dt[203002020270.2]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_float_value[FD-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_float_value[FD-1-str]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_float_value[FL-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_float_value[FL-1-str]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_is[-1235E4]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_is[12 34]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_is[123.66]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_is[201012+]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_is[20A0]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_long_value_length[\\x014\\x11-SL]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_long_value_length[\\x014\\x11-UL]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_long_value_length[\\x0b\\x00-SL]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_long_value_length[\\x0b\\x00-UL]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_long_value_length[\\xff\\xff\\xff\\xff\\xff-SL]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_long_value_length[\\xff\\xff\\xff\\xff\\xff-UL]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[SS-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[SS-1-str]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[SS-1.5-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[SV-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[SV-1-str]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[SV-1.5-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[US-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[US-1-str]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[US-1.5-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[UV-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[UV-1-str]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_numeric_value[UV-1.5-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_o_star_value[-2]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_o_star_value[4294967300]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_pn": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_pn_value_type[(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_pn_value_type[1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_pn_value_type[42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_short_value_length[\\x00\\x00\\x00-SS]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_short_value_length[\\x00\\x00\\x00-US]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_short_value_length[\\x01-SS]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_short_value_length[\\x01-US]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_sl_value[-2147483650]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_sl_value[2147483648]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ss_value[-33000]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ss_value[32768]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[AE-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[AE-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[AE-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[AS-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[AS-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[AS-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[CS-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[CS-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[CS-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[DA-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[DA-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[DA-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[DT-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[DT-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[DT-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[LO-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[LO-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[LO-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[LT-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[LT-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[LT-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[SH-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[SH-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[SH-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[ST-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[ST-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[ST-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[TM-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[TM-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[TM-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[UR-(1+2j)-complex]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[UR-1.45-float]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_string_value[UR-42-int]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_sv_value[-9223372036854775809]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_sv_value[9223372036854775808]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[+123456]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[-1234-]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[-123456-1330]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[0000.00]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[0000.345]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[0000aa]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[005961]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[006000]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[01015]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[123400-1360]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[123461-1330]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[1]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[222222.2222222]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[225959.]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_tm[234]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestDataElementValidation::test_invalid_ui[\"url\"]": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.test_dataelem.TestDataElement::test_equality_ds_decimal_nan, tests.test_valuerep.TestDSdecimal::test_comparison_with_nan"
+  ],
+  "proving_tests": [],
+  "duration_s": 2.73,
+  "replay": "noproof replay bench/receipts/pydicom/mutants/ff1dd5a6dc3b-drop-fix.json",
+  "digest": "sha256:6a2d4ed83eefd00190459d6c3d35f0798d4bf296d12c73c02d3372d50e186f7d"
+}

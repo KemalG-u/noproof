@@ -1,0 +1,46 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:26Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "a9507e54eba892a968c47c19250771e65f05aab7",
+    "commit": "a9507e54eba892a968c47c19250771e65f05aab7"
+  },
+  "head": {
+    "ref": "ad115582ee371692e410794e73fffe4b688460f2",
+    "commit": "ad115582ee371692e410794e73fffe4b688460f2",
+    "tree": "30ef93678ddf76ea2dd264dc048418bb9f9efe84"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pyvisa/rname.py"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pyvisa-1034c72550-1cdceea8"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.14,
+  "replay": "noproof replay bench/receipts/pyvisa/mutants/1034c7255023-drop-test.json",
+  "digest": "sha256:8b99781ea46fc5651814626193351c3e39813e8e37ede79fb57997519af535de"
+}

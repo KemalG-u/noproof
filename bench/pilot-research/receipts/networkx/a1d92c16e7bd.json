@@ -1,0 +1,215 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:46:04Z",
+  "repo": {
+    "origin": "https://github.com/networkx/networkx"
+  },
+  "base": {
+    "ref": "801ebfa076408cae22a84b957c25ac3e7ece72dd",
+    "commit": "801ebfa076408cae22a84b957c25ac3e7ece72dd"
+  },
+  "head": {
+    "ref": "a1d92c16e7bd2c0f46893b7e475b4f9bb49011f8",
+    "commit": "a1d92c16e7bd2c0f46893b7e475b4f9bb49011f8",
+    "tree": "50ed435736726df6b06bfd15c4335829fcdde61f"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M networkx/convert.py"
+      ],
+      "test": [
+        "M networkx/tests/test_convert.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "networkx/tests/test_convert.py": [
+      "test_edgelist_iterator"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "networkx-a1d92c16e7-fafd52bb"
+  },
+  "steps": {
+    "red_again": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 networkx/tests/test_convert.py",
+      "tree": "t1/networkx",
+      "exit_code": 1,
+      "duration_s": 3.03,
+      "counts": {
+        "passed": 15,
+        "failed": 1
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 networkx/tests/test_convert.py",
+      "tree": "t1/networkx",
+      "exit_code": 1,
+      "duration_s": 2.83,
+      "counts": {
+        "passed": 15,
+        "failed": 1
+      },
+      "tests": {
+        "networkx.tests.test_convert.TestConvert::test_edgelist_iterator": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE NetworkXError\nself = <networkx.tests.test_convert.TestConvert object at 0x7cf740bd8470>\n\n    def test_edgelist_iterator(self):\n        edgelist = [(0, 1), (1, 2), (2, 3)]\n        G = nx.Graph(iter(edgelist))\n        assert list(G.edges) == edgelist\n    \n        # see gh-9134 Iterator is tried twice, skipping first edges and invalid edge\n        edgelist = [(0, 1), \"\", (2, 3)]\n>       with pytest.raises(nx.NetworkXError, match=\".*must be a 2-tuple or 3-tuple\"):\nE       Faile"
+        },
+        "networkx.tests.test_convert.TestConvert::test_attribute_dict_integrity": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_custom_node_attr_dict_safekeeping": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_digraphs": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_directed_to_undirected": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_edgelists": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_exceptions": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_graph": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_simple_graphs": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_to_edgelist": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_with_multiedges_self_loops": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_and_nodelist": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_multigraph": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_param[edgelist0]": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_param[edgelist1]": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_networkx_graph_non_edgelist": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 networkx/tests/test_convert.py",
+      "tree": "t2/networkx",
+      "exit_code": 0,
+      "duration_s": 2.88,
+      "counts": {
+        "passed": 16
+      },
+      "tests": {
+        "networkx.tests.test_convert.TestConvert::test_edgelist_iterator": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_attribute_dict_integrity": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_custom_node_attr_dict_safekeeping": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_digraphs": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_directed_to_undirected": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_edgelists": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_exceptions": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_graph": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_simple_graphs": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_to_edgelist": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_with_multiedges_self_loops": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_and_nodelist": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_multigraph": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_param[edgelist0]": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_param[edgelist1]": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_networkx_graph_non_edgelist": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "networkx"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 networkx",
+        "tree": "t3/networkx",
+        "exit_code": 0,
+        "duration_s": 174.21,
+        "counts": {
+          "skipped": 820,
+          "passed": 9521
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 networkx",
+        "tree": "t2/networkx",
+        "exit_code": 0,
+        "duration_s": 214.34,
+        "counts": {
+          "skipped": 820,
+          "passed": 9522
+        }
+      },
+      "failing_on_base": [],
+      "failing_on_head": []
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "1 changed test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "networkx.tests.test_convert.TestConvert::test_edgelist_iterator"
+  ],
+  "duration_s": 398.26,
+  "replay": "noproof replay bench/receipts/networkx/a1d92c16e7bd.json",
+  "digest": "sha256:764368145fbcca5bd4927fb7a29b2a0e560c271377a91422b0ffa03a2c333de2"
+}

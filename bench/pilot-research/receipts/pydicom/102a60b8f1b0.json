@@ -1,0 +1,279 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:58:41Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "4b619464cafcdd3b6a5daa2ef4c8a08251380f01",
+    "commit": "4b619464cafcdd3b6a5daa2ef4c8a08251380f01"
+  },
+  "head": {
+    "ref": "102a60b8f1b0ce1bda6627c2be44b9c693abb86c",
+    "commit": "102a60b8f1b0ce1bda6627c2be44b9c693abb86c",
+    "tree": "4f5c1745bcf70ac1c2eaec878f7624196467148b"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/pydicom/charset.py"
+      ],
+      "test": [
+        "M tests/test_charset.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_charset.py": [
+      "test_embedded_null_in_encoding",
+      "test_embedded_null_in_encoding_still_invalid",
+      "test_embedded_null_in_encoding_strict"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pydicom-102a60b8f1-053652e1"
+  },
+  "steps": {
+    "red_again": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 tests/test_charset.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 1.47,
+      "counts": {
+        "passed": 58,
+        "failed": 3
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_charset.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 1.47,
+      "counts": {
+        "passed": 58,
+        "failed": 3
+      },
+      "tests": {
+        "tests.test_charset.TestCharset::test_embedded_null_in_encoding": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.\n Emitted warnings: [].\nencodings = ['\\x00ISO_IR 100']\n\n    def convert_encodings(encodings: None | str | MutableSequence[str]) -> list[str]:\n        \"\"\"Convert DICOM `encodings` into corresponding Python encodings.\n    \n        Handles some common spelling mistakes and issues a warning in this case.\n    \n        Handles stand-alone encodings: if they are the first encodings,\n        additional encodings are ignored,"
+        },
+        "tests.test_charset.TestCharset::test_embedded_null_in_encoding_still_invalid": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ValueError: embedded null character\nencodings = ['\\x00ISO_IR 999']\n\n    def convert_encodings(encodings: None | str | MutableSequence[str]) -> list[str]:\n        \"\"\"Convert DICOM `encodings` into corresponding Python encodings.\n    \n        Handles some common spelling mistakes and issues a warning in this case.\n    \n        Handles stand-alone encodings: if they are the first encodings,\n        additional encodings are ignored, if they are not the first encoding,\n        they are ignored. In bo"
+        },
+        "tests.test_charset.TestCharset::test_embedded_null_in_encoding_strict": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ValueError: embedded null character\nencodings = ['\\x00ISO_IR 999']\n\n    def convert_encodings(encodings: None | str | MutableSequence[str]) -> list[str]:\n        \"\"\"Convert DICOM `encodings` into corresponding Python encodings.\n    \n        Handles some common spelling mistakes and issues a warning in this case.\n    \n        Handles stand-alone encodings: if they are the first encodings,\n        additional encodings are ignored, if they are not the first encoding,\n        they are ignored. In bo"
+        },
+        "tests.test_charset.TestCharset::test_bad_charset": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_decoded_multi_byte_encoding": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_decoded_multi_byte_encoding_enforce_standard": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_encoded_single_encoding": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_encoded_single_encoding_enforce_standard": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_japanese_encoding": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_changed_character_set": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrArab-\\u0642\\u0628\\u0627\\u0646\\u064a^\\u0644\\u0646\\u0632\\u0627\\u0631]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrFren-Buc^J\\xe9r\\xf4me]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrFrenMulti-Buc^J\\xe9r\\xf4me]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrGerm-\\xc4neas^R\\xfcdiger]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrGreek-\\u0394\\u03b9\\u03bf\\u03bd\\u03c5\\u03c3\\u03b9\\u03bf\\u03c2]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrH31-Yamada^Tarou=\\u5c71\\u7530^\\u592a\\u90ce=\\u3084\\u307e\\u3060^\\u305f\\u308d\\u3046]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrH32-\\uff94\\uff8f\\uff80\\uff9e^\\uff80\\uff9b\\uff73=\\u5c71\\u7530^\\u592a\\u90ce=\\u3084\\u307e\\u3060^\\u305f\\u308d\\u3046]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrHbrw-\\u05e9\\u05e8\\u05d5\\u05df^\\u05d3\\u05d1\\u05d5\\u05e8\\u05d4]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrI2-Hong^Gildong=\\u6d2a^\\u5409\\u6d1e=\\ud64d^\\uae38\\ub3d9]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrJapMulti-\\u3084\\u307e\\u3060^\\u305f\\u308d\\u3046]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrJapMultiExplicitIR6-\\u3084\\u307e\\u3060^\\u305f\\u308d\\u3046]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrKoreanMulti-\\uae40\\ud76c\\uc911]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrRuss-\\u041b\\u044e\\u043ace\\u043c\\u0431yp\\u0433]": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_charset.py",
+      "tree": "t2/pydicom",
+      "exit_code": 0,
+      "duration_s": 1.57,
+      "counts": {
+        "passed": 61
+      },
+      "tests": {
+        "tests.test_charset.TestCharset::test_embedded_null_in_encoding": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_embedded_null_in_encoding_still_invalid": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_embedded_null_in_encoding_strict": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_charset": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_decoded_multi_byte_encoding": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_decoded_multi_byte_encoding_enforce_standard": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_encoded_single_encoding": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_encoded_single_encoding_enforce_standard": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_bad_japanese_encoding": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_changed_character_set": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrArab-\\u0642\\u0628\\u0627\\u0646\\u064a^\\u0644\\u0646\\u0632\\u0627\\u0631]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrFren-Buc^J\\xe9r\\xf4me]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrFrenMulti-Buc^J\\xe9r\\xf4me]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrGerm-\\xc4neas^R\\xfcdiger]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrGreek-\\u0394\\u03b9\\u03bf\\u03bd\\u03c5\\u03c3\\u03b9\\u03bf\\u03c2]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrH31-Yamada^Tarou=\\u5c71\\u7530^\\u592a\\u90ce=\\u3084\\u307e\\u3060^\\u305f\\u308d\\u3046]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrH32-\\uff94\\uff8f\\uff80\\uff9e^\\uff80\\uff9b\\uff73=\\u5c71\\u7530^\\u592a\\u90ce=\\u3084\\u307e\\u3060^\\u305f\\u308d\\u3046]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrHbrw-\\u05e9\\u05e8\\u05d5\\u05df^\\u05d3\\u05d1\\u05d5\\u05e8\\u05d4]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrI2-Hong^Gildong=\\u6d2a^\\u5409\\u6d1e=\\ud64d^\\uae38\\ub3d9]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrJapMulti-\\u3084\\u307e\\u3060^\\u305f\\u308d\\u3046]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrJapMultiExplicitIR6-\\u3084\\u307e\\u3060^\\u305f\\u308d\\u3046]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrKoreanMulti-\\uae40\\ud76c\\uc911]": {
+          "status": "passed"
+        },
+        "tests.test_charset.TestCharset::test_charset_patient_names[chrRuss-\\u041b\\u044e\\u043ace\\u043c\\u0431yp\\u0433]": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/pydicom",
+        "exit_code": 1,
+        "duration_s": 89.62,
+        "counts": {
+          "passed": 3884,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/pydicom",
+        "exit_code": 1,
+        "duration_s": 87.03,
+        "counts": {
+          "passed": 3887,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "failing_on_base": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ],
+      "failing_on_head": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "3 changed test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_charset.TestCharset::test_embedded_null_in_encoding",
+    "tests.test_charset.TestCharset::test_embedded_null_in_encoding_still_invalid",
+    "tests.test_charset.TestCharset::test_embedded_null_in_encoding_strict"
+  ],
+  "duration_s": 182.05,
+  "replay": "noproof replay bench/receipts/pydicom/102a60b8f1b0.json",
+  "digest": "sha256:35f384c75f9c08934625b9adc81d72efc1196eaddecbe47318c502043507b1e2"
+}

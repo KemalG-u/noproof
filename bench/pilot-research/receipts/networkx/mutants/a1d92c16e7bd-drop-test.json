@@ -1,0 +1,46 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:52:43Z",
+  "repo": {
+    "origin": "https://github.com/networkx/networkx"
+  },
+  "base": {
+    "ref": "801ebfa076408cae22a84b957c25ac3e7ece72dd",
+    "commit": "801ebfa076408cae22a84b957c25ac3e7ece72dd"
+  },
+  "head": {
+    "ref": "b3742daf933910025e7be3e43f4ef983d1a0ee05",
+    "commit": "b3742daf933910025e7be3e43f4ef983d1a0ee05",
+    "tree": "69da0a912c6142c002948c2ec2273a10b2cc2b38"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M networkx/convert.py"
+      ],
+      "test": [],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "networkx-a1d92c16e7-fafd52bb"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.19,
+  "replay": "noproof replay bench/receipts/networkx/mutants/a1d92c16e7bd-drop-test.json",
+  "digest": "sha256:13ae95a5bd88bc1f56a6d29238837feccadeca3166bdc3957e5b05b4f68283d4"
+}

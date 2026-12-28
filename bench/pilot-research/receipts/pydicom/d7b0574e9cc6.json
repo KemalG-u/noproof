@@ -1,0 +1,311 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:49:34Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "b206fe1469b88529b4170e2b36aae7e6228bc514",
+    "commit": "b206fe1469b88529b4170e2b36aae7e6228bc514"
+  },
+  "head": {
+    "ref": "d7b0574e9cc6009e032d9a2f5d7898fc7ec9c5bf",
+    "commit": "d7b0574e9cc6009e032d9a2f5d7898fc7ec9c5bf",
+    "tree": "7a4929f48d9eb98f8671a5fe9e4aed7ae73d5997"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/pydicom/util/codify.py"
+      ],
+      "test": [
+        "M tests/test_util.py"
+      ],
+      "docs": [
+        "M doc/release_notes/v3.1.0.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_util.py": [
+      "test_code_dataelem_at_empty",
+      "test_code_dataelem_at_multi_value",
+      "test_code_dataelem_exclude_size_empty",
+      "test_code_dataelem_multi_value",
+      "test_code_file_empty_values",
+      "test_code_file_multi_value_at"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pydicom-d7b0574e9c-053652e1"
+  },
+  "steps": {
+    "red_again": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 tests/test_util.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 2.07,
+      "counts": {
+        "passed": 40,
+        "failed": 6
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_util.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 2.78,
+      "counts": {
+        "passed": 40,
+        "failed": 6
+      },
+      "tests": {
+        "tests.test_util.TestCodify::test_code_dataelem_at_empty": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'NoneType' object has no attribute 'group'\nself = <tests.test_util.TestCodify object at 0x7f84667aca10>\n\n    def test_code_dataelem_at_empty(self):\n        \"\"\"Test utils.codify.code_dataelem with empty AT\"\"\"\n        elem = DataElement(0x00280009, \"AT\", None)\n>       assert \"ds.FrameIncrementPointer = None\" == code_dataelem(elem)\n                                                    ^^^^^^^^^^^^^^^^^^^\n\ntests/test_util.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_at_multi_value": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'MultiValue' object has no attribute 'group'\nself = <tests.test_util.TestCodify object at 0x7f84667ac650>\n\n    def test_code_dataelem_at_multi_value(self):\n        \"\"\"Test utils.codify.code_dataelem with multi-valued AT\"\"\"\n        elem = DataElement(0x00280009, \"AT\", [0x00540010, 0x00540020])\n        out = \"ds.FrameIncrementPointer = [(0x0054, 0x0010), (0x0054, 0x0020)]\"\n>       assert out == code_dataelem(elem)\n                      ^^^^^^^^^^^^^^^^^^^\n\ntests/test_util.py:?: \n"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_exclude_size_empty": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "TypeError: object of type 'NoneType' has no len()\nself = <tests.test_util.TestCodify object at 0x7f846656e9f0>\n\n    def test_code_dataelem_exclude_size_empty(self):\n        \"\"\"Test utils.codify.code_dataelem exclude_size with empty values\"\"\"\n        elem = DataElement(0x00640009, \"OF\", None)\n>       assert \"ds.VectorGridData = None\" == code_dataelem(elem, exclude_size=4)\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_util.py:?: \n_ _ _ _ _ _ _ _ _ _"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_multi_value": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert \"ds.OtherPati..., 'Roe^Jane']\" == 'ds.OtherPati...hn, Roe^Jane]'\n  \n  - ds.OtherPatientNames = [Doe^John, Roe^Jane]\n  + ds.OtherPatientNames = ['Doe^John', 'Roe^Jane']\n  ?                         +        +  +        +\nself = <tests.test_util.TestCodify object at 0x7f846656ce90>\n\n    def test_code_dataelem_multi_value(self):\n        \"\"\"Test utils.codify.code_dataelem with multi-valued elements\"\"\"\n        input_elem = [\n            DataElement(0x00101001, \"PN\", [\"Doe^John\", \"Roe^Jane\"]),\n "
+        },
+        "tests.test_util.TestCodify::test_code_file_empty_values": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "TypeError: object of type 'NoneType' has no len()\nself = <tests.test_util.TestCodify object at 0x7f84667acd70>\ncapsys = <_pytest.capture.CaptureFixture object at 0x7f8466599880>\n\n    def test_code_file_empty_values(self, capsys):\n        \"\"\"Test utils.codify.code_file with empty binary element values\"\"\"\n        filename = get_testdata_file(\"reportsi_with_empty_number_tags.dcm\")\n>       codify_main(100, [filename])\n\ntests/test_util.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "
+        },
+        "tests.test_util.TestCodify::test_code_file_multi_value_at": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'MultiValue' object has no attribute 'group'\nself = <tests.test_util.TestCodify object at 0x7f846656ed50>\ncapsys = <_pytest.capture.CaptureFixture object at 0x7f846659a9c0>\n\n    def test_code_file_multi_value_at(self, capsys):\n        \"\"\"Test utils.codify.code_file with multi-valued AT element\"\"\"\n        filename = get_testdata_file(\"JPGExtended.dcm\")\n>       codify_main(100, [filename])\n\ntests/test_util.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+        },
+        "tests.test_util.TestCodify::test_camel_to_underscore": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_at": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_exclude_size": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_private": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_standard": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1572961-DS-1.5]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1610821-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[2621472-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[524802-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[67109653-FL-1.5]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805962037-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805963650-US-42]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_deflated": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_save_as": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_imports": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_relative_filename": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_codify_recurring_keyword": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_util.py",
+      "tree": "t2/pydicom",
+      "exit_code": 0,
+      "duration_s": 2.73,
+      "counts": {
+        "passed": 46
+      },
+      "tests": {
+        "tests.test_util.TestCodify::test_code_dataelem_at_empty": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_at_multi_value": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_exclude_size_empty": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_multi_value": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_empty_values": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_multi_value_at": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_camel_to_underscore": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_at": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_exclude_size": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_private": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_standard": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1572961-DS-1.5]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[1610821-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[2621472-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[524802-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[67109653-FL-1.5]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805962037-OB-12]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_dataelem_without_keyword[805963650-US-42]": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_deflated": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_file_save_as": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_imports": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_relative_filename": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_code_sequence": {
+          "status": "passed"
+        },
+        "tests.test_util.TestCodify::test_codify_recurring_keyword": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/pydicom",
+        "exit_code": 1,
+        "duration_s": 88.33,
+        "counts": {
+          "passed": 3908,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/pydicom",
+        "exit_code": 1,
+        "duration_s": 78.9,
+        "counts": {
+          "passed": 3914,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "failing_on_base": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ],
+      "failing_on_head": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "6 changed test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_util.TestCodify::test_code_dataelem_at_empty",
+    "tests.test_util.TestCodify::test_code_dataelem_at_multi_value",
+    "tests.test_util.TestCodify::test_code_dataelem_exclude_size_empty",
+    "tests.test_util.TestCodify::test_code_dataelem_multi_value",
+    "tests.test_util.TestCodify::test_code_file_empty_values",
+    "tests.test_util.TestCodify::test_code_file_multi_value_at"
+  ],
+  "duration_s": 176.18,
+  "replay": "noproof replay bench/receipts/pydicom/d7b0574e9cc6.json",
+  "digest": "sha256:cd836879e106d8ce00718b8c39be950fcb2cf09d71526f16a9f539f80ad12016"
+}

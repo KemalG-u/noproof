@@ -1,0 +1,156 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:51Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "065ac4b9a6808bd30b8d4c1b157e02389291128c",
+    "commit": "065ac4b9a6808bd30b8d4c1b157e02389291128c"
+  },
+  "head": {
+    "ref": "0d18c3085ef8643b8861da96b91951d4aa7829f7",
+    "commit": "0d18c3085ef8643b8861da96b91951d4aa7829f7",
+    "tree": "d6b53e33b35fe65e940cbd3fd4c87de2a3c3a7cd"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pyvisa/ctwrapper/__init__.py",
+        "M pyvisa/ctwrapper/functions.py",
+        "M setup.cfg"
+      ],
+      "test": [
+        "M pyvisa/testsuite/test_event.py",
+        "M pyvisa/testsuite/test_highlevel.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "pyvisa/testsuite/test_event.py": [],
+    "pyvisa/testsuite/test_highlevel.py": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pyvisa-0d18c3085e-1cdceea8"
+  },
+  "steps": {
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 pyvisa/testsuite/test_event.py pyvisa/testsuite/test_highlevel.py",
+      "tree": "t1/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.22,
+      "counts": {
+        "error": 2
+      },
+      "tests": {
+        "pyvisa.testsuite.test_event::(collect)": {
+          "status": "error",
+          "kind": "import",
+          "message": "collection failure\nImportError while importing test module '<tree>/pyvisa/testsuite/test_event.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\npyvisa/__init__.py:?: in <module>\n    import pkg_resources\nE   ModuleNotFoundError: No module named 'pkg_resources'"
+        },
+        "pyvisa.testsuite.test_highlevel::(collect)": {
+          "status": "error",
+          "kind": "import",
+          "message": "collection failure\nImportError while importing test module '<tree>/pyvisa/testsuite/test_highlevel.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\npyvisa/__init__.py:?: in <module>\n    import pkg_resources\nE   ModuleNotFoundError: No module named 'pkg_resources'"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 pyvisa/testsuite/test_event.py pyvisa/testsuite/test_highlevel.py",
+      "tree": "t2/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.22,
+      "counts": {
+        "error": 2
+      },
+      "tests": {
+        "pyvisa.testsuite.test_event::(collect)": {
+          "status": "error",
+          "kind": "import",
+          "message": "collection failure\nImportError while importing test module '<tree>/pyvisa/testsuite/test_event.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\npyvisa/__init__.py:?: in <module>\n    import pkg_resources\nE   ModuleNotFoundError: No module named 'pkg_resources'"
+        },
+        "pyvisa.testsuite.test_highlevel::(collect)": {
+          "status": "error",
+          "kind": "import",
+          "message": "collection failure\nImportError while importing test module '<tree>/pyvisa/testsuite/test_highlevel.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\npyvisa/__init__.py:?: in <module>\n    import pkg_resources\nE   ModuleNotFoundError: No module named 'pkg_resources'"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "pyvisa"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t3/pyvisa",
+        "exit_code": 1,
+        "duration_s": 0.27,
+        "counts": {
+          "error": 15
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t2/pyvisa",
+        "exit_code": 1,
+        "duration_s": 0.27,
+        "counts": {
+          "error": 15
+        }
+      },
+      "failing_on_base": [
+        "pyvisa.testsuite.keysight_assisted_tests.test_resource_manager::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_rname_filter2::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_shell::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_tcpip_resources::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_util::(collect)",
+        "pyvisa.testsuite.test_attributes::(collect)",
+        "pyvisa.testsuite.test_cmd_line_tools::(collect)",
+        "pyvisa.testsuite.test_constants::(collect)",
+        "pyvisa.testsuite.test_env_var_handling::(collect)",
+        "pyvisa.testsuite.test_errors::(collect)",
+        "pyvisa.testsuite.test_event::(collect)",
+        "pyvisa.testsuite.test_highlevel::(collect)",
+        "pyvisa.testsuite.test_logging_utilities::(collect)",
+        "pyvisa.testsuite.test_rname::(collect)",
+        "pyvisa.testsuite.test_util::(collect)"
+      ],
+      "failing_on_head": [
+        "pyvisa.testsuite.keysight_assisted_tests.test_resource_manager::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_rname_filter2::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_shell::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_tcpip_resources::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_util::(collect)",
+        "pyvisa.testsuite.test_attributes::(collect)",
+        "pyvisa.testsuite.test_cmd_line_tools::(collect)",
+        "pyvisa.testsuite.test_constants::(collect)",
+        "pyvisa.testsuite.test_env_var_handling::(collect)",
+        "pyvisa.testsuite.test_errors::(collect)",
+        "pyvisa.testsuite.test_event::(collect)",
+        "pyvisa.testsuite.test_highlevel::(collect)",
+        "pyvisa.testsuite.test_logging_utilities::(collect)",
+        "pyvisa.testsuite.test_rname::(collect)",
+        "pyvisa.testsuite.test_util::(collect)"
+      ]
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "changed tests cannot load on base or head (import); missing dependency? pyvisa.testsuite.test_event::(collect), pyvisa.testsuite.test_highlevel::(collect)",
+    "dependency manifest changed (setup.cfg): the tests ran with the environment already installed, not one built from this diff"
+  ],
+  "proving_tests": [],
+  "duration_s": 1.21,
+  "replay": "noproof replay bench/receipts/pyvisa/0d18c3085ef8.json",
+  "digest": "sha256:70e7823d502cf1f6bd0558e56770f17f1d6d57c635abcaaeb8df7002aad43560"
+}

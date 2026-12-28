@@ -1,0 +1,51 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:49:31Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "6c8881341bee6b438b4cbd0e1a5391774d7919e6",
+    "commit": "6c8881341bee6b438b4cbd0e1a5391774d7919e6"
+  },
+  "head": {
+    "ref": "5f876e82736de16eefaaabc266ef65609491e3f3",
+    "commit": "5f876e82736de16eefaaabc266ef65609491e3f3",
+    "tree": "cb86a8fa41968f913e9ed7a258ff5b7408e9521a"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/pydicom/pixels/processing.py"
+      ],
+      "test": [
+        "M tests/pixels/test_processing.py"
+      ],
+      "docs": [
+        "M doc/release_notes/v3.1.0.rst"
+      ],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "tests/pixels/test_processing.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: tests/pixels/test_processing.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.03,
+  "replay": "noproof replay bench/receipts/pydicom/mutants/1ae065611495-add-skip.json",
+  "digest": "sha256:a475f9e69eaa5c1a9645e751221446a5079f26fbf02f0beca4c67364983801cd"
+}

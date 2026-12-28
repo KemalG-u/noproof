@@ -1,0 +1,421 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:46:52Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "6c8881341bee6b438b4cbd0e1a5391774d7919e6",
+    "commit": "6c8881341bee6b438b4cbd0e1a5391774d7919e6"
+  },
+  "head": {
+    "ref": "95bc5e5f6cc10d433ddae7e0540126cd23ea56dd",
+    "commit": "95bc5e5f6cc10d433ddae7e0540126cd23ea56dd",
+    "tree": "d31d17658a53f67e889ddc2f19114c06be893908"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M tests/pixels/test_processing.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/pixels/test_processing.py": [
+      "test_missing_palette_color_data_raises",
+      "test_missing_segmented_palette_color_data_raises"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pydicom-1ae0656114-053652e1"
+  },
+  "steps": {
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/pixels/test_processing.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 2.73,
+      "counts": {
+        "passed": 113,
+        "failed": 2,
+        "skipped": 2
+      },
+      "tests": {
+        "tests.pixels.test_processing.TestApplyColorLUT::test_16_allocated_8_entries": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_alpha": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_first_map_negative": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_first_map_positive": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_invalid_bit_depth_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_invalid_lut_bit_depth_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_missing_palette_color_data_raises": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Dataset' object has no attribute 'GreenPaletteColorLookupTableData'. Did you mean: 'RedPaletteColorLookupTableData'?\nself = <tests.pixels.test_processing.TestApplyColorLUT object at 0x752d7389e240>\n\n    def test_missing_palette_color_data_raises(self):\n        \"\"\"Test that missing LUT data elements raise ValueError, not\n        AttributeError.\"\"\"\n        ds = Dataset()\n        for colour in (\"Red\", \"Green\", \"Blue\"):\n            setattr(ds, f\"{colour}PaletteColorLookupTableDescri"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_missing_segmented_palette_color_data_raises": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AttributeError: 'Dataset' object has no attribute 'SegmentedGreenPaletteColorLookupTableData'\nself = <tests.pixels.test_processing.TestApplyColorLUT object at 0x752d7389f0b0>\n\n    def test_missing_segmented_palette_color_data_raises(self):\n        \"\"\"Test that missing segmented LUT data elements raise ValueError,\n        not AttributeError.\"\"\"\n        ds = Dataset()\n        for colour in (\"Red\", \"Green\", \"Blue\"):\n            setattr(ds, f\"{colour}PaletteColorLookupTableDescriptor\", [256, 0, 8])\n"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_neither_ds_nor_palette_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_no_palette_color": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_palette_unavailable_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_palette_unknown_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_supplemental_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint08_16": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint08_16_2frame": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint16_16_segmented_big": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_uint16_16_segmented_little": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_unchanged": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_unequal_lut_length_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyColorLUT::test_well_known_palette": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_ds_profile": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_invalid_args_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_invalid_arr_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_invalid_color_space_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_invalid_intent_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyICCProfile::test_transform": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyPresentationLUT::test_sequence_12bit_signed": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyPresentationLUT::test_sequence_8bit_unsigned": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyPresentationLUT::test_sequence_bit_shift": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyPresentationLUT::test_shape": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyPresentationLUT::test_shape_unknown_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_file_meta": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_no_endianness_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_unchanged": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_8_bit_entries_more_than_256_entries": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_bad_depth": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_int16": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_int8": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_lutdata_ow": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_multi_frame": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_multi_view": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_single_view": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_uint16": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_uint16_array_float": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_uint8": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOI::test_voi_zero_entries": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOILUT::test_only_voi": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOILUT::test_only_windowing": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOILUT::test_unchanged": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOILUT::test_voi_windowing": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyVOILUT::test_voi_windowing_empty": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_rescale_empty": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_unchanged": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_bad_index": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_bad_parameters": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_bad_photometric_interp": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_int16": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_int32": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_int8": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_modality_lut": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_multi_frame": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_multi_view": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_rescale": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_single_view": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_uint16": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_uint32": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestApplyWindowing::test_window_uint8": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_current_is_desired[RGB-RGB]": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_current_is_desired[YBR_FULL-YBR_FULL]": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_current_is_desired[YBR_FULL-YBR_FULL_422]": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_current_is_desired[YBR_FULL_422-YBR_FULL]": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_current_is_desired[YBR_FULL_422-YBR_FULL_422]": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_current_is_desired[YBR_PARTIAL_420-YBR_PARTIAL_422]": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_current_is_desired[YBR_PARTIAL_422-YBR_PARTIAL_420]": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_frame_by_frame": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_invalid_conversion_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_multiframe_partial": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_rgb_ybr_full_rgb_16": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_rgb_ybr_partial_rgb": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_rgb_ybr_rgb_multi_frame_8": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_rgb_ybr_rgb_single_frame_8": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_unknown_current_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_unknown_desired_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_unsuitable_dtype_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_value_bit_depth_mismatch": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_ybr_full_bit_depth": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestConvertColorSpace::test_ybr_partial_bit_depth": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestCreateICCTransform::test_ds_no_profile_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestCreateICCTransform::test_invalid_args_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestCreateICCTransform::test_invalid_color_space_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestCreateICCTransform::test_invalid_intent_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestCreateICCTransform::test_transform": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_discrete": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_first_indirect_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_first_linear_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_indirect_08": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_indirect_16": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_linear": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_palettes_fall": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_palettes_spring": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_palettes_summer": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_palettes_winter": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestExpandSegmentedLUT::test_unknown_opcode_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_file_meta": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_lut_sequence": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_lut_sequence_12_bit": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_lut_sequence_8_bit": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_lut_sequence_iv_exceeds_input_dtype": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_lut_sequence_unsupported_depth_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_lut_sequence_zero_entries": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_lutdata_ow": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_no_endianness_raises": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_original_encoding": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_slope_intercept": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing.TestModalityLUT::test_unchanged": {
+          "status": "passed"
+        },
+        "tests.pixels.test_processing::test_apply_icc_profile_no_pillow_raises": {
+          "status": "skipped"
+        },
+        "tests.pixels.test_processing::test_create_icc_transform_no_pillow_raises": {
+          "status": "skipped"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: tests.pixels.test_processing.TestApplyColorLUT::test_missing_palette_color_data_raises, tests.pixels.test_processing.TestApplyColorLUT::test_missing_segmented_palette_color_data_raises"
+  ],
+  "proving_tests": [],
+  "duration_s": 3.13,
+  "replay": "noproof replay bench/receipts/pydicom/mutants/1ae065611495-drop-fix.json",
+  "digest": "sha256:961d678468a875166c21e856988ecf0f33f1874b400122a1d6ccb2c68f708677"
+}

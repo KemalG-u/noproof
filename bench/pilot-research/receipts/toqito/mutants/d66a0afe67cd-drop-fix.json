@@ -1,0 +1,327 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T22:04:19Z",
+  "repo": {
+    "origin": "https://github.com/vprusso/toqito"
+  },
+  "base": {
+    "ref": "9e5d5bfa77a41412fa093a6c1862b05267e85907",
+    "commit": "9e5d5bfa77a41412fa093a6c1862b05267e85907"
+  },
+  "head": {
+    "ref": "522f07f3cf3b6ab07cc37f3d5472ca48b3b4bd7b",
+    "commit": "522f07f3cf3b6ab07cc37f3d5472ca48b3b4bd7b",
+    "tree": "76facb4c510351467fc0c2913f28486e145a9309"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M toqito/state_opt/tests/test_state_exclusion.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "toqito/state_opt/tests/test_state_exclusion.py": [
+      "test_min_error_operators_attain_value_for_complex_states",
+      "test_single_state_min_error_primal",
+      "test_single_state_operator_is_array",
+      "test_state_exclusion_identical_states_not_perfectly_excludable",
+      "test_state_exclusion_invalid_inputs",
+      "test_state_exclusion_invalid_measurement",
+      "test_state_exclusion_invalid_vectors",
+      "test_state_exclusion_min_error",
+      "test_state_exclusion_ppt_bell_resource_matches_level_one_exclusion",
+      "test_state_exclusion_ppt_four_bell_states",
+      "test_state_exclusion_ppt_gap_ensemble_matches_symmetric_extension_level_one",
+      "test_state_exclusion_ppt_is_strictly_worse_than_global_for_gap_ensemble",
+      "test_state_exclusion_ppt_requires_subsystems_and_dimensions",
+      "test_state_exclusion_ppt_subsystems_out_of_range",
+      "test_state_exclusion_ppt_unambiguous_complex_states",
+      "test_state_exclusion_ppt_unambiguous_dual_default_tolerance",
+      "test_state_exclusion_ppt_unambiguous_entangled_and_product_state",
+      "test_state_exclusion_ppt_unambiguous_mixed_states",
+      "test_state_exclusion_ppt_unambiguous_product_states",
+      "test_state_exclusion_ppt_wrong_dimensions",
+      "test_state_exclusion_unambiguous",
+      "test_state_exclusion_unambiguous_complex_states",
+      "test_state_exclusion_unambiguous_default_call",
+      "test_state_exclusion_unambiguous_dual_matches_primal",
+      "test_state_exclusion_unambiguous_dual_mixed_states",
+      "test_state_exclusion_unambiguous_primal_default_tolerance",
+      "test_state_exclusion_unambiguous_primal_full_rank_states",
+      "test_state_exclusion_unambiguous_primal_kernel_dim_at_least_two",
+      "test_state_exclusion_unambiguous_primal_mixed_full_rank_and_subspace",
+      "test_state_exclusion_unambiguous_scales_with_the_weights",
+      "test_two_state_exclusion_closed_form_independent_of_primal_dual",
+      "test_two_state_exclusion_closed_form_matches_sdp",
+      "test_two_state_exclusion_orthogonal_is_perfect",
+      "test_unambiguous_full_rank_operators_are_arrays"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "toqito-d66a0afe67-963b9753"
+  },
+  "steps": {
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 toqito/state_opt/tests/test_state_exclusion.py",
+      "tree": "t1/toqito",
+      "exit_code": 1,
+      "duration_s": 42.56,
+      "counts": {
+        "passed": 75,
+        "failed": 1
+      },
+      "tests": {
+        "toqito.state_opt.tests.test_state_exclusion::test_min_error_operators_attain_value_for_complex_states[kwargs0-dual]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_min_error_operators_attain_value_for_complex_states[kwargs0-primal]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_min_error_operators_attain_value_for_complex_states[kwargs1-dual]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_min_error_operators_attain_value_for_complex_states[kwargs1-primal]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_single_state_min_error_primal": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_single_state_operator_is_array[kwargs0-state_distinguishability]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_single_state_operator_is_array[kwargs0-state_exclusion]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_single_state_operator_is_array[kwargs1-state_distinguishability]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_single_state_operator_is_array[kwargs1-state_exclusion]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_identical_states_not_perfectly_excludable": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_invalid_inputs[kwargs0-must equal the number of states]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_invalid_inputs[kwargs1-nonnegative]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_invalid_inputs[kwargs2-strategy must be either]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_invalid_inputs[kwargs3-primal_dual option]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_invalid_measurement": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_invalid_vectors[min_error-vectors0-None-cvxopt-dual]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_invalid_vectors[unambiguous-vectors0-None-cvxopt-dual]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[dual-cvxopt-vectors0-None-0-kwargs0]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[dual-cvxopt-vectors1-probs1-0-kwargs1]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[dual-cvxopt-vectors2-None-0-kwargs2]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[dual-cvxopt-vectors3-probs3-0-kwargs3]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[dual-cvxopt-vectors4-None-0.14644660940672627-kwargs4]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[dual-cvxopt-vectors5-probs5-0.14644660940672627-kwargs5]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[primal-cvxopt-vectors0-None-0-kwargs0]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[primal-cvxopt-vectors1-probs1-0-kwargs1]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[primal-cvxopt-vectors2-None-0-kwargs2]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[primal-cvxopt-vectors3-probs3-0-kwargs3]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[primal-cvxopt-vectors4-None-0.14644660940672627-kwargs4]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_min_error[primal-cvxopt-vectors5-probs5-0.14644660940672627-kwargs5]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_bell_resource_matches_level_one_exclusion": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_four_bell_states[min_error-dual]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_four_bell_states[min_error-primal]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_four_bell_states[unambiguous-dual]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_four_bell_states[unambiguous-primal]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_gap_ensemble_matches_symmetric_extension_level_one": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_is_strictly_worse_than_global_for_gap_ensemble": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_requires_subsystems_and_dimensions": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_subsystems_out_of_range": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_unambiguous_complex_states": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_unambiguous_dual_default_tolerance": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_unambiguous_entangled_and_product_state": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_unambiguous_mixed_states": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_unambiguous_product_states": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "ZeroDivisionError: float division by zero\nself = <Problem interface between PICOS and CVXOPT>\n\n    def _solve(self):\n        if self.is_smcp:\n            import smcp\n    \n        p = self.int\n        isGP = self._is_geometric_program()\n    \n        # Clear all options set previously. This is necessary because CVXOPT\n        # options are global, and might be changed even by another problem.\n        cvxopt.solvers.options.clear()\n    \n        # verbosity\n        cvxopt.solvers.options[\"show_progr"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_wrong_dimensions": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[dual-cvxopt-vectors0-None-0-kwargs0]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[dual-cvxopt-vectors1-probs1-0-kwargs1]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[dual-cvxopt-vectors2-None-0-kwargs2]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[dual-cvxopt-vectors3-probs3-0-kwargs3]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[dual-cvxopt-vectors4-None-0.707106781186547-kwargs4]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[dual-cvxopt-vectors5-probs5-0.707106781186547-kwargs5]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[primal-cvxopt-vectors0-None-0-kwargs0]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[primal-cvxopt-vectors1-probs1-0-kwargs1]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[primal-cvxopt-vectors2-None-0-kwargs2]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[primal-cvxopt-vectors3-probs3-0-kwargs3]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[primal-cvxopt-vectors4-None-0.707106781186547-kwargs4]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous[primal-cvxopt-vectors5-probs5-0.707106781186547-kwargs5]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_complex_states[dual]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_complex_states[primal]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_default_call": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_dual_matches_primal[2-2]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_dual_matches_primal[2-3]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_dual_matches_primal[3-2]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_dual_matches_primal[3-3]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_dual_matches_primal[4-4]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_dual_mixed_states[None]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_dual_mixed_states[probs1]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_primal_default_tolerance": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_primal_full_rank_states": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_primal_kernel_dim_at_least_two": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_primal_mixed_full_rank_and_subspace": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_scales_with_the_weights[dual]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_unambiguous_scales_with_the_weights[primal]": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_two_state_exclusion_closed_form_independent_of_primal_dual": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_two_state_exclusion_closed_form_matches_sdp": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_two_state_exclusion_orthogonal_is_perfect": {
+          "status": "passed"
+        },
+        "toqito.state_opt.tests.test_state_exclusion::test_unambiguous_full_rank_operators_are_arrays": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: toqito.state_opt.tests.test_state_exclusion::test_state_exclusion_ppt_unambiguous_product_states"
+  ],
+  "proving_tests": [],
+  "duration_s": 42.99,
+  "replay": "noproof replay bench/receipts/toqito/mutants/d66a0afe67cd-drop-fix.json",
+  "digest": "sha256:60e3c8e28a86ea7d0f296d2420ce5333d3c26573abf8e369eed5c49228c21ee4"
+}

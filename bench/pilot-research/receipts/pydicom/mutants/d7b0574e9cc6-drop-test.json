@@ -1,0 +1,48 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:52:31Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "b206fe1469b88529b4170e2b36aae7e6228bc514",
+    "commit": "b206fe1469b88529b4170e2b36aae7e6228bc514"
+  },
+  "head": {
+    "ref": "33451fd5042b8a51e83cb88ffc9bf520d307ce15",
+    "commit": "33451fd5042b8a51e83cb88ffc9bf520d307ce15",
+    "tree": "c3a14e2506d0e199cab408b4bc27babfa9a5832a"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/pydicom/util/codify.py"
+      ],
+      "test": [],
+      "docs": [
+        "M doc/release_notes/v3.1.0.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pydicom-d7b0574e9c-053652e1"
+  },
+  "steps": {},
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "source changed but no runnable test file changed"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.26,
+  "replay": "noproof replay bench/receipts/pydicom/mutants/d7b0574e9cc6-drop-test.json",
+  "digest": "sha256:72bdc2cae30b73bc8d140b89253bc66f460ed7e292d9f40200f9ad4ade8708c7"
+}

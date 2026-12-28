@@ -1,0 +1,114 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:52:43Z",
+  "repo": {
+    "origin": "https://github.com/networkx/networkx"
+  },
+  "base": {
+    "ref": "801ebfa076408cae22a84b957c25ac3e7ece72dd",
+    "commit": "801ebfa076408cae22a84b957c25ac3e7ece72dd"
+  },
+  "head": {
+    "ref": "f37023cb6e0d7cf2053f948baf5740416b475ab2",
+    "commit": "f37023cb6e0d7cf2053f948baf5740416b475ab2",
+    "tree": "bc1c569c8bcbcd9e2189a0f2ab369942d9bf52cf"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M networkx/tests/test_convert.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "networkx/tests/test_convert.py": [
+      "test_edgelist_iterator"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "networkx-a1d92c16e7-fafd52bb"
+  },
+  "steps": {
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 networkx/tests/test_convert.py",
+      "tree": "t1/networkx",
+      "exit_code": 1,
+      "duration_s": 2.83,
+      "counts": {
+        "passed": 15,
+        "failed": 1
+      },
+      "tests": {
+        "networkx.tests.test_convert.TestConvert::test_attribute_dict_integrity": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_custom_node_attr_dict_safekeeping": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_digraphs": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_directed_to_undirected": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_edgelist_iterator": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "Failed: DID NOT RAISE NetworkXError\nself = <networkx.tests.test_convert.TestConvert object at 0x7376b364c6b0>\n\n    def test_edgelist_iterator(self):\n        edgelist = [(0, 1), (1, 2), (2, 3)]\n        G = nx.Graph(iter(edgelist))\n        assert list(G.edges) == edgelist\n    \n        # see gh-9134 Iterator is tried twice, skipping first edges and invalid edge\n        edgelist = [(0, 1), \"\", (2, 3)]\n>       with pytest.raises(nx.NetworkXError, match=\".*must be a 2-tuple or 3-tuple\"):\nE       Faile"
+        },
+        "networkx.tests.test_convert.TestConvert::test_edgelists": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_exceptions": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_graph": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_simple_graphs": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_to_edgelist": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert.TestConvert::test_with_multiedges_self_loops": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_and_nodelist": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_multigraph": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_param[edgelist0]": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_dict_of_dicts_with_edgedata_param[edgelist1]": {
+          "status": "passed"
+        },
+        "networkx.tests.test_convert::test_to_networkx_graph_non_edgelist": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: networkx.tests.test_convert.TestConvert::test_edgelist_iterator"
+  ],
+  "proving_tests": [],
+  "duration_s": 3.11,
+  "replay": "noproof replay bench/receipts/networkx/mutants/a1d92c16e7bd-drop-fix.json",
+  "digest": "sha256:1ec0c6f5ad6b85c4437657fea4d2e625ce9cbc712f5b4ba062ba47026ecba427"
+}

@@ -1,0 +1,274 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T22:03:58Z",
+  "repo": {
+    "origin": "https://github.com/pydicom/pydicom"
+  },
+  "base": {
+    "ref": "652ec68a24de88e32c47052d8c920cefff738780",
+    "commit": "652ec68a24de88e32c47052d8c920cefff738780"
+  },
+  "head": {
+    "ref": "ff1dd5a6dc3bfa6f78a13ede7349cb8d4c575829",
+    "commit": "ff1dd5a6dc3bfa6f78a13ede7349cb8d4c575829",
+    "tree": "08766e9062d3c2777e3249338a1d27b9c1d42383"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M src/pydicom/valuerep.py"
+      ],
+      "test": [
+        "M tests/test_dataelem.py",
+        "M tests/test_valuerep.py"
+      ],
+      "docs": [
+        "M doc/release_notes/v3.1.0.rst"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "tests/test_dataelem.py": [
+      "test_equality_ds_decimal_nan"
+    ],
+    "tests/test_valuerep.py": [
+      "test_comparison_with_nan"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pydicom-ff1dd5a6dc-053652e1"
+  },
+  "steps": {
+    "red_again": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red-again --continue-on-collection-errors --junitxml=<tmp>/junit-red-again.xml -o junit_family=xunit1 tests/test_dataelem.py tests/test_valuerep.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 3.48,
+      "counts": {
+        "passed": 706,
+        "failed": 2
+      },
+      "passed_now": []
+    },
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 tests/test_dataelem.py tests/test_valuerep.py",
+      "tree": "t1/pydicom",
+      "exit_code": 1,
+      "duration_s": 2.48,
+      "counts": {
+        "passed": 706,
+        "failed": 2
+      },
+      "tests": {
+        "tests.test_dataelem.TestDataElement::test_equality_ds_decimal_nan": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert (0010,0010) P...     DS: 'NaN' == (0010,0010) P...     DS: 'NaN'\n  \n  Use -v to get more diff\nself = <tests.test_dataelem.TestDataElement object at 0x7cf9714e6cc0>\n\n    def test_equality_ds_decimal_nan(self):\n        \"\"\"DataElement: NaN DS values compare equal when use_DS_decimal is set\"\"\"\n        original = config.use_DS_decimal\n        config.DS_decimal(True)\n        try:\n            dd = DataElement(0x00100010, \"DS\", Decimal(\"nan\"))\n            ee = DataElement(0x001000"
+        },
+        "tests.test_valuerep.TestDSdecimal::test_comparison_with_nan": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "AssertionError: assert 'NaN' == 'NaN'\n +  where 'NaN' = DSdecimal(Decimal('NaN'))\n +    where Decimal('NaN') = Decimal('nan')\nself = <tests.test_valuerep.TestDSdecimal object at 0x7cf971540d70>\ndisable_value_validation = None\n\n    def test_comparison_with_nan(self, disable_value_validation):\n        \"\"\"DSdecimal NaN should compare equal, matching DSfloat (#2273).\"\"\"\n        nan_value = DSdecimal(Decimal(\"nan\"))\n>       assert nan_value == DSdecimal(Decimal(\"nan\"))\nE       AssertionError: assert "
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_VM": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_deepcopy": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_deepcopy_closed": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_larger": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_multichunk": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_offset": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_invalid_buffer_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_printing_value": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OB or OW]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OB]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OD]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OF]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OL]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OV]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OW]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_unsupported_vr_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestConvertRawDataElementHooks::test_value": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestConvertRawDataElementHooks::test_value_fix_separator": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 tests/test_dataelem.py tests/test_valuerep.py",
+      "tree": "t2/pydicom",
+      "exit_code": 0,
+      "duration_s": 3.18,
+      "counts": {
+        "passed": 708
+      },
+      "tests": {
+        "tests.test_dataelem.TestDataElement::test_equality_ds_decimal_nan": {
+          "status": "passed"
+        },
+        "tests.test_valuerep.TestDSdecimal::test_comparison_with_nan": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_VM": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_deepcopy": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_deepcopy_closed": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_larger": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_multichunk": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_offset": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_equality_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_invalid_buffer_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_printing_value": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OB or OW]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OB]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OD]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OF]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OL]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OV]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_reading_dataelement_buffer[OW]": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestBufferedDataElement::test_unsupported_vr_raises": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestConvertRawDataElementHooks::test_value": {
+          "status": "passed"
+        },
+        "tests.test_dataelem.TestConvertRawDataElementHooks::test_value_fix_separator": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "tests"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 tests",
+        "tree": "t3/pydicom",
+        "exit_code": 1,
+        "duration_s": 57.89,
+        "counts": {
+          "passed": 3873,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 tests",
+        "tree": "t2/pydicom",
+        "exit_code": 1,
+        "duration_s": 56.67,
+        "counts": {
+          "passed": 3875,
+          "skipped": 546,
+          "error": 5
+        }
+      },
+      "failing_on_base": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ],
+      "failing_on_head": [
+        "tests.test_data_manager::test_fetch_data_files",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[../goback.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[/secret.txt]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St1/Im2]",
+        "tests.test_fileset.TestFileSet_Copy::test_constrained_to_fileset_root[Pat1/St2/secret.txt]"
+      ]
+    }
+  },
+  "verdict": "PROVEN",
+  "reasons": [
+    "2 changed test(s) fail before the fix and pass after it; no regressions"
+  ],
+  "proving_tests": [
+    "tests.test_dataelem.TestDataElement::test_equality_ds_decimal_nan",
+    "tests.test_valuerep.TestDSdecimal::test_comparison_with_nan"
+  ],
+  "duration_s": 124.85,
+  "replay": "noproof replay bench/receipts/pydicom/ff1dd5a6dc3b.json",
+  "digest": "sha256:12fd366ef0c19cf8ae9e824d9234fef52c07da5e383775dc929718bb7ee792fd"
+}

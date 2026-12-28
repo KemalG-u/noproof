@@ -1,0 +1,188 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:54Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "ec5fff515c4db7ccc01bbd0c7287af4a04922e5a",
+    "commit": "ec5fff515c4db7ccc01bbd0c7287af4a04922e5a"
+  },
+  "head": {
+    "ref": "ba1a7f51620e17603e55719cd2fd49925465c58e",
+    "commit": "ba1a7f51620e17603e55719cd2fd49925465c58e",
+    "tree": "108963ab02c043bcf047fe10cea8556b04551444"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pyvisa/util.py"
+      ],
+      "test": [
+        "M pyvisa/testsuite/test_env_var_handling.py",
+        "M pyvisa/testsuite/test_util.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "pyvisa/testsuite/test_env_var_handling.py": [
+      "test_reading_wrap_handler"
+    ],
+    "pyvisa/testsuite/test_util.py": [
+      "test_binary_block_shorter_than_advertized",
+      "test_function_converter",
+      "test_function_separator",
+      "test_get_arch_unix",
+      "test_get_arch_unix_unreported",
+      "test_get_arch_unknown",
+      "test_get_arch_windows",
+      "test_get_debug_info",
+      "test_get_shared_library_arch",
+      "test_getting_system_details",
+      "test_guessing_block_length",
+      "test_handling_malformed_binary",
+      "test_integer_ascii_block",
+      "test_integer_binary_block",
+      "test_invalid_string_converter",
+      "test_malformed_binary_block_header",
+      "test_no_config_file",
+      "test_no_config_file_for_dll_extra_paths",
+      "test_no_key",
+      "test_no_key_for_dll_extra_paths",
+      "test_no_section",
+      "test_no_section_for_dll_extra_paths",
+      "test_non_integer_ascii_block",
+      "test_noninteger_binary_block",
+      "test_parse_binary",
+      "test_reading_config_file",
+      "test_reading_config_file_for_dll_extra_paths",
+      "test_reading_config_file_not_windows",
+      "test_reading_config_file_old_python",
+      "test_system_details_for_plugins",
+      "test_weird_binary_block_header",
+      "test_weird_binary_block_header_raise"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pyvisa-ba1a7f5162-1cdceea8"
+  },
+  "steps": {
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 pyvisa/testsuite/test_env_var_handling.py pyvisa/testsuite/test_util.py",
+      "tree": "t1/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.17,
+      "counts": {
+        "error": 2
+      },
+      "tests": {
+        "pyvisa.testsuite.test_env_var_handling::(collect)": {
+          "status": "error",
+          "kind": "import",
+          "message": "collection failure\nImportError while importing test module '<tree>/pyvisa/testsuite/test_env_var_handling.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\npyvisa/__init__.py:16: in <module>\n    import pkg_resources\nE   ModuleNotFoundError: No module named 'pkg_resources'"
+        },
+        "pyvisa.testsuite.test_util::(collect)": {
+          "status": "error",
+          "kind": "import",
+          "message": "collection failure\nImportError while importing test module '<tree>/pyvisa/testsuite/test_util.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\npyvisa/__init__.py:16: in <module>\n    import pkg_resources\nE   ModuleNotFoundError: No module named 'pkg_resources'"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 pyvisa/testsuite/test_env_var_handling.py pyvisa/testsuite/test_util.py",
+      "tree": "t2/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.17,
+      "counts": {
+        "error": 2
+      },
+      "tests": {
+        "pyvisa.testsuite.test_env_var_handling::(collect)": {
+          "status": "error",
+          "kind": "import",
+          "message": "collection failure\nImportError while importing test module '<tree>/pyvisa/testsuite/test_env_var_handling.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\npyvisa/__init__.py:16: in <module>\n    import pkg_resources\nE   ModuleNotFoundError: No module named 'pkg_resources'"
+        },
+        "pyvisa.testsuite.test_util::(collect)": {
+          "status": "error",
+          "kind": "import",
+          "message": "collection failure\nImportError while importing test module '<tree>/pyvisa/testsuite/test_util.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\npyvisa/__init__.py:16: in <module>\n    import pkg_resources\nE   ModuleNotFoundError: No module named 'pkg_resources'"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "pyvisa"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t3/pyvisa",
+        "exit_code": 1,
+        "duration_s": 0.22,
+        "counts": {
+          "error": 15
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t2/pyvisa",
+        "exit_code": 1,
+        "duration_s": 0.22,
+        "counts": {
+          "error": 15
+        }
+      },
+      "failing_on_base": [
+        "pyvisa.testsuite.keysight_assisted_tests.test_resource_manager::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_rname_filter2::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_shell::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_tcpip_resources::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_util::(collect)",
+        "pyvisa.testsuite.test_attributes::(collect)",
+        "pyvisa.testsuite.test_cmd_line_tools::(collect)",
+        "pyvisa.testsuite.test_constants::(collect)",
+        "pyvisa.testsuite.test_env_var_handling::(collect)",
+        "pyvisa.testsuite.test_errors::(collect)",
+        "pyvisa.testsuite.test_event::(collect)",
+        "pyvisa.testsuite.test_highlevel::(collect)",
+        "pyvisa.testsuite.test_logging_utilities::(collect)",
+        "pyvisa.testsuite.test_rname::(collect)",
+        "pyvisa.testsuite.test_util::(collect)"
+      ],
+      "failing_on_head": [
+        "pyvisa.testsuite.keysight_assisted_tests.test_resource_manager::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_rname_filter2::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_shell::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_tcpip_resources::(collect)",
+        "pyvisa.testsuite.keysight_assisted_tests.test_util::(collect)",
+        "pyvisa.testsuite.test_attributes::(collect)",
+        "pyvisa.testsuite.test_cmd_line_tools::(collect)",
+        "pyvisa.testsuite.test_constants::(collect)",
+        "pyvisa.testsuite.test_env_var_handling::(collect)",
+        "pyvisa.testsuite.test_errors::(collect)",
+        "pyvisa.testsuite.test_event::(collect)",
+        "pyvisa.testsuite.test_highlevel::(collect)",
+        "pyvisa.testsuite.test_logging_utilities::(collect)",
+        "pyvisa.testsuite.test_rname::(collect)",
+        "pyvisa.testsuite.test_util::(collect)"
+      ]
+    }
+  },
+  "verdict": "ENV-ERROR",
+  "reasons": [
+    "changed tests cannot load on base or head (import); missing dependency? pyvisa.testsuite.test_env_var_handling::(collect), pyvisa.testsuite.test_util::(collect)"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.98,
+  "replay": "noproof replay bench/receipts/pyvisa/ba1a7f51620e.json",
+  "digest": "sha256:caa6f01afa6249d0a00b6dadfef585d3369b92a0a5149b619971cb5e901c26c1"
+}

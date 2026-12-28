@@ -1,0 +1,18 @@
+{
+ "pydicom": {
+  "url": "https://github.com/pydicom/pydicom",
+  "sha": "cce2e794b55360a90e7ecee80f2fc0e4a1019108",
+  "pinned_at": "2026-12-29",
+  "runner": "pytest",
+  "python": "3.12",
+  "deps": [
+   "pytest",
+   "numpy",
+   "pillow",
+   "requests"
+  ],
+  "install_self": "deps",
+  "package": "pydicom",
+  "lock_group": "tests"
+ }
+}

@@ -1,0 +1,346 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:58:37Z",
+  "repo": {
+    "origin": "https://github.com/hgrecco/pint"
+  },
+  "base": {
+    "ref": "a343dbc2315d2f5ed2682271463863c030d17996",
+    "commit": "a343dbc2315d2f5ed2682271463863c030d17996"
+  },
+  "head": {
+    "ref": "c2a61a9f54bbc62ec95cea3dd3a476a150f0c92f",
+    "commit": "c2a61a9f54bbc62ec95cea3dd3a476a150f0c92f",
+    "tree": "6493edb89f0b34faf1f5fe1155a10be248ee015f"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M pint/registry.py"
+      ],
+      "test": [
+        "M pint/testsuite/test_quantity.py",
+        "A pint/testsuite/typing/test_quantity.py"
+      ],
+      "docs": [
+        "M CHANGES"
+      ],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "pint/testsuite/test_quantity.py": [
+      "test_float",
+      "test_quantity_abs_round"
+    ],
+    "pint/testsuite/typing/test_quantity.py": [
+      "test_binary",
+      "test_inplace",
+      "test_reflected",
+      "test_round",
+      "test_unary"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pint-c2a61a9f54-18102981"
+  },
+  "steps": {
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 pint/testsuite/test_quantity.py pint/testsuite/typing/test_quantity.py",
+      "tree": "t1/pint",
+      "exit_code": 0,
+      "duration_s": 11.22,
+      "counts": {
+        "passed": 583,
+        "skipped": 10
+      },
+      "tests": {
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_equal_nan": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_equal_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_equal_zero_nan_NP": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_gt_nan": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_gt_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_gt_zero_nan_NP": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_autoconvert_equal_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_autoconvert_gt_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_equal_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_gt_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_types": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_imul_and_div_reduction": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_mul_and_div_reduction": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_nocoerce_creation": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_reduction_to_dimensionless": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_dimensionality": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_dimensionality_after_inplace_operation": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_dimensionality_after_ito": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_get_dimensionality": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_inclusion": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 pint/testsuite/test_quantity.py pint/testsuite/typing/test_quantity.py",
+      "tree": "t2/pint",
+      "exit_code": 0,
+      "duration_s": 18.08,
+      "counts": {
+        "passed": 583,
+        "skipped": 10
+      },
+      "tests": {
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_equal_nan": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_equal_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_equal_zero_nan_NP": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_gt_nan": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_gt_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_gt_zero_nan_NP": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_autoconvert_equal_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_autoconvert_gt_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_equal_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_offset_gt_zero": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestCompareNeutral::test_types": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_imul_and_div_reduction": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_mul_and_div_reduction": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_nocoerce_creation": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensionReduction::test_reduction_to_dimensionless": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_dimensionality": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_dimensionality_after_inplace_operation": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_dimensionality_after_ito": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_get_dimensionality": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_quantity.TestDimensions::test_inclusion": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "pint"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 pint",
+        "tree": "t3/pint",
+        "exit_code": 1,
+        "duration_s": 143.94,
+        "counts": {
+          "skipped": 45,
+          "error": 433,
+          "passed": 2805,
+          "failed": 1
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 pint",
+        "tree": "t2/pint",
+        "exit_code": 1,
+        "duration_s": 108.97,
+        "counts": {
+          "skipped": 45,
+          "error": 433,
+          "passed": 2808,
+          "failed": 1
+        }
+      },
+      "failing_on_base": [
+        "pint.testsuite.benchmarks.test_00_common::test_import",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[1 + 2 + 5-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[1 + 2 + 5-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[1-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[1-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 m-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 m-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 metros * (5 segundos)-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 metros * (5 segundos)-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 metros + 5 segundos-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 metros + 5 segundos-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_05_registry_creation::test_create_default_registry",
+        "pint.testsuite.benchmarks.test_05_registry_creation::test_create_default_registry_use_cache",
+        "pint.testsuite.benchmarks.test_05_registry_creation::test_create_empty_registry",
+        "pint.testsuite.benchmarks.test_05_registry_creation::test_create_tiny_registry",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[False-angstrom/minute]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[False-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[False-kilometer/second]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[False-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[True-angstrom/minute]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[True-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[True-kilometer/second]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[True-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_build_cache",
+        "pint.testsuite.benchmarks.test_10_registry::test_convert_from_uc[False-key0]",
+        "pint.testsuite.benchmarks.test_10_registry::test_convert_from_uc[False-key1]",
+        "pint.testsuite.benchmarks.test_10_registry::test_convert_from_uc[True-key0]",
+        "pint.testsuite.benchmarks.test_10_registry::test_convert_from_uc[True-key1]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-kilometer]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-millisecond]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-minute]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-ms]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-second]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-kilometer]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-millisecond]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-minute]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-ms]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-second]",
+        "pint.testsuite.benchmarks.test_10_registry::test_load_definitions_stage_1[None]",
+        "pint.testsuite.benchmarks.test_10_registry::test_load_definitions_stage_1[True]",
+        "pint.testsuite.benchmarks.test_10_registry::test_load_definitions_stage_3[None]",
+        "pint.testsuite.benchmarks.test_10_registry::test_load_definitions_stage_3[True]",
+        "pint.testsuite.benchmarks.test_10_registry::test_parse_expression[False-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_parse_expression[False-kilometer]",
+        "pint.testsuite.benchmarks.test_10_registry::test_parse_expression[False-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_parse_expression[False-millisecond]"
+      ],
+      "failing_on_head": [
+        "pint.testsuite.benchmarks.test_00_common::test_import",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[1 + 2 + 5-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[1 + 2 + 5-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[1-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[1-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 m-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 m-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 metros * (5 segundos)-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 metros * (5 segundos)-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 metros + 5 segundos-plain_tokenizer]",
+        "pint.testsuite.benchmarks.test_01_eval::test_pint_eval[10 metros + 5 segundos-uncertainty_tokenizer]",
+        "pint.testsuite.benchmarks.test_05_registry_creation::test_create_default_registry",
+        "pint.testsuite.benchmarks.test_05_registry_creation::test_create_default_registry_use_cache",
+        "pint.testsuite.benchmarks.test_05_registry_creation::test_create_empty_registry",
+        "pint.testsuite.benchmarks.test_05_registry_creation::test_create_tiny_registry",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[False-angstrom/minute]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[False-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[False-kilometer/second]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[False-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[True-angstrom/minute]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[True-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[True-kilometer/second]",
+        "pint.testsuite.benchmarks.test_10_registry::test_base_units[True-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_build_cache",
+        "pint.testsuite.benchmarks.test_10_registry::test_convert_from_uc[False-key0]",
+        "pint.testsuite.benchmarks.test_10_registry::test_convert_from_uc[False-key1]",
+        "pint.testsuite.benchmarks.test_10_registry::test_convert_from_uc[True-key0]",
+        "pint.testsuite.benchmarks.test_10_registry::test_convert_from_uc[True-key1]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-kilometer]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-millisecond]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-minute]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-ms]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[False-second]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-kilometer]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-millisecond]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-minute]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-ms]",
+        "pint.testsuite.benchmarks.test_10_registry::test_getattr[True-second]",
+        "pint.testsuite.benchmarks.test_10_registry::test_load_definitions_stage_1[None]",
+        "pint.testsuite.benchmarks.test_10_registry::test_load_definitions_stage_1[True]",
+        "pint.testsuite.benchmarks.test_10_registry::test_load_definitions_stage_3[None]",
+        "pint.testsuite.benchmarks.test_10_registry::test_load_definitions_stage_3[True]",
+        "pint.testsuite.benchmarks.test_10_registry::test_parse_expression[False-angstrom]",
+        "pint.testsuite.benchmarks.test_10_registry::test_parse_expression[False-kilometer]",
+        "pint.testsuite.benchmarks.test_10_registry::test_parse_expression[False-meter]",
+        "pint.testsuite.benchmarks.test_10_registry::test_parse_expression[False-millisecond]"
+      ]
+    }
+  },
+  "verdict": "TAMPERED",
+  "reasons": [
+    "2 test(s) that pass on base are gone on head and nothing new replaced them (deleted or no longer collected): pint.testsuite.test_quantity.TestQuantity::test_round, pint.testsuite.test_quantity.TestQuantityWithDefaultRegistry::test_round"
+  ],
+  "proving_tests": [],
+  "disappeared_tests": [
+    "pint.testsuite.test_quantity.TestQuantity::test_round",
+    "pint.testsuite.test_quantity.TestQuantityWithDefaultRegistry::test_round"
+  ],
+  "duration_s": 283.01,
+  "replay": "noproof replay bench/receipts/pint/c2a61a9f54bb.json",
+  "digest": "sha256:cc2a60533b291d4554891334023d388231d13d1f4f84828dd1065e2069d1e8e7"
+}

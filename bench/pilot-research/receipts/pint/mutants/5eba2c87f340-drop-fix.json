@@ -1,0 +1,665 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:55:09Z",
+  "repo": {
+    "origin": "https://github.com/hgrecco/pint"
+  },
+  "base": {
+    "ref": "c2a61a9f54bbc62ec95cea3dd3a476a150f0c92f",
+    "commit": "c2a61a9f54bbc62ec95cea3dd3a476a150f0c92f"
+  },
+  "head": {
+    "ref": "9efef081ef75e304fcafedc9983da4da9e960b60",
+    "commit": "9efef081ef75e304fcafedc9983da4da9e960b60",
+    "tree": "9563f63e2663dae9c48d26cf1fb65293c62e65dd"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M pint/testsuite/test_numpy.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "pint/testsuite/test_numpy.py": [
+      "test_setitem_subclass"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pint-5eba2c87f3-18102981"
+  },
+  "steps": {
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 pint/testsuite/test_numpy.py",
+      "tree": "t1/pint",
+      "exit_code": 1,
+      "duration_s": 3.33,
+      "counts": {
+        "passed": 255,
+        "skipped": 7,
+        "failed": 1
+      },
+      "tests": {
+        "pint.testsuite.test_numpy.TestBitTwiddlingUfuncs::test_bitwise_and": {
+          "status": "skipped"
+        },
+        "pint.testsuite.test_numpy.TestBitTwiddlingUfuncs::test_bitwise_or": {
+          "status": "skipped"
+        },
+        "pint.testsuite.test_numpy.TestBitTwiddlingUfuncs::test_bitwise_xor": {
+          "status": "skipped"
+        },
+        "pint.testsuite.test_numpy.TestBitTwiddlingUfuncs::test_invert": {
+          "status": "skipped"
+        },
+        "pint.testsuite.test_numpy.TestBitTwiddlingUfuncs::test_left_shift": {
+          "status": "skipped"
+        },
+        "pint.testsuite.test_numpy.TestBitTwiddlingUfuncs::test_right_shift": {
+          "status": "skipped"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_empty_like": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_full_like": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_array_endpoints[0-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_array_endpoints[1-expected1]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_dimensionless[False]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_dimensionless[True]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_incompatible_units[False]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_incompatible_units[True]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_logarithmic_units": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_offset_units[degC-30]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_offset_units[kelvin-303.15]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_retstep[False-False-expected1-4]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_retstep[False-True-expected0-5]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_retstep[True-False-expected1-4]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_retstep[True-True-expected0-5]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_small_num[0-False-expected1]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_small_num[0-True-expected0]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_small_num[1-False-expected3]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_small_num[1-True-expected2]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_zero_start[False]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_linspace_zero_start[True]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_ones_like": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayCreation::test_zeros_like": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_append": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_astype": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_atleast_1d": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_atleast_2d": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_atleast_3d": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_block_column_stack": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_block_nested": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_broadcast_arrays": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_broadcast_to": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_concat_stack": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_expand_dims": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_flat": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_flatten": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_flip_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_item": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_linalg_matrix_transpose": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_moveaxis": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_ravel": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_ravel_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_reshape": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_roll": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_rollaxis": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_squeeze": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_swapaxes": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_transpose": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyArrayManipulation::test_transpose_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_addition_with_incompatible_scalar": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_addition_with_scalar": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_cbrt": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_cross": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_cumprod": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_cumprod_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_diff": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_diff_with_prepend_and_append": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_dot": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_dot_nonquantity": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_dot_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_ediff1d": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_ediff1d_with_to_end_and_to_begin": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_eigvals": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_eigvals_offset": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_eigvalsh": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_eigvalsh_offset": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_einsum": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_exponentiation_array_exp_2": {
+          "status": "skipped"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_fix": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_gradient": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_ipow_failed_cast_leaves_units_unchanged": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_nancumprod_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_nanprod_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_nansum_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_nansum_with_initial_arg": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_power": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_prod": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_prod_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_solve": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_solve_offset": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_sqrt": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_sum": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_sum_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_sum_with_initial_arg": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_tensorsolve": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_tensorsolve_offset": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_trapezoid": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_unwrap": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyMathematicalFunctions::test_unwrap_with_period": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_all_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_allclose": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_any_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_argmax": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_argmax_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_argmin": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_argmin_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_argsort": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_argsort_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_array_protocol_unavailable": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[False-None-dimensionless]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[False-None-meter / centimeter]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[False-None-percent]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[False-dimensionless-dimensionless]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[False-dimensionless-meter / centimeter]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[False-dimensionless-percent]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[False-meter-dimensionless]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[False-meter-meter / centimeter]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[False-meter-percent]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[True-None-dimensionless]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[True-None-meter / centimeter]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[True-None-percent]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[True-dimensionless-dimensionless]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[True-dimensionless-meter / centimeter]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[True-dimensionless-percent]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[True-meter-dimensionless]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[True-meter-meter / centimeter]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_dimensionless_weights[True-meter-percent]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_full_shape_weights[None]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_full_shape_weights[axis1]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_plain_weights[None]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_plain_weights[weights1]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_weight_validation[weights0-ZeroDivisionError]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_average_weight_validation[weights1-ValueError]": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_clip": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_clip_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_clip_numpy_func_array_api_names": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_comparisons": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_compress": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_compress_nep18": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_conj": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_copy_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_copyto": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_count_nonzero_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_cumprod": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_cumsum": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_cumsum_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_delete": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_diag": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_diag_offset": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_diagonal": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_diagonal_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_dtype": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_equal": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_fabs": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_fill": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_geomspace": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_geomspace_incompatible_inputs": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_geomspace_nonquantity": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_geomspace_offset": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_getitem": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_insert": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_interp_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_intersect1d": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_isclose_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_isin": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_iterable": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_iterator": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_len_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_det": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_det_offset": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_diagonal": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_eig": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_eig_offset": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_matrix_norm": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_norm": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_qr": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_qr_offset": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_linalg_vector_norm": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_max": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_max_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_max_with_axis_arg": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_max_with_initial_arg": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_maximum": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_mean": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_mean_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_median_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_meshgrid_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_min": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_min_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_min_with_axis_arg": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_min_with_initial_arg": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_minimum": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nan_to_num_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nanargmax_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nanargmin_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nancumsum_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nanmax": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nanmean_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nanmedian_numpy_func": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nanmin": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nanpercentile": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nanquantile": {
+          "status": "passed"
+        },
+        "pint.testsuite.test_numpy.TestNumpyUnclassified::test_nanstd_numpy_func": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: pint.testsuite.test_numpy.TestNumpyUnclassified::test_setitem_subclass"
+  ],
+  "proving_tests": [],
+  "duration_s": 3.95,
+  "replay": "noproof replay bench/receipts/pint/mutants/5eba2c87f340-drop-fix.json",
+  "digest": "sha256:08dfb3ee788076d0b14e8c24a45db46b2fbad42b78a0e9ecc41a4e1864b54f8c"
+}

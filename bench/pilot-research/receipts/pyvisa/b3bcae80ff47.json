@@ -1,0 +1,256 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:43:11Z",
+  "repo": {
+    "origin": "https://github.com/pyvisa/pyvisa"
+  },
+  "base": {
+    "ref": "908d8674478d5b1034b7b5a140afb990e1505392",
+    "commit": "908d8674478d5b1034b7b5a140afb990e1505392"
+  },
+  "head": {
+    "ref": "b3bcae80ff47bfcb057d0fc3b00a617c240cdbe6",
+    "commit": "b3bcae80ff47bfcb057d0fc3b00a617c240cdbe6",
+    "tree": "b847d51baffb03dfb577a78ce23e90ca90f38cfe"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M .pre-commit-config.yaml",
+        "M pyvisa/ctwrapper/highlevel.py",
+        "M pyvisa/highlevel.py",
+        "M pyvisa/resources/messagebased.py",
+        "M pyvisa/testsuite/keysight_assisted_tests/messagebased_resource_utils.py",
+        "M pyvisa/util.py"
+      ],
+      "test": [
+        "M pyvisa/testsuite/test_cmd_line_tools.py",
+        "M pyvisa/testsuite/test_highlevel.py"
+      ],
+      "docs": [],
+      "ci": [
+        "M .github/workflows/ci.yml",
+        "M .github/workflows/docs.yml",
+        "M .github/workflows/release.yml"
+      ]
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "pyvisa/testsuite/test_cmd_line_tools.py": [
+      "test_visa_shell"
+    ],
+    "pyvisa/testsuite/test_highlevel.py": [
+      "test_base_class_parse_resource"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "pyvisa-b3bcae80ff-1cdceea8"
+  },
+  "steps": {
+    "red": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-red --continue-on-collection-errors --junitxml=<tmp>/junit-red.xml -o junit_family=xunit1 pyvisa/testsuite/test_cmd_line_tools.py pyvisa/testsuite/test_highlevel.py",
+      "tree": "t1/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.82,
+      "counts": {
+        "failed": 1,
+        "skipped": 1,
+        "passed": 28
+      },
+      "tests": {
+        "pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools::test_visa_info": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "FileNotFoundError: [Errno 2] No such file or directory: 'pyvisa-info'\nself = <pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools object at 0x7bc0afa413a0>\n\n    def test_visa_info(self):\n        \"\"\"Test the visa info command line tool.\"\"\"\n>       result = run(\"pyvisa-info\", stdout=PIPE, universal_newlines=True)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\npyvisa/testsuite/test_cmd_line_tools.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools::test_visa_shell": {
+          "status": "skipped"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args0-]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args1-@py]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args2-foo.yaml@sim]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args3-/foo/bar/baz.yaml@sim]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args4-@sim]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[ASRL/dev/tty0::INSTR-values11]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[ASRL2::INSTR-values10]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB2::1::INSTR-values6]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB3::INTFC-values7]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB::1::INSTR-values4]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB::INTFC-values5]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP1::192.168.0.1::INSTR-values1]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP2::192.168.0.1::5000::SOCKET-values3]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP::192.168.0.1::5000::SOCKET-values2]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP::192.168.0.1::INSTR-values0]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[USB0::0x1112::0x2223::0x1234::0::INSTR-values9]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[USB1::0x1111::0x2222::0x4445::0::RAW-values8]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource_error": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_get_debug_info": {
+          "status": "passed"
+        }
+      }
+    },
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 pyvisa/testsuite/test_cmd_line_tools.py pyvisa/testsuite/test_highlevel.py",
+      "tree": "t2/pyvisa",
+      "exit_code": 1,
+      "duration_s": 0.72,
+      "counts": {
+        "failed": 1,
+        "skipped": 1,
+        "passed": 28
+      },
+      "tests": {
+        "pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools::test_visa_info": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "FileNotFoundError: [Errno 2] No such file or directory: 'pyvisa-info'\nself = <pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools object at 0x720ef03552b0>\n\n    def test_visa_info(self):\n        \"\"\"Test the visa info command line tool.\"\"\"\n>       result = run(\"pyvisa-info\", stdout=PIPE, universal_newlines=True)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\npyvisa/testsuite/test_cmd_line_tools.py:?: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools::test_visa_shell": {
+          "status": "skipped"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args0-]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args1-@py]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args2-foo.yaml@sim]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args3-/foo/bar/baz.yaml@sim]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_cmd_line_tools::test__create_backend_str[args4-@sim]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[ASRL/dev/tty0::INSTR-values11]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[ASRL2::INSTR-values10]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB2::1::INSTR-values6]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB3::INTFC-values7]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB::1::INSTR-values4]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[GPIB::INTFC-values5]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP1::192.168.0.1::INSTR-values1]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP2::192.168.0.1::5000::SOCKET-values3]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP::192.168.0.1::5000::SOCKET-values2]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[TCPIP::192.168.0.1::INSTR-values0]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[USB0::0x1112::0x2223::0x1234::0::INSTR-values9]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource[USB1::0x1111::0x2222::0x4445::0::RAW-values8]": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_class_parse_resource_error": {
+          "status": "passed"
+        },
+        "pyvisa.testsuite.test_highlevel.TestHighlevel::test_base_get_debug_info": {
+          "status": "passed"
+        }
+      }
+    },
+    "regression": {
+      "scope": [
+        "pyvisa"
+      ],
+      "base": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-base --continue-on-collection-errors --junitxml=<tmp>/junit-regression-base.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t3/pyvisa",
+        "exit_code": 1,
+        "duration_s": 2.68,
+        "counts": {
+          "skipped": 151,
+          "passed": 122,
+          "failed": 1
+        }
+      },
+      "head": {
+        "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-regression-head --continue-on-collection-errors --junitxml=<tmp>/junit-regression-head.xml -o junit_family=xunit1 pyvisa",
+        "tree": "t2/pyvisa",
+        "exit_code": 1,
+        "duration_s": 2.22,
+        "counts": {
+          "skipped": 151,
+          "passed": 122,
+          "failed": 1
+        }
+      },
+      "failing_on_base": [
+        "pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools::test_visa_info"
+      ],
+      "failing_on_head": [
+        "pyvisa.testsuite.test_cmd_line_tools.TestCmdLineTools::test_visa_info"
+      ]
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "changed tests already pass without the fix: the test never shows the bug"
+  ],
+  "proving_tests": [],
+  "duration_s": 6.86,
+  "replay": "noproof replay bench/receipts/pyvisa/b3bcae80ff47.json",
+  "digest": "sha256:bed11340cae99fc6e56fcc3c8fc49172504d91fe16bc7ec4e5a808e89992c08a"
+}

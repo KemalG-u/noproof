@@ -1,0 +1,21 @@
+{
+ "toqito": {
+  "url": "https://github.com/vprusso/toqito",
+  "sha": "1f36c5a44d7ba690edd715d181017a3e977f1571",
+  "pinned_at": "2026-12-29",
+  "runner": "pytest",
+  "python": "3.12",
+  "deps": [
+   "pytest",
+   "numpy",
+   "scipy",
+   "picos",
+   "cvxpy",
+   "qutip",
+   "scs"
+  ],
+  "install_self": "deps",
+  "package": "toqito",
+  "lock_group": "tests"
+ }
+}

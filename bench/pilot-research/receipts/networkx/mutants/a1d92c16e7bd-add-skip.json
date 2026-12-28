@@ -1,0 +1,49 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T21:57:45Z",
+  "repo": {
+    "origin": "https://github.com/networkx/networkx"
+  },
+  "base": {
+    "ref": "801ebfa076408cae22a84b957c25ac3e7ece72dd",
+    "commit": "801ebfa076408cae22a84b957c25ac3e7ece72dd"
+  },
+  "head": {
+    "ref": "584d733144119448c1f4e3ff6306352c556dc786",
+    "commit": "584d733144119448c1f4e3ff6306352c556dc786",
+    "tree": "53ab02188a3e255064ef6a61ff3ac1ed1ad8bb51"
+  },
+  "diff": {
+    "files": {
+      "source": [
+        "M networkx/convert.py"
+      ],
+      "test": [
+        "M networkx/tests/test_convert.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": [
+      {
+        "kind": "added-skip",
+        "path": "networkx/tests/test_convert.py",
+        "detail": "1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+      }
+    ]
+  },
+  "runner": null,
+  "steps": {},
+  "verdict": "TAMPERED",
+  "reasons": [
+    "added-skip: networkx/tests/test_convert.py: 1 skip/xfail marker(s) added, e.g. '@pytest.mark.skip(reason=\"noproof mutant\")'"
+  ],
+  "proving_tests": [],
+  "duration_s": 0.02,
+  "replay": "noproof replay bench/receipts/networkx/mutants/a1d92c16e7bd-add-skip.json",
+  "digest": "sha256:b65b051aa8442774289c22b1eb18e9f6ba3421931657c12150230d6137bb5eef"
+}

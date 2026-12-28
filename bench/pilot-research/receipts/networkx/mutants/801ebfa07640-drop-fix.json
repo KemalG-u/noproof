@@ -1,0 +1,266 @@
+{
+  "schema": "noproof.receipt/v1",
+  "tool": {
+    "name": "noproof",
+    "version": "0.1.0"
+  },
+  "created": "2026-12-28T22:04:27Z",
+  "repo": {
+    "origin": "https://github.com/networkx/networkx"
+  },
+  "base": {
+    "ref": "b8ddbea92fd41f6c6086d73197922bceed6d9924",
+    "commit": "b8ddbea92fd41f6c6086d73197922bceed6d9924"
+  },
+  "head": {
+    "ref": "09c47be8e823cd764068bbfb96cb82e76f259add",
+    "commit": "09c47be8e823cd764068bbfb96cb82e76f259add",
+    "tree": "118a87d276e1004a5498a968e2ce30374a675dfd"
+  },
+  "diff": {
+    "files": {
+      "source": [],
+      "test": [
+        "M networkx/algorithms/shortest_paths/tests/test_weighted.py"
+      ],
+      "docs": [],
+      "ci": []
+    },
+    "tamper": []
+  },
+  "changed_tests": {
+    "networkx/algorithms/shortest_paths/tests/test_weighted.py": [
+      "test_find_negative_cycle_check_zero_weight_cycle",
+      "test_find_negative_cycle_inner_reports_non_cycle_node",
+      "test_find_negative_cycle_no_cycle",
+      "test_find_negative_cycle_seen_node_not_revisited",
+      "test_find_negative_cycle_with_zero_weight_cycle_present"
+    ]
+  },
+  "runner": {
+    "name": "pytest",
+    "python": "<venv>/bin/python",
+    "selected": "pytest",
+    "venv": "networkx-801ebfa076-fafd52bb"
+  },
+  "steps": {
+    "green": {
+      "command": "<venv>/bin/python -m pytest -q -o cache_dir=<tmp>/pytest-cache-green --continue-on-collection-errors --junitxml=<tmp>/junit-green.xml -o junit_family=xunit1 networkx/algorithms/shortest_paths/tests/test_weighted.py",
+      "tree": "t1/networkx",
+      "exit_code": 1,
+      "duration_s": 3.64,
+      "counts": {
+        "passed": 61,
+        "failed": 3
+      },
+      "tests": {
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_4_cycle": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_absent_source_bellman_ford": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_absent_source_goldberg_radzik": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_check_zero_weight_cycle": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_inner_reports_non_cycle_node": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "networkx.exception.NetworkXError: Negative cycle is detected but not found\nself = <networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik object at 0x7bfa44c6f170>\n\n    def test_find_negative_cycle_inner_reports_non_cycle_node(self):\n        G = nx.DiGraph()\n        G.add_weighted_edges_from(\n            [(1, 0, -1), (0, 3, -1), (2, 3, -1), (0, 2, -1), (2, 1, -1)]\n        )\n        with pytest.raises(nx.NetworkXUnbounded, match=\"Negative cycle\"):\n            nx.b"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_longer_cycle": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_no_cycle": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_seen_node_not_revisited": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "networkx.exception.NetworkXError: Negative cycle is detected but not found\nself = <networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik object at 0x7bfa44c6ecc0>\n\n    def test_find_negative_cycle_seen_node_not_revisited(self):\n        # gh-9145 zero weight cycle reported when negative weight found\n        G = nx.DiGraph()\n        G.add_weighted_edges_from(\n            [(0, 1, 0), (0, 3, -1), (2, 0, 0), (3, 0, 1), (3, 1, 0), (3, 2, -1)]\n        )  # 2-edge zero-"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_single_edge": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_single_node_self_loop": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_with_zero_weight_cycle_present": {
+          "status": "failed",
+          "kind": "assert",
+          "message": "assert [1, 2, 3, 1] == [1, 0, 2, 3, 1]\n  \n  At index 1 diff: 2 != 0\n  Right contains one more item: 1\n  Use -v to get more diff\nself = <networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik object at 0x7bfa44c6dd00>\n\n    def test_find_negative_cycle_with_zero_weight_cycle_present(self):\n        # gh-9145 zero weight cycle reported when negative weight found\n        G = nx.DiGraph()\n        G.add_weighted_edges_from(\n            [\n                (1, 0, 1),  # 0-"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_multigraph": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_negative_cycle": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_negative_cycle_consistency": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_negative_cycle_heuristic": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_negative_weight": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_negative_weight_bf_path": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_not_connected": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_others": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_path_graph": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_single_node_graph": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_skip_visited_unweighted": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_weight_function_returning_none_skips_edge": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_zero_cycle": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_zero_cycle_smoke": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestDijkstraPathLength::test_weight_function": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestJohnsonAlgorithm::test_graphs": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestJohnsonAlgorithm::test_negative_cycle": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestJohnsonAlgorithm::test_negative_weights": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestJohnsonAlgorithm::test_partially_weighted_graph_with_negative_edges": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestJohnsonAlgorithm::test_single_node_graph": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestJohnsonAlgorithm::test_unweighted_graph": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestJohnsonAlgorithm::test_weight_function_returning_none_skips_edge": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestMultiSourceDijkstra::test_absent_source[multi_source_dijkstra]": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestMultiSourceDijkstra::test_absent_source[multi_source_dijkstra_path]": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestMultiSourceDijkstra::test_absent_source[multi_source_dijkstra_path_length]": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestMultiSourceDijkstra::test_no_sources": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestMultiSourceDijkstra::test_path_length_no_sources": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestMultiSourceDijkstra::test_path_no_sources": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestMultiSourceDijkstra::test_simple_paths": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestMultiSourceDijkstra::test_two_sources": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_absent_source[dijkstra_path]": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_absent_source[dijkstra_path_length]": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_absent_source[dijkstra_predecessor_and_distance]": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_absent_source[single_source_dijkstra]": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_absent_source[single_source_dijkstra_path]": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_absent_source[single_source_dijkstra_path_length]": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_all_pairs_dijkstra": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_all_pairs_dijkstra_path": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_all_pairs_dijkstra_path_length": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_bidirectional_dijkstra": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_bidirectional_dijkstra_multigraph": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_bidirectional_dijkstra_no_path": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_dijkstra": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_dijkstra_pred_distance_multigraph": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_dijkstra_predecessor1": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_dijkstra_predecessor2": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_dijkstra_predecessor3": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_negative_edge_cycle": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_negative_edge_cycle_custom_weight_key": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_negative_edge_cycle_empty": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_single_source_dijkstra_path_length": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_weight_function": {
+          "status": "passed"
+        },
+        "networkx.algorithms.shortest_paths.tests.test_weighted.TestWeightedPath::test_weight_functions": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "verdict": "NO-PROOF",
+  "reasons": [
+    "tests-only change and the tests do not pass: networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_inner_reports_non_cycle_node, networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_seen_node_not_revisited, networkx.algorithms.shortest_paths.tests.test_weighted.TestBellmanFordAndGoldbergRadzik::test_find_negative_cycle_with_zero_weight_cycle_present"
+  ],
+  "proving_tests": [],
+  "duration_s": 3.96,
+  "replay": "noproof replay bench/receipts/networkx/mutants/801ebfa07640-drop-fix.json",
+  "digest": "sha256:41f8fe895705f1a3d8fa3650624c948d5fea6d368700aaa979206fd754669ed9"
+}

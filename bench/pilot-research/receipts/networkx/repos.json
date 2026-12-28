@@ -1,0 +1,19 @@
+{
+ "networkx": {
+  "url": "https://github.com/networkx/networkx",
+  "sha": "48267e703e31b320b032213ee0a3ccc893a6e2d0",
+  "pinned_at": "2026-12-29",
+  "runner": "pytest",
+  "python": "3.12",
+  "deps": [
+   "pytest",
+   "numpy",
+   "scipy",
+   "pandas",
+   "matplotlib"
+  ],
+  "install_self": "deps",
+  "package": "networkx",
+  "lock_group": "tests"
+ }
+}
