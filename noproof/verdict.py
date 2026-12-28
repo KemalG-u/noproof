@@ -357,7 +357,14 @@ def decide_runs(
         if flaky:
             return Decision("NO-PROOF", [f"the only red failures did not repeat when RED was run again (flaky): "
                                          + ", ".join(flaky[:5])], flaky_red=flaky)
-        return Decision("NO-PROOF", ["changed tests already pass without the fix: the test never shows the bug"])
+        ran = [t for t, r in green.tests.items() if is_changed(t) and r.status != "skipped"]
+        not_run = [t for t, r in green.tests.items() if is_changed(t) and r.status == "skipped"]
+        if not_run and not ran:
+            return Decision("NO-PROOF", ["the changed tests were skipped here, so they never ran and prove nothing "
+                                         "(missing tool, or meant for another Python or OS?): "
+                                         + ", ".join(sorted(not_run)[:5])])
+        return Decision("NO-PROOF", ["changed tests already pass without the fix in this environment: "
+                                     "the test does not show the bug here"])
 
     changed_real = [t for t in real if is_changed(t)]
     changed_weak = [t for t in weak if is_changed(t)]
