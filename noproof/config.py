@@ -40,6 +40,12 @@ class ConfigError(ValueError):
     pass
 
 
+def _string_list(value: object, key: str) -> list[str]:
+    if not isinstance(value, list) or not all(isinstance(x, str) for x in value):
+        raise ConfigError(f".noproof.toml: {key} must be a list of strings, got {value!r}")
+    return list(value)
+
+
 def load(repo: Path) -> Config:
     path = Path(repo) / ".noproof.toml"
     cfg = Config()
@@ -61,11 +67,11 @@ def load(repo: Path) -> Config:
     if "regression" in data:
         cfg.regression = bool(data["regression"])
     if "test_globs" in data:
-        cfg.test_globs = [str(x) for x in data["test_globs"]]
+        cfg.test_globs = _string_list(data["test_globs"], "test_globs")
     gate = data.get("gate", {})
     if "allow" in gate:
-        cfg.gate_allow = [str(x).upper() for x in gate["allow"]]
+        cfg.gate_allow = [x.upper() for x in _string_list(gate["allow"], "[gate] allow")]
     tamper = data.get("tamper", {})
     if "allow" in tamper:
-        cfg.tamper_allow = [str(x) for x in tamper["allow"]]
+        cfg.tamper_allow = _string_list(tamper["allow"], "[tamper] allow")
     return cfg

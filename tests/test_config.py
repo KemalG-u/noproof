@@ -30,6 +30,34 @@ class TestConfigLoad(unittest.TestCase):
             self._load("timeout = = 3\n")
         self.assertIn(".noproof.toml", str(cm.exception))
 
+    def test_string_instead_of_list_raises_config_error(self):
+        cases = {
+            'test_globs = "e2e/**"\n': "test_globs",
+            '[gate]\nallow = "PROVEN"\n': "[gate] allow",
+            '[tamper]\nallow = "tests/legacy/*"\n': "[tamper] allow",
+        }
+        for text, key in cases.items():
+            with self.subTest(key=key):
+                with self.assertRaises(config.ConfigError) as cm:
+                    self._load(text)
+                msg = str(cm.exception)
+                self.assertIn(".noproof.toml", msg)
+                self.assertIn(key, msg)
+
+    def test_non_string_list_items_raise_config_error(self):
+        with self.assertRaises(config.ConfigError):
+            self._load("test_globs = [1, 2]\n")
+
+    def test_valid_lists_load_unchanged(self):
+        cfg = self._load(
+            'test_globs = ["e2e/**", "spec/*"]\n'
+            '[gate]\nallow = ["proven", "Exempt"]\n'
+            '[tamper]\nallow = ["tests/legacy/*"]\n'
+        )
+        self.assertEqual(cfg.test_globs, ["e2e/**", "spec/*"])
+        self.assertEqual(cfg.gate_allow, ["PROVEN", "EXEMPT"])
+        self.assertEqual(cfg.tamper_allow, ["tests/legacy/*"])
+
 
 if __name__ == "__main__":
     unittest.main()
