@@ -8,7 +8,7 @@
 
 Your AI agent says it fixed the bug. `noproof` wants the receipt: a test the diff added or edited fails on the old code (twice, so a first-run flake does not count), passes on the new code, and nothing that used to pass breaks, disappears or gets skipped. If it can't show that, the `gh pr create` call is blocked before a maintainer ever sees it.
 
-This repo was built by agents. Every number here has a replay command.
+Designed and led by Kemal, built with the help of AI agents. Every number here has a replay command.
 
 ## Evidence
 
