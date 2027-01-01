@@ -8,7 +8,9 @@ from pathlib import Path, PurePosixPath
 from noproof.runners import Context, RunResult, Runner, TestResult, run_process, which
 
 RUNNING = re.compile(r"^\s*Running (?:unittests )?(\S+)")
-TEST_LINE = re.compile(r"^test (\S+)(?: - should panic)? \.\.\. (ok|FAILED|ignored)")
+# libtest puts " - should panic" after the name. It stays in the id: a test that gains or loses
+# #[should_panic] now expects the opposite, so it must not pass for the same test.
+TEST_LINE = re.compile(r"^test (\S+(?: - should panic)?) \.\.\. (ok|FAILED|ignored)")
 
 
 class CargoRunner(Runner):

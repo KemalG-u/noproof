@@ -140,11 +140,18 @@ class TestParsers(unittest.TestCase):
     def test_cargo_should_panic(self):
         t = parse_cargo(CARGO_PANIC_OUT)
         self.assertEqual(t["tests/calc.rs::divides"].status, "passed")
-        self.assertEqual(t["tests/calc.rs::rejects_negative"].status, "failed")
-        self.assertEqual(t["tests/calc.rs::by_zero"].status, "passed")
+        self.assertEqual(t["tests/calc.rs::rejects_negative - should panic"].status, "failed")
+        self.assertEqual(t["tests/calc.rs::by_zero - should panic"].status, "passed")
         self.assertEqual(t["tests/calc.rs::slow"].status, "skipped")
         self.assertEqual(t["tests/calc.rs::slow_net"].status, "skipped")
         self.assertEqual(len(t), 5)
+
+    def test_cargo_should_panic_is_another_test(self):
+        # Adding #[should_panic] to a test must not let it pass for the same test.
+        head = "     Running tests/calc.rs (target/debug/deps/calc-1a)\n\n"
+        before = parse_cargo(head + "test by_zero ... ok\n")
+        after = parse_cargo(head + "test by_zero - should panic ... ok\n")
+        self.assertEqual(set(before) & set(after), set())
 
     def test_jest_json(self):
         with tempfile.TemporaryDirectory() as d:
