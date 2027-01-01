@@ -78,6 +78,17 @@ test add_neg ... FAILED
 test slow ... ignored
 """
 
+CARGO_PANIC_OUT = """\
+     Running tests/calc.rs (target/debug/deps/calc-1a)
+
+running 5 tests
+test divides ... ok
+test rejects_negative - should panic ... FAILED
+test by_zero - should panic ... ok
+test slow ... ignored
+test slow_net ... ignored, needs network
+"""
+
 
 class TestParsers(unittest.TestCase):
     def test_junit(self):
@@ -125,6 +136,15 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(t["tests/add.rs::add_works"].status, "passed")
         self.assertEqual(t["tests/add.rs::add_neg"].status, "failed")
         self.assertEqual(t["tests/add.rs::slow"].status, "skipped")
+
+    def test_cargo_should_panic(self):
+        t = parse_cargo(CARGO_PANIC_OUT)
+        self.assertEqual(t["tests/calc.rs::divides"].status, "passed")
+        self.assertEqual(t["tests/calc.rs::rejects_negative"].status, "failed")
+        self.assertEqual(t["tests/calc.rs::by_zero"].status, "passed")
+        self.assertEqual(t["tests/calc.rs::slow"].status, "skipped")
+        self.assertEqual(t["tests/calc.rs::slow_net"].status, "skipped")
+        self.assertEqual(len(t), 5)
 
     def test_jest_json(self):
         with tempfile.TemporaryDirectory() as d:
