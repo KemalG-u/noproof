@@ -8,7 +8,7 @@ from pathlib import Path, PurePosixPath
 from noproof.runners import Context, RunResult, Runner, TestResult, run_process, which
 
 RUNNING = re.compile(r"^\s*Running (?:unittests )?(\S+)")
-TEST_LINE = re.compile(r"^test (\S+) \.\.\. (ok|FAILED|ignored)")
+TEST_LINE = re.compile(r"^test (\S+)(?: - should panic)? \.\.\. (ok|FAILED|ignored)")
 
 
 class CargoRunner(Runner):
